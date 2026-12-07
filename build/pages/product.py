@@ -182,7 +182,7 @@ RECIPES = [
 # Generic product FAQ — IDENTICAL on all 99 pages by design (Ahmed, 2026-07-29).
 # There is no per-product FAQ data in the catalogue, and this project does not
 # invent product content, so every answer here restates something the site
-# already commits to elsewhere: the two-hour delivery row on this same page, the
+# already commits to elsewhere: the 60-minute delivery row under the CTA on this same page, the
 # 14-day window on return-policy.html, and the size chips above. Storage and
 # freshness are generic handling advice, not a claim about this SKU. Making it
 # uniform is the point — the developer handoff gets one FAQ component that is the
@@ -190,7 +190,7 @@ RECIPES = [
 _P = 'class="text-neutral-800 leading-7"'
 FAQ_ITEMS = [
     ("كم يستغرق توصيل الطلب؟",
-     f'<p {_P}>التوصيل خلال ساعتين داخل القاهرة الكبرى، ويصل إلى باقي المحافظات حسب المنطقة. يمكنك تغيير منطقة التوصيل من أعلى الصفحة.</p>'),
+     f'<p {_P}>التوصيل خلال 60 دقيقة داخل القاهرة الكبرى، ويصل إلى باقي المحافظات حسب المنطقة. يمكنك تغيير منطقة التوصيل من أعلى الصفحة.</p>'),
     ("هل يمكنني استرجاع المنتج؟",
      f'<p {_P}>نعم، يمكنك الاسترجاع خلال 14 يوماً من تاريخ الاستلام وفق سياسة الاسترجاع المتبعة.</p>'),
     ("كيف أحافظ على المنتج طازجاً؟",
@@ -528,6 +528,21 @@ def _render(p, offer=None):
             {desc_html}
 
 {purchase_html}
+            <!-- The delivery promise sits RIGHT UNDER the CTA (Ahmed,
+                 2026-12-06), as on the live product page, which reads
+                 "التوصيل في خلال ساعتين في <area>, <city>" in a grey box with
+                 a "تغيير المنطقة" button. The place is the shopper's chosen
+                 delivery area: [data-loc-promise] is repainted by scripts.js
+                 (paintLocation) from the same store the header location
+                 dropdown writes, so the two can never name different places.
+                 The baked text is the default area, for no-JS. -->
+            <div class="flex flex-wrap justify-between items-center gap-3 bg-interaction-base px-4 py-3 rounded-xl">
+              <span class="flex items-center gap-2 min-w-0 font-semibold text-primary text-sm">
+                <span class="place-items-center grid bg-primary rounded-full text-white size-5 text-xs shrink-0" aria-hidden="true">✓</span>
+                <span>التوصيل خلال 60 دقيقة في <span data-loc-promise data-i18n-skip>الشروق، القاهرة</span></span>
+              </span>
+              <button type="button" data-open="location" class="min-h-11 font-semibold text-cta text-sm underline shrink-0">تغيير المنطقة</button>
+            </div>
 {offer_link}
 
             <!-- Divider between the CTA and the product specs below it. It is a
@@ -537,14 +552,6 @@ def _render(p, offer=None):
             <div class="border-neutral-divider border-t" role="separator"></div>
 
             {trust_html}
-
-            <div class="flex flex-wrap justify-between items-center gap-3 bg-interaction-base px-4 py-3 rounded-xl">
-              <span class="flex items-center gap-2 font-semibold text-primary text-sm">
-                <span class="place-items-center grid bg-primary rounded-full text-white size-5 text-xs">✓</span>
-                التوصيل خلال ساعتين في القاهرة الكبرى
-              </span>
-              <button type="button" data-open="location" class="font-semibold text-cta text-sm underline">تغيير المنطقة</button>
-            </div>
 
             {acc_html}
             {faq_html}

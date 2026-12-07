@@ -210,8 +210,24 @@ inputs: the paint runs from the first star up to the chosen one, which no
 `:checked` sibling selector expresses. `aria-pressed`'s sibling contract applies
 — `aria-checked` is the state and CSS paints off that alone.
 
+**Checkout is one page; only a card leaves it** (Ahmed, 2026-12-06) — the
+whole page grid is one `<form data-checkout-form novalidate>`. The summary
+`<aside>` is `contents` below `lg`, so its three parts (items, extras, totals)
+are re-placed by `order-*` around the form on phones; never render a control
+twice to get a layout. `syncCheckoutFlow()` derives everything shown from what
+is chosen (address hidden+disabled for pickup, methods hidden when the wallet
+covers the bill, CTA label) — call it after any
+programmatic `.checked`, which fires no event. Delivery time/method are
+read-only tiles that never expand: the link beside the chosen line (`[data-choice-pick]`, "حدد اليوم والوقت" / "اختر الفرع", as on the live checkout) opens the picker directly, and once that pick stands the same link (`data-label-back`) restores the default; a card with `data-opens` is committed only by
+its picker's confirm (`pendingPick` / `commitPendingPick()`). Submit validates
+with `reportValidity()`, then COD/Etisalat/wallet → `placeOrder()`, card →
+`abuauf:pendingOrder` + `payment.html`. The card page is guarded by
+`pendingStillMatches()` against `orderTotals()` — the one pure copy of the money
+math, which `renderCart` reads too. Card inputs have **no `name`** and are never
+stored. The promo field is **always open** everywhere. DESIGN-NOTES §3.
+
 **Saved addresses at checkout** — signed in with addresses on file, the delivery
-step is a radio list plus a dashed "add new" control and the form is **not
+step is radio cards side by side, wrapping (never a sideways scroll), with a full-width dashed "add new" bar below, and the form is **not
 rendered** until that control is pressed; signed out or with none saved, it is
 the plain form as always. `initCheckoutAddress()` reads the SAME store the
 account page writes (`abuauf:addresses` via `addrAll()`) — never bake a copy
@@ -253,7 +269,7 @@ terms must match (AND, not OR), prefix matches outrank buried ones, and
 `popularityRank` breaks ties. Because it fetches, **search is the one feature
 that does not work from `file://`** — everything else still does.
 
-The modal around that matcher is a **top-anchored sheet below `lg`**, capped at
+At lg+ the unscrolled masthead has an **open search field**: the header input mirrors into the panel's input and the panel drops down under it in `.is-anchored` mode (initSearch) — one matcher, two entry points. The modal around that matcher is a **top-anchored sheet below `lg`**, capped at
 `86dvh` and sizing to its content — the field starts at the top of the screen
 because that is the only placement a software keyboard cannot cover. It was
 flipped to a bottom anchor once on geometry that looked sound and **a real
@@ -278,6 +294,15 @@ first visit and brings the seed back. The active row and the scope chips are
 never the hover wash alone. There is no result cap — with no search results
 page, capping made matches unreachable and under-reported the count. See
 DESIGN-NOTES §3.
+
+**Delivery location** — `abuauf:location` = `{city, area}`, written by the
+header dropdown (`[data-locmenu]`, xl+) and the location sheet, both built from
+one `locationFormHTML()`. `LOC_TREE` is the live picker's real list. Anything
+that names the area paints from `paintLocation()` (`[data-loc-place]`,
+`[data-loc-promise]`) — never bake a place into new markup. With no key, the
+first page opens the picker over a dimmed page (`body.loc-gate`); any exit
+stores the default, so it is one-time. Seed the key before sweeping (HANDOFF
+§5). DESIGN-NOTES §3.
 
 **`data-i18n-skip`** opts a subtree out of the i18n walk. The dictionary is
 keyed on exact Arabic strings, which is right for chrome copy and wrong for
@@ -570,6 +595,6 @@ the markup. Config is `tailwind.config.js` at the repo root; `tw-config.js` is
 deleted. `npm install` once, then the normal build command is all you need.
 
 Also still true at deploy time: the reviews and the `4.8 (126 تقييم)` rating on
-the product page are invented placeholder (DESIGN-NOTES §1), the checkout CTA
-does not validate its own form (§3), and `SITE_ORIGIN` is empty so canonical
+the product page are invented placeholder (DESIGN-NOTES §1), the card form is a
+demo that must become the gateway's hosted fields (§3), and `SITE_ORIGIN` is empty so canonical
 and `og:url` are not emitted (§3).

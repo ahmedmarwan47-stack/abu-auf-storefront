@@ -779,6 +779,37 @@ select {
   pointer-events: auto;
 }
 
+/* Checkout pickers (branch, day and time): a bottom sheet that slides up
+   below xl, the centred dialog above (Ahmed, 2026-12-07). Same breakpoint and
+   same 22px top corners as .bottom-sheet--modal, so every sheet on the site
+   docks and moves the same way. The shell keeps its fade (the dim behind it);
+   the box slides. A tap on the shell outside the box closes it, as before. */
+@media (max-width: 1279.98px) {
+  .modal-shell--sheet {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal-shell--sheet [data-modal-box] {
+    max-width: none;
+    max-height: 85vh;
+    max-height: 85dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 22px 22px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+  .modal-shell--sheet.is-open [data-modal-box] {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-shell--sheet [data-modal-box] {
+    transition: none;
+  }
+}
+
 body.no-scroll {
   overflow: hidden;
 }
@@ -2758,6 +2789,24 @@ input:checked + .radio-card-accent {
   box-shadow: 0 0 0 2px #ffffff;
 }
 
+/* Text-entry fields never draw that ring, anywhere (Ahmed, 2026-12-07: "this
+   weird dark green border … remove it component wide"). Browsers match
+   :focus-visible on EVERY focus of a text field, mouse click included, so on
+   a field the ring is not a keyboard-only cue — it is a dark second border
+   that appears on every click. A focused text field already carries its own
+   cues (the caret, and its own focus border / focus-within ring where the
+   markup sets one). Buttons, links, selects, radios, checkboxes and switches
+   keep the ring: they have no caret. Same specificity as the global rule
+   (0,1,0) and emitted after it, so it wins; the older per-component
+   exceptions below are now redundant but harmless. */
+:where(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]),
+    textarea
+  ):focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
 /* Bordered text fields (inputs, textareas, selects carrying focus:border-cta)
    darken their OWN resting border on focus instead of ALSO drawing the global
    ring above — with both active a field showed two borders: its own (turned
@@ -3382,4 +3431,160 @@ input:checked + .radio-card-accent {
   .gift-option__face {
     transition: none;
   }
+}
+
+/* ===========================================================================
+   Checkout, one page (Ahmed, 2026-12-06)
+   =========================================================================== */
+
+/* Delivery time / method: COLLAPSED CHOICES. Only the chosen card shows; the
+   "تغيير" toggle beside the title clears [data-collapsed] to show the rest.
+   [data-collapsed] is set by scripts.js only, so without JS every card shows
+   and the pre-selected defaults stand. */
+[data-choice][data-collapsed] .choice-options > :not(:has(input:checked)) {
+  display: none;
+}
+/* The status line under a picker card's title (radio_card meta_below). */
+.opt-meta--below {
+  max-width: none;
+}
+
+/* Phone order summary: folds to its header (title, item count, TOTAL). The
+   same 0fr -> 1fr technique as the gift panel, scoped below lg — at lg the
+   list is always open in the sticky column. */
+.summary-chevron {
+  transition: transform 0.2s var(--ease-out);
+}
+[data-summary-toggle][aria-expanded="true"] .summary-chevron {
+  transform: rotate(180deg);
+}
+@media (max-width: 1023.98px) {
+  .summary-body {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .summary-body > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+  [data-summary][data-summary-collapsed] .summary-body {
+    grid-template-rows: 0fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .summary-body,
+  .summary-chevron {
+    transition: none;
+  }
+}
+
+/* Card form: the detected brand stays lit, the other dims. */
+.card-brands img {
+  transition: opacity 0.15s var(--ease-out);
+}
+[data-card-brands][data-brand="visa"] img:nth-child(2),
+[data-card-brands][data-brand="mastercard"] img:nth-child(1) {
+  opacity: 0.3;
+}
+[data-card-field] input[aria-invalid="true"] {
+  border-color: #a8200d;
+}
+
+/* Collapsed choice = a STATEMENT, not a control (Ahmed, 2026-12-06). With one
+   card on show there is nothing to pick between, so a radio dot and a
+   selection border promised a choice that was not there. Collapsed, the card
+   drops its dot, border, plate and padding and reads as a plain line under
+   the title, "this is what you are getting", its icon aligned with the
+   title's start edge (a #EDEFEB tile was tried first and dropped on request).
+   The link beside the title is the only way to change it. The subtitle's
+   #5F5F5F is 6.4:1 on the page white. A picker card (scheduled slot, branch)
+   keeps a pointer: tapping it reopens its picker to change the pick. */
+[data-choice][data-collapsed] .choice-options input:checked + span {
+  border-color: transparent;
+  border-width: 0;
+  background: transparent;
+  padding: 0;
+}
+/* The chosen line never breaks to make room for its link: the link wraps
+   below it instead (the row is flex-wrap). Only while collapsed, when one
+   card shows; without JS both cards show and must be free to shrink. */
+[data-choice][data-collapsed] .choice-options {
+  min-width: fit-content;
+}
+[data-choice][data-collapsed] .radio-dot {
+  display: none;
+}
+[data-choice][data-collapsed] .choice-options label:not([data-opens]) {
+  cursor: default;
+}
+
+/* Delivery-location dropdown (Ahmed, 2026-12-06) — see initLocation in
+   scripts.js. Closed by default; [data-locmenu].is-open shows it. z-60 keeps
+   it over the nav bar (z-30) and the mega panel's band below the masthead. */
+[data-locmenu] .loc-panel {
+  display: none;
+  z-index: 60;
+}
+[data-locmenu].is-open .loc-panel {
+  display: block;
+}
+/* First-visit gate. The dropdown lives in the masthead, which sits under
+   the z-90 backdrop, so THAT ROW alone is lifted over it — the utility bar
+   and the category nav dim with the page. Pointer events stay off in the
+   row except on the dropdown, so the picker is the one thing to act on
+   until it is answered or dismissed. */
+body.loc-gate [data-masthead] {
+  z-index: 95;
+  pointer-events: none;
+}
+body.loc-gate [data-masthead] [data-locmenu] {
+  pointer-events: auto;
+}
+/* The category nav is inside that row; darken it the way the backdrop's
+   50% black darkens everything else, so only the masthead stays lit. */
+body.loc-gate [data-masthead] [data-navbar] {
+  filter: brightness(0.5);
+}
+
+/* One search in the full masthead: at lg+ the wide field
+   ([data-search-field], a real input) replaces the round icon until the header scrolls
+   away, when the icon rides along in the parked pill as before. */
+@media (min-width: 1024px) {
+  [data-sticky-actions]:not([data-stuck]) [data-search-icon] {
+    display: none;
+  }
+}
+
+/* The masthead's open search field drops this panel down under itself
+   (Ahmed, 2026-12-07): .is-anchored on the search shell. The shell stops
+   being a full-screen layer (no backdrop is shown, clicks pass through to the
+   page around it) and only the box takes pointer events, fixed under the
+   field at the position initSearch measures into --sa-*. The panel's own
+   field row is hidden: the header input is the field. Specificity (0,3,0)
+   outranks the centred-dialog and sheet rules above at every width. */
+.modal-shell.modal-shell--search.is-anchored {
+  display: block;
+  padding: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease,
+    visibility 0.15s ease;
+}
+.modal-shell.modal-shell--search.is-anchored [data-modal-box] {
+  position: fixed;
+  top: var(--sa-top, 120px);
+  inset-inline-start: var(--sa-start, 16px);
+  width: var(--sa-width, 560px);
+  max-width: none;
+  max-height: calc(100vh - var(--sa-top, 120px) - 16px);
+  border-radius: 8px;
+  transform: none;
+  pointer-events: auto;
+}
+.modal-shell.modal-shell--search.is-anchored .search-row {
+  display: none;
+}
+.header-search-input::-webkit-search-cancel-button {
+  cursor: pointer;
 }

@@ -24,9 +24,9 @@ TRACKER_SUBS = [
 # below — used for the email, whose long latin address would otherwise wrap
 # every few characters inside a half-width cell on a phone.
 CUSTOMER = [
-    ("الاسم الأول", "محمد"), ("اسم العائلة", "عادل"),
+    # One full-name field, matching checkout (Ahmed, 2026-12-06).
+    ("الاسم بالكامل", "محمد عادل"), ("رقم الهاتف", "01148822922"),
     ("البريد الالكتروني", "MOSAWABI15@GMAIL.COM", True),
-    ("رقم الهاتف", "01148822922"),
 ]
 
 DELIVERY = [

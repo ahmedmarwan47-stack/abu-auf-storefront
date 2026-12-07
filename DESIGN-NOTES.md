@@ -399,6 +399,9 @@ discount is applied client-side only.
 
 ### Checkout pickers — branches are real, delivery slots are not
 
+> **Open (2026-12-06):** choosing pickup still charges the delivery fee in the
+> totals. Pre-existing; no fee rule for pickup has been given.
+
 Both were built to the `orderbase-checkout` blueprint (2026-07-26).
 
 **Store picker — real.** Governorate → branch over all **316** of the client's
@@ -689,6 +692,122 @@ standing accessibility deviation.
 
 ## 3. Deliberate deviations from the Figma
 
+### One-page checkout; only a card payment leaves it (Ahmed, 2026-12-06)
+
+Checkout was two pages (details → `payment.html` to choose a method). It is one
+page now, and the second page exists only for a card.
+
+| Area | Now |
+|---|---|
+| Customer details | **three** fields: الاسم بالكامل beside رقم الهاتف, البريد under them (was first + last name, email, phone) |
+| Delivery time / method | side by side at `xl` with a vertical rule between them (at `lg` each half is ~270px and the slot, fee line and gift reason wrap, so they stay stacked until 1280). The link sits **beside the chosen line it changes**, not beside the title; where the line and link do not fit on one row (phones, with a scheduled slot) the link wraps below rather than breaking the line. Each shows **only its chosen card**, as a **plain read-only line** under the title (no radio dot, no border, no plate, no padding; a #EDEFEB tile was tried and dropped), اليوم / توصيل by default. It **never expands**. The link says and does what the live checkout's does (abuauf.egp.cloudhosta.com/checkout, checked 2026-12-06): **"حدد اليوم والوقت"** opens the date/time picker, **"اختر الفرع"** the branch picker, and the pick replaces the tile only on the picker's confirm. Once a pick stands, **the same link changes** to the way back, "التوصيل خلال 60 دقيقة" / "التوصيل للعنوان" (our addition: the live site has a second radio for that, which this layout no longer shows; a separate "إلغاء" link was tried and dropped). Changing the slot or branch itself is a tap on the line, which reopens its picker. For a gift order, "اختر الفرع" gives way to "الاستلام غير متاح لطلبات الهدايا" |
+| Picker cards (موعد، فرع) | committed **on the picker's confirm**, not on the click. A dismissed picker leaves the previous answer standing |
+| Address | hidden and disabled while pickup is chosen; signed-in saved addresses sit side by side as many as fit (`auto-fill, minmax(220px,1fr)`: two in the desktop column, one per row on phones), wrapping, **never a sideways scroll**, with "إضافة عنوان جديد" as a full-width dashed bar below them |
+| Payment method | on this page: card, COD, Etisalat Cash. COD is blocked **live** by the gift switch and hands the selection to card |
+| CTA | "تأكيد الطلب" places the order (COD, Etisalat, or a wallet that covers the whole bill, which hides the methods). "المتابعة للدفع" for a card. No step breadcrumb on checkout or the card page (removed, Ahmed 2026-12-07), and no "العودة لإتمام الطلب" link on the card page — its "تعديل" is the way back |
+| Promo code | **always open, site-wide** (checkout, cart page, cart drawer). No closed trigger state; the question is the field's label |
+| Gift | compact card **in the summary** on desktop |
+| Phones | summary folds to its header (title, item count, total); the extras (gift, note, wallet, promo) and the payment summary sit at the foot of the form, above the CTA |
+
+**How the phone layout works without duplicating controls.** The summary
+`<aside>` is `display: contents` below `lg`, so its three parts (item list,
+extras, totals) become items of the page grid and `order-*` places them around
+the form. Each control exists once — there is no second gift switch to keep in
+step. The whole grid is the `<form>`, so the gift and promo fields in the
+summary belong to the order.
+
+**Extras order:** gift, note, then wallet and promo — whatever changes the
+price sits directly above the price. Ahmed's message listed gift / note / promo
+for phones; this keeps that order and adds the wallet beside the promo.
+
+**The sticky summary can be taller than the window** (gift fields open on a
+768px screen). Its `top` is set negative by exactly the overflow, so it scrolls
+until its total is on screen and then holds.
+
+**Placing an order** clears the basket, the applied code, the wallet
+application, the gift flag and the note, and stores the order under
+`abuauf:lastOrder`. It does **not** debit the wallet balance (there is no
+wallet endpoint, §1), and `thank-you.html` still prints its static order.
+
+### The card page collects card details — a reversal, with guards (Ahmed, 2026-12-06)
+
+`payment.html` used to collect no card details on purpose. Ahmed asked for a
+card form, so it has one: number (Luhn, brand detection), name, expiry
+(future), CVC. **None of the inputs has a `name`, nothing is written to
+storage, and submit always prevents the default** — a failure cannot put a card
+number in a URL. **Before launch these four fields must become the payment
+gateway's hosted fields (iframe)**; inputs on our own page are a demo only.
+
+**The amount is locked.** Checkout writes `abuauf:pendingOrder` (method,
+total, a signature of lines + promo + wallet, contact and delivery answers,
+30-minute expiry). The card page refuses to render without a card record, and
+returns to checkout with a message when the live basket no longer matches it
+(on load, on a change from another tab, and again at the moment of paying).
+There is no wallet switch, promo field, gift switch or "تعديل السلة" link on
+it; changing any of those means going back, which issues a new record. The
+contact and address typed on checkout are kept in `sessionStorage`
+(`abuauf:checkoutDraft`) for that round trip — never anything about payment.
+
+### Delivery location: a header dropdown, opened by itself on a first visit (Ahmed, 2026-12-06)
+
+abuauf.com shows a popup on a first visit asking for the delivery city and
+area ("أختار منطقة التوصيل" → المدينة / المنطقة → "أختار المنطقة"). We carry
+the same three things, placed as the Exception Orderbase build does it: a
+**dropdown anchored under the header's location trigger** (xl+, where that
+trigger shows), and the existing location sheet everywhere else.
+
+| | |
+|---|---|
+| Data | the live picker's own list, all 27 governorates and their areas, read off it on 2026-12-06 (`LOC_TREE` in scripts.js). Nothing invented. Re-read it if the client adds areas. |
+| Store | `abuauf:location` = `{city, area}`. The header label ("التوصيل إلى القاهرة - الشروق", the live wording and order), the phone bar and the product page's delivery promise all paint from it. |
+| First visit | no key → after 600 ms the dropdown opens over the dimmed page (only the masthead row stays lit; the category nav is darkened to match), or the sheet below xl. Any exit (pick, ×, Escape, click outside) ends it; without a pick the default **القاهرة - الشروق** is stored, so it shows once. Never on checkout or the card page. |
+| Default | القاهرة - الشروق, the label the header already carried. In-house choice. |
+| Not copied | the live site appears to re-scope the catalogue to the area; this build has one catalogue, so the area changes only the wording. |
+
+The trigger was 13px; it is 14/20 now (Ahmed's 4px rule), the one size change.
+
+### Product page: the delivery promise sits under the CTA (Ahmed, 2026-12-06)
+
+Moved from below the specs to directly under اشتري الان, as on the live
+product page, in the live page's shape (grey box, area from the location
+store, "تغيير المنطقة").
+
+**Delivery is 60 minutes site-wide (Ahmed, 2026-12-07).** The live product
+page says "التوصيل في خلال ساعتين"; Ahmed chose **60 minutes everywhere**, so
+the product promise ("التوصيل خلال 60 دقيقة في <area>، <city>"), the product
+FAQ, the FAQ page, the return policy, the cart drawer and checkout's default
+delivery time all say 60 minutes. A **deviation from the live copy**, on
+request — confirm with the client that they can honour it before launch.
+
+### Search is an open field in the full masthead (Ahmed, 2026-12-06 → 12-07)
+
+At lg+, the unscrolled masthead carries a **real search input** (up to 560px,
+white pill, placeholder "ابحث عن قهوة، مكسرات، تمور…"). The shopper types
+in place and the results drop down under the field: the same search panel in
+"anchored" mode (`.is-anchored`, no backdrop, no scroll lock, its own field row
+hidden), so matching, scope chips, arrow keys, Enter, recent searches and the
+idle best sellers are the one implementation. Escape clears, then closes;
+clicking outside, Tab or scrolling the field away closes it. The first try
+(12-06) was a field-shaped button that opened the dialog — rejected: "it should
+be an open field". The round icon is hidden there and returns in the parked
+pill once the header scrolls away, where it opens the dialog as before; below
+lg it is the icon as before. The live site has only the icon — a deliberate
+deviation.
+
+### Favicon is the client's own (Ahmed, 2026-12-06)
+
+`favicon.ico` (site root) and `images/abuauf/brand/favicon.png` are the exact
+files abuauf.com serves: the flat green leaf, 64×64. The glossy 3D
+`spec-leaf.png` is no longer the tab icon.
+
+### Off-grid line heights in the type tokens
+
+Ahmed's standing rule is every line height on the 4px grid. The project's
+Tailwind tokens predate it: `text-base` renders 16/22, `text-lg` 18/26 and the
+page title 32/42, on every page. Font sizes are all on the grid. Not changed in
+this pass (it would move every page); raised here once for a decision.
+
+
 ### Mega-menu redesign — rail + live preview (Ahmed, 2026-08-03)
 
 Ahmed reported the products mega-panel forced him to "travel with the mouse to
@@ -951,9 +1070,10 @@ Three things worth keeping if this is ever touched again:
   address. Opening it deselects the saved cards — two visible answers to one
   question is worse than none — and a `اختر من عناويني` link goes back.
 
-**Still true:** the checkout CTA does not validate this form, or any of it (see
-below). This decides what the shopper is *asked* for, not what happens when
-they press continue.
+~~**Still true:** the checkout CTA does not validate this form.~~ **Resolved
+2026-12-06** — the CTA now places the order, so it validates first (see "One-page
+checkout" below). The saved addresses are also a **horizontal** row now, with
+"add new" as its last tile.
 
 ### Search field focus: a single darkened divider, not the offset ring
 
@@ -2527,3 +2647,22 @@ whoever tests next:
 
 - **The Figma footer carries a "Web Design by MITCH DESIGNS" credit.** Retained
   at the client's request — do not remove it again.
+
+### Text fields draw no focus ring (Ahmed, 2026-12-07)
+
+The global `#163300` focus outline + white halo is no longer drawn on any
+text-entry field (inputs other than checkbox/radio/range/buttons/file, and
+textareas) — one rule after the global ring in `styles.css`. Browsers match
+`:focus-visible` on every click into a text field, so it showed as a dark
+second border on every click. Fields keep their own focus cue (the caret, a
+bordered field's own darkened border, the header search's focus-within
+ring). Buttons, links, selects, radios, checkboxes and switches keep the
+ring for keyboard users.
+
+### Checkout pickers are bottom sheets on phones (Ahmed, 2026-12-07)
+
+The branch picker and the day/time picker slide up from the bottom edge below
+xl (the site's sheet breakpoint), with the grab handle, 22px top corners and
+85dvh cap the other sheets use; from xl they stay the centred dialog. One
+markup, CSS only (`.modal-shell--sheet`); open, close, Escape and
+tap-outside are the unchanged `.modal-shell` plumbing.

@@ -167,6 +167,10 @@ ICON = {
 # DESIGN-NOTES §1.
 WALLET_BALANCE = 1200
 
+# The promo-code glyph (a discount seal). Shared by promo_field(); the cart
+# drawer in scripts.js carries the same path.
+PROMO_GLYPH = ('<svg viewBox="0 0 25.2 25.2" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.5799 0.820101C13.4864 -0.273367 11.7136 -0.273367 10.6201 0.820101L9.87077 1.56943C9.08312 2.35708 8.01483 2.79958 6.90092 2.79958H5.6C4.0536 2.79958 2.8 4.05318 2.8 5.59958V6.9005C2.8 8.01441 2.3575 9.0827 1.56985 9.87035L0.8201 10.6201C-0.273368 11.7136 -0.273366 13.4864 0.820102 14.5799L1.56985 15.3296C2.3575 16.1173 2.8 17.1856 2.8 18.2995V19.5996C2.8 21.146 4.0536 22.3996 5.6 22.3996H6.90008C8.01399 22.3996 9.08228 22.8421 9.86993 23.6297L10.6201 24.3799C11.7136 25.4734 13.4864 25.4734 14.5799 24.3799L15.3301 23.6297C16.1177 22.8421 17.186 22.3996 18.2999 22.3996H19.6C21.1464 22.3996 22.4 21.146 22.4 19.5996V18.2995C22.4 17.1856 22.8425 16.1173 23.6301 15.3296L24.3799 14.5799C25.4734 13.4864 25.4734 11.7136 24.3799 10.6201L23.6301 9.87035C22.8425 9.0827 22.4 8.01441 22.4 6.90051V5.59958C22.4 4.05318 21.1464 2.79958 19.6 2.79958H18.2991C17.1852 2.79958 16.1169 2.35708 15.3292 1.56942L14.5799 0.820101ZM16.5649 9.17658C16.9938 8.53324 16.8199 7.66402 16.1766 7.23513C15.5332 6.80624 14.664 6.98008 14.2351 7.62342L8.63513 16.0234C8.20624 16.6668 8.38008 17.536 9.02342 17.9649C9.66676 18.3938 10.536 18.2199 10.9649 17.5766L16.5649 9.17658ZM7.7 11.2C8.8598 11.2 9.8 10.2598 9.8 9.1C9.8 7.9402 8.8598 7 7.7 7C6.5402 7 5.6 7.9402 5.6 9.1C5.6 10.2598 6.5402 11.2 7.7 11.2ZM19.6 16.1C19.6 17.2598 18.6598 18.2 17.5 18.2C16.3402 18.2 15.4 17.2598 15.4 16.1C15.4 14.9402 16.3402 14 17.5 14C18.6598 14 19.6 14.9402 19.6 16.1Z"/></svg>')
+
 
 # --------------------------------------------------------------------------
 # Primitives
@@ -1509,7 +1513,7 @@ def gift_toggle():
     """
     terms = "".join(f"""
                   <li class="flex items-start gap-2">
-                    <span class="mt-0.5 text-accent-green shrink-0 w-4 h-4">{ICON['check']}</span>
+                    <span class="mt-px text-accent-green shrink-0 w-4 h-4">{ICON['check']}</span>
                     <span>{t}</span>
                   </li>""" for t in GIFT_TERMS)
     return f"""
@@ -1524,16 +1528,20 @@ def gift_toggle():
                    form control inside a <label> that labels a DIFFERENT control
                    gets claimed by it, so clicking the recipient's name would
                    have toggled gifting off. -->
-              <div class="bg-white p-5 border border-neutral-divider rounded-xl">
+              <!-- COMPACT (Ahmed, 2026-12-06): the gift card now lives in the
+                   order summary on desktop and among the order extras above
+                   the CTA on phones, so it is one tight row — 32px glyph, no
+                   subtitle — with the terms in small type under it. The
+                   recipient fields stack in ONE column: the summary column is
+                   380px, and two half-width phone fields in it would be ~150px
+                   each. -->
+              <div class="bg-white p-4 border border-neutral-divider rounded-xl" data-gift-card>
                 <input type="checkbox" id="gift-order" data-switch data-gift-switch class="sr-only" />
-                <label for="gift-order" class="flex items-center gap-3 cursor-pointer">
-                  <span class="place-items-center grid bg-accent-green/10 rounded-full text-accent-green size-10 shrink-0">
-                    <span class="w-5 h-5">{ICON['gift']}</span>
+                <label for="gift-order" class="flex items-center gap-3 min-h-11 cursor-pointer">
+                  <span class="place-items-center grid bg-accent-green/10 rounded-full text-accent-green size-8 shrink-0">
+                    <span class="w-4 h-4">{ICON['gift']}</span>
                   </span>
-                  <span class="flex flex-col flex-1 gap-0.5 min-w-0">
-                    <span class="font-semibold text-[#062A1C] text-base">إهداء الطلب</span>
-                    <span class="text-neutral-secondary text-xs leading-5">أرسل الطلب كهدية لشخص تحبه</span>
-                  </span>
+                  <span class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm">إرسال الطلب كهدية</span>
                   <span class="switch shrink-0" aria-hidden="true"><span class="switch__knob"></span></span>
                 </label>
                 <!-- The terms sit OUTSIDE the collapsing panel, so they are
@@ -1541,18 +1549,15 @@ def gift_toggle():
                      describe what turning it ON will do — no prices on the
                      invoice, no cash on delivery — so putting them behind it
                      meant you could only read the consequences after accepting
-                     them. Only the recipient fields collapse, because those are
-                     the part that genuinely does not exist until you gift. -->
-                <ul class="flex flex-col gap-2 mt-4 pt-4 border-neutral-divider border-t text-neutral-secondary text-xs leading-5">{terms}
+                     them. Only the recipient fields collapse. -->
+                <ul class="flex flex-col gap-1 mt-3 pt-3 border-neutral-divider border-t text-neutral-secondary text-xs leading-[18px]">{terms}
                 </ul>
                 <div class="gift-panel" data-gift-panel aria-hidden="true">
                   <div>
-                    <div class="flex flex-col gap-4 mt-4">
+                    <div class="flex flex-col gap-3 mt-4">
                       <p class="font-semibold text-[#062A1C] text-sm">بيانات المستلم</p>
-                      <div class="gap-4 grid sm:grid-cols-2">
-{field("اسم المستلم", "recipient-name")}
-{field("رقم هاتف المستلم", "recipient-phone", "tel")}
-                      </div>
+{field("اسم المستلم", "recipient-name", autocomplete="off")}
+{field("رقم هاتف المستلم", "recipient-phone", "tel", autocomplete="off")}
                     </div>
                   </div>
                 </div>
@@ -1561,138 +1566,118 @@ def gift_toggle():
 
 def checkout_summary(lines_html, subtotal, total, delivery_fee, interactive=True):
     """
-    The order summary shared by checkout and payment.
+    The order summary shared by checkout and the card-payment page.
 
     It lives here rather than in either page because those two screens must
-    never be able to print different numbers for the same basket — which is
-    exactly what happened when the cart page and the drawer each owned a copy
-    of the delivery fee. Same hooks on both (`data-cart-lines`,
-    `data-cart-subtotal`, `data-cart-discount`, `data-cart-total`), so
-    renderCart in scripts.js remains the single renderer for all of them.
+    never be able to print different numbers for the same basket. Same hooks on
+    both (`data-cart-lines`, `data-cart-subtotal`, `data-cart-discount`,
+    `data-cart-total`), so renderCart in scripts.js remains the single renderer.
+    The build-time figures are a pre-boot placeholder only.
 
-    The build-time figures are a pre-boot placeholder only: `data-cart-static`
-    rows are dropped and every total is overwritten on the first `cart:change`.
+    ONE aside, THREE parts, re-placed by the grid (Ahmed, 2026-12-06):
 
-    `interactive=False` is the payment step (Ahmed, 2026-08-04): the shopper
-    must not be able to change anything about the MONEY there, so the wallet
-    toggle and the promo field are dropped — each one's effect is already applied
-    and survives only as a figure in the totals below. The order note is NOT
-    money, so it stays on payment too (Ahmed, 2026-08-04): initOrderNotes reads
-    the same stored note, so a note added on checkout carries over. It is fully
-    EDITABLE on payment as well (Ahmed, 2026-08-05) — a shopper often remembers
-    a delivery instruction at the last step, and the note changes nothing about
-    the price, so there is no reason to lock it the way the money controls are.
-    Checkout keeps all three (interactive=True), grouped together, and both add a
-    "تعديل" link back to the cart page.
+      * the item list  — `[data-summary]`, collapsible on phones (collapsed it
+        shows the total), always open at `lg`
+      * the extras     — gift, note, wallet, promo
+      * the totals     — "ملخص الدفع"
+
+    At `lg` the aside is the sticky left column holding all three. Below `lg` it
+    is `display: contents`, so its three parts become grid items of the page
+    grid in their own right and `order-*` spreads them around the form: the
+    item list under the page title, the extras and the totals at the foot of
+    the form, directly above the CTA. Each control exists ONCE in the DOM, so
+    there is no second gift switch or promo field to keep in step.
+
+    Extras order: gift, note, then the two MONEY controls, so whatever changes
+    the price sits directly above the price.
+
+    `interactive=False` is the card-payment step: the shopper must not be able
+    to change anything about the MONEY there, so the wallet switch, the promo
+    field and the gift switch are dropped — an applied code shows as a locked
+    chip and the wallet as a line in the totals. The order note is not money
+    and stays editable (Ahmed, 2026-08-05). The "تعديل" link back to the cart
+    is dropped too: it leads to the one page that changes the amount.
     """
-    # #8 — a "تعديل" link back to the CART PAGE (not the drawer), on the title's
-    # own line. On BOTH checkout and payment (Ahmed, 2026-08-04): even at payment
-    # a shopper may want to jump back to the basket to change it.
-    edit_link = '<a href="cart.html" class="link-sweep font-semibold text-cta text-sm">تعديل</a>'
-    # #12 — wallet, promo and the note editor grouped together above the totals.
-    # The note editor is on BOTH steps with the FULL editor; wallet and promo
-    # (the money controls) are checkout-only — on payment their result is shown
-    # as a figure in the totals. The note is editable at payment too (Ahmed,
-    # 2026-08-05): it is not money, so there is nothing to lock.
-    note_block = f"""
-            <div class="pt-1">{order_notes()}
-            </div>"""
-    controls = (f"""
+    edit_link = ('<a href="cart.html" class="link-sweep font-semibold text-cta text-sm">تعديل</a>'
+                 if interactive else "")
+    if interactive:
+        extras_inner = f"""
+{gift_toggle()}
+              <div>{order_notes()}
+              </div>
 {wallet_toggle()}
-{promo_field()}{note_block}""" if interactive else note_block)
+{promo_field(uid="checkout")}"""
+    else:
+        extras_inner = f"""
+{promo_field(readonly=True)}
+              <div>{order_notes()}
+              </div>"""
     return f"""
-          <aside class="lg:top-4 lg:sticky flex flex-col gap-4 bg-white shadow-custom4 p-6 rounded-[20px] order-2 lg:order-none min-w-0">
-            <div class="flex justify-between items-center gap-3">
-              <h2 class="font-bold text-[#062A1C] text-xl">ملخص السلة</h2>
-              {edit_link}
+          <aside aria-label="ملخص الطلب"
+                 class="contents lg:flex lg:flex-col lg:gap-5 lg:bg-white lg:shadow-custom4 lg:p-6 lg:rounded-[20px] lg:sticky lg:top-4 lg:self-start lg:col-start-2 lg:row-start-2 lg:row-span-2 min-w-0">
+
+            <!-- Item list. Collapsed on phones by default: the header row is a
+                 real button carrying aria-expanded, and the TOTAL rides in it
+                 so the one figure a shopper needs is visible either way.
+                 [data-summary-collapsed] is set by scripts.js, never authored,
+                 so without JS the list simply stays open. -->
+            <div data-summary class="flex flex-col order-2 lg:order-none bg-white lg:bg-transparent shadow-custom4 lg:shadow-none p-4 lg:p-0 rounded-[20px] lg:rounded-none min-w-0">
+              <button type="button" data-summary-toggle aria-expanded="true" aria-controls="summary-body"
+                      class="lg:hidden flex items-center gap-3 w-full min-h-11 text-start">
+                <span class="flex flex-col flex-1 min-w-0">
+                  <span class="font-bold text-[#062A1C] text-base">ملخص الطلب</span>
+                  <span class="text-neutral-secondary text-xs" data-summary-count></span>
+                </span>
+                <span class="font-bold text-[#062A1C] text-base latin" data-cart-total>EGP {money(total)}</span>
+                <span class="summary-chevron inline-flex text-cta" aria-hidden="true">{ICON['chevron']}</span>
+              </button>
+              <div class="hidden lg:flex justify-between items-center gap-3 mb-4">
+                <h2 class="font-bold text-[#062A1C] text-xl">ملخص السلة</h2>
+                {edit_link}
+              </div>
+              <div id="summary-body" class="summary-body">
+                <div>
+                  <div class="flex flex-col gap-4 pt-4 lg:pt-0 lg:max-h-[296px] lg:overflow-y-auto" data-cart-lines>{lines_html}
+                  </div>
+                  {('<div class="lg:hidden pt-3 text-end">' + edit_link + '</div>') if edit_link else ''}
+                </div>
+              </div>
             </div>
-            <div class="flex flex-col gap-4" data-cart-lines>{lines_html}
+
+            <!-- Order extras -->
+            <div data-summary-extras class="flex flex-col gap-4 order-4 lg:order-none bg-white lg:bg-transparent shadow-custom4 lg:shadow-none p-4 lg:p-0 rounded-[20px] lg:rounded-none min-w-0">{extras_inner}
             </div>
-            {controls}
-            <div class="flex flex-col gap-2 pt-3 border-neutral-divider border-t text-sm">
-              <div class="flex justify-between">
-                <span class="text-neutral-secondary">مصاريف التوصيل</span>
-                <span class="font-semibold text-[#062A1C] latin" data-cart-delivery>EGP {money(delivery_fee)}</span>
+
+            <!-- Payment summary — last before the CTA on phones. -->
+            <div data-summary-totals class="flex flex-col gap-3 order-5 lg:order-none bg-white lg:bg-transparent shadow-custom4 lg:shadow-none p-4 lg:p-0 rounded-[20px] lg:rounded-none min-w-0">
+              <h2 class="lg:hidden font-bold text-[#062A1C] text-base">ملخص الدفع</h2>
+              <div class="flex flex-col gap-2 lg:pt-4 lg:border-neutral-divider lg:border-t text-sm">
+                <div class="flex justify-between">
+                  <span class="text-neutral-secondary">مصاريف التوصيل</span>
+                  <span class="font-semibold text-[#062A1C] latin" data-cart-delivery>EGP {money(delivery_fee)}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-neutral-secondary">الإجمالي</span>
+                  <span class="font-semibold text-[#062A1C] latin" data-cart-subtotal>EGP {money(subtotal)}</span>
+                </div>
+                <div class="flex justify-between items-center" data-cart-discount-row hidden>
+                  <span class="text-neutral-secondary">خصم المحفظة</span>
+                  <span class="inline-flex items-center h-[13px] -me-2 bg-[#E9F3E6] px-2 rounded font-bold text-[#163300] text-sm latin" data-cart-discount></span>
+                </div>
+                <div class="flex justify-between items-center" data-cart-promo-row hidden>
+                  <span class="text-neutral-secondary">خصم كود الخصم</span>
+                  <span class="inline-flex items-center h-[13px] -me-2 bg-[#E9F3E6] px-2 rounded font-bold text-[#163300] text-sm latin" data-cart-promo-discount></span>
+                </div>
               </div>
-              <div class="flex justify-between">
-                <span class="text-neutral-secondary">الإجمالي</span>
-                <span class="font-semibold text-[#062A1C] latin" data-cart-subtotal>EGP {money(subtotal)}</span>
+              <div class="flex justify-between items-center pt-3 border-neutral-divider border-t">
+                <span class="font-bold text-[#062A1C] text-base">الإجمالي</span>
+                <span class="font-bold text-[#062A1C] text-2xl latin" data-cart-total>EGP {money(total)}</span>
               </div>
-              <div class="flex justify-between items-center" data-cart-discount-row hidden>
-                <span class="text-neutral-secondary">خصم المحفظة</span>
-                <span class="inline-flex items-center h-[13px] -me-2 bg-[#E9F3E6] px-2 rounded font-bold text-[#163300] text-sm latin" data-cart-discount></span>
-              </div>
-              <div class="flex justify-between items-center" data-cart-promo-row hidden>
-                <span class="text-neutral-secondary">خصم كود الخصم</span>
-                <span class="inline-flex items-center h-[13px] -me-2 bg-[#E9F3E6] px-2 rounded font-bold text-[#163300] text-sm latin" data-cart-promo-discount></span>
-              </div>
-            </div>
-            <div class="flex justify-between items-center pt-3 border-neutral-divider border-t">
-              <span class="font-bold text-[#062A1C] text-base">الإجمالي</span>
-              <span class="font-bold text-[#062A1C] text-2xl latin" data-cart-total>EGP {money(total)}</span>
             </div>
           </aside>"""
 
 
-def checkout_steps(current):
-    """
-    The four-step breadcrumb across checkout and payment. `current` is the
-    0-based index of the active step.
-
-    Shared for the same reason as the summary: two pages drawing their own
-    copy is how a stepper ends up highlighting step 2 on the step-3 page.
-    """
-    sep = '<span aria-hidden="true" class="text-neutral-outline">/</span>'
-    # A completed step is a real link back to its own page, so a shopper on
-    # step 3 can return to step 1 from the stepper (Ahmed, 2026-08-04). Index-
-    # aligned with CHECKOUT_STEPS; the current step and any step ahead are NOT
-    # links — there is nothing to go forward to yet, and the active step is
-    # where you already are. The final confirmation step has no page to return
-    # to, so it stays None even when it is somehow "done".
-    hrefs = ["cart.html", "checkout.html", "payment.html", None]
-    parts = []
-    for i, s in enumerate(CHECKOUT_STEPS):
-        is_now = i == current
-        # Passed steps read as done rather than as inactive — a shopper on step
-        # 3 should be able to see that 1 and 2 are behind them.
-        done = i < current
-        can_go = done and hrefs[i]
-        # #E9F3E6 opaque, NOT `bg-accent-green/15`. The alpha version renders
-        # the same to the eye (#346853 on it measures ~5.4:1) but the sweep's
-        # `bgOf()` treats any non-zero alpha as an opaque colour, so it compared
-        # the tick against its own ink and reported 1.00:1 — three standing
-        # false failures against a baseline whose whole value is that it reads
-        # zero. An opaque tint is legible to both. It is also the tint the
-        # discount chip and the wallet card already use, so "good news" is one
-        # colour across the checkout rather than two near-identical greens.
-        dot = ("bg-cta text-white" if is_now
-               else "bg-[#E9F3E6] text-accent-green" if done
-               else "bg-interaction-base text-neutral-secondary")
-        text = ("font-semibold text-[#062A1C]" if is_now
-                else "text-accent-green" if done
-                else "text-neutral-secondary")
-        tail = "" if i == len(CHECKOUT_STEPS) - 1 else sep
-        mark = "✓" if done else str(i + 1)
-        # link-sweep gives a completed step the same hover underline as the
-        # breadcrumb, so it visibly reads as a way back rather than static text.
-        label_cls = f"{text} text-sm" + (" link-sweep" if can_go else "")
-        inner = (
-            f'<span class="place-items-center grid rounded-full size-5 text-xs latin {dot}">{mark}</span>'
-            f'<span class="{label_cls}">{e(s)}</span>'
-        )
-        if can_go:
-            parts.append(
-                f'<a href="{hrefs[i]}" class="flex items-center gap-2 rounded-md focus-visible:outline-none">{inner}</a>{tail}'
-            )
-        else:
-            parts.append(f'<span class="flex items-center gap-2">{inner}</span>{tail}')
-    return "".join(parts)
-
-
-CHECKOUT_STEPS = ["سلة التسوق", "بيانات العميل", "طريقة الدفع", "تأكيد عملية الشراء"]
-
-
-def promo_field(readonly=False):
+def promo_field(readonly=False, uid="field"):
     """
     Promo code — the control that replaced a dead link.
 
@@ -1715,24 +1700,28 @@ def promo_field(readonly=False):
               </div>"""
 
     # Full (editable) promo control below — used by the cart and checkout.
-    # `هل لديك برومو كود؟` was once a dead <button>; it now opens a field and
-    # applies a real discount through renderCart. NOT a <form>: on checkout it
-    # sits inside the place-order form, where a nested form is invalid HTML that
-    # browsers un-nest (the Apply button would submit the order) — a button plus
-    # an Enter keydown handler gives the same feel. The only code is DISCOUNT10,
-    # the one the site's announcement bar advertises; inventing a second would
-    # invent an offer on the client's behalf.
+    # ALWAYS OPEN (Ahmed, 2026-12-06): there is no closed "هل لديك برومو كود؟"
+    # trigger any more, on any page — the drawer's copy in scripts.js follows
+    # the same rule. The question survives as the field's visible LABEL, so the
+    # field is never anonymous. Two states only: the open field, and the
+    # applied chip that replaces it (syncPromoUI swaps them).
+    # NOT a <form>: on checkout it sits inside the place-order form, where a
+    # nested form is invalid HTML that browsers un-nest (the Apply button would
+    # submit the order) — a button plus an Enter keydown handler gives the same
+    # feel. The only code is DISCOUNT10, the one the site's announcement bar
+    # advertises; inventing a second would invent an offer on the client's
+    # behalf.
     return f"""
               <div data-promo class="flex flex-col gap-2">
-                <button type="button" data-promo-open class="flex items-center gap-2 self-start min-h-11 font-semibold text-cta text-sm underline">
-                  <span class="inline-flex w-[18px] h-[18px] shrink-0" aria-hidden="true"><svg viewBox="0 0 25.2 25.2" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.5799 0.820101C13.4864 -0.273367 11.7136 -0.273367 10.6201 0.820101L9.87077 1.56943C9.08312 2.35708 8.01483 2.79958 6.90092 2.79958H5.6C4.0536 2.79958 2.8 4.05318 2.8 5.59958V6.9005C2.8 8.01441 2.3575 9.0827 1.56985 9.87035L0.8201 10.6201C-0.273368 11.7136 -0.273366 13.4864 0.820102 14.5799L1.56985 15.3296C2.3575 16.1173 2.8 17.1856 2.8 18.2995V19.5996C2.8 21.146 4.0536 22.3996 5.6 22.3996H6.90008C8.01399 22.3996 9.08228 22.8421 9.86993 23.6297L10.6201 24.3799C11.7136 25.4734 13.4864 25.4734 14.5799 24.3799L15.3301 23.6297C16.1177 22.8421 17.186 22.3996 18.2999 22.3996H19.6C21.1464 22.3996 22.4 21.146 22.4 19.5996V18.2995C22.4 17.1856 22.8425 16.1173 23.6301 15.3296L24.3799 14.5799C25.4734 13.4864 25.4734 11.7136 24.3799 10.6201L23.6301 9.87035C22.8425 9.0827 22.4 8.01441 22.4 6.90051V5.59958C22.4 4.05318 21.1464 2.79958 19.6 2.79958H18.2991C17.1852 2.79958 16.1169 2.35708 15.3292 1.56942L14.5799 0.820101ZM16.5649 9.17658C16.9938 8.53324 16.8199 7.66402 16.1766 7.23513C15.5332 6.80624 14.664 6.98008 14.2351 7.62342L8.63513 16.0234C8.20624 16.6668 8.38008 17.536 9.02342 17.9649C9.66676 18.3938 10.536 18.2199 10.9649 17.5766L16.5649 9.17658ZM7.7 11.2C8.8598 11.2 9.8 10.2598 9.8 9.1C9.8 7.9402 8.8598 7 7.7 7C6.5402 7 5.6 7.9402 5.6 9.1C5.6 10.2598 6.5402 11.2 7.7 11.2ZM19.6 16.1C19.6 17.2598 18.6598 18.2 17.5 18.2C16.3402 18.2 15.4 17.2598 15.4 16.1C15.4 14.9402 16.3402 14 17.5 14C18.6598 14 19.6 14.9402 19.6 16.1Z"/></svg></span>
-                  هل لديك برومو كود؟
-                </button>
-                <div data-promo-box hidden class="flex flex-col gap-2">
+                <div data-promo-box class="flex flex-col gap-2">
+                  <label for="promo-{uid}" class="flex items-center gap-2 font-semibold text-[#062A1C] text-sm">
+                    <span class="inline-flex text-cta w-[18px] h-[18px] shrink-0" aria-hidden="true">{PROMO_GLYPH}</span>
+                    هل لديك برومو كود؟
+                  </label>
                   <div class="flex items-center gap-2">
-                    <input type="text" data-promo-input inputmode="latin" autocomplete="off"
+                    <input type="text" id="promo-{uid}" data-promo-input inputmode="latin" autocomplete="off"
                            placeholder="{e('أدخل كود الخصم')}"
-                           class="flex-1 bg-white px-3 py-2 border border-neutral-divider focus:border-cta rounded-xl outline-none min-w-0 text-[#062A1C] text-sm transition-colors latin" />
+                           class="flex-1 bg-white px-3 py-2 border border-neutral-divider focus:border-cta rounded-xl outline-none min-w-0 min-h-11 text-[#062A1C] text-sm transition-colors latin" />
                     <!-- Secondary (outline) button (Ahmed, 2026-08-05): the
                          Apply sits next to the primary green order CTA below, so
                          a second solid-green button competed with it for the
@@ -1842,7 +1831,7 @@ def freeship_bar():
 
 
 def radio_card(name, value, heading, sub="", icon="", checked=False, accent=False,
-               blocked_note="", meta_key="", meta_prompt="", opens=""):
+               blocked_note="", meta_key="", meta_prompt="", opens="", meta_below=False):
     """Big selectable card — order type, delivery time, delivery method.
 
     The trailing glyph is a real radio indicator (`.radio-dot`, styles.css),
@@ -1886,6 +1875,15 @@ def radio_card(name, value, heading, sub="", icon="", checked=False, accent=Fals
         f'<span data-opt-meta="{e(meta_key)}" class="opt-meta is-prompt shrink-0 text-xs text-end leading-4">{e(meta_prompt)}</span>'
         if meta_key else ""
     )
+    # `meta_below` (Ahmed, 2026-12-06 — checkout's delivery rows): the status
+    # text takes the SUBTITLE's place under the heading instead of sitting at
+    # the far end of the row, so the prompt reads as the card's own second
+    # line ("اختر موعداً / حدد اليوم والوقت") and a resolved answer replaces it
+    # in the same place.
+    if meta_key and meta_below:
+        sub_html = (f'<span data-opt-meta="{e(meta_key)}" class="opt-meta opt-meta--below is-prompt '
+                    f'text-xs leading-[18px]">{e(meta_prompt)}</span>')
+        meta_html = ""
     # `data-opens` makes selecting the row ALSO open its picker, so choosing
     # "pick up from a store" and choosing WHICH store are one gesture rather
     # than a selection followed by a hunt for the next control.
@@ -2603,11 +2601,14 @@ def page(title_text, description, body, page_id, path, main_class="overflow-x-cl
          the sticky-nav selector). Reverse these two and they stop working. -->
     <link rel="stylesheet" href="tailwind.css" />
     <link rel="stylesheet" href="styles.css" />
-    <!-- The client's 3D leaf mark as the tab icon (Ahmed, 2026-08-05) — the
-         same spec-leaf.png the mega-panel bullets and product benefits use, so
-         the favicon is a recognisable brand glyph rather than the white
-         wordmark, which reads as a blank sliver at 16px. -->
-    <link rel="icon" type="image/png" href="images/abuauf/icons/spec-leaf.png" />
+    <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
+         abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
+         64x64. It replaced the glossy 3D spec-leaf.png, which was our pick.
+         favicon.ico also sits at the site root, where browsers look for it
+         unasked. -->
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="images/abuauf/brand/favicon.png" />
+    <link rel="apple-touch-icon" href="images/abuauf/brand/favicon.png" />
     <!-- The English dictionary, generated by build/i18n.py. Also `defer`, and
          listed FIRST: deferred scripts run in document order, so this has
          always defined window.ABUAUF_I18N by the time scripts.js boots and

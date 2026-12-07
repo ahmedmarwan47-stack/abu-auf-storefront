@@ -246,6 +246,20 @@ localStorage.setItem("abuauf:authPending", JSON.stringify({
   email: "mohamed.adel@gmail.com", mobile: "", needsMobile: true }));
 ```
 
+**Seed a delivery location, or every page measures a dimmed page.**
+With no `abuauf:location`, the first page opens the location picker over the
+backdrop (the first-visit gate, `initLocation` in scripts.js). Before sweeping:
+
+```js
+localStorage.setItem("abuauf:location", JSON.stringify({ city: "القاهرة", area: "الشروق" }));
+```
+
+**The card page needs a pending card order, or it measures checkout.**
+`payment.html` redirects to checkout without one (the amount lock, DESIGN-NOTES
+§3). The record's signature must match the live cart, so the reliable way to
+seed it is to run the real flow once: fill checkout, choose بطاقة ائتمان and
+press المتابعة للدفع. It lasts 30 minutes.
+
 **Seed the cart with more than one item, and give some lines a two-digit
 quantity.** Product cards now swap their add button for a `−/n/+` stepper when
 the product is in the cart, so an empty cart means the sweep never measures

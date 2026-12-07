@@ -9,9 +9,9 @@ import json
 
 from catalog import BRANCH_GROUPS, e, in_category, money
 from components import (
-    ICON, breadcrumb, checkout_steps, checkout_summary, field, gift_toggle, page,
-    radio_card, select_field,
+    checkout_summary, field, page, radio_card, select_field,
 )
+from _payment import ICON_COD, _marks
 
 SLUG = "checkout.html"
 
@@ -54,7 +54,6 @@ def build():
         ensure_ascii=False, separators=(",", ":"),
     )
 
-    steps_html = checkout_steps(1)
 
     # data-cart-static: server-rendered so the summary is never blank before
     # scripts.js boots, and dropped by renderCart on the first paint — the
@@ -78,135 +77,140 @@ def build():
            is first opened. -->
       <script type="application/json" data-store-tree>{store_tree}</script>
       <section class="py-8">
-        <!-- 1100px, NOT the site's 1536px container (Ahmed, 2026-07-26: the
-             form is far too wide). Checkout is the one page that is a form
-             rather than a shop window, and it inherited a container built for
-             product grids: at 1536 the summary takes its fixed 380 and the
-             form column is left with 1116px, so a two-up name row put each
-             field at ~540px. A 540px text input is not generous, it is hard to
-             use — the eye has to travel the whole width to find a 5-character
-             answer, and typography guidance puts a comfortable input at
-             roughly 45-75 characters.
+        <!-- ONE <form> is the whole page grid (Ahmed, 2026-12-06), summary
+             included, so the gift switch and the promo field that now live in
+             the summary are part of the order they describe, and the CTA can be
+             its own grid item — last on phones, under the form at lg.
 
-             1100 leaves the form ~680px and the same 380px summary beside it,
-             and `mx-auto` then centres the pair on the page rather than
-             stretching them across it. The header above spans both columns and
-             is inside this container, so it narrows and centres with them —
-             which is what makes the page read as one centred block. -->
-        <div class="items-start gap-10 grid grid-cols-1 lg:grid-cols-[1fr_380px] mx-auto px-4 max-w-[1100px]">
+             1100px, NOT the site's 1536px container (Ahmed, 2026-07-26):
+             checkout is a form, not a shop window; 1100 leaves the form ~680px
+             beside the 380px summary.
 
-          <!-- Header is its own grid item spanning both columns, because the
-               Figma mobile checkout (753:36339) puts the order summary directly
-               beneath it, ahead of the form body — which is impossible while
-               the header lives inside the form column. At lg every order resets
-               and this spans row 1, leaving the desktop columns as they were. -->
+             `novalidate`: scripts.js runs the browser's own validity check
+             itself on submit (initCheckoutFlow), after it has disabled the
+             groups that are hidden, so a hidden required field can never block
+             the order with a bubble pointing at nothing. Every path through
+             the handler calls preventDefault — this form never submits to a
+             URL. -->
+        <form data-checkout-form novalidate
+              class="items-start gap-x-10 gap-y-6 lg:gap-y-8 grid grid-cols-1 lg:grid-cols-[1fr_380px] mx-auto px-4 max-w-[1100px]">
+
           <div class="flex flex-col gap-3 order-1 lg:order-none lg:col-span-2 min-w-0">
             <h1 class="font-bold text-[#062A1C] text-2xl xl:text-3xl">إتمام عملية الشراء بأمان</h1>
-            <nav aria-label="خطوات الشراء" class="flex flex-wrap items-center gap-2">{steps_html}</nav>
           </div>
 
-          <!-- RTL start: form -->
-          <div class="flex flex-col gap-8 order-3 lg:order-none min-w-0">
-            <form class="flex flex-col gap-8">
-              <fieldset class="flex flex-col gap-4">
-                <div class="flex flex-wrap justify-between items-center gap-2 mb-1">
-                  <legend class="font-bold text-[#062A1C] text-lg">بيانات العميل</legend>
-                  <p class="text-neutral-secondary text-sm">
-                    هل لديك حساب بالفعل؟
-                    <!-- ?next=checkout.html so a shopper who signs in mid-flow
-                         lands back HERE after the OTP, not on the dashboard
-                         (Ahmed, 2026-08-04). -->
-                    <a href="login.html?next=checkout.html" class="font-semibold text-cta underline">تسجيل الدخول</a>
-                  </p>
-                </div>
-                <div class="gap-4 grid sm:grid-cols-2">
-{field("الاسم الأول", "first-name", required=True)}
-{field("الاسم الاخير", "last-name", required=True)}
-                </div>
-{field("البريد الالكتروني", "email", "email", required=True)}
+          <!-- RTL start: the form body -->
+          <div class="flex flex-col gap-8 order-3 lg:order-none lg:col-start-1 lg:row-start-2 min-w-0">
+            <fieldset class="flex flex-col gap-4">
+              <div class="flex flex-wrap justify-between items-center gap-2 mb-1">
+                <legend class="font-bold text-[#062A1C] text-lg">بيانات العميل</legend>
+                <p class="text-neutral-secondary text-sm">
+                  هل لديك حساب بالفعل؟
+                  <!-- ?next=checkout.html so a shopper who signs in mid-flow
+                       lands back HERE after the OTP (Ahmed, 2026-08-04). -->
+                  <a href="login.html?next=checkout.html" class="font-semibold text-cta underline">تسجيل الدخول</a>
+                </p>
+              </div>
+              <!-- Three fields, not four (Ahmed, 2026-12-06): one full-name
+                   field beside the phone, the email under them. -->
+              <div class="gap-4 grid sm:grid-cols-2">
+{field("الاسم بالكامل", "full-name", required=True, autocomplete="name")}
 {field("رقم الهاتف", "phone", "tel", required=True)}
-              </fieldset>
+              </div>
+{field("البريد الالكتروني", "email", "email", required=True)}
+            </fieldset>
 
-              <!-- Gifting sits AFTER the customer's own details: it asks who is
-                   receiving the order, which only makes sense once who is
-                   ordering has been answered. It replaced a normal/gift radio
-                   pair at the top of the form — see gift_toggle(). -->
-{gift_toggle()}
+            <!-- Delivery time and method (Ahmed, 2026-12-06): each shows ONLY
+                 its chosen option, as a plain read-only line — اليوم / توصيل
+                 by default. The link sits BESIDE THAT LINE (the thing it
+                 changes), not beside the title, and says and does what the
+                 live site's does (abuauf.egp.cloudhosta.com/checkout):
+                 "حدد اليوم والوقت" opens the date/time picker, "اختر الفرع"
+                 the branch picker. No radio list is ever shown; a pick only
+                 becomes the answer when its picker confirms. Once one is, the
+                 SAME link turns into the way back (data-label-back:
+                 "التوصيل خلال 60 دقيقة" / "التوصيل للعنوان"); changing the pick
+                 itself is a tap on the line, which reopens its picker.
+                 Side by side at xl with a vertical rule between them: the
+                 second group's border-s, centred in the column gap by its ps-6.
+                 Not at lg: at 1024 each half is ~270px and the scheduled slot,
+                 the fee line and the gift reason all wrap; stacked until xl.
 
-              <fieldset class="flex flex-col gap-4">
-                <legend class="mb-3 font-bold text-[#062A1C] text-lg">وقت التوصيل</legend>
-                <div class="flex sm:flex-row flex-col gap-4">
-{radio_card("delivery-time", "now", "اليوم", "في غضون 60 دقيقة", ICON_CAL, checked=True)}
-{radio_card("delivery-time", "later", "أختار تاريخ", "", ICON_CAL,
-            meta_key="later", meta_prompt="حدد اليوم والوقت", opens="schedule")}
+                 The legend is the fieldset's first child (with mb-3, as the
+                 other fieldsets here: a rendered legend takes no flex gap).
+
+                 scripts.js sets [data-collapsed] and unhides the links. Without
+                 JS every card shows as a plain radio and the defaults stand. -->
+            <div class="items-stretch gap-x-6 gap-y-8 grid xl:grid-cols-2">
+            <fieldset class="min-w-0" data-choice="time">
+              <legend class="mb-3 font-bold text-[#062A1C] text-lg">وقت التوصيل</legend>
+              <div class="flex flex-wrap justify-between items-center gap-x-3">
+                <div class="choice-options flex sm:flex-row flex-col flex-1 gap-3 min-w-0">
+{radio_card("delivery-time", "now", "اليوم", "خلال 60 دقيقة", ICON_CAL, checked=True)}
+{radio_card("delivery-time", "later", "اختر موعداً", "", ICON_CAL,
+            meta_key="later", meta_prompt="حدد اليوم والوقت", opens="schedule", meta_below=True)}
                 </div>
-              </fieldset>
+                <button type="button" data-choice-pick="later" data-choice-default="now"
+                        data-label-pick="حدد اليوم والوقت" data-label-back="التوصيل خلال 60 دقيقة" hidden
+                        class="min-h-11 font-semibold text-cta text-sm text-end underline underline-offset-4 shrink-0">حدد اليوم والوقت</button>
+              </div>
+            </fieldset>
 
-              <fieldset class="flex flex-col gap-4">
-                <legend class="mb-3 font-bold text-[#062A1C] text-lg">طريقة التوصيل</legend>
-                <div class="flex sm:flex-row flex-col gap-4">
-{radio_card("delivery-method", "delivery", "توصيل", "بإضافة مصاريف اضافية", ICON_TRUCK, checked=True)}
-                  <!-- Pickup is ruled out by a gift order — the whole point is
-                       that the recipient receives it, so collecting it yourself
-                       is a contradiction. It stays in the layout, dimmed, with
-                       the reason replacing its radio dot: removing the card
-                       would leave the shopper hunting for an option that
-                       silently vanished. scripts.js puts `.option-blocked` on
-                       [data-pickup-option] and styles.css does the swap. -->
+            <fieldset class="xl:ps-6 xl:border-s xl:border-neutral-divider min-w-0" data-choice="method">
+              <legend class="mb-3 font-bold text-[#062A1C] text-lg">طريقة التوصيل</legend>
+              <div class="flex flex-wrap justify-between items-center gap-x-3">
+                <div class="choice-options flex sm:flex-row flex-col flex-1 gap-3 min-w-0">
+{radio_card("delivery-method", "delivery", "توصيل", "برسوم توصيل إضافية", ICON_TRUCK, checked=True)}
                   <div class="flex flex-1 min-w-0" data-pickup-option>
-{radio_card("delivery-method", "pickup", "الاستلام من المتجر", "", ICON_STORE,
+{radio_card("delivery-method", "pickup", "الاستلام من الفرع", "", ICON_STORE,
             blocked_note="غير متاح لطلبات الهدايا",
-            meta_key="pickup", meta_prompt="اختر الفرع", opens="storepicker")}
+            meta_key="pickup", meta_prompt="اختر الفرع", opens="storepicker", meta_below=True)}
                   </div>
                 </div>
-              </fieldset>
+                <button type="button" data-choice-pick="pickup" data-choice-default="delivery"
+                        data-label-pick="اختر الفرع" data-label-back="التوصيل للعنوان" hidden
+                        class="min-h-11 font-semibold text-cta text-sm text-end underline underline-offset-4 shrink-0">اختر الفرع</button>
+                <!-- A gift order rules pickup out; the link gives way to the
+                     reason rather than vanishing. -->
+                <span data-choice-blocked hidden class="max-w-[160px] text-neutral-secondary text-xs leading-[18px] text-end shrink-0">الاستلام غير متاح لطلبات الهدايا</span>
+              </div>
+            </fieldset>
+            </div>
 
-              <fieldset class="flex flex-col gap-4" data-delivery-address>
-                <legend class="mb-3 font-bold text-[#062A1C] text-lg">عنوان التوصيل</legend>
+            <!-- Hidden AND disabled while pickup is chosen: there is nothing to
+                 deliver to, and a disabled fieldset takes its required fields
+                 out of validation with it. -->
+            <fieldset class="flex flex-col gap-4" data-delivery-address>
+              <legend class="mb-3 font-bold text-[#062A1C] text-lg">عنوان التوصيل</legend>
 
-                <!-- SAVED ADDRESSES — signed-in shoppers only (Ahmed).
-                     A shopper who already has addresses on file should be
-                     picking one, not retyping it; the blank form below is for
-                     the case where there is nothing to pick. So this block and
-                     the form are alternatives, not a stack: scripts.js
-                     (initCheckoutAddress) shows this one and HIDES the form
-                     until "add a new address" is pressed, and shows the form
-                     alone for a guest or for an account with no saved address.
+              <!-- SAVED ADDRESSES — signed-in shoppers only. Cards side by
+                   side (Ahmed, 2026-12-06), as many to a row as fit and then
+                   wrapping — never a sideways scroll — with "add new" as a full-
+                   width dashed bar BELOW them. initCheckoutAddress fills the
+                   list from the same store my-account-addresses.html writes
+                   (abuauf:addresses). Ships `hidden`, so a JS failure degrades
+                   to the plain form. -->
+              <div data-saved-address-block hidden class="flex flex-col gap-3">
+                <div class="gap-3 grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))]" data-saved-address-list></div>
+                <!-- Dashed: a slot not filled yet, visibly a different KIND of
+                     control from the solid cards above it. -->
+                <button type="button" data-address-new
+                        class="flex justify-center items-center gap-2 hover:bg-interaction-base px-4 py-2 border-2 border-neutral-divider hover:border-cta border-dashed rounded-xl w-full min-h-12 font-semibold text-cta text-sm transition-colors">
+                  <span class="text-xl leading-7" aria-hidden="true">+</span>
+                  إضافة عنوان جديد
+                </button>
+              </div>
 
-                     Empty at build time on purpose. The addresses live in the
-                     browser store that my-account-addresses.html writes
-                     (abuauf:addresses), so there is nothing to server-render —
-                     and baking a copy here would be a second source of truth
-                     that goes stale the moment an address is edited. It ships
-                     `hidden`, so a JS failure degrades to the plain form that
-                     has always worked rather than to an empty chooser. -->
-                <div data-saved-address-block hidden class="flex flex-col gap-3">
-                  <div class="flex flex-col gap-3" data-saved-address-list></div>
-                  <!-- The dashed border is the affordance: a dashed outline
-                       reads as a slot that is not filled yet, which is exactly
-                       what "add one that is not in this list" means, and keeps
-                       it visibly a different KIND of control from the solid
-                       cards above it rather than a fifth address. -->
-                  <button type="button" data-address-new
-                          class="flex justify-center items-center gap-2 hover:bg-interaction-base px-5 py-4 border-2 border-neutral-divider hover:border-cta border-dashed rounded-xl min-h-11 font-semibold text-cta text-sm transition-colors">
-                    <span class="text-lg leading-none" aria-hidden="true">+</span>
-                    إضافة عنوان جديد
+              <!-- The address form, a fieldset so one `disabled` takes every
+                   required field in it out of validation while a saved address
+                   is the answer. -->
+              <fieldset data-address-fields class="flex flex-col gap-4 min-w-0">
+                <div data-address-cancel-row hidden class="flex justify-between items-center gap-3">
+                  <span class="font-semibold text-[#062A1C] text-sm">عنوان جديد</span>
+                  <button type="button" data-address-cancel class="min-h-11 font-semibold text-cta text-sm underline">
+                    اختر من عناويني
                   </button>
                 </div>
-
-                <!-- The address form. `data-address-fields` is the whole group,
-                     so one hidden toggle covers it; the fields keep their own
-                     names, so a submitted form is unchanged in either mode. -->
-                <div data-address-fields class="flex flex-col gap-4">
-                  <!-- Only rendered once there is a saved list to go back TO —
-                       scripts.js unhides it. Without a list this is the only
-                       form there is and there is nothing to cancel to. -->
-                  <div data-address-cancel-row hidden class="flex justify-between items-center gap-3">
-                    <span class="font-semibold text-[#062A1C] text-sm">عنوان جديد</span>
-                    <button type="button" data-address-cancel class="font-semibold text-cta text-sm underline">
-                      اختر من عناويني
-                    </button>
-                  </div>
 {select_field("المدينة", "city", GOVERNORATES, required=True)}
                 <div class="gap-4 grid sm:grid-cols-2">
 {select_field("الحي", "district", CAIRO_AREAS, required=True)}
@@ -216,11 +220,11 @@ def build():
                 <div class="flex flex-col gap-2">
                   <span class="font-medium text-neutral-secondary text-sm">نوع العقار<span class="text-accent-error">*</span></span>
                   <div class="flex items-center gap-6">
-                    <label class="flex items-center gap-2 cursor-pointer">
+                    <label class="flex items-center gap-2 min-h-11 cursor-pointer">
                       <input type="radio" name="property-type" value="apartment" checked class="accent-[#163300] w-4 h-4" />
                       <span class="text-[#062A1C] text-sm">شقة</span>
                     </label>
-                    <label class="flex items-center gap-2 cursor-pointer">
+                    <label class="flex items-center gap-2 min-h-11 cursor-pointer">
                       <input type="radio" name="property-type" value="villa" class="accent-[#163300] w-4 h-4" />
                       <span class="text-[#062A1C] text-sm">فيلا</span>
                     </label>
@@ -230,21 +234,60 @@ def build():
 {field("الطابق", "floor")}
 {field("رقم الشقة", "apartment", required=True)}
                 </div>
-                </div>
               </fieldset>
+            </fieldset>
 
-              <!-- data-cart-checkout: renderCart blocks this on an empty or
-                   below-minimum basket, exactly as it already blocked the cart
-                   page's own CTA. Without it checkout was the one place you
-                   could carry an empty basket through to the thank-you page. -->
-              <a href="payment.html" data-cart-checkout class="bg-cta hover:bg-cta-hover py-4 rounded-full w-full font-semibold text-white text-base text-center transition-colors">
-                أكمل إلى الدفع
-              </a>
-            </form>
+            <!-- PAYMENT is on this page now (Ahmed, 2026-12-06). Only a card
+                 leaves it — for payment.html, which takes the card details. COD
+                 and Etisalat Cash place the order from here. Every option is a
+                 mark the client's own footer already shows. -->
+            <fieldset class="flex flex-col gap-3" data-payment-section>
+              <legend class="mb-3 font-bold text-[#062A1C] text-lg">طريقة الدفع</legend>
+              <div class="flex flex-col gap-3" data-payment-options>
+                <div class="flex">
+{radio_card("payment-method", "card", "بطاقة ائتمان", "فيزا أو ماستركارد — تُدخل بياناتها في الخطوة التالية",
+            _marks("pay-visa.svg", "pay-mastercard.svg"))}
+                </div>
+                <!-- COD is blocked for a gift order, live, on this page — the
+                     gift card states it, and the switch now sits on the same
+                     page as the choice it rules out. -->
+                <div class="flex" data-cod-option>
+{radio_card("payment-method", "cod", "الدفع عند الاستلام", "ادفع نقداً عند وصول طلبك", ICON_COD, checked=True,
+            blocked_note="غير متاح لطلبات الهدايا")}
+                </div>
+                <div class="flex">
+{radio_card("payment-method", "etisalat", "اتصالات كاش", "ادفع من محفظتك على الموبايل",
+            _marks("pay-etisalat-cash.png"))}
+                </div>
+              </div>
+              <!-- When the wallet covers the whole bill there is nothing left
+                   to pay with anything, so the options give way to this. -->
+              <p data-payment-covered hidden class="flex items-center gap-3 bg-[#E9F3E6] px-4 py-3 rounded-xl font-semibold text-[#163300] text-sm">
+                <img src="images/abuauf/icons/wallet-3d.png" alt="" class="w-9 h-9 object-contain shrink-0" />
+                سيتم دفع قيمة الطلب بالكامل من رصيد محفظتك
+              </p>
+            </fieldset>
           </div>
 
 {checkout_summary(summary_lines, subtotal, total, DELIVERY_FEE)}
-        </div>
+
+          <!-- The CTA, its own grid item: last on phones (after the payment
+               summary), under the form at lg. Its label and destination follow
+               the payment method (scripts.js syncCheckoutCTA): "المتابعة للدفع"
+               for a card, "تأكيد الطلب" for anything paid on delivery or from
+               the wallet. data-cart-checkout keeps the empty / below-minimum
+               gate renderCart already applies to every checkout CTA. -->
+          <div class="flex flex-col gap-3 order-6 lg:order-none lg:col-start-1 lg:row-start-3 min-w-0">
+            <button type="submit" data-checkout-submit data-cart-checkout
+                    class="flex justify-center items-center gap-2 bg-cta hover:bg-cta-hover disabled:opacity-60 py-4 rounded-full w-full min-h-11 font-semibold text-white text-base transition-colors">
+              <span data-cta-label>تأكيد الطلب</span>
+              <span data-cta-amount class="latin"></span>
+            </button>
+            <p data-cta-card-note hidden class="text-neutral-secondary text-xs text-center leading-[18px]">
+              ستنتقل لصفحة آمنة لإدخال بيانات البطاقة. لن يتغير المبلغ بعد هذه الخطوة.
+            </p>
+          </div>
+        </form>
       </section>"""
 
     return page("إتمام عملية الشراء | أبو عوف",

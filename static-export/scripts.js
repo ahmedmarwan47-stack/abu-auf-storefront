@@ -258,6 +258,7 @@
       "/shop": "shop.html",
       "/cart": "cart.html",
       "/checkout": "checkout.html",
+      "/payment": "payment.html",
       "/thank-you": "thank-you.html",
       "/login": "login.html",
       "/register": "register.html",
@@ -581,7 +582,7 @@
     "أطلب الآن": "Order now",
     "اشتري الان": "Buy now",
     "هل لديك برومو كود؟": "Have a promo code?",
-    "توصيل خلال ساعتين": "Delivered within 2 hours",
+    "توصيل خلال 60 دقيقة": "Delivered within 60 minutes",
     "داخل القاهرة الكبرى، ولباقي المحافظات حسب المنطقة": "Within Greater Cairo, and to other governorates by area",
     "أدخل كود الخصم": "Enter discount code",
     "تم تطبيق": "Applied",
@@ -1247,6 +1248,63 @@
       </div>`;
   }
 
+  /* ---------------------------------------------------------------
+     Delivery location (Ahmed, 2026-12-06)
+
+     What abuauf.com asks in its first-visit popup — city, then area —
+     offered as a dropdown under the header's location trigger (desktop,
+     xl+, where that trigger is shown) and as the location sheet everywhere
+     else. LOC_TREE is the live site's own list, read off its picker for
+     all 27 governorates on 2026-12-06; nothing here is invented.
+
+     One store, abuauf:location = {city, area}. Every place that names the
+     area paints from it (paintLocation): the header label, the phone bar,
+     the product page's delivery promise. On a first visit (no key) the
+     picker opens by itself over a dimmed page; dismissing it without a
+     pick stores the default, so the gate is one-time — the same contract
+     as the Exception build this follows.
+     --------------------------------------------------------------- */
+  const LOC_KEY = "abuauf:location";
+  const LOC_DEFAULT = { city: "القاهرة", area: "الشروق" };
+  const LOC_TREE = {"القاهرة": ["15 من مايو", "العباسيه", "عين شمس الشرقيه", "الظاهر", "المطريه", "الرحاب", "الحلميه الجديده", "وسط البلد", "عين شمس الغربيه", "الشروق", "النزهه الجديده", "جاردن سيتي", "حدائق القبه", "هليوبوليس", "حلوان", "القطاميه", "المعادي", "مدينتي", "المنيل", "المقطم", "مدينه نصر", "المعادي الجديده", "شيراتون", "شبرا", "التجمع الاول", "التجمع الثالث", "التجمع الخامس", "زهراء المعادي", "زهراء مدينه نصر", "الزمالك", "الزيتون"], "الاسكندريه": ["ابو قير", "العجمي", "شرق الاسكندريه", "المعموره البلد", "الماكس", "ميامي", "وسط الاسكندريه", "الساحل الشمالي", "طوسن", "غرب الاسكندريه"], "اسوان": ["اسوان"], "اسيوط": ["اسيوط", "ديروط", "المنفلوط", "اسيوط الجديده"], "بني سويف": ["بني سويف"], "الدقهليه": ["الدقاهليه", "المنصوره"], "دمياط": ["دمياط"], "البحيره": ["البحيره", "دمنهور"], "الوادي الجديد": ["الوادي الجديد"], "الفيوم": ["الفيوم"], "الغربيه": ["المحله الكبرى", "طنطا"], "الجيزه": ["6 اكتوبر", "800 فدان", "ابو رواش", "ابو نمرس", "العجوزه", "ايات", "الدقي", "الصف", "فيصل", "الجيزه", "حدائق اكتوبر", "الهرم", "الحوامديه", "امبابه", "المنطقه الصناعيه", "المهندسين", "حدائق الاهرام", "صقاره", "شبرامنت", "شيخ زايد"], "الاسماعليه": ["الاسماعليه"], "كفر الشيخ": ["كفر الشيخ"], "الاقصر": ["الاقصر"], "مرسي مطروح": ["مرسي مطروح", "السلوم", "واحه سيوه"], "المنوفيه": ["المنوفيه"], "شمال سيناء": ["شمال سيناء"], "بورسعيد": ["بورسعيد"], "القليوبيه": ["العبور", "القليوبيه", "شبرا الخيمه"], "قنا": ["قنا", "الغردقه"], "البحر الاحمر": ["البحر الاحمر"], "الشرقيه": ["العاشر من رمضان", "الشرقيه", "الزقازيق"], "سوهاج": ["سوهاج"], "جنوب سيناء": ["دهب", "راس السدر", "سانت كاثرين", "شرم الشيخ", "جنوب سيناء"], "السويس": ["العين السخنه", "عيون موسي", "السويس"], "المنيا": ["المنيا"]};
+
+  function readLocation() {
+    try {
+      const v = JSON.parse(localStorage.getItem(LOC_KEY));
+      if (v && LOC_TREE[v.city] && LOC_TREE[v.city].includes(v.area)) return v;
+    } catch (e) {
+      /* fall through */
+    }
+    return Object.assign({}, LOC_DEFAULT);
+  }
+  function hasLocation() {
+    try {
+      return !!localStorage.getItem(LOC_KEY);
+    } catch (e) {
+      return true; // no storage: never gate a visit we cannot remember
+    }
+  }
+  function locLabel(l) {
+    return l.city + " - " + l.area;
+  }
+
+  /* The form, shared by the dropdown and the sheet so the two cannot drift.
+     Options are filled by fillLocationForm(), which preselects the stored
+     pick. Both selects are required: the CTA cannot store "no area". */
+  function locationFormHTML(uid) {
+    return `<form data-location-form class="flex flex-col gap-3" novalidate>
+        <label class="block" for="loc-city-${uid}">
+          <span class="label">${esc(t("المدينة"))}</span>
+          <select id="loc-city-${uid}" data-loc-city required class="select-control mt-1 px-3 border border-neutral-divider rounded-lg w-full h-12 text-[#062A1C]"></select>
+        </label>
+        <label class="block" for="loc-area-${uid}">
+          <span class="label">${esc(t("المنطقة"))}</span>
+          <select id="loc-area-${uid}" data-loc-area required class="select-control mt-1 px-3 border border-neutral-divider rounded-lg w-full h-12 text-[#062A1C]"></select>
+        </label>
+        <button type="submit" class="bg-cta hover:bg-cta-hover mt-2 py-3 rounded-full min-h-11 font-semibold text-white transition-colors">${esc(t("أختار المنطقة"))}</button>
+      </form>`;
+  }
+
   function headerHTML() {
     const checkout = isCheckout();
 
@@ -1283,8 +1341,8 @@
              never bound and the header sat 64px inside the page content edge
              on every page. On the live site the logo's outer edge lands
              exactly on the content container edge. -->
-        <div class="relative z-40 bg-primary">
-          <div class="flex ${checkout ? "justify-center" : "justify-between"} items-center mx-auto px-4 border-[#0F6140] border-b h-[79px] max-w-[1536px]">
+        <div class="relative z-40 bg-primary" data-masthead>
+          <div class="flex ${checkout ? "justify-center" : "justify-between"} items-center gap-8 mx-auto px-4 border-[#0F6140] border-b h-[79px] max-w-[1536px]">
             <!-- Checkout centres the logo (Ahmed, 2026-08-04): the account/
                  search/cart group is dropped on checkout, so justify-center puts
                  the bare logo dead-centre instead of parked at the RTL start. -->
@@ -1313,10 +1371,26 @@
                        <span class="font-medium text-white text-[18px] leading-6 whitespace-nowrap">${esc(t("المنتجات"))}</span>
                        <span class="w-[18px] h-[18px] text-white shrink-0 chevron" data-megamenu-caret>${ICON.chevronDown}</span>
                      </button>
-                     <button type="button" data-open="location" class="hidden xl:flex items-center gap-2 hover:text-white/80 py-3 h-12 min-w-0 transition-colors">
-                       <span class="font-normal text-white text-[13px] leading-5 truncate">التوصيل الى الشروق - القاهرة</span>
-                       <span class="shrink-0 w-[18px] h-[18px] text-white chevron">${ICON.chevronDown}</span>
-                     </button>`
+                     <!-- Delivery location: a DROPDOWN anchored under its own
+                          trigger (Ahmed, 2026-12-06, after the Exception
+                          Orderbase header), carrying what abuauf.com puts in
+                          its first-visit popup: city, area, "أختار المنطقة".
+                          On a first visit it opens by itself over a dimmed page
+                          (initLocation). The label follows the live site's
+                          "التوصيل إلى <city> - <area>". -->
+                     <div class="hidden xl:block relative min-w-0" data-locmenu>
+                       <button type="button" data-loc-toggle aria-expanded="false" aria-controls="loc-panel" class="flex items-center gap-2 hover:text-white/80 py-3 h-12 min-w-0 transition-colors">
+                         <span class="font-normal text-white text-sm leading-5 truncate">${esc(t("التوصيل إلى"))} <span data-loc-place data-i18n-skip>${esc(locLabel(readLocation()))}</span></span>
+                         <span class="shrink-0 w-[18px] h-[18px] text-white chevron">${ICON.chevronDown}</span>
+                       </button>
+                       <div id="loc-panel" class="loc-panel top-full absolute start-0 bg-white shadow-custom3 mt-2 p-5 rounded-lg w-[360px] text-start" role="dialog" aria-label="${esc(t("أختار منطقة التوصيل"))}">
+                         <div class="flex justify-between items-center gap-3 mb-4">
+                           <h2 class="font-bold text-[#062A1C] text-lg">${esc(t("أختار منطقة التوصيل"))}</h2>
+                           <button type="button" data-loc-close class="place-items-center grid hover:bg-interaction-base -me-1.5 rounded-full w-9 h-9 text-[#062A1C]" aria-label="${esc(t("إغلاق"))}"><span class="w-5 h-5">${ICON.close}</span></button>
+                         </div>
+                         ${locationFormHTML("menu")}
+                       </div>
+                     </div>`
               }
             </div>
 
@@ -1327,7 +1401,24 @@
             ${
               checkout
                 ? ""
-                : `<div class="flex items-center gap-6 shrink-0">
+                : `<div class="flex flex-1 justify-end items-center gap-6 min-w-0">
+              <!-- The search is an OPEN FIELD in the full masthead (Ahmed,
+                   2026-12-07): a real input the shopper types into where it
+                   stands, with the results dropping down under it (the search
+                   panel in "anchored" mode, initSearch). Not a button that
+                   opens a dialog — that was the first try, and rejected. lg+
+                   only; the round icon in [data-sticky-actions] stands in for
+                   it below lg and once the header has scrolled away
+                   (styles.css hides that icon in the unstuck masthead at lg+,
+                   so there is one search, not two). -->
+              <div data-search-field class="hidden lg:flex flex-1 items-center gap-3 bg-white focus-within:shadow-md shadow-sm ps-5 pe-1 rounded-full focus-within:ring-2 focus-within:ring-accent-yellow h-12 max-w-[560px] min-w-[200px] transition-shadow">
+                <label class="sr-only" for="header-search">ابحث عن قهوة، مكسرات، تمور…</label>
+                <input type="search" id="header-search" data-search-inline autocomplete="off"
+                       role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="search-listbox"
+                       placeholder="ابحث عن قهوة، مكسرات، تمور…"
+                       class="flex-1 bg-transparent outline-none min-w-0 h-full text-[#062A1C] text-sm leading-5 header-search-input" />
+                <span class="place-items-center grid bg-cta rounded-full size-10 shrink-0" aria-hidden="true"><img src="images/abuauf/icons/icon-search.svg" alt="" class="w-5 h-5" /></span>
+              </div>
               <a href="login.html" data-account-link class="hidden lg:flex items-center gap-3 hover:text-white/80 py-2 h-12 transition-colors">
                 <!-- Also the landing pad for the favourites flight, hence
                      data-fav-target on the icon rather than the whole link. -->
@@ -1343,7 +1434,7 @@
                    the parked pill's own 12px gap so the pair sits identically
                    spaced before and after it sticks. -->
               <div data-sticky-actions class="flex items-center gap-3">
-                <button type="button" data-open="search" aria-label="بحث" class="btn-elevate place-items-center grid bg-cta hover:bg-primary-900 rounded-full size-12">
+                <button type="button" data-open="search" data-search-icon aria-label="بحث" class="btn-elevate place-items-center grid bg-cta hover:bg-primary-900 rounded-full size-12">
                   <img src="images/abuauf/icons/icon-search.svg" alt="" class="w-5 h-5" />
                 </button>
                 <button type="button" data-open="cart" aria-label="السلة" class="btn-elevate relative place-items-center grid bg-cta hover:bg-primary-900 rounded-full text-white size-12">
@@ -1464,7 +1555,7 @@
           ? ""
           : `<div class="md:hidden block bg-interaction-base px-4 py-2">
                <button type="button" data-open="location" class="flex justify-between items-center gap-1 bg-cta px-5 py-2.5 rounded-full w-full min-h-11 text-white">
-                 <span class="font-semibold text-xs truncate">التوصيل الى الشروق - القاهرة</span>
+                 <span class="font-semibold text-xs truncate">${esc(t("التوصيل إلى"))} <span data-loc-place data-i18n-skip>${esc(locLabel(readLocation()))}</span></span>
                  <span class="shrink-0 w-4 h-4 chevron">${ICON.chevronDown}</span>
                </button>
              </div>`
@@ -1751,15 +1842,17 @@
              code applied here drops the total below. The handlers scope to the
              clicked [data-promo], so the two fields never cross wires. -->
         <div data-promo class="flex flex-col gap-2 py-1 border-neutral-divider border-y">
-          <button type="button" data-promo-open class="flex items-center gap-2 self-start min-h-11 font-semibold text-cta text-sm underline">
-            <span class="inline-flex w-[18px] h-[18px] shrink-0" aria-hidden="true"><svg viewBox="0 0 25.2 25.2" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.5799 0.820101C13.4864 -0.273367 11.7136 -0.273367 10.6201 0.820101L9.87077 1.56943C9.08312 2.35708 8.01483 2.79958 6.90092 2.79958H5.6C4.0536 2.79958 2.8 4.05318 2.8 5.59958V6.9005C2.8 8.01441 2.3575 9.0827 1.56985 9.87035L0.8201 10.6201C-0.273368 11.7136 -0.273366 13.4864 0.820102 14.5799L1.56985 15.3296C2.3575 16.1173 2.8 17.1856 2.8 18.2995V19.5996C2.8 21.146 4.0536 22.3996 5.6 22.3996H6.90008C8.01399 22.3996 9.08228 22.8421 9.86993 23.6297L10.6201 24.3799C11.7136 25.4734 13.4864 25.4734 14.5799 24.3799L15.3301 23.6297C16.1177 22.8421 17.186 22.3996 18.2999 22.3996H19.6C21.1464 22.3996 22.4 21.146 22.4 19.5996V18.2995C22.4 17.1856 22.8425 16.1173 23.6301 15.3296L24.3799 14.5799C25.4734 13.4864 25.4734 11.7136 24.3799 10.6201L23.6301 9.87035C22.8425 9.0827 22.4 8.01441 22.4 6.90051V5.59958C22.4 4.05318 21.1464 2.79958 19.6 2.79958H18.2991C17.1852 2.79958 16.1169 2.35708 15.3292 1.56942L14.5799 0.820101ZM16.5649 9.17658C16.9938 8.53324 16.8199 7.66402 16.1766 7.23513C15.5332 6.80624 14.664 6.98008 14.2351 7.62342L8.63513 16.0234C8.20624 16.6668 8.38008 17.536 9.02342 17.9649C9.66676 18.3938 10.536 18.2199 10.9649 17.5766L16.5649 9.17658ZM7.7 11.2C8.8598 11.2 9.8 10.2598 9.8 9.1C9.8 7.9402 8.8598 7 7.7 7C6.5402 7 5.6 7.9402 5.6 9.1C5.6 10.2598 6.5402 11.2 7.7 11.2ZM19.6 16.1C19.6 17.2598 18.6598 18.2 17.5 18.2C16.3402 18.2 15.4 17.2598 15.4 16.1C15.4 14.9402 16.3402 14 17.5 14C18.6598 14 19.6 14.9402 19.6 16.1Z"/></svg></span>
-            ${esc(t("هل لديك برومو كود؟"))}
-          </button>
-          <div data-promo-box hidden class="flex flex-col gap-2">
+          <!-- Always open (Ahmed, 2026-12-06): no closed trigger state anywhere
+               on the site. The question is the field's visible label. -->
+          <div data-promo-box class="flex flex-col gap-2 py-2">
+            <label for="promo-drawer" class="flex items-center gap-2 font-semibold text-[#062A1C] text-sm">
+              <span class="inline-flex text-cta w-[18px] h-[18px] shrink-0" aria-hidden="true"><svg viewBox="0 0 25.2 25.2" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.5799 0.820101C13.4864 -0.273367 11.7136 -0.273367 10.6201 0.820101L9.87077 1.56943C9.08312 2.35708 8.01483 2.79958 6.90092 2.79958H5.6C4.0536 2.79958 2.8 4.05318 2.8 5.59958V6.9005C2.8 8.01441 2.3575 9.0827 1.56985 9.87035L0.8201 10.6201C-0.273368 11.7136 -0.273366 13.4864 0.820102 14.5799L1.56985 15.3296C2.3575 16.1173 2.8 17.1856 2.8 18.2995V19.5996C2.8 21.146 4.0536 22.3996 5.6 22.3996H6.90008C8.01399 22.3996 9.08228 22.8421 9.86993 23.6297L10.6201 24.3799C11.7136 25.4734 13.4864 25.4734 14.5799 24.3799L15.3301 23.6297C16.1177 22.8421 17.186 22.3996 18.2999 22.3996H19.6C21.1464 22.3996 22.4 21.146 22.4 19.5996V18.2995C22.4 17.1856 22.8425 16.1173 23.6301 15.3296L24.3799 14.5799C25.4734 13.4864 25.4734 11.7136 24.3799 10.6201L23.6301 9.87035C22.8425 9.0827 22.4 8.01441 22.4 6.90051V5.59958C22.4 4.05318 21.1464 2.79958 19.6 2.79958H18.2991C17.1852 2.79958 16.1169 2.35708 15.3292 1.56942L14.5799 0.820101ZM16.5649 9.17658C16.9938 8.53324 16.8199 7.66402 16.1766 7.23513C15.5332 6.80624 14.664 6.98008 14.2351 7.62342L8.63513 16.0234C8.20624 16.6668 8.38008 17.536 9.02342 17.9649C9.66676 18.3938 10.536 18.2199 10.9649 17.5766L16.5649 9.17658ZM7.7 11.2C8.8598 11.2 9.8 10.2598 9.8 9.1C9.8 7.9402 8.8598 7 7.7 7C6.5402 7 5.6 7.9402 5.6 9.1C5.6 10.2598 6.5402 11.2 7.7 11.2ZM19.6 16.1C19.6 17.2598 18.6598 18.2 17.5 18.2C16.3402 18.2 15.4 17.2598 15.4 16.1C15.4 14.9402 16.3402 14 17.5 14C18.6598 14 19.6 14.9402 19.6 16.1Z"/></svg></span>
+              ${esc(t("هل لديك برومو كود؟"))}
+            </label>
             <div class="flex items-center gap-2">
-              <input type="text" data-promo-input inputmode="latin" autocomplete="off"
+              <input type="text" id="promo-drawer" data-promo-input inputmode="latin" autocomplete="off"
                      placeholder="${esc(t("أدخل كود الخصم"))}"
-                     class="flex-1 bg-white px-3 py-2 border border-neutral-divider focus:border-cta rounded-xl outline-none min-w-0 text-[#062A1C] text-sm transition-colors latin" />
+                     class="flex-1 bg-white px-3 py-2 border border-neutral-divider focus:border-cta rounded-xl outline-none min-w-0 min-h-11 text-[#062A1C] text-sm transition-colors latin" />
               <button type="button" data-promo-apply
                       class="bg-white hover:bg-interaction-base px-4 border border-cta rounded-full min-h-11 font-semibold text-cta text-sm whitespace-nowrap transition-colors">${esc(t("تطبيق"))}</button>
             </div>
@@ -1811,7 +1904,7 @@
         <div class="flex items-center gap-2 mt-1 min-w-0">
           <img src="images/abuauf/icons/spec-delivery.png" alt="" class="w-6 h-6 shrink-0 object-contain" loading="lazy" />
           <p class="text-neutral-secondary text-xs leading-5 truncate">
-            <span class="font-semibold text-[#062A1C]">${esc(t("توصيل خلال ساعتين"))}</span> ${esc(t("داخل القاهرة الكبرى"))}
+            <span class="font-semibold text-[#062A1C]">${esc(t("توصيل خلال 60 دقيقة"))}</span> ${esc(t("داخل القاهرة الكبرى"))}
           </p>
         </div>
         <!-- Same icon width (w-6) and items-center as the delivery note above,
@@ -2128,33 +2221,22 @@
         <h2 class="font-bold text-[#062A1C] text-lg">أختار منطقة التوصيل</h2>
         <button type="button" data-close class="place-items-center grid hover:bg-interaction-base rounded-full w-9 h-9 -me-1.5 text-[#062A1C]" aria-label="إغلاق"><span class="w-5 h-5">${ICON.close}</span></button>
       </div>
-      <form data-location-form class="flex flex-col gap-3">
-        <label class="block">
-          <span class="label">المدينة</span>
-          <select class="select-control mt-1 px-3 border border-neutral-divider rounded-lg w-full h-12 text-[#062A1C]">
-            ${["القاهرة", "الجيزه", "الاسكندريه", "القليوبيه", "الشرقيه", "الدقهليه", "المنوفيه", "الغربيه"]
-              .map((c) => `<option>${c}</option>`)
-              .join("")}
-          </select>
-        </label>
-        <label class="block">
-          <span class="label">المنطقة</span>
-          <select class="select-control mt-1 px-3 border border-neutral-divider rounded-lg w-full h-12 text-[#062A1C]">
-            ${["التجمع الخامس", "مدينه نصر", "المعادي", "الزمالك", "هليوبوليس", "الشروق", "الرحاب", "المقطم"]
-              .map((a) => `<option>${a}</option>`)
-              .join("")}
-          </select>
-        </label>
-        <button type="submit" class="bg-cta hover:bg-cta-hover mt-2 py-3 rounded-full font-semibold text-white transition-colors">تأكيد المنطقة</button>
-      </form>
+      ${locationFormHTML("sheet")}
     </div>
 
-    <!-- Store picker (checkout). Governorate -> branch, on the client's real
+    <!-- The two checkout pickers are BOTTOM SHEETS below xl, sliding up
+         from the bottom edge like every other sheet on the site (Ahmed,
+         2026-12-07), and a centred dialog from xl. One markup, CSS only:
+         .modal-shell--sheet in styles.css. They stay .modal-shell so open,
+         close, Escape and tap-outside run through the same plumbing.
+
+         Store picker (checkout). Governorate -> branch, on the client's real
          316 branches; see the note in build/pages/checkout.py for why there is
          no third level. Confirm stays disabled until a branch is chosen, so
          the row's meta can never resolve to nothing. -->
-    <div data-modal="storepicker" class="modal-shell">
+    <div data-modal="storepicker" class="modal-shell modal-shell--sheet" role="dialog" aria-modal="true">
       <div class="bg-white shadow-custom3 rounded-2xl w-full max-w-[480px] overflow-hidden" data-modal-box>
+        <div class="xl:hidden bg-neutral-200 mx-auto mt-3 rounded-full w-10 h-1" aria-hidden="true"></div>
         <div class="flex justify-between items-center px-5 py-4 border-neutral-divider border-b">
           <h2 class="font-bold text-[#062A1C] text-lg">${esc(t("اختر الفرع"))}</h2>
           <button type="button" data-close class="place-items-center grid hover:bg-interaction-base rounded-full w-9 h-9 -me-1.5 text-[#062A1C]" aria-label="إغلاق"><span class="w-5 h-5">${ICON.close}</span></button>
@@ -2176,8 +2258,9 @@
     <!-- Schedule picker (checkout). Days are computed at RUNTIME from today,
          never baked at build time — a build-time date list is wrong the next
          morning and silently offers a delivery slot in the past. -->
-    <div data-modal="schedule" class="modal-shell">
+    <div data-modal="schedule" class="modal-shell modal-shell--sheet" role="dialog" aria-modal="true">
       <div class="bg-white shadow-custom3 rounded-2xl w-full max-w-[480px] overflow-hidden" data-modal-box>
+        <div class="xl:hidden bg-neutral-200 mx-auto mt-3 rounded-full w-10 h-1" aria-hidden="true"></div>
         <div class="flex justify-between items-center px-5 py-4 border-neutral-divider border-b">
           <h2 class="font-bold text-[#062A1C] text-lg">${esc(t("حدد اليوم والوقت"))}</h2>
           <button type="button" data-close class="place-items-center grid hover:bg-interaction-base rounded-full w-9 h-9 -me-1.5 text-[#062A1C]" aria-label="إغلاق"><span class="w-5 h-5">${ICON.close}</span></button>
@@ -2363,6 +2446,7 @@
     const backdrop = document.querySelector("[data-backdrop]");
     if (!el) return;
     openEl = el;
+    el.classList.remove("is-anchored");
     el.classList.add("is-open");
     if (backdrop) backdrop.classList.add("is-open");
     document.body.classList.add("no-scroll");
@@ -2390,6 +2474,13 @@
       .querySelectorAll(".side-drawer.is-open, .modal-shell.is-open, .bottom-sheet.is-open")
       .forEach((el) => el.classList.remove("is-open"));
     document.querySelectorAll("[data-video-player]").forEach((v) => v.pause());
+    // The header field's dropdown is the search panel in another mode; a
+    // close from anywhere must not leave that mode on for the next open.
+    document.querySelectorAll(".modal-shell.is-anchored").forEach((el) =>
+      setTimeout(() => {
+        if (!el.classList.contains("is-open")) el.classList.remove("is-anchored");
+      }, 200),
+    );
     const backdrop = document.querySelector("[data-backdrop]");
     if (backdrop) backdrop.classList.remove("is-open");
     document.body.classList.remove("no-scroll");
@@ -3078,6 +3169,116 @@
       clearTimeout(timer);
       render(input.value);
     });
+
+    /*
+     * The masthead's OPEN FIELD (Ahmed, 2026-12-07). The shopper types in the
+     * header itself and this same panel drops down under it ("anchored"
+     * mode: no backdrop, no scroll lock, its own field row hidden). All the
+     * matching, keyboard and recent-search logic above is reused unchanged:
+     * the header input mirrors its value into the panel's input and forwards
+     * the keys that logic reads, and the panel's ARIA state is mirrored back,
+     * so the header input is the combobox a screen reader meets.
+     */
+    const inline = document.querySelector("[data-search-inline]");
+    const field = inline && inline.closest("[data-search-field]");
+    const box = modal.querySelector("[data-modal-box]");
+    if (inline && field && box) {
+      const isAnchored = () => modal.classList.contains("is-anchored");
+      let unanchorTimer = null;
+      const place = () => {
+        const r = field.getBoundingClientRect();
+        if (!r.width || r.bottom < 0) {
+          closeAnchored();
+          return;
+        }
+        const vw = document.documentElement.clientWidth;
+        const w = Math.min(Math.max(r.width, 480), vw - 32);
+        modal.style.setProperty("--sa-top", Math.round(r.bottom + 8) + "px");
+        modal.style.setProperty("--sa-width", Math.round(w) + "px");
+        // RTL: the panel's inline-start (right) edge lines up with the field's.
+        modal.style.setProperty("--sa-start", Math.max(16, Math.round(vw - r.right)) + "px");
+      };
+      const openAnchored = () => {
+        if (isAnchored() && modal.classList.contains("is-open")) return;
+        clearTimeout(unanchorTimer);
+        if (openEl) closeOverlay();
+        loadCatalog();
+        modal.classList.add("is-anchored", "is-open");
+        place();
+        if (input.value !== inline.value) {
+          input.value = inline.value;
+          clearTimeout(timer);
+          render(input.value);
+        }
+      };
+      // Close IN PLACE: fade out first, and only drop .is-anchored once the
+      // fade is over. Removing both at once put the box back in the centred
+      // dialog's position for the length of the fade, so it visibly jumped
+      // across the page on its way out (Ahmed, 2026-12-07).
+      function closeAnchored() {
+        if (!isAnchored() || !modal.classList.contains("is-open")) return;
+        modal.classList.remove("is-open");
+        clearTimeout(unanchorTimer);
+        unanchorTimer = setTimeout(() => {
+          if (!modal.classList.contains("is-open")) modal.classList.remove("is-anchored");
+        }, 200);
+        inline.setAttribute("aria-expanded", "false");
+        inline.removeAttribute("aria-activedescendant");
+      }
+      new MutationObserver(() => {
+        if (!isAnchored()) return;
+        inline.setAttribute("aria-expanded", input.getAttribute("aria-expanded") || "false");
+        const ad = input.getAttribute("aria-activedescendant");
+        if (ad) inline.setAttribute("aria-activedescendant", ad);
+        else inline.removeAttribute("aria-activedescendant");
+      }).observe(input, { attributes: true, attributeFilter: ["aria-expanded", "aria-activedescendant"] });
+
+      inline.addEventListener("focus", openAnchored);
+      inline.addEventListener("click", openAnchored);
+      inline.addEventListener("input", () => {
+        openAnchored();
+        input.value = inline.value;
+        input.dispatchEvent(new Event("input"));
+      });
+      inline.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          e.stopPropagation();
+          if (inline.value) {
+            inline.value = "";
+            input.value = "";
+            clearTimeout(timer);
+            render("");
+          } else {
+            closeAnchored();
+          }
+          return;
+        }
+        if (e.key === "Tab") {
+          closeAnchored();
+          return;
+        }
+        if (!["ArrowDown", "ArrowUp", "Enter"].includes(e.key)) return;
+        openAnchored();
+        const fwd = new KeyboardEvent("keydown", { key: e.key, cancelable: true });
+        input.dispatchEvent(fwd);
+        if (fwd.defaultPrevented) e.preventDefault();
+      });
+      // A seed chip or "clear recent" writes the panel's input and focuses
+      // it; in anchored mode that input is hidden, so hand both back.
+      modal.addEventListener("click", () => {
+        if (!isAnchored()) return;
+        if (inline.value !== input.value) inline.value = input.value;
+        if (document.activeElement === document.body || document.activeElement === input) inline.focus();
+      });
+      document.addEventListener("pointerdown", (e) => {
+        if (!isAnchored()) return;
+        if (field.contains(e.target) || box.contains(e.target)) return;
+        closeAnchored();
+      });
+      window.addEventListener("scroll", () => isAnchored() && place(), { passive: true });
+      window.addEventListener("resize", () => isAnchored() && place());
+    }
 
     showIdle();
   }
@@ -3906,13 +4107,6 @@
         e.preventDefault();
         f.reset();
         toast("تم الاشتراك بنجاح! 🎉");
-      }),
-    );
-    scope.querySelectorAll("[data-location-form]").forEach((f) =>
-      f.addEventListener("submit", (e) => {
-        e.preventDefault();
-        closeOverlay();
-        toast("تم تحديث منطقة التوصيل.");
       }),
     );
     scope.querySelectorAll("[data-demo-form]").forEach((f) =>
@@ -5345,6 +5539,33 @@
     return !!el && el.classList.contains("is-resolved");
   }
 
+  /* The radio waiting on a picker. A card that needs a picker is NOT the
+     answer until the picker confirms (Ahmed, 2026-12-06): with the delivery
+     choices collapsed to one visible card, selecting-on-click would leave
+     "الاستلام من الفرع / اختر الفرع" standing as the answer after a dismissed
+     picker, with no branch behind it. */
+  let pendingPick = null;
+
+  function openPicker(key) {
+    if (key === "storepicker") initStorePicker();
+    if (key === "schedule") renderSchedule();
+    openOverlay(key);
+    /* Re-measure once the modal is actually on screen. Everything inside a
+       hidden overlay has zero width, so the arrows sized during the render
+       above would conclude there is nothing to scroll. */
+    if (key === "schedule") setTimeout(syncSchedArrows, 60);
+  }
+
+  function commitPendingPick() {
+    const input = pendingPick;
+    pendingPick = null;
+    if (!input) return;
+    input.checked = true;
+    const group = input.closest("[data-choice]");
+    if (group) setChoiceCollapsed(group, true);
+    syncCheckoutFlow();
+  }
+
   /* Store picker ---------------------------------------------------
      Reads the governorate/branch tree baked into checkout.html at build time
      (see build/pages/checkout.py). Parsed once, lazily, on first open — the
@@ -5873,29 +6094,22 @@
     }
   }
 
-  /* Promo field state (Ahmed, 2026-08-02): trigger -> input box -> applied
-     chip. Called from renderCart, so it is correct on load, after apply/remove,
-     and across cart -> checkout. When no valid code is stored it only reveals
-     the trigger if the input box is not currently open, so a change elsewhere
-     (adding an item) never collapses a code the shopper is mid-typing. */
+  /* Promo field state: the open field, or the applied chip in its place.
+     Called from renderCart, so it is correct on load, after apply/remove, and
+     across cart -> checkout. A [data-promo] with no box (the read-only chip on
+     the card-payment page) only ever toggles its chip. */
   function syncPromoUI() {
     const code = promoCode();
     const applied = !!PROMO_CODES[code];
     document.querySelectorAll("[data-promo]").forEach((wrap) => {
-      const open = wrap.querySelector("[data-promo-open]");
       const box = wrap.querySelector("[data-promo-box]");
       const appliedEl = wrap.querySelector("[data-promo-applied]");
       const codeEl = wrap.querySelector("[data-promo-applied-code]");
-      if (applied) {
-        if (open) open.hidden = true;
-        if (box) box.hidden = true;
-        if (appliedEl) appliedEl.hidden = false;
-        if (codeEl) codeEl.textContent = code;
-      } else {
-        if (appliedEl) appliedEl.hidden = true;
-        const boxOpen = box && !box.hidden;
-        if (open) open.hidden = !!boxOpen;
-      }
+      // Two states only — the field is ALWAYS open when no code is applied
+      // (Ahmed, 2026-12-06), so there is no trigger to restore.
+      if (box) box.hidden = applied;
+      if (appliedEl) appliedEl.hidden = !applied;
+      if (applied && codeEl) codeEl.textContent = code;
     });
   }
 
@@ -5917,20 +6131,31 @@
       return; // the change handler does the rest, including this row's rules
     }
 
+    syncCodBlock(on);
+  }
+
+  /* Cash on delivery is ruled out by a gift order. Called on arrival AND live
+     from the gift switch — payment is chosen on the same page as the switch
+     now (Ahmed, 2026-12-06), so the rule has to land the moment it is turned
+     on, not on the next page load. A COD selection hands over to the card
+     (the first remaining method), and says so. */
+  function syncCodBlock(on) {
     const cod = document.querySelector("[data-cod-option]");
-    if (cod) {
-      cod.classList.toggle("option-blocked", on);
-      const input = cod.querySelector("input[type=radio]");
-      if (input) {
-        input.disabled = on;
-        if (on && input.checked) {
-          const fallback = document.querySelector(
-            'input[name="' + input.name + '"]:not([value="cod"])',
-          );
-          if (fallback) fallback.checked = true;
-        }
+    if (!cod) return;
+    cod.classList.toggle("option-blocked", on);
+    const input = cod.querySelector("input[type=radio]");
+    if (!input) return;
+    input.disabled = on;
+    if (on && input.checked) {
+      const fallback = document.querySelector(
+        'input[name="' + input.name + '"]:not([value="cod"]):not(:disabled)',
+      );
+      if (fallback) {
+        fallback.checked = true;
+        toast(t("الدفع عند الاستلام غير متاح لطلبات الهدايا"));
       }
     }
+    if (typeof syncCheckoutFlow === "function") syncCheckoutFlow();
   }
 
   function syncWalletUI() {
@@ -5984,6 +6209,27 @@
     btn.setAttribute("aria-label", removes ? t("حذف") : t("إنقاص"));
   }
 
+  /* THE money math, as a pure function, so the card-payment guard can ask
+     "what would this basket cost right now?" without painting anything.
+     renderCart reads the same object, so the figure on the screen and the
+     figure the guard compares can never be computed two ways.
+       afterPromo = max(0, subtotal + delivery − promo)
+       walletUsed = min(wallet, afterPromo)     ← capped at the bill
+       total      = afterPromo − walletUsed */
+  function orderTotals() {
+    const items = Cart.items();
+    const sub = Cart.subtotal();
+    const empty = items.length === 0;
+    // Free delivery at/above FREE_SHIP; below it the flat fee applies.
+    const deliveryFee = empty ? 0 : sub >= FREE_SHIP ? 0 : DELIVERY_FEE;
+    const gross = empty ? 0 : sub + deliveryFee;
+    const promo = empty ? 0 : Math.min(promoDiscount(sub), gross);
+    const afterPromo = Math.max(0, gross - promo);
+    const walletUsed = empty ? 0 : Math.min(walletApplied(), afterPromo);
+    const total = Math.max(0, afterPromo - walletUsed);
+    return { items, sub, empty, deliveryFee, gross, promo, afterPromo, walletUsed, total };
+  }
+
   function renderCart() {
     const items = Cart.items();
     const sub = Cart.subtotal();
@@ -5999,12 +6245,7 @@
        Promo resolves first because it is a discount ON the order; the wallet is
        a payment against whatever is left. Reversing them would let a wallet
        cover the pre-discount figure and hand back the difference as change. */
-    // Free delivery at/above FREE_SHIP; below it the flat fee applies.
-    const deliveryFee = empty ? 0 : sub >= FREE_SHIP ? 0 : DELIVERY_FEE;
-    const gross = empty ? 0 : sub + deliveryFee;
-    const promo = empty ? 0 : Math.min(promoDiscount(sub), gross);
-    const afterPromo = Math.max(0, gross - promo);
-    const walletUsed = empty ? 0 : Math.min(walletApplied(), afterPromo);
+    const { deliveryFee, promo, afterPromo, walletUsed } = orderTotals();
 
     /* Badge — every cart button on the page.
        While a ghost is mid-flight the badge is held at its old value, so the
@@ -6125,7 +6366,20 @@
             esc(t("لتحصل على شحن مجاني"))
           : "🎉 " + esc(t("مبروك! توصيل طلبك مجاني"));
     });
+    /* The collapsed phone summary names how much is in it. Units, not lines:
+       "3 منتجات" for one product at qty 3 is what the shopper is buying. */
+    const units = items.reduce((n, it) => n + (Number(it.qty) || 0), 0);
+    document.querySelectorAll("[data-summary-count]").forEach((el) => {
+      // Arabic number agreement: 1 singular, 2 dual, 3–10 plural, 11+ singular.
+      el.textContent =
+        units === 1 ? t("منتج واحد")
+        : units === 2 ? t("منتجان")
+        : units + " " + (units <= 10 ? t("منتجات") : t("منتج"));
+    });
     syncPromoUI();
+    // Checkout's CTA and payment section answer the total (a wallet that
+    // covers the whole bill leaves nothing to pay by card).
+    if (typeof syncCheckoutFlow === "function") syncCheckoutFlow();
   }
 
   /*
@@ -6287,6 +6541,8 @@
           }
           if (pickupInput) pickupInput.disabled = on;
         }
+        syncCodBlock(on);
+        syncCheckoutFlow();
         return;
       }
 
@@ -6332,21 +6588,8 @@
 
     document.addEventListener("click", (e) => {
 
-      /* Promo — open the field, then apply. Both live here rather than in the
-         component so the cart page and checkout share one implementation. */
-      const promoOpen = e.target.closest("[data-promo-open]");
-      if (promoOpen) {
-        const wrap = promoOpen.closest("[data-promo]");
-        const box = wrap && wrap.querySelector("[data-promo-box]");
-        if (box) {
-          box.hidden = false;
-          promoOpen.hidden = true;
-          const input = box.querySelector("[data-promo-input]");
-          if (input) input.focus();
-        }
-        return;
-      }
-
+      /* Promo apply. Lives here rather than in the component so the cart
+         page, the drawer and checkout share one implementation. */
       const promoApply = e.target.closest("[data-promo-apply]");
       if (promoApply) {
         applyPromo(promoApply.closest("[data-promo]"));
@@ -6362,7 +6605,7 @@
           const box = wrap.querySelector("[data-promo-box]");
           const input = wrap.querySelector("[data-promo-input]");
           const msg = wrap.querySelector("[data-promo-msg]");
-          if (box) box.hidden = true;
+          if (box) box.hidden = false; // back to the open field, never closed
           if (input) input.value = "";
           if (msg) {
             msg.hidden = true;
@@ -6374,20 +6617,19 @@
         return;
       }
 
-      /* An option row that owns a picker opens it on selection, so choosing
-         "pick up in store" and choosing WHICH store are one gesture. Not
-         `return`-ing: the row is a <label>, and the radio still has to receive
-         the click that selects it. */
+      /* An option row that owns a picker (a scheduled time, a branch). A row
+         that is ALREADY the answer reopens its picker to change the pick; an
+         unchosen one is handled by the `change` listener in initCheckoutFlow,
+         which keeps the previous answer until the picker confirms. Only the
+         label's own click counts here — the synthetic click the browser then
+         sends to the radio would open the picker twice. */
       const opensRow = e.target.closest("[data-opens]");
-      if (opensRow) {
-        const key = opensRow.getAttribute("data-opens");
-        if (key === "storepicker") initStorePicker();
-        if (key === "schedule") renderSchedule();
-        openOverlay(key);
-        /* Re-measure once the modal is actually on screen. Everything inside a
-           hidden overlay has zero width, so the arrows sized during the render
-           above would conclude there is nothing to scroll. */
-        if (key === "schedule") setTimeout(syncSchedArrows, 60);
+      if (opensRow && e.target.tagName !== "INPUT") {
+        const input = opensRow.querySelector("input[type=radio]");
+        if (input && input.checked) {
+          pendingPick = input;
+          openPicker(opensRow.getAttribute("data-opens"));
+        }
       }
 
       const storePick = e.target.closest("[data-store-pick]");
@@ -6407,6 +6649,7 @@
       if (e.target.closest("[data-store-confirm]")) {
         if (pickedStore) {
           setOptMeta("pickup", pickedStore.t, true);
+          commitPendingPick();
           closeOverlay();
         }
         return;
@@ -6440,6 +6683,7 @@
         if (pickedSlot !== null) {
           const days = schedDays();
           setOptMeta("later", days[pickedDay].label + " · " + schedSlots()[pickedSlot], true);
+          commitPendingPick();
           closeOverlay();
         }
         return;
@@ -8628,18 +8872,18 @@
     // the ink border and a filled dot; hover is the wash styles.css puts on
     // the label. Never the same paint for both (CLAUDE.md).
     return `
-      <label class="block cursor-pointer">
+      <label class="block min-w-0 cursor-pointer">
         <input type="radio" name="saved-address" class="peer sr-only" value="${esc(a.id)}"${checked ? " checked" : ""} />
-        <span class="flex justify-between items-center gap-3 bg-white px-5 py-4 border-2 border-neutral-divider peer-checked:border-cta rounded-xl transition-colors">
-          <span class="flex flex-col gap-0.5 min-w-0">
+        <span class="flex flex-col gap-2 bg-white p-4 border-2 border-neutral-divider peer-checked:border-cta rounded-xl h-full transition-colors">
+          <span class="flex justify-between items-center gap-2 min-w-0">
             <span class="flex items-center gap-2 min-w-0">
               <span class="font-semibold text-[#062A1C] text-base truncate">${esc(a.label)}</span>
-              ${a.main ? `<span class="bg-interaction-base px-2 py-0.5 rounded-full font-semibold text-primary text-[11px] shrink-0">${esc(t("العنوان الرئيسي"))}</span>` : ""}
+              ${a.main ? `<span class="bg-interaction-base px-2 rounded-full font-semibold text-primary text-xs leading-[18px] shrink-0">${esc(t("العنوان الرئيسي"))}</span>` : ""}
             </span>
-            <span class="text-neutral-secondary text-xs leading-5">${esc(a.line1)}</span>
-            <span class="text-neutral-secondary text-xs leading-5">${esc(a.line2)}</span>
+            <span class="radio-dot shrink-0" aria-hidden="true"></span>
           </span>
-          <span class="radio-dot shrink-0" aria-hidden="true"></span>
+          <span class="text-neutral-secondary text-xs leading-[18px]">${esc(a.line1)}</span>
+          <span class="text-neutral-secondary text-xs leading-[18px]">${esc(a.line2)}</span>
         </span>
       </label>`;
   }
@@ -8670,6 +8914,9 @@
       // shopper has not asked for a new address. Every other case shows it,
       // so the page can never end up with no way to enter an address.
       fields.hidden = choosing && !adding;
+      // Disabled with it: a hidden required field would block the order with
+      // a validation bubble pointing at nothing.
+      fields.disabled = fields.hidden;
       if (cancelRow) cancelRow.hidden = !choosing;
 
       if (!choosing) {
@@ -8724,6 +8971,755 @@
     // Signing in or out mid-checkout swaps the mode, same as a fresh load.
     document.addEventListener("auth:change", paint);
     paint();
+  }
+
+  /* ---------------------------------------------------------------
+     Checkout flow (Ahmed, 2026-12-06)
+
+     One page collects everything — contact, delivery time and method,
+     address, payment method — and the CTA either PLACES the order (cash on
+     delivery, Etisalat Cash, or a wallet that covers the bill) or hands a
+     locked pending order to payment.html for the card details. Only a card
+     leaves this page.
+
+     syncCheckoutFlow() is the ONE place that derives what the page shows from
+     what is chosen, and everything that changes a choice calls it — including
+     the programmatic paths (a gift order moving pickup to delivery, COD to
+     card), because setting `.checked` from script fires no event.
+     --------------------------------------------------------------- */
+  const ORDER_PENDING_KEY = "abuauf:pendingOrder";
+  const FLASH_KEY = "abuauf:checkoutFlash";
+  /* What the shopper typed on checkout, kept for the trip to the card page
+     and back so "تعديل" does not hand them an empty
+     form. Contact and address only — never anything about payment — and
+     sessionStorage, so it dies with the tab. */
+  const DRAFT_KEY = "abuauf:checkoutDraft";
+  const DRAFT_FIELDS = ["full-name", "phone", "email", "city", "district", "area",
+    "street", "floor", "apartment", "property-type", "payment-method",
+    "delivery-time", "delivery-method", "saved-address"];
+  // A picker answer is only an answer with its resolved text (the slot, the
+  // branch), so that travels with the radio.
+  const DRAFT_META = { "delivery-time": ["later", "later"], "delivery-method": ["pickup", "pickup"] };
+
+  function saveCheckoutDraft(form) {
+    const d = {};
+    DRAFT_FIELDS.forEach((n) => {
+      const els = form.querySelectorAll('[name="' + n + '"]');
+      if (!els.length) return;
+      if (els[0].type === "radio") {
+        const c = form.querySelector('[name="' + n + '"]:checked');
+        if (c) d[n] = c.value;
+      } else {
+        d[n] = els[0].value;
+      }
+    });
+    Object.keys(DRAFT_META).forEach((n) => {
+      const [value, key] = DRAFT_META[n];
+      if (d[n] === value && optMetaResolved(key)) d["meta:" + key] = optMetaText(key);
+    });
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+    } catch (err) {
+      /* private mode — the form just starts empty */
+    }
+  }
+
+  function restoreCheckoutDraft(form) {
+    let d = null;
+    try {
+      d = JSON.parse(sessionStorage.getItem(DRAFT_KEY));
+    } catch (err) {
+      d = null;
+    }
+    if (!d) return;
+    Object.keys(d).forEach((n) => {
+      if (DRAFT_FIELDS.indexOf(n) < 0) return;
+      const els = form.querySelectorAll('[name="' + n + '"]');
+      if (!els.length) return;
+      if (els[0].type === "radio") {
+        // A picker radio comes back only WITH its answer; without one the
+        // default stands rather than an unresolved "اختر الفرع".
+        const meta = DRAFT_META[n];
+        if (meta && d[n] === meta[0]) {
+          const text = d["meta:" + meta[1]];
+          if (!text) return;
+          setOptMeta(meta[1], text, true);
+        }
+        const r = form.querySelector('[name="' + n + '"][value="' + String(d[n]).replace(/"/g, "") + '"]');
+        if (r && !r.disabled) r.checked = true;
+      } else if (!els[0].value) {
+        els[0].value = d[n];
+        // Styled selects repaint off change.
+        if (els[0].tagName === "SELECT") els[0].dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    });
+  }
+  // A pending order older than this is abandoned, not resumable: prices and
+  // stock move, and a card page left open overnight must not charge
+  // yesterday's figure.
+  const PENDING_TTL = 30 * 60 * 1000;
+
+  const checkedVal = (scope, name) => {
+    const el = scope.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : "";
+  };
+
+  /* A signature of everything that sets the amount. The card page compares
+     it, with the total, against the live basket before it shows a Pay
+     button and again before it pays. */
+  function orderSig() {
+    const lines = Cart.items()
+      .map((it) => it.id + "x" + it.qty + "@" + it.price + (it.gift ? "+" + it.gift.id : ""))
+      .join(",");
+    return [lines, promoCode(), walletApplied()].join("|");
+  }
+
+  function readPending() {
+    try {
+      const o = JSON.parse(localStorage.getItem(ORDER_PENDING_KEY));
+      if (!o || typeof o !== "object") return null;
+      if (!o.createdAt || Date.now() - o.createdAt > PENDING_TTL) return null;
+      return o;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function pendingStillMatches(o) {
+    const tot = orderTotals();
+    return !!o && !tot.empty && o.sig === orderSig() &&
+      Math.abs((Number(o.total) || 0) - tot.total) < 0.005;
+  }
+
+  /* A delivery choice shows only its chosen card, as a read-only tile
+     (styles.css, off [data-collapsed]). It never expands: the alternative is
+     reached through the link beside the title, which opens its picker
+     directly — see [data-choice-pick] in initCheckoutFlow. */
+  function setChoiceCollapsed(group, collapsed) {
+    if (!group || !group.hasAttribute("data-choice-ready")) return;
+    group.toggleAttribute("data-collapsed", collapsed);
+  }
+
+  function syncCheckoutFlow() {
+    const form = document.querySelector("[data-checkout-form]");
+    if (!form) return;
+
+    /* The committed answer of each delivery choice — what a dismissed picker
+       reverts to. Recorded here because every path that changes an answer,
+       scripted ones included, ends in this function; a picker row that is
+       merely being asked about is reverted synchronously before it can be
+       recorded. */
+    form.querySelectorAll("[data-choice]").forEach((g) => {
+      const c = g.querySelector("input[type=radio]:checked");
+      if (c) g.dataset.committed = c.value;
+      if (!g.hasAttribute("data-choice-ready")) return;
+      /* One link per choice: it asks for the pick, and once the pick is the
+         answer it becomes the way back to the default. */
+      const pick = g.querySelector("[data-choice-pick]");
+      if (pick) {
+        const back = !!c && c.value === pick.getAttribute("data-choice-pick");
+        pick.dataset.mode = back ? "back" : "pick";
+        pick.textContent = t(pick.getAttribute(back ? "data-label-back" : "data-label-pick"));
+      }
+      /* A gift order rules pickup out: its link gives way to the reason. */
+      const target = pick && g.querySelector('input[value="' + pick.getAttribute("data-choice-pick") + '"]');
+      const blocked = !!(target && target.disabled);
+      if (pick) pick.hidden = blocked;
+      const why = g.querySelector("[data-choice-blocked]");
+      if (why) why.hidden = !blocked;
+    });
+
+    // Pickup has no address to deliver to. Hidden AND disabled, so its
+    // required fields leave validation with it.
+    const pickup = checkedVal(form, "delivery-method") === "pickup";
+    const addr = form.querySelector("[data-delivery-address]");
+    if (addr) {
+      addr.hidden = pickup;
+      addr.disabled = pickup;
+    }
+
+    // A wallet that covers the whole bill leaves nothing to pay with.
+    const tot = orderTotals();
+    const covered = !tot.empty && tot.total <= 0;
+    const options = form.querySelector("[data-payment-options]");
+    const coveredNote = form.querySelector("[data-payment-covered]");
+    if (options) options.hidden = covered;
+    if (coveredNote) coveredNote.hidden = !covered;
+
+    const pay = covered ? "wallet" : checkedVal(form, "payment-method");
+    const card = pay === "card";
+
+    const label = form.querySelector("[data-cta-label]");
+    if (label && !form.dataset.busy) {
+      label.textContent = card ? t("المتابعة للدفع") : t("تأكيد الطلب");
+    }
+    const note = form.querySelector("[data-cta-card-note]");
+    if (note) note.hidden = !card;
+  }
+
+  function setBusy(btn, labelEl, text) {
+    if (btn) btn.disabled = true;
+    if (labelEl) labelEl.textContent = text;
+  }
+
+  /* Placing the order. There is no backend: this is the point at which a
+     real build POSTs the order. What it does locally is what a placed order
+     means to the shopper — the basket, the applied code, the wallet
+     application, the gift flag and the note are spent and cleared, so going
+     back does not offer to buy the same basket twice. */
+  function placeOrder(order) {
+    try {
+      localStorage.setItem("abuauf:lastOrder", JSON.stringify(
+        Object.assign({}, order, { placedAt: Date.now(), status: "placed" })));
+    } catch (err) {
+      /* storage full — the order still goes through */
+    }
+    localStorage.removeItem(ORDER_PENDING_KEY);
+    localStorage.removeItem(PROMO_KEY);
+    localStorage.removeItem(WALLET_KEY);
+    localStorage.removeItem(GIFT_KEY);
+    localStorage.removeItem(NOTE_KEY);
+    try {
+      sessionStorage.removeItem(DRAFT_KEY);
+    } catch (err) {
+      /* nothing to clear */
+    }
+    Cart.clear();
+    window.location.href = pageHref("/thank-you");
+  }
+
+  function buildPendingOrder(form, pay, tot) {
+    const v = (name) => {
+      const el = form.querySelector('[name="' + name + '"]');
+      return el ? String(el.value || "").trim() : "";
+    };
+    const optText = (name) => {
+      const el = form.querySelector('select[name="' + name + '"]');
+      return el && el.selectedIndex >= 0 && el.value ? el.options[el.selectedIndex].text.trim() : "";
+    };
+    const method = checkedVal(form, "delivery-method");
+    let place = "";
+    if (method === "pickup") {
+      place = optMetaText("pickup");
+    } else {
+      const savedId = checkedVal(form, "saved-address");
+      const fields = form.querySelector("[data-address-fields]");
+      const saved = savedId && fields && fields.disabled
+        ? addrAll().find((a) => a.id === savedId) : null;
+      place = saved
+        ? [saved.line1, saved.line2].filter(Boolean).join("، ")
+        : [v("street"), optText("area"), optText("district"), optText("city")].filter(Boolean).join("، ");
+    }
+    const when = checkedVal(form, "delivery-time") === "later"
+      ? optMetaText("later")
+      : t("اليوم") + " · " + t("خلال 60 دقيقة");
+    return {
+      v: 1,
+      createdAt: Date.now(),
+      method: pay,
+      total: tot.total,
+      sig: orderSig(),
+      contact: { name: v("full-name"), phone: v("phone"), email: v("email") },
+      delivery: { method: method, place: place, when: when },
+      gift: isGiftOrder(),
+    };
+  }
+
+  function initCheckoutFlow() {
+    const form = document.querySelector("[data-checkout-form]");
+    if (!form || form.dataset.flowReady) return;
+    form.dataset.flowReady = "true";
+
+    restoreCheckoutDraft(form);
+
+    // A bounce back from the card page says why.
+    const flash = localStorage.getItem(FLASH_KEY);
+    if (flash) {
+      localStorage.removeItem(FLASH_KEY);
+      setTimeout(() => toast(flash, "error"), 300);
+    }
+
+    /* Collapsed choices. Set here, never in the markup, so without JS every
+       card shows and the defaults stand as valid answers. */
+    form.querySelectorAll("[data-choice]").forEach((group) => {
+      group.setAttribute("data-choice-ready", "");
+      // The collapsed tile is the starting state, not a change: without this
+      // every load fades the card from its bordered look into the tile.
+      const faces = group.querySelectorAll(".choice-options input + span");
+      faces.forEach((f) => (f.style.transition = "none"));
+      setChoiceCollapsed(group, true);
+      void group.offsetHeight;
+      faces.forEach((f) => (f.style.transition = ""));
+    });
+
+    syncCheckoutFlow();
+
+    /* The links beside the titles, as on the live checkout: "حدد اليوم
+       والوقت" / "اختر الفرع" open the picker straight away. The radio list is
+       never shown; the pick becomes the answer only when the picker confirms
+       (commitPendingPick), so a dismissed picker changes nothing. Once it
+       has, the same link reads as the way back and restores the default. */
+    form.addEventListener("click", (e) => {
+      const pick = e.target.closest("[data-choice-pick]");
+      if (pick) {
+        const group = pick.closest("[data-choice]");
+        const input = group.querySelector('input[value="' + pick.getAttribute("data-choice-pick") + '"]');
+        if (pick.dataset.mode === "back") {
+          const def = group.querySelector('input[value="' + pick.getAttribute("data-choice-default") + '"]');
+          if (def) def.checked = true;
+          syncCheckoutFlow();
+          return;
+        }
+        const row = input && input.closest("[data-opens]");
+        if (!row || input.disabled) return;
+        pendingPick = input;
+        openPicker(row.getAttribute("data-opens"));
+        return;
+      }
+    });
+
+    form.addEventListener("change", (e) => {
+      const radio = e.target.closest("[data-choice] input[type=radio]");
+      if (radio) {
+        const group = radio.closest("[data-choice]");
+        const row = radio.closest("[data-opens]");
+        if (row) {
+          /* Not the answer yet: put the previous one back and ask the
+             picker. commitPendingPick() checks this radio on confirm. */
+          const prev = group.querySelector('input[value="' + (group.dataset.committed || "") + '"]');
+          if (prev && prev !== radio) prev.checked = true;
+          pendingPick = radio;
+          openPicker(row.getAttribute("data-opens"));
+          return;
+        }
+        setChoiceCollapsed(group, true);
+      }
+      syncCheckoutFlow();
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (form.dataset.busy) return;
+      syncCheckoutFlow();
+      const tot = orderTotals();
+      if (tot.empty) {
+        toast(t("سلة التسوق فارغة"), "error");
+        return;
+      }
+      if (tot.sub < MIN_ORDER) {
+        toast(t("الحد الأدنى للطلب") + " " + egp(MIN_ORDER), "error");
+        return;
+      }
+      // Defensive: a picker row can only be the answer once confirmed, but
+      // never place an order against an unresolved one.
+      if (checkedVal(form, "delivery-method") === "pickup" && !optMetaResolved("pickup")) {
+        openPicker("storepicker");
+        return;
+      }
+      if (checkedVal(form, "delivery-time") === "later" && !optMetaResolved("later")) {
+        openPicker("schedule");
+        return;
+      }
+      if (!form.reportValidity()) return;
+
+      const pay = !tot.empty && tot.total <= 0 ? "wallet" : checkedVal(form, "payment-method");
+      if (!pay) {
+        toast(t("اختر طريقة الدفع"), "error");
+        return;
+      }
+      const order = buildPendingOrder(form, pay, tot);
+      localStorage.setItem(ORDER_PENDING_KEY, JSON.stringify(order));
+      saveCheckoutDraft(form);
+
+      const btn = form.querySelector("[data-checkout-submit]");
+      const label = form.querySelector("[data-cta-label]");
+      form.dataset.busy = "true";
+      if (pay === "card") {
+        setBusy(btn, label, t("جارٍ التحويل…"));
+        window.location.href = pageHref("/payment");
+        return;
+      }
+      setBusy(btn, label, t("جارٍ تأكيد الطلب…"));
+      setTimeout(() => placeOrder(order), 500);
+    });
+
+    /* Back/forward cache: a page restored after going to the card form must
+       not come back with its CTA stuck on "جارٍ التحويل…". */
+    window.addEventListener("pageshow", () => {
+      delete form.dataset.busy;
+      const btn = form.querySelector("[data-checkout-submit]");
+      if (btn) btn.disabled = false;
+      syncCheckoutFlow();
+    });
+
+    syncCheckoutFlow();
+  }
+
+  /* Phone summary: collapsed by default, total in its header. The collapse
+     only means anything below lg (styles.css scopes it to a media query);
+     `inert` keeps a screen reader and the keyboard out of the folded list. */
+  function initSummaryToggle() {
+    const box = document.querySelector("[data-summary]");
+    const btn = box && box.querySelector("[data-summary-toggle]");
+    const body = box && box.querySelector(".summary-body");
+    if (!btn || !body || box.dataset.ready) return;
+    box.dataset.ready = "true";
+    const mq = window.matchMedia("(min-width: 1024px)");
+    let open = false;
+    const paint = () => {
+      box.toggleAttribute("data-summary-collapsed", !open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      body.inert = !open && !mq.matches;
+    };
+    btn.addEventListener("click", () => {
+      open = !open;
+      paint();
+    });
+    if (mq.addEventListener) mq.addEventListener("change", paint);
+    /* The first paint is a starting state, not a change: without this the
+       list visibly folds shut on every page load. The forced reflow commits
+       the collapsed height before the transition comes back. */
+    body.style.transition = "none";
+    paint();
+    void body.offsetHeight;
+    body.style.transition = "";
+
+    /* A sticky column taller than the window could never show its own foot
+       — the total — until the page ended. So the sticky offset is negative by
+       exactly the overflow: the column scrolls with the page until its bottom
+       edge is on screen, then holds there. Re-measured whenever the column
+       resizes (the gift panel opening, a line removed) and on window resize. */
+    const aside = box.closest("aside");
+    if (aside && window.ResizeObserver) {
+      const GAP = 16;
+      const fit = () => {
+        if (!mq.matches) return aside.style.removeProperty("top");
+        const over = aside.offsetHeight + GAP * 2 - window.innerHeight;
+        aside.style.top = (over > 0 ? GAP - over : GAP) + "px";
+      };
+      new ResizeObserver(fit).observe(aside);
+      window.addEventListener("resize", fit);
+      fit();
+    }
+  }
+
+  /* ---------------------------------------------------------------
+     Card payment (payment.html)
+
+     Guarded on the pending order checkout wrote. No record, an expired one,
+     a non-card one, or a basket that no longer matches it → back to checkout,
+     with the reason. The amount on the Pay button is the agreed amount.
+
+     Card details are NEVER stored: the inputs have no `name`, nothing here
+     writes them anywhere, and the submit handler always prevents the default.
+     --------------------------------------------------------------- */
+  function luhnOk(digits) {
+    let sum = 0;
+    let dbl = false;
+    for (let i = digits.length - 1; i >= 0; i--) {
+      let d = digits.charCodeAt(i) - 48;
+      if (dbl) {
+        d *= 2;
+        if (d > 9) d -= 9;
+      }
+      sum += d;
+      dbl = !dbl;
+    }
+    return digits.length >= 13 && sum % 10 === 0;
+  }
+
+  function cardBrand(digits) {
+    if (/^4/.test(digits)) return "visa";
+    if (/^(5[1-5]|2(2[2-9]|[3-6]\d|7[01]|720))/.test(digits)) return "mastercard";
+    return "";
+  }
+
+  function initCardPayment() {
+    const form = document.querySelector("[data-card-form]");
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = "true";
+
+    const bounce = (msg) => {
+      if (msg) localStorage.setItem(FLASH_KEY, msg);
+      window.location.replace(pageHref("/checkout"));
+    };
+    const order = readPending();
+    if (!order || order.method !== "card") return bounce("");
+    if (!pendingStillMatches(order)) {
+      localStorage.removeItem(ORDER_PENDING_KEY);
+      return bounce(t("تغيّر طلبك. راجع الإجمالي ثم تابع للدفع."));
+    }
+
+    // The agreed amount, from the record — not recomputed.
+    form.querySelectorAll("[data-pay-amount]").forEach((el) => (el.textContent = egp(order.total)));
+
+    // What is being paid for, from the record.
+    const recap = form.querySelector("[data-order-recap]");
+    const list = form.querySelector("[data-order-recap-list]");
+    if (recap && list) {
+      const rows = [
+        [t("الاسم"), order.contact && order.contact.name],
+        [t("رقم الهاتف"), order.contact && order.contact.phone],
+        [order.delivery && order.delivery.method === "pickup" ? t("الاستلام من") : t("التوصيل إلى"),
+          order.delivery && order.delivery.place],
+        [t("الموعد"), order.delivery && order.delivery.when],
+      ].filter((r) => r[1]);
+      list.innerHTML = rows
+        .map((r) => `<div class="flex flex-col gap-0.5 min-w-0"><dt class="text-neutral-secondary text-xs">${esc(r[0])}</dt><dd class="font-semibold text-[#062A1C] text-sm break-words">${esc(r[1])}</dd></div>`)
+        .join("");
+      recap.hidden = rows.length === 0;
+    }
+
+    // Another tab changing the basket, code or wallet voids this page.
+    window.addEventListener("storage", (e) => {
+      if (![ORDER_PENDING_KEY, PROMO_KEY, WALLET_KEY, CART_KEY].includes(e.key)) return;
+      // The Cart store is in memory; re-read it so the check sees the other
+      // tab's basket, not this page's copy from load time.
+      if (e.key === CART_KEY) Cart.init();
+      if (!pendingStillMatches(readPending())) bounce(t("تغيّر طلبك. راجع الإجمالي ثم تابع للدفع."));
+    });
+
+    const num = form.querySelector("#card-number");
+    const name = form.querySelector("#card-name");
+    const exp = form.querySelector("#card-exp");
+    const cvc = form.querySelector("#card-cvc");
+    const brands = form.querySelector("[data-card-brands]");
+
+    const setErr = (input, msg) => {
+      const field = input.closest("[data-card-field]");
+      const out = field && field.querySelector("[data-card-error]");
+      input.setAttribute("aria-invalid", msg ? "true" : "false");
+      if (out) {
+        out.textContent = msg || "";
+        out.hidden = !msg;
+      }
+    };
+
+    if (num) {
+      num.addEventListener("input", () => {
+        const d = num.value.replace(/\D/g, "").slice(0, 19);
+        num.value = d.replace(/(\d{4})(?=\d)/g, "$1 ");
+        if (brands) brands.dataset.brand = cardBrand(d);
+        setErr(num, "");
+      });
+    }
+    if (exp) {
+      exp.addEventListener("input", () => {
+        const d = exp.value.replace(/\D/g, "").slice(0, 4);
+        exp.value = d.length > 2 ? d.slice(0, 2) + " / " + d.slice(2) : d;
+        setErr(exp, "");
+      });
+    }
+    if (cvc) {
+      cvc.addEventListener("input", () => {
+        cvc.value = cvc.value.replace(/\D/g, "").slice(0, 4);
+        setErr(cvc, "");
+      });
+    }
+    if (name) name.addEventListener("input", () => setErr(name, ""));
+
+    const validate = () => {
+      const errs = [];
+      const d = num ? num.value.replace(/\D/g, "") : "";
+      if (!d) errs.push([num, t("أدخل رقم البطاقة")]);
+      else if (!luhnOk(d) || d.length > 19) errs.push([num, t("رقم البطاقة غير صحيح")]);
+      if (name && name.value.trim().length < 2) errs.push([name, t("أدخل الاسم كما هو على البطاقة")]);
+      const e = exp ? exp.value.replace(/\D/g, "") : "";
+      const mm = +e.slice(0, 2);
+      const yy = +e.slice(2, 4);
+      if (e.length !== 4 || mm < 1 || mm > 12) {
+        errs.push([exp, t("أدخل تاريخ الانتهاء بالشكل MM / YY")]);
+      } else {
+        // Valid through the LAST day of its month.
+        const end = new Date(2000 + yy, mm, 1);
+        if (end <= new Date()) errs.push([exp, t("انتهت صلاحية هذه البطاقة")]);
+      }
+      const c = cvc ? cvc.value : "";
+      if (!/^\d{3,4}$/.test(c)) errs.push([cvc, t("رمز الأمان 3 أو 4 أرقام")]);
+      [num, name, exp, cvc].forEach((el) => el && setErr(el, ""));
+      errs.forEach(([el, msg]) => el && setErr(el, msg));
+      if (errs.length && errs[0][0]) errs[0][0].focus();
+      return errs.length === 0;
+    };
+
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      if (form.dataset.busy) return;
+      if (!validate()) return;
+      // Last look before charging: the amount must still be the agreed one,
+      // against the basket as stored NOW, not as it was when the page loaded.
+      Cart.init();
+      const now = readPending();
+      if (!pendingStillMatches(now)) {
+        localStorage.removeItem(ORDER_PENDING_KEY);
+        return bounce(t("تغيّر طلبك. راجع الإجمالي ثم تابع للدفع."));
+      }
+      form.dataset.busy = "true";
+      setBusy(form.querySelector("[data-card-pay]"), form.querySelector("[data-pay-label]"), t("جارٍ الدفع…"));
+      // A real build hands the card to the gateway here and waits for its
+      // answer (3-D Secure included). The card values are dropped with the
+      // page; none of them is ever written anywhere.
+      setTimeout(() => placeOrder(now), 1200);
+    });
+  }
+
+  function fillAreaSelect(form, city, area) {
+    const sel = form.querySelector("[data-loc-area]");
+    if (!sel) return;
+    const list = LOC_TREE[city] || [];
+    sel.innerHTML =
+      `<option value="">${esc(t("اختر المنطقة"))}</option>` +
+      list.map((a) => `<option value="${esc(a)}"${a === area ? " selected" : ""}>${esc(a)}</option>`).join("");
+    sel.disabled = !list.length;
+  }
+  function fillLocationForm(form) {
+    const cur = readLocation();
+    const city = form.querySelector("[data-loc-city]");
+    if (!city) return;
+    city.innerHTML =
+      `<option value="">${esc(t("اختر المدينة"))}</option>` +
+      Object.keys(LOC_TREE)
+        .map((c) => `<option value="${esc(c)}"${c === cur.city ? " selected" : ""}>${esc(c)}</option>`)
+        .join("");
+    fillAreaSelect(form, cur.city, cur.area);
+  }
+
+  function paintLocation() {
+    const l = readLocation();
+    document.querySelectorAll("[data-loc-place]").forEach((el) => (el.textContent = locLabel(l)));
+    // Product page: "التوصيل خلال 60 دقيقة في <area>، <city>" (live says ساعتين; Ahmed chose 60 min site-wide, 2026-12-07).
+    document.querySelectorAll("[data-loc-promise]").forEach((el) => (el.textContent = l.area + "، " + l.city));
+  }
+
+  function commitLocation(l) {
+    try {
+      localStorage.setItem(LOC_KEY, JSON.stringify(l));
+    } catch (e) {
+      /* private mode: the pick lasts this page only */
+    }
+    paintLocation();
+  }
+
+  function locMenu() {
+    return document.querySelector("[data-locmenu]");
+  }
+  function setLocMenuOpen(open) {
+    const wrap = locMenu();
+    if (!wrap) return;
+    if (open) document.querySelectorAll("[data-location-form]").forEach(fillLocationForm);
+    wrap.classList.toggle("is-open", open);
+    const btn = wrap.querySelector("[data-loc-toggle]");
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (!open) endLocationGate();
+  }
+
+  /* The first-visit gate: the dropdown over a dimmed page where its
+     trigger is on screen, the sheet everywhere else. */
+  function openLocationGate() {
+    const wrap = locMenu();
+    const visible = wrap && wrap.offsetParent !== null;
+    if (visible) {
+      document.body.classList.add("loc-gate");
+      const backdrop = document.querySelector("[data-backdrop]");
+      if (backdrop) backdrop.classList.add("is-open");
+      document.body.classList.add("no-scroll");
+      setLocMenuOpen(true);
+      const first = wrap.querySelector("[data-loc-city]");
+      if (first) setTimeout(() => first.focus(), 80);
+    } else {
+      document.body.classList.add("loc-gate");
+      openOverlay("location");
+    }
+  }
+  /* Any way out of the gate — a pick, the close button, Escape, a click
+     outside — ends it; without a pick, the default area is stored, so the
+     gate never comes back. */
+  function endLocationGate() {
+    if (!document.body.classList.contains("loc-gate")) return;
+    document.body.classList.remove("loc-gate");
+    if (!hasLocation()) commitLocation(readLocation());
+    if (!openEl) {
+      const backdrop = document.querySelector("[data-backdrop]");
+      if (backdrop) backdrop.classList.remove("is-open");
+      document.body.classList.remove("no-scroll");
+    }
+  }
+
+  function initLocation() {
+    document.querySelectorAll("[data-location-form]").forEach(fillLocationForm);
+    paintLocation();
+
+    document.addEventListener("change", (e) => {
+      const city = e.target.closest("[data-loc-city]");
+      if (city) fillAreaSelect(city.form, city.value, "");
+    });
+    document.addEventListener("submit", (e) => {
+      const form = e.target.closest("[data-location-form]");
+      if (!form) return;
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      commitLocation({
+        city: form.querySelector("[data-loc-city]").value,
+        area: form.querySelector("[data-loc-area]").value,
+      });
+      document.querySelectorAll("[data-location-form]").forEach(fillLocationForm);
+      if (form.closest("[data-locmenu]")) setLocMenuOpen(false);
+      else {
+        closeOverlay();
+        endLocationGate();
+      }
+      toast(t("تم تحديث منطقة التوصيل."));
+    });
+    document.addEventListener("click", (e) => {
+      // The sheet is refilled from the store each time it opens, so a pick
+      // abandoned last time is not what it shows next time.
+      if (e.target.closest('[data-open="location"]')) {
+        document.querySelectorAll('[data-sheet="location"] [data-location-form]').forEach(fillLocationForm);
+      }
+      const toggle = e.target.closest("[data-loc-toggle]");
+      if (toggle) {
+        const open = !locMenu().classList.contains("is-open");
+        setLocMenuOpen(open);
+        return;
+      }
+      if (e.target.closest("[data-loc-close]")) {
+        setLocMenuOpen(false);
+        if (!openEl) {
+          const backdrop = document.querySelector("[data-backdrop]");
+          if (backdrop) backdrop.classList.remove("is-open");
+        }
+        return;
+      }
+      const wrap = locMenu();
+      if (wrap && wrap.classList.contains("is-open") && !e.target.closest("[data-locmenu]")) {
+        setLocMenuOpen(false);
+      }
+      // The sheet closed some other way (its ×, the backdrop): that ends the
+      // gate too. closeOverlay() has already run by now.
+      if (document.body.classList.contains("loc-gate") && !openEl && !(wrap && wrap.classList.contains("is-open"))) {
+        endLocationGate();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const wrap = locMenu();
+      if (wrap && wrap.classList.contains("is-open")) {
+        setLocMenuOpen(false);
+        const btn = wrap.querySelector("[data-loc-toggle]");
+        if (btn) btn.focus();
+      } else if (document.body.classList.contains("loc-gate")) {
+        endLocationGate();
+      }
+    });
+
+    // First visit. Never on checkout or card payment: the minimal header
+    // has no trigger, and a shopper mid-purchase is answering exactly this
+    // question in the form in front of them.
+    if (!hasLocation() && !isCheckout() && !document.querySelector("[data-checkout-form], [data-card-form]")) {
+      setTimeout(() => {
+        if (!openEl && !hasLocation()) openLocationGate();
+      }, 600);
+    }
   }
 
   window.kInit = function (scope) {
@@ -8970,6 +9966,7 @@
     document.body.appendChild(overlays);
 
     initDelegation();
+    initLocation();
     initStickyNav();
     initMegaMenu();
     initSearch();
@@ -8987,6 +9984,9 @@
     initShareLinks();
     initAddresses();
     initCheckoutAddress();
+    initCheckoutFlow();
+    initSummaryToggle();
+    initCardPayment();
     initPointsRedeem();
     initReviews();
     initVouchers();
