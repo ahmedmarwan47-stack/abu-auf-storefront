@@ -3322,6 +3322,14 @@
     const c = document.getElementById("toast-container");
     if (!c) return;
     const kind = TOAST_ICONS[type] ? type : "success";
+    /* Confirmation toasts are gone site-wide (Ahmed, 2026-12-08): "added to
+       cart", "saved", "applied" and the rest only repeated what the page
+       already shows (the cart badge and flight, the stepper, the heart, the
+       chip). Only ERRORS still pop, because for those — a wrong code, an
+       empty basket at checkout, a below-minimum order — the toast is the one
+       place the failure is said. Callers are left as they are, so a kind can
+       be brought back here in one line. */
+    if (kind !== "error") return;
     const el = document.createElement("div");
     el.className = "toast toast--" + kind;
     el.setAttribute("role", kind === "error" ? "alert" : "status");

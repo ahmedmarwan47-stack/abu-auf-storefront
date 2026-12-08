@@ -813,6 +813,15 @@ pill once the header scrolls away, where it opens the dialog as before; below
 lg it is the icon as before. The live site has only the icon — a deliberate
 deviation.
 
+### No confirmation toasts; errors still pop (Ahmed, 2026-12-08)
+
+Asked to remove the toasts entirely. Every confirmation ("تمت الإضافة إلى
+السلة", saved, applied, signed in…) is gone — `toast()` returns early for any
+kind but `error`. The error toasts stay on purpose: a wrong OTP, an empty
+basket or a below-minimum order at checkout, an invalid mobile number are said
+nowhere else, so removing them would make those actions fail silently. One
+line in `toast()` drops them too if that is still wanted.
+
 ### Delivery block: two states, one column (Ahmed's Figma, 2026-12-08)
 
 Built to Ahmed's edited frames 5419:24608 (delivering) and 5417:24612 (picking
