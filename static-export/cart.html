@@ -25,7 +25,7 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=8d3d508479" />
+    <link rel="stylesheet" href="tailwind.css?v=3f7e4bec18" />
     <link rel="stylesheet" href="styles.css?v=d81212779c" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
@@ -172,8 +172,12 @@
             <!-- Minimised to ONE line (Ahmed, 2026-08-04): the balance sits
                  beside "الدفع من المحفظة" instead of stacked under it, so the
                  widget is a compact row rather than a two-line card. -->
+            <!-- 56px at every width, matching the closed gift card (Ahmed,
+                 2026-12-08): min-h-14 with a thin py-1.5, so the row is 56
+                 whether the balance sits beside the label or, in a narrow
+                 phone column, wraps under it (42px of text + 12). -->
             <label data-wallet-toggle data-wallet-balance="1200"
-                   class="wallet-toggle flex items-center gap-3 bg-[#E9F3E6] px-4 py-3 rounded-xl cursor-pointer">
+                   class="wallet-toggle flex items-center gap-3 bg-[#E9F3E6] px-4 py-1.5 rounded-xl min-h-14 cursor-pointer">
               <!-- The client's 3D wallet render (Ahmed, 2026-08-05), the same
                    glyph the account dashboard, the wallet page and the wallet
                    stat card already use — so the summary's "pay from wallet"

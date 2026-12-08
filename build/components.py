@@ -1537,7 +1537,10 @@ def gift_toggle():
                    recipient fields stack in ONE column: the summary column is
                    380px, and two half-width phone fields in it would be ~150px
                    each. -->
-              <div class="bg-white px-4 py-2 border border-neutral-divider rounded-xl" data-gift-card>
+              <!-- 56px closed, the same as the wallet card under it (Ahmed,
+                   2026-12-08): the 44px switch row + 5px each side + the 1px
+                   border. -->
+              <div class="bg-white px-4 py-[5px] border border-neutral-divider rounded-xl" data-gift-card>
                 <input type="checkbox" id="gift-order" data-switch data-gift-switch class="sr-only" />
                 <label for="gift-order" class="flex items-center gap-3 min-h-11 cursor-pointer">
                   <span class="place-items-center grid bg-accent-green/10 rounded-full text-accent-green size-8 shrink-0">
@@ -1594,7 +1597,7 @@ def checkout_summary(lines_html, subtotal, total, delivery_fee, interactive=True
     the form, directly above the CTA. Each control exists ONCE in the DOM, so
     there is no second gift switch or promo field to keep in step.
 
-    Extras order: gift, note, then the two MONEY controls, so whatever changes
+    Extras order: note, gift, then the two MONEY controls, so whatever changes
     the price sits directly above the price.
 
     `interactive=False` is the card-payment step: the shopper must not be able
@@ -1607,10 +1610,12 @@ def checkout_summary(lines_html, subtotal, total, delivery_fee, interactive=True
     edit_link = ('<a href="cart.html" class="link-sweep font-semibold text-cta text-sm">تعديل</a>'
                  if interactive else "")
     if interactive:
+        # The note leads and the gift switch follows it, at every width
+        # (Ahmed, 2026-12-08). Wallet and promo stay last, beside the price.
         extras_inner = f"""
-{gift_toggle()}
               <div>{order_notes()}
               </div>
+{gift_toggle()}
 {wallet_toggle()}
 {promo_field(uid="checkout")}"""
     else:
@@ -1998,8 +2003,12 @@ def wallet_toggle(balance=WALLET_BALANCE):
             <!-- Minimised to ONE line (Ahmed, 2026-08-04): the balance sits
                  beside "الدفع من المحفظة" instead of stacked under it, so the
                  widget is a compact row rather than a two-line card. -->
+            <!-- 56px at every width, matching the closed gift card (Ahmed,
+                 2026-12-08): min-h-14 with a thin py-1.5, so the row is 56
+                 whether the balance sits beside the label or, in a narrow
+                 phone column, wraps under it (42px of text + 12). -->
             <label data-wallet-toggle data-wallet-balance="{balance}"
-                   class="wallet-toggle flex items-center gap-3 bg-[#E9F3E6] px-4 py-3 rounded-xl cursor-pointer">
+                   class="wallet-toggle flex items-center gap-3 bg-[#E9F3E6] px-4 py-1.5 rounded-xl min-h-14 cursor-pointer">
               <!-- The client's 3D wallet render (Ahmed, 2026-08-05), the same
                    glyph the account dashboard, the wallet page and the wallet
                    stat card already use — so the summary's "pay from wallet"
