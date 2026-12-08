@@ -227,7 +227,8 @@ def build():
                   </button>
                 </div>
 {select_field("المدينة", "city", GOVERNORATES, required=True)}
-                <div class="gap-4 grid sm:grid-cols-2">
+                <!-- One row at every width (Ahmed, 2026-12-08). -->
+                <div class="gap-3 sm:gap-4 grid grid-cols-2 [&>*]:min-w-0">
 {select_field("الحي", "district", CAIRO_AREAS, required=True)}
                 <!-- Typed, not picked (Mark's review, 2026-12-08): the
                      district list already narrows the place; the area is the

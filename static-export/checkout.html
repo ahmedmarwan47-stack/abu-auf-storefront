@@ -25,7 +25,7 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=5f76721ee6" />
+    <link rel="stylesheet" href="tailwind.css?v=7d0669c5bd" />
     <link rel="stylesheet" href="styles.css?v=e05b5f29a7" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
@@ -346,7 +346,8 @@
                     <option value="">اختر</option><option value="القاهرة">القاهرة</option><option value="الجيزه">الجيزه</option><option value="الاسكندريه">الاسكندريه</option><option value="القليوبيه">القليوبيه</option><option value="الشرقيه">الشرقيه</option><option value="الدقهليه">الدقهليه</option><option value="المنوفيه">المنوفيه</option><option value="الغربيه">الغربيه</option><option value="البحيره">البحيره</option><option value="كفر الشيخ">كفر الشيخ</option><option value="دمياط">دمياط</option><option value="بورسعيد">بورسعيد</option><option value="الاسماعليه">الاسماعليه</option><option value="السويس">السويس</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option><option value="البحر الاحمر">البحر الاحمر</option><option value="الفيوم">الفيوم</option><option value="بني سويف">بني سويف</option><option value="المنيا">المنيا</option><option value="اسيوط">اسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الاقصر">الاقصر</option><option value="اسوان">اسوان</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مرسي مطروح">مرسي مطروح</option>
                   </select>
                 </div>
-                <div class="gap-4 grid sm:grid-cols-2">
+                <!-- One row at every width (Ahmed, 2026-12-08). -->
+                <div class="gap-3 sm:gap-4 grid grid-cols-2 [&>*]:min-w-0">
 
                 <div class="flex flex-col gap-1.5 ">
                   <label for="district" class="font-medium text-neutral-secondary text-sm">الحي<span class="text-accent-error">*</span></label>
