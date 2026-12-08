@@ -1,5 +1,5 @@
 """Contact — Figma 'Contact' (918:41498)."""
-from components import field, page, page_header
+from components import field, page, page_header, phone_field
 
 SLUG = "contact-us.html"
 
@@ -37,7 +37,7 @@ def build():
             <h2 class="font-bold text-[#062A1C] text-xl">ابعتلنا رسالة</h2>
             <div class="gap-4 grid sm:grid-cols-2">
 {field("الاسم", "name", required=True)}
-{field("رقم الهاتف", "phone", "tel", required=True)}
+{phone_field("رقم الهاتف", "phone")}
             </div>
 {field("البريد الالكتروني", "email", "email", required=True)}
 {field("الموضوع", "subject")}

@@ -1295,11 +1295,11 @@
     return `<form data-location-form class="flex flex-col gap-3" novalidate>
         <label class="block" for="loc-city-${uid}">
           <span class="label">${esc(t("المدينة"))}</span>
-          <select id="loc-city-${uid}" data-loc-city required class="select-control mt-1 px-3 border border-neutral-divider rounded-lg w-full h-12 text-[#062A1C]"></select>
+          <select id="loc-city-${uid}" data-loc-city required data-dd-filter class="select-control mt-1 px-3 border border-neutral-divider rounded-lg w-full h-12 text-[#062A1C]"></select>
         </label>
         <label class="block" for="loc-area-${uid}">
           <span class="label">${esc(t("المنطقة"))}</span>
-          <select id="loc-area-${uid}" data-loc-area required class="select-control mt-1 px-3 border border-neutral-divider rounded-lg w-full h-12 text-[#062A1C]"></select>
+          <select id="loc-area-${uid}" data-loc-area required data-dd-filter class="select-control mt-1 px-3 border border-neutral-divider rounded-lg w-full h-12 text-[#062A1C]"></select>
         </label>
         <button type="submit" class="bg-cta hover:bg-cta-hover mt-2 py-3 rounded-full min-h-11 font-semibold text-white transition-colors">${esc(t("أختار المنطقة"))}</button>
       </form>`;
@@ -1411,7 +1411,11 @@
                    it below lg and once the header has scrolled away
                    (styles.css hides that icon in the unstuck masthead at lg+,
                    so there is one search, not two). -->
-              <div data-search-field class="hidden lg:flex flex-1 items-center gap-3 bg-white focus-within:shadow-md shadow-sm ps-5 pe-1 rounded-full focus-within:ring-2 focus-within:ring-accent-yellow h-12 max-w-[560px] min-w-[200px] transition-shadow">
+              <!-- 400px, not 560, and white at 80% over the green until it is
+                   in use (Mark's review, 2026-12-08): solid white while it has
+                   focus or its results are open (.is-active, initSearch) —
+                   styles.css, [data-search-field]. -->
+              <div data-search-field class="hidden lg:flex flex-1 items-center gap-3 bg-white/80 focus-within:shadow-md shadow-sm ps-5 pe-1 rounded-full focus-within:ring-2 focus-within:ring-accent-yellow h-12 max-w-[400px] min-w-[200px] transition-[background-color,box-shadow]">
                 <label class="sr-only" for="header-search">ابحث عن قهوة، مكسرات، تمور…</label>
                 <input type="search" id="header-search" data-search-inline autocomplete="off"
                        role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="search-listbox"
@@ -1942,8 +1946,14 @@
              second implementation - the class names ARE the API, and this way
              the drawer inherits the RTL logical-axis scrolling, the once-per-
              frame update and the idempotent init for free. -->
-        <div class="mt-4 carousel" data-carousel-loop style="--carousel-gap:8px">
-          <div class="flex justify-between items-center gap-2 mb-2">
+        <!-- Full-bleed (Ahmed, 2026-12-08: "remove the crop"): the rail
+             runs to the drawer's edges instead of being cut at its 20px
+             padding, and the padding moves inside the track (px-5, with
+             scroll-px-5 so a snapped card still lines up with the content).
+             Safe only because this block is a DIRECT child of the pane that
+             scrolls: the -mx-5 lands exactly on that pane's padding edge. -->
+        <div class="mt-4 -mx-5 carousel" data-carousel-loop style="--carousel-gap:8px">
+          <div class="flex justify-between items-center gap-2 mb-2 px-5">
             <p class="font-bold text-[#062A1C] text-sm">${esc(t("قد يعجبك أيضا"))}</p>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" class="place-items-center grid bg-interaction-base hover:bg-interaction-tertiary-hover rounded-full text-cta transition size-8 carousel-prev" aria-label="السابق">
@@ -1954,7 +1964,7 @@
               </button>
             </div>
           </div>
-          <div class="carousel-track">${upsell}</div>
+          <div class="px-5 scroll-px-5 carousel-track">${upsell}</div>
         </div>
       </div>
       <div class="flex flex-col gap-2 shadow-cart-overview px-5 py-4 border-neutral-divider border-t">
@@ -2230,9 +2240,9 @@
          .modal-shell--sheet in styles.css. They stay .modal-shell so open,
          close, Escape and tap-outside run through the same plumbing.
 
-         Store picker (checkout). Governorate -> branch, on the client's real
-         316 branches; see the note in build/pages/checkout.py for why there is
-         no third level. Confirm stays disabled until a branch is chosen, so
+         Store picker (checkout). Governorate -> area -> branch, on the
+         client's real branches and their own area field (build/pages/
+         checkout.py, build/fetch_branches.py). Confirm stays disabled until a branch is chosen, so
          the row's meta can never resolve to nothing. -->
     <div data-modal="storepicker" class="modal-shell modal-shell--sheet" role="dialog" aria-modal="true">
       <div class="bg-white shadow-custom3 rounded-2xl w-full max-w-[480px] overflow-hidden" data-modal-box>
@@ -2242,10 +2252,16 @@
           <button type="button" data-close class="place-items-center grid hover:bg-interaction-base rounded-full w-9 h-9 -me-1.5 text-[#062A1C]" aria-label="إغلاق"><span class="w-5 h-5">${ICON.close}</span></button>
         </div>
         <div class="flex flex-col gap-3 p-5">
-          <label class="block">
-            <span class="label">${esc(t("المحافظة"))}</span>
-            <select data-store-gov class="select-control mt-1 px-3 border border-neutral-divider rounded-lg w-full h-12 text-[#062A1C]"></select>
-          </label>
+          <div class="gap-3 grid grid-cols-2">
+            <label class="block min-w-0">
+              <span class="label">${esc(t("المحافظة"))}</span>
+              <select data-store-gov data-dd-filter class="select-control mt-1 px-3 border border-neutral-divider rounded-lg w-full h-12 text-[#062A1C]"></select>
+            </label>
+            <label class="block min-w-0">
+              <span class="label">${esc(t("المنطقة"))}</span>
+              <select data-store-area data-dd-filter class="select-control mt-1 px-3 border border-neutral-divider rounded-lg w-full h-12 text-[#062A1C]"></select>
+            </label>
+          </div>
           <div data-store-list class="flex flex-col gap-2 pe-1 max-h-[280px] overflow-y-auto"></div>
         </div>
         <div class="px-5 pb-5">
@@ -3204,6 +3220,7 @@
         if (openEl) closeOverlay();
         loadCatalog();
         modal.classList.add("is-anchored", "is-open");
+        field.classList.add("is-active");
         place();
         if (input.value !== inline.value) {
           input.value = inline.value;
@@ -3218,6 +3235,7 @@
       function closeAnchored() {
         if (!isAnchored() || !modal.classList.contains("is-open")) return;
         modal.classList.remove("is-open");
+        field.classList.remove("is-active");
         clearTimeout(unanchorTimer);
         unanchorTimer = setTimeout(() => {
           if (!modal.classList.contains("is-open")) modal.classList.remove("is-anchored");
@@ -5398,31 +5416,23 @@
       </div>`;
     }
     return `
-      <div class="flex items-stretch gap-3 py-4 border-neutral-divider border-b last:border-b-0" data-cart-line data-id="${esc(String(it.id))}">
-        <!-- The thumb fills the row's height rather than sitting as a fixed
-             72px square with dead space beneath it: self-stretch plus h-auto
-             lets the cross size follow the row, whose height the text column
-             already decides.
-
-             The WIDTH is responsive on purpose. Widening it everywhere would
-             take 24px straight out of the text column, and at 320 that column
-             is the tightest thing on the page — the stepper row needs 138px
-             inside 141px (DESIGN-NOTES section 7), so 24px less would
-             reintroduce exactly the overflow the flex-wrap below exists to
-             prevent. 96px from the sm breakpoint up, where the space actually
-             exists; 72px at 320, where it does not. -->
-        <img src="${esc(it.image)}" alt="${esc(it.name)}" class="bg-interaction-base self-stretch shrink-0 p-1.5 rounded-lg w-[72px] sm:w-24 h-auto min-h-[72px] object-contain" />
-        <!-- justify-between, so the three rows distribute across whatever
-             height the line has instead of bunching at the top and leaving a
-             gap under the stepper — the misalignment Ahmed flagged. -->
-        <div class="flex flex-col flex-1 justify-between gap-1 min-w-0">
+      <div class="flex items-start gap-3 py-4 border-neutral-divider border-b last:border-b-0" data-cart-line data-id="${esc(String(it.id))}">
+        <!-- A SQUARE thumb (Mark's review, 2026-12-08), as on the cards and
+             the product page: 72px, 96px from sm. It used to stretch to the
+             row's height, which made it a tall portrait once the text column
+             grew. 72px at 320 still leaves the stepper row its budget
+             (DESIGN-NOTES section 7). -->
+        <img src="${esc(it.image)}" alt="${esc(it.name)}" class="bg-interaction-base shrink-0 p-1.5 rounded-lg w-[72px] sm:w-24 aspect-square object-contain" />
+        <!-- Stacked from the top, not justify-between: the stepper sits right
+             under the title (Mark, 2026-12-08) instead of being pushed to the
+             foot of the row. No "العدد: n" line — the stepper shows it. -->
+        <div class="flex flex-col flex-1 gap-1 min-w-0">
           <div class="flex justify-between items-start gap-2">
             <p class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm line-clamp-2">${esc(it.name)}</p>
             <span data-line-total class="bg-accent-yellow shrink-0 px-2 py-0.5 rounded font-bold text-[#062A1C] text-xs latin">${egp(it.price * it.qty)}</span>
           </div>
           ${offerMixHTML(it)}
           <div data-line-gift class="empty:hidden">${giftLineHTML(it)}</div>
-          <p class="mt-1 text-neutral-secondary text-xs">العدد: <span class="latin" data-line-qty>${it.qty}</span></p>
           <!-- gap-1 until sm: at 320 the stepper (122) + حذف (24) + gap (8)
                came to 154 inside a 141px column, overflowing the row by 13px.
                The tighter gap brings it to 138. The baseline sweep missed
@@ -5587,7 +5597,31 @@
 
   let pickedStore = null;
 
-  function renderStoreList(govIndex) {
+  /* The area <select> lists the chosen governorate's areas, busiest first,
+     behind an "all areas" entry; the branch list is the governorate filtered
+     to the area. data-store-pick stays the branch's index in its governorate,
+     so the pick handler reads the tree the same way whatever the filter. */
+  const ALL_AREAS = "all";
+  function storeAreas(group) {
+    const n = new Map();
+    ((group && group.branches) || []).forEach((b) => {
+      if (b.r) n.set(b.r, (n.get(b.r) || 0) + 1);
+    });
+    return [...n.entries()].sort((x, y) => y[1] - x[1]).map((e) => e[0]);
+  }
+  function fillStoreAreas(govIndex) {
+    const area = document.querySelector("[data-store-area]");
+    if (!area) return;
+    const areas = storeAreas(loadStoreTree()[govIndex]);
+    area.innerHTML =
+      `<option value="${ALL_AREAS}">${esc(t("كل المناطق"))}</option>` +
+      areas.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
+    area.value = ALL_AREAS;
+    // One area (or none) is no choice: keep the field, but do not offer it.
+    area.disabled = areas.length < 2;
+  }
+
+  function renderStoreList(govIndex, areaName) {
     const list = document.querySelector("[data-store-list]");
     const confirm = document.querySelector("[data-store-confirm]");
     if (!list) return;
@@ -5596,8 +5630,11 @@
     const branches = (group && group.branches) || [];
     pickedStore = null;
     if (confirm) confirm.disabled = true;
+    const shown = branches
+      .map((b, i) => [b, i])
+      .filter(([b]) => !areaName || areaName === ALL_AREAS || b.r === areaName);
 
-    if (!branches.length) {
+    if (!shown.length) {
       // Says what happened rather than rendering nothing — an empty box reads
       // as a broken picker, which is the same failure the search modal's empty
       // state exists to avoid.
@@ -5607,9 +5644,9 @@
         "</p>";
       return;
     }
-    list.innerHTML = branches
+    list.innerHTML = shown
       .map(
-        (b, i) => `
+        ([b, i]) => `
         <button type="button" data-store-pick="${i}"
                 class="store-option flex flex-col items-start gap-0.5 bg-white p-3 border border-neutral-divider rounded-xl w-full text-start transition-colors">
           <span class="font-semibold text-[#062A1C] text-sm">${esc(b.t)}</span>
@@ -5617,18 +5654,35 @@
         </button>`,
       )
       .join("");
+    list.scrollTop = 0;
   }
 
   function initStorePicker() {
     const gov = document.querySelector("[data-store-gov]");
+    const area = document.querySelector("[data-store-area]");
     if (!gov || gov.dataset.ready === "true") return;
     gov.dataset.ready = "true";
     const tree = loadStoreTree();
     gov.innerHTML = tree
       .map((g, i) => `<option value="${i}">${esc(g.gov)}</option>`)
       .join("");
-    renderStoreList(0);
-    gov.addEventListener("change", () => renderStoreList(+gov.value || 0));
+    // Open on the shopper's own governorate when the delivery location names
+    // one (abuauf:location; spellings differ, so compare folded).
+    const loc = readLocation();
+    const start = loc
+      ? tree.findIndex((g) => fold(g.gov) === fold(loc.city))
+      : -1;
+    gov.value = String(start > -1 ? start : 0);
+    const refresh = () => {
+      fillStoreAreas(+gov.value || 0);
+      renderStoreList(+gov.value || 0, ALL_AREAS);
+    };
+    refresh();
+    gov.addEventListener("change", refresh);
+    if (area)
+      area.addEventListener("change", () =>
+        renderStoreList(+gov.value || 0, area.value),
+      );
   }
 
   /* Schedule picker ------------------------------------------------
@@ -7639,8 +7693,10 @@
 
       // Reveal the custom UI on desktop only; drop the native select from the
       // a11y tree there (this listbox replaces it) but keep it functional.
-      fallback.classList.add("xl:hidden");
-      ui.classList.add("xl:block");
+      // At every width now (Ahmed, 2026-12-08): the phone used to get the OS
+      // picker here, and the site-wide dropdown made that the odd one out.
+      fallback.classList.add("hidden");
+      ui.classList.remove("hidden");
       select.setAttribute("aria-hidden", "true");
       select.tabIndex = -1;
       // Re-hug the native select on every pick (including the mobile OS picker),
@@ -7710,6 +7766,408 @@
       select.addEventListener("change", sync);
       sync();
     });
+  }
+
+  /* ---------------------------------------------------------------
+     Shared dropdown (Ahmed, 2026-12-08: "unify that drop down style site
+     wide"). Every select.select-control and select.country-select gets the
+     sort control's look: a trigger that paints the current value, and a white
+     floating list with a check on the chosen row. Selects marked
+     data-dd-filter are typed into: the place lists (governorate, city, area,
+     district) make the FIELD itself a text input whose list filters as you
+     type; the narrow dial-code chip keeps a filter box inside its list. Both
+     fold Arabic the way search does, so "اسكندريه" finds "الإسكندرية".
+
+     The native <select> stays the source of truth: it keeps its name, value,
+     `required` and its change events, so the checkout, location and store
+     code that reads and writes it did not change. It is hidden from view
+     only (opacity, not display), so reportValidity() can still focus it and
+     anchor the browser's "please select" bubble. The trigger is a pure paint
+     of the select — every way the select can change (a pick, a programmatic
+     .value, an option list rebuilt by innerHTML, a language switch, a
+     disabled/hidden flip) repaints it — the aria-pressed contract again.
+
+     The list is portalled to <body>, position:fixed off the trigger's rect:
+     the selects live inside boxes that clip (the phone box, the sheets, the
+     store list), and a sheet's transform would trap a fixed child. Because it
+     is outside those boxes, its clicks and keys stop at the list, so the
+     header location menu and the modal plumbing never read them as "outside".
+
+     This reverses "native picker on phones" (DESIGN-NOTES section 3): typing
+     to filter needs the custom list at every width. Tapping a place field on a
+     phone raises the keyboard (that is the point of typing in the field); the
+     dial-code list's own filter is never auto-focused on a touch screen.
+     --------------------------------------------------------------- */
+  const DD_CHECK =
+    '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  let ddUid = 0;
+  let ddOpen = null; // the one open dropdown's close()
+
+  function enhanceSelect(select) {
+    if (select.dataset.ddReady) return;
+    select.dataset.ddReady = "1";
+    const uid = "dd" + ++ddUid;
+    const country = select.classList.contains("country-select");
+    const filterable = select.hasAttribute("data-dd-filter");
+    // Place lists are typed into the FIELD itself (Ahmed, 2026-12-08): the
+    // trigger is a text input and the list under it filters as you type.
+    // The dial code keeps the filter inside its list — the closed chip is
+    // only "🇪🇬 +20" wide, too small to type into.
+    const combo = filterable && !country;
+    const baseCls =
+      select.className.replace(/\b(select-control|country-select)\b/g, "") +
+      " dd-trigger" + (country ? " dd-trigger--country" : "") + (combo ? " dd-combo" : "");
+
+    let trigger, focusEl, text;
+    if (combo) {
+      trigger = document.createElement("div");
+      trigger.className = baseCls;
+      trigger.innerHTML =
+        `<input type="text" class="dd-combo__input" role="combobox" autocomplete="off"
+                aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false"
+                aria-controls="${uid}-list" />`;
+      focusEl = trigger.firstElementChild;
+      // A press on the chevron or padding lands in the field, not beside it.
+      trigger.addEventListener("pointerdown", (e) => {
+        if (e.target !== focusEl && !focusEl.disabled) {
+          e.preventDefault();
+          focusEl.focus();
+        }
+      });
+    } else {
+      trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = baseCls;
+      trigger.setAttribute("role", "combobox");
+      trigger.setAttribute("aria-haspopup", "listbox");
+      trigger.setAttribute("aria-expanded", "false");
+      trigger.setAttribute("aria-controls", uid + "-list");
+      trigger.innerHTML = '<span class="dd-trigger__text" data-dd-text></span>';
+      text = trigger.firstChild;
+      focusEl = trigger;
+    }
+    trigger.ddFocus = focusEl;
+    // Name the control the way the select was named: its <label>, else its
+    // aria-label.
+    const lab = select.labels && select.labels[0];
+    if (lab) {
+      if (!lab.id) lab.id = uid + "-label";
+      if (combo) focusEl.setAttribute("aria-labelledby", lab.id);
+      else {
+        text.id = uid + "-text";
+        trigger.setAttribute("aria-labelledby", lab.id + " " + uid + "-text");
+      }
+      // A click on the label would focus the invisible select; send it to
+      // the visible control instead.
+      lab.addEventListener("click", (e) => {
+        if (trigger.contains(e.target)) return;
+        e.preventDefault();
+        if (!focusEl.disabled) focusEl.focus();
+      });
+    } else if (select.getAttribute("aria-label")) {
+      focusEl.setAttribute("aria-label", select.getAttribute("aria-label"));
+    }
+    select.after(trigger);
+    select.classList.add("dd-native");
+    select.tabIndex = -1;
+    select.setAttribute("aria-hidden", "true");
+
+    const isOpen = () => ddOpen && ddOpen.select === select;
+    const paint = () => {
+      const opt = select.options[select.selectedIndex];
+      const empty = !opt || opt.value === "";
+      if (combo) {
+        // The prompt option ("اختر") becomes the field's placeholder; a real
+        // value is the field's text — unless the shopper is mid-typing.
+        if (!(isOpen() && ddOpen.typed)) focusEl.value = empty ? "" : opt.text;
+        focusEl.placeholder = empty && opt ? opt.text : "";
+        focusEl.disabled = select.disabled;
+        trigger.classList.toggle("is-disabled", select.disabled);
+      } else {
+        text.textContent = opt ? opt.dataset.ddShort || opt.text : "";
+        trigger.classList.toggle("is-placeholder", empty);
+        trigger.disabled = select.disabled;
+      }
+      trigger.hidden = select.hidden;
+      if (isOpen()) ddOpen.rebuild();
+    };
+    // Programmatic writes fire no event; catch them at the property.
+    ["value", "selectedIndex"].forEach((prop) => {
+      const d = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, prop);
+      Object.defineProperty(select, prop, {
+        configurable: true,
+        get() { return d.get.call(this); },
+        set(v) { d.set.call(this, v); paint(); },
+      });
+    });
+    select.addEventListener("change", () => {
+      trigger.classList.remove("is-invalid");
+      paint();
+    });
+    // The browser's bubble points at the invisible select; the red border
+    // goes on what the shopper can see.
+    select.addEventListener("invalid", () => trigger.classList.add("is-invalid"));
+    new MutationObserver(paint).observe(select, {
+      childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ["disabled", "hidden"],
+    });
+    const form = select.form;
+    if (form) form.addEventListener("reset", () => setTimeout(paint));
+    paint();
+
+    if (combo) {
+      const openIfClosed = () => {
+        if (!isOpen() && !trigger.ddNoOpen) openDropdown(select, trigger);
+      };
+      focusEl.addEventListener("focus", openIfClosed);
+      focusEl.addEventListener("click", openIfClosed);
+      focusEl.addEventListener("input", () => {
+        if (!isOpen()) openDropdown(select, trigger);
+        ddOpen.typed = true;
+        ddOpen.rebuild();
+      });
+      focusEl.addEventListener("keydown", (e) => {
+        if (!isOpen() && ["ArrowDown", "ArrowUp", "Enter"].includes(e.key)) {
+          e.preventDefault();
+          openDropdown(select, trigger);
+        }
+      });
+    } else {
+      trigger.addEventListener("click", () => {
+        if (isOpen()) ddOpen.close(false);
+        else openDropdown(select, trigger);
+      });
+      trigger.addEventListener("keydown", (e) => {
+        if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
+          e.preventDefault();
+          openDropdown(select, trigger);
+        } else if (filterable && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          // Typing on the closed dial code opens it with the letter already
+          // in its filter, as a native select's type-ahead would.
+          e.preventDefault();
+          openDropdown(select, trigger, e.key);
+        }
+      });
+    }
+  }
+
+  function openDropdown(select, trigger, seed) {
+    if (ddOpen) ddOpen.close(false);
+    const combo = trigger.classList.contains("dd-combo");
+    const filterable = select.hasAttribute("data-dd-filter");
+    const touch = window.matchMedia("(hover: none)").matches;
+    const focusEl = trigger.ddFocus || trigger;
+    const listId = focusEl.getAttribute("aria-controls");
+    const pop = document.createElement("div");
+    pop.className =
+      "dd-pop fixed z-[130] flex flex-col bg-white shadow-custom3 p-1.5 border border-neutral-divider rounded-2xl";
+    pop.setAttribute("dir", document.documentElement.dir || "rtl");
+    pop.innerHTML =
+      (filterable && !combo
+        ? `<div class="flex items-center gap-2 mb-1.5 px-3 border-neutral-divider border-b h-11 shrink-0">
+             <span class="w-4 h-4 text-neutral-secondary shrink-0">${ICON.search}</span>
+             <input type="search" data-dd-filter-input autocomplete="off" role="combobox" aria-autocomplete="list"
+                    aria-controls="${listId}" aria-expanded="true" placeholder="${esc(t("اكتب للبحث"))}"
+                    class="flex-1 bg-transparent outline-none min-w-0 text-[#062A1C] text-sm placeholder:text-neutral-secondary" />
+           </div>`
+        : "") +
+      `<ul role="listbox" id="${listId}" tabindex="-1" class="flex flex-col gap-0.5 min-h-0 overflow-y-auto overscroll-contain outline-none"></ul>
+       <p data-dd-empty hidden class="px-3 py-4 text-neutral-secondary text-sm text-center">${esc(t("لا توجد نتائج"))}</p>`;
+    document.body.appendChild(pop);
+    const list = pop.querySelector("ul");
+    // The text the list filters on: the field itself (combo), the list's own
+    // search box (dial code), or none.
+    const input = combo ? focusEl : pop.querySelector("[data-dd-filter-input]");
+    const empty = pop.querySelector("[data-dd-empty]");
+    const keyEl = input || list;
+    let rows = [];
+    let active = -1;
+
+    const visible = () => rows.filter((li) => !li.hidden);
+    const setActive = (li) => {
+      rows.forEach((r) => r.classList.toggle("is-active", r === li));
+      active = li ? rows.indexOf(li) : -1;
+      if (li) {
+        keyEl.setAttribute("aria-activedescendant", li.id);
+        li.scrollIntoView({ block: "nearest" });
+      } else keyEl.removeAttribute("aria-activedescendant");
+    };
+    const build = () => {
+      const opts = [...select.options];
+      list.innerHTML = opts
+        .map((o, i) => {
+          const on = i === select.selectedIndex && o.value !== "";
+          return `<li role="option" id="${listId}-${i}" data-dd-index="${i}" aria-selected="${on}"
+                      ${o.disabled ? 'aria-disabled="true"' : ""}
+                      class="dd-opt flex items-center gap-2 px-3 py-2 rounded-xl cursor-pointer text-sm font-medium text-[#062A1C] transition-colors${o.value === "" ? " dd-opt--prompt" : ""}">
+                    <span class="w-4 h-4 shrink-0 text-cta dd-opt__check">${DD_CHECK}</span>
+                    ${o.dataset.ddName
+                      ? `<span class="min-w-0">${esc(o.dataset.ddName)}</span>
+                         <span class="ms-auto text-neutral-secondary"><span dir="ltr" class="latin">${esc(o.dataset.ddShort || "")}</span></span>`
+                      : `<span class="min-w-0">${esc(o.text)}</span>`}
+                  </li>`;
+        })
+        .join("");
+      rows = [...list.children];
+    };
+    const filter = () => {
+      // In the field, its text is the current value until the shopper types;
+      // only typed text filters.
+      const q = input && (!combo || handle.typed) ? fold(input.value.trim()) : "";
+      // The empty "اختر" prompt row is a placeholder, not an answer: it
+      // leaves the list in the field version, and once typing starts.
+      rows.forEach((li) => {
+        const o = select.options[+li.dataset.ddIndex];
+        li.hidden = ((combo || !!q) && o.value === "") || (!!q && !fold(o.text).includes(q));
+      });
+      // Places that START with what was typed come first.
+      if (q) {
+        const v = visible();
+        const head = v.filter((li) => fold(select.options[+li.dataset.ddIndex].text).startsWith(q));
+        head.concat(v.filter((li) => !head.includes(li))).forEach((li) => list.appendChild(li));
+      } else rows.forEach((li) => list.appendChild(li));
+      empty.hidden = visible().length > 0;
+      const v = visible();
+      setActive(q ? v[0] : v.find((li) => li.getAttribute("aria-selected") === "true") || null);
+      place();
+    };
+    const place = () => {
+      const r = trigger.getBoundingClientRect();
+      const vv = window.visualViewport;
+      const vh = vv ? vv.height + vv.offsetTop : window.innerHeight;
+      const vw = document.documentElement.clientWidth;
+      const minW = select.classList.contains("country-select") ? 260 : 200;
+      const w = Math.min(Math.max(r.width, minW), vw - 16);
+      const rtl = pop.getAttribute("dir") === "rtl";
+      // Align the list's start edge with the trigger's, then keep it on screen.
+      let left = rtl ? r.right - w : r.left;
+      left = Math.max(8, Math.min(left, vw - w - 8));
+      const below = vh - r.bottom - 12;
+      const above = r.top - 12;
+      const want = Math.min(pop.scrollHeight, 360);
+      const up = below < Math.min(want, 220) && above > below;
+      const room = Math.max(140, Math.min(360, up ? above : below));
+      pop.style.width = w + "px";
+      pop.style.left = left + "px";
+      pop.style.maxHeight = room + "px";
+      pop.style.top = up ? "" : r.bottom + 6 + "px";
+      pop.style.bottom = up ? window.innerHeight - r.top + 6 + "px" : "";
+    };
+    const choose = (li) => {
+      if (!li || li.getAttribute("aria-disabled") === "true") return;
+      const i = +li.dataset.ddIndex;
+      handle.typed = false;
+      if (select.selectedIndex !== i) {
+        select.selectedIndex = i;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      close(true);
+    };
+    const onOutside = (e) => {
+      if (!pop.contains(e.target) && !trigger.contains(e.target)) close(false);
+    };
+    const onMove = () => place();
+    const onKey = (e) => {
+      const v = visible();
+      const i = v.indexOf(rows[active]);
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (!v.length) return;
+        const n = e.key === "ArrowDown" ? (i + 1) % v.length : (i - 1 + v.length) % v.length;
+        setActive(v[i === -1 ? 0 : n]);
+      } else if (e.key === "Home" && !input) {
+        e.preventDefault(); setActive(v[0]);
+      } else if (e.key === "End" && !input) {
+        e.preventDefault(); setActive(v[v.length - 1]);
+      } else if (e.key === "Enter" || (e.key === " " && !input)) {
+        // Also keeps Enter in the field from submitting the checkout form.
+        e.preventDefault();
+        choose(rows[active]);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        // Stop here, or the sheet / location menu underneath closes too.
+        e.stopPropagation();
+        // Escape clears typed text before it closes, as search does.
+        if (combo && handle.typed) {
+          handle.typed = false;
+          input.value = "";
+          filter();
+        } else if (!combo && input && input.value) {
+          input.value = "";
+          filter();
+        } else close(true);
+      } else if (e.key === "Tab") {
+        close(false);
+      }
+    };
+    function close(refocus) {
+      if (ddOpen !== handle) return;
+      ddOpen = null;
+      pop.remove();
+      focusEl.setAttribute("aria-expanded", "false");
+      focusEl.removeAttribute("aria-activedescendant");
+      document.removeEventListener("pointerdown", onOutside, true);
+      window.removeEventListener("scroll", onMove, true);
+      window.removeEventListener("resize", onMove);
+      if (window.visualViewport) window.visualViewport.removeEventListener("resize", onMove);
+      if (combo) {
+        focusEl.removeEventListener("keydown", onKey);
+        // Half-typed text that was never picked goes back to the value.
+        handle.typed = false;
+        const opt = select.options[select.selectedIndex];
+        focusEl.value = opt && opt.value !== "" ? opt.text : "";
+      }
+      if (refocus) {
+        // Refocusing the field must not reopen the list it just closed.
+        trigger.ddNoOpen = true;
+        focusEl.focus();
+        trigger.ddNoOpen = false;
+      }
+    }
+    const handle = { select, close, typed: false, rebuild: () => { build(); filter(); } };
+    ddOpen = handle;
+
+    // Stop at the list: outside it, the header menu and the overlay
+    // plumbing would take these as clicks / keys meant for them.
+    ["click", "pointerdown", "keydown"].forEach((type) =>
+      pop.addEventListener(type, (e) => e.stopPropagation()),
+    );
+    // Keep focus in the field while a row is pressed.
+    if (combo) pop.addEventListener("pointerdown", (e) => e.preventDefault());
+    list.addEventListener("click", (e) => choose(e.target.closest("[role=option]")));
+    list.addEventListener("pointermove", (e) => {
+      const li = e.target.closest("[role=option]");
+      if (li && !li.classList.contains("is-active")) setActive(li);
+    });
+    pop.addEventListener("keydown", onKey);
+    if (combo) focusEl.addEventListener("keydown", onKey);
+    else if (input) input.addEventListener("input", filter);
+
+    build();
+    if (input && seed && !combo) input.value = seed;
+    focusEl.setAttribute("aria-expanded", "true");
+    filter();
+    document.addEventListener("pointerdown", onOutside, true);
+    window.addEventListener("scroll", onMove, true);
+    window.addEventListener("resize", onMove);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", onMove);
+    if (combo) {
+      if (document.activeElement !== focusEl) {
+        trigger.ddNoOpen = true;
+        focusEl.focus({ preventScroll: true });
+        trigger.ddNoOpen = false;
+      }
+      // Selected text: the first key typed replaces the value.
+      focusEl.select();
+    } else {
+      (input && (!touch || seed) ? input : list).focus({ preventScroll: true });
+    }
+  }
+
+  function initDropdowns(scope) {
+    scope
+      .querySelectorAll("select.select-control, select.country-select")
+      .forEach(enhanceSelect);
   }
 
   /* ---------------------------------------------------------------
@@ -8994,8 +9452,8 @@
      form. Contact and address only — never anything about payment — and
      sessionStorage, so it dies with the tab. */
   const DRAFT_KEY = "abuauf:checkoutDraft";
-  const DRAFT_FIELDS = ["full-name", "phone", "email", "city", "district", "area",
-    "street", "floor", "apartment", "property-type", "payment-method",
+  const DRAFT_FIELDS = ["full-name", "phone-country", "phone", "email", "city", "district", "area",
+    "street", "payment-method",
     "delivery-time", "delivery-method", "saved-address"];
   // A picker answer is only an answer with its resolved text (the slot, the
   // branch), so that travels with the radio.
@@ -9138,6 +9596,25 @@
       addr.disabled = pickup;
     }
 
+    /* Delivering, the method section has nothing to say ("توصيل" is the
+       default), so it steps aside and its link moves to the address title
+       row as [data-pick-proxy] (Ahmed's Figma, 2026-12-08). Only once JS has
+       taken the choice over: without it the plain radios must stay. */
+    const method = form.querySelector('[data-choice="method"]');
+    if (method && method.hasAttribute("data-choice-ready")) {
+      method.hidden = !pickup;
+      const own = method.querySelector("[data-choice-pick]");
+      const target = method.querySelector('input[value="pickup"]');
+      const blocked = !!(target && target.disabled);
+      const proxy = form.querySelector('[data-pick-proxy="method"]');
+      const why = form.querySelector("[data-pick-proxy-blocked]");
+      if (proxy) {
+        proxy.hidden = pickup || blocked;
+        if (own) proxy.textContent = t(own.getAttribute("data-label-pick"));
+      }
+      if (why) why.hidden = pickup || !blocked;
+    }
+
     // A wallet that covers the whole bill leaves nothing to pay with.
     const tot = orderTotals();
     const covered = !tot.empty && tot.total <= 0;
@@ -9208,7 +9685,7 @@
         ? addrAll().find((a) => a.id === savedId) : null;
       place = saved
         ? [saved.line1, saved.line2].filter(Boolean).join("، ")
-        : [v("street"), optText("area"), optText("district"), optText("city")].filter(Boolean).join("، ");
+        : [v("street"), v("area"), optText("district"), optText("city")].filter(Boolean).join("، ");
     }
     const when = checkedVal(form, "delivery-time") === "later"
       ? optMetaText("later")
@@ -9219,7 +9696,12 @@
       method: pay,
       total: tot.total,
       sig: orderSig(),
-      contact: { name: v("full-name"), phone: v("phone"), email: v("email") },
+      contact: {
+        name: v("full-name"),
+        // The dial code is its own field now (every phone field, 2026-12-08).
+        phone: [v("phone-country"), v("phone")].filter(Boolean).join(" "),
+        email: v("email"),
+      },
       delivery: { method: method, place: place, when: when },
       gift: isGiftOrder(),
     };
@@ -9260,6 +9742,14 @@
        (commitPendingPick), so a dismissed picker changes nothing. Once it
        has, the same link reads as the way back and restores the default. */
     form.addEventListener("click", (e) => {
+      /* The address title's "اختر الفرع" is the method group's own link,
+         pressed from where the shopper is looking. */
+      const proxy = e.target.closest("[data-pick-proxy]");
+      if (proxy) {
+        const own = form.querySelector('[data-choice="' + proxy.getAttribute("data-pick-proxy") + '"] [data-choice-pick]');
+        if (own) own.click();
+        return;
+      }
       const pick = e.target.closest("[data-choice-pick]");
       if (pick) {
         const group = pick.closest("[data-choice]");
@@ -9735,6 +10225,7 @@
     initPasswordReveals(scope);
     initListing(scope);
     initFancySelect(scope);
+    initDropdowns(scope);
     initReveal(scope);
   };
 

@@ -47,11 +47,25 @@ def build():
         'لاستكمال الحد الأدنى للطلب</span></p>'
     )
 
-    body = f"""{page_header("سلة التسوق", [("الرئيسية", "index.html"), ("سلة التسوق", None)])}
+    # The breadcrumb only: the title moves INTO the grid, above the lines, so
+    # at lg the summary's top lines up with it (Ahmed, 2026-12-08) — the cart
+    # block ends one title-height sooner and "تسوق اكتر" comes into view.
+    body = f"""{page_header("", [("الرئيسية", "index.html"), ("سلة التسوق", None)])}
 
       <!-- ============================== CART ============================== -->
-      <section class="py-8 xl:py-10">
+      <section class="pt-4 pb-8 xl:pb-10">
         <div class="items-start gap-6 lg:gap-8 grid grid-cols-1 lg:grid-cols-[1fr_380px] mx-auto px-4 max-w-[1536px]">
+
+
+          <!-- Line items — the 1fr track (inline-start / right in RTL). -->
+          <!-- Title + lines. pt-4 above = the gap page_header puts between
+               crumbs and title; gap-8 below = the old section's py-8, so
+               below lg the page reads exactly as before. -->
+          <div class="flex flex-col gap-8 xl:gap-10 lg:order-1 min-w-0">
+            <h1 class="font-bold text-[#062A1C] text-3xl xl:text-5xl">سلة التسوق</h1>
+            <div class="bg-white shadow-custom4 px-6 py-2 rounded-[20px] min-w-0" data-cart-lines>{lines}
+            </div>
+          </div>
 
           <!-- Summary on the LEFT at lg, matching the checkout/payment layout
                (Ahmed, 2026-08-05): the 380px column is the grid's SECOND track,
@@ -105,17 +119,14 @@ def build():
               {warning}
             </div>
           </aside>
-
-          <!-- Line items — the 1fr track (inline-start / right in RTL). -->
-          <div class="bg-white shadow-custom4 px-6 py-2 rounded-[20px] lg:order-1 min-w-0" data-cart-lines>{lines}
-          </div>
         </div>
       </section>
 
       <!-- =========================== SHOP MORE =========================== -->
+      <!-- No "عرض المزيد" button (Ahmed, 2026-12-08). -->
       <section class="py-12">
         <div class="mx-auto px-4 max-w-[1536px]">
-          {section_heading("تسوق اكتر", "عرض المزيد", "shop.html")}
+          {section_heading("تسوق اكتر")}
           {carousel("".join(product_card(x) for x in more))}
         </div>
       </section>"""

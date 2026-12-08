@@ -25,8 +25,8 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=3f9b9e8bc5" />
-    <link rel="stylesheet" href="styles.css?v=f100eea911" />
+    <link rel="stylesheet" href="tailwind.css?v=8d3d508479" />
+    <link rel="stylesheet" href="styles.css?v=a20aae4711" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
          64x64. It replaced the glossy 3D spec-leaf.png, which was our pick.
@@ -40,8 +40,8 @@
          always defined window.ABUAUF_I18N by the time scripts.js boots and
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
-    <script defer src="i18n-en.js?v=1553336b41"></script>
-    <script defer src="scripts.js?v=26db88fbe1"></script>
+    <script defer src="i18n-en.js?v=9a6371b8cc"></script>
+    <script defer src="scripts.js?v=19491ef359"></script>
   </head>
   <body data-page="shop" data-path="/shop" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -88,7 +88,7 @@
             <div class="relative shrink-0 text-start" data-fancy-select>
               <!-- Native select: the source of truth, the mobile control (the OS
                    picker beats a custom popover on a phone) and the no-JS
-                   fallback. On desktop, initFancySelect() hides this and shows
+                   fallback. initFancySelect() hides this and shows
                    the custom trigger; a pick there writes back here + fires
                    change, so the listing sort (which reads this value) is
                    untouched. -->
@@ -102,13 +102,13 @@
                    the native select; JS switches it to `hidden xl:block`. -->
               <div class="hidden" data-fancy-ui>
                 <button type="button" data-fancy-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="ترتيب حسب"
-                        class="inline-flex items-center gap-2 bg-interaction-base hover:bg-interaction-tertiary-hover px-4 py-2 rounded-full font-semibold text-[#062A1C] text-sm transition-colors">
+                        class="inline-flex items-center gap-2 xl:bg-interaction-base xl:hover:bg-interaction-tertiary-hover px-0 xl:px-4 py-2 rounded-full font-semibold text-[#062A1C] text-sm transition-colors">
                   <span class="text-cta shrink-0"><svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" aria-hidden="true"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                   <span data-fancy-label class="whitespace-nowrap">الأكثر مبيعاً</span>
                   <span class="text-neutral-secondary w-3.5 h-3.5 shrink-0 pointer-events-none"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </button>
                 <ul role="listbox" tabindex="-1" data-fancy-pop
-                    class="hidden top-full end-0 z-40 absolute bg-white shadow-custom3 mt-2 p-1.5 border border-neutral-divider rounded-2xl min-w-[220px]">
+                    class="hidden top-full start-0 xl:start-auto xl:end-0 z-40 absolute bg-white shadow-custom3 mt-2 p-1.5 border border-neutral-divider rounded-2xl min-w-[220px]">
                 <li role="option" data-fancy-opt data-value="popular" aria-selected="true"
                     class="flex items-center gap-2 px-3 py-2 rounded-xl cursor-pointer text-sm font-medium text-[#062A1C] hover:bg-interaction-base focus-visible:bg-interaction-base focus:outline-none transition-colors">
                   <span class="w-4 h-4 shrink-0 text-cta" data-fancy-check><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>

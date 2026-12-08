@@ -3506,11 +3506,40 @@ input:checked + .radio-card-accent {
   background: transparent;
   padding: 0;
 }
-/* The chosen line never breaks to make room for its link: the link wraps
-   below it instead (the row is flex-wrap). Only while collapsed, when one
-   card shows; without JS both cards show and must be free to shrink. */
-[data-choice][data-collapsed] .choice-options {
-  min-width: fit-content;
+/* The chosen line is ONE run (Ahmed's Figma, 2026-12-08): title • detail,
+   both 16/22, the detail Medium #5F5F5F behind a 4px dot, 6px either side.
+   The dot is the detail's own ::before, so an option with no detail shows
+   no dot, and a long branch name that wraps on a phone takes its dot with it.
+   Specific enough to beat .opt-meta.is-resolved: a confirmed branch or slot
+   is the detail here, not a bold answer. */
+[data-choice][data-collapsed] .radio-card__text {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 6px;
+}
+[data-choice][data-collapsed] .radio-card__text > * {
+  font-size: 16px;
+  line-height: 22px;
+}
+[data-choice][data-collapsed] .radio-card__text > .radio-card__sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #5f5f5f;
+  font-weight: 500;
+  text-decoration: none;
+}
+[data-choice][data-collapsed] .radio-card__sub::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #5f5f5f;
+}
+[data-choice][data-collapsed] .radio-card__sub:empty {
+  display: none;
 }
 [data-choice][data-collapsed] .radio-dot {
   display: none;
@@ -3585,6 +3614,13 @@ body.loc-gate [data-masthead] [data-navbar] {
 .modal-shell.modal-shell--search.is-anchored .search-row {
   display: none;
 }
+/* The masthead search rests at 80% white and turns solid while in use:
+   focused, or with its results open (Mark, 2026-12-08). (0,2,0) beats the
+   single bg-white/80 utility. */
+[data-search-field]:focus-within,
+[data-search-field].is-active {
+  background-color: #fff;
+}
 .header-search-input::-webkit-search-cancel-button {
   cursor: pointer;
 }
@@ -3605,3 +3641,96 @@ body.loc-gate [data-masthead] [data-navbar] {
     max-width: clamp(1312px, calc(100vw - 384px), 1536px);
   }
 }
+
+/* --- Shared dropdown (initDropdowns in scripts.js; Ahmed, 2026-12-08) -----
+   The select stays in the form, invisible, so it keeps the value, the
+   `required` check and the browser's validation bubble; the trigger beside it
+   inherits the select's own utility classes, so every field keeps its border,
+   height and corner. The chevron is a flex child with margin-inline-start:auto,
+   so it sits at the inline end in RTL and in the LTR phone box alike, with no
+   [dir] pair. The list matches the sort dropdown: white, hairline border,
+   rounded-2xl, a check on the chosen row. Selected = check + weight; the
+   pointer/keyboard row = the transient wash (CLAUDE.md rule 8). */
+select.dd-native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.dd-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  background-color: #fff;
+}
+.dd-trigger.bg-transparent { background-color: transparent; }
+.dd-trigger::after {
+  content: "";
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-inline-start: auto;
+  background: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m6 9 6 6 6-6' stroke='%23062A1C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.2s ease;
+}
+.dd-trigger[aria-expanded="true"]::after { transform: rotate(180deg); }
+.dd-trigger__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dd-trigger.is-placeholder .dd-trigger__text { color: #5f5f5f; }
+.dd-trigger:disabled { cursor: not-allowed; opacity: 0.5; }
+/* Same call as the text fields: the field's own border carries focus. */
+.dd-trigger:focus-visible { outline: none; }
+.dd-trigger[aria-expanded="true"]:not(.dd-trigger--country) { border-color: #163300; }
+/* The dial code inside the phone box: flag + code only, chevron tucked in. */
+.dd-trigger--country { gap: 6px; }
+.dd-trigger--country::after { width: 16px; height: 16px; }
+
+.dd-opt__check { opacity: 0; }
+.dd-opt[aria-selected="true"] { font-weight: 700; }
+.dd-opt[aria-selected="true"] .dd-opt__check { opacity: 1; }
+.dd-opt.is-active { background-color: #edefeb; }
+.dd-opt--prompt { color: #5f5f5f; }
+.dd-opt[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; }
+.dd-pop [data-dd-filter-input]::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+/* Date-of-birth row on a narrow phone: same squeeze the native selects had. */
+@media (max-width: 639.98px) {
+  [data-dob] .dd-trigger {
+    padding-inline-start: 6px;
+    padding-inline-end: 6px;
+    gap: 4px;
+    font-size: 14px;
+  }
+  [data-dob] .dd-trigger::after { width: 14px; height: 14px; }
+}
+.dd-trigger.is-invalid { border-color: #a8200d; }
+
+/* The place lists type in the field itself (Ahmed, 2026-12-08): the trigger
+   is a box around a real text input; the chevron and the box's border are the
+   same as the button version. */
+.dd-combo { cursor: text; }
+.dd-combo__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-self: stretch;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-overflow: ellipsis;
+}
+.dd-combo__input::placeholder { color: #5f5f5f; opacity: 1; }
+.dd-combo:focus-within { border-color: #163300; }
+.dd-combo:has(.dd-combo__input[aria-expanded="true"])::after { transform: rotate(180deg); }
+.dd-combo.is-disabled { opacity: 0.5; cursor: not-allowed; }
+.dd-combo.is-disabled .dd-combo__input { cursor: not-allowed; }
+.dd-combo.is-invalid { border-color: #a8200d; }

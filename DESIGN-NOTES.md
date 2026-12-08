@@ -404,13 +404,32 @@ discount is applied client-side only.
 
 Both were built to the `orderbase-checkout` blueprint (2026-07-26).
 
-**Store picker — real.** Governorate → branch over all **316** of the client's
-branches, baked into `checkout.html` at build time as JSON so it works from
-`file://` like everything except search. It is two levels, not the blueprint's
-City → Area → branch: `branches.json` carries **no area field**, so a third
-level could only be invented. Branch addresses are shown because four branches
-in one governorate are otherwise indistinguishable; `phone` is omitted, since
-all 316 are empty.
+**Store picker — real, three levels (2026-12-08).** Governorate → area →
+branch, baked into `checkout.html` at build time as JSON so it works from
+`file://` like everything except search. The area is the **client's own**
+`area_ar`, from `backend.abuauf.com/wp-json/apis/v2/branches-new` (found via
+the backend's route index; `build/fetch_branches.py`). That refresh also
+replaced the old 316-branch snapshot with the client's current 336: 14 old
+branches (mostly seasonal North Coast ones) are gone and new ones arrived.
+Branch names are now the client's Arabic ones. Temporarily closed branches are
+left out of the picker. The picker opens on the governorate of the shopper's
+delivery location, with "كل المناطق" first; a governorate with one area keeps
+the area field but disables it.
+
+Area spellings were **normalised, not assigned**: the client types `area_ar`
+by hand ("مدينه نصر" / "مدينة نصر", "faisal" / "فيصل"). Areas group on the
+search fold, and `AREA_ALIASES` in the script merges six spellings a fold
+cannot (Latin entries, a dropped article, "مصر الجديده" → "هليوبوليس"). Only
+the 3 UAE branches have no area.
+
+> **Open:** the backend also has `/apis/v2/branches/local-pickup`, which lists
+> only **17** branches. If pickup is really limited to those, the picker
+> offers 319 branches that cannot take a pickup order. Not filtered on our own
+> guess — needs the client to confirm which list pickup uses. The picker also
+> lists booths (`type: "booth"`, 128 of them) alongside full branches.
+
+Branch addresses are shown because several branches in one area are otherwise
+indistinguishable; `phone` is omitted, since every one is empty.
 
 **Schedule picker — days real, slots invented.** The seven days are computed
 from the device clock at open time (never baked — a build-time date list is
@@ -418,8 +437,8 @@ wrong the next morning and would offer a slot in the past). The six two-hour
 windows are **in-house placeholder**: the client publishes no delivery windows
 anywhere. `SCHED_SLOTS` in `scripts.js` is the single place to change them.
 
-**Needs:** the client's real delivery windows, and confirmation that pickup
-branches should be filterable by area (which needs the CMS field first).
+**Needs:** the client's real delivery windows, and which branch list pickup
+uses (above).
 
 ### Promo code — real, and it is the one the site already advertises
 
@@ -793,6 +812,75 @@ be an open field". The round icon is hidden there and returns in the parked
 pill once the header scrolls away, where it opens the dialog as before; below
 lg it is the icon as before. The live site has only the icon — a deliberate
 deviation.
+
+### Delivery block: two states, one column (Ahmed's Figma, 2026-12-08)
+
+Built to Ahmed's edited frames 5419:24608 (delivering) and 5417:24612 (picking
+up). The time and method sections no longer sit side by side at xl; the block
+is one column with 32px between sections. Each section's link moves to the end
+of its title row, and the chosen option is one line — icon, title, a 4px
+#5F5F5F dot, detail — all 16/22 (detail Medium #5F5F5F).
+
+Delivering shows only time and address: "توصيل" is the default and gets no
+section, and "اختر الفرع" sits on the address title row. Picking up swaps the
+address for طريقة التوصيل ("الاستلام من الفرع • <branch>", link "التوصيل
+للعنوان"). A gift order replaces the address-row link with the reason pickup is
+unavailable, as before.
+
+Two notes on following the frames exactly:
+- Frame A draws the time line in a 44px row (section 82px tall); frame B draws
+  the same section 62px tall. One section cannot be both; the build uses
+  frame B's 62 in both states.
+- The frames' 26px (title) and 22px (option line) line heights are off the
+  4px grid in Ahmed's global rules. The design file wins; flagged once here.
+
+Open: a scheduled slot reads "اختر موعداً • اليوم · 10:00 ص - 12:00 م" — the
+card's old heading, which is an instruction rather than a statement. Not in
+the frames; left until a wording is chosen.
+
+### Gift terms open with the switch (Ahmed, 2026-12-08)
+
+The three gift terms (no prices on the invoice, delivered to the address, no
+cash on delivery) were always visible under the "إرسال الطلب كهدية" switch,
+on the reasoning that you should read the consequences before turning it on.
+Ahmed asked for them to appear only once it is ticked: they now lead the
+collapsing panel, above the recipient fields. The no-cash-on-delivery rule is
+still enforced at the payment step either way.
+
+### One dropdown site-wide, with type-to-filter (Ahmed, 2026-12-08)
+
+"Unify that drop down style site wide": every select now opens the sort
+control's list — white, hairline border, rounded-2xl, a check on the chosen
+row, the wash on the row under the pointer — via `initDropdowns()`. Place
+lists (governorate, city, area, district) are typed into **in the field
+itself** (Ahmed, same day: "I need the typing to be inside the field"): the
+field is a text input, the list under it filters as you type, and text that is
+never picked reverts to the value. The dial code keeps its filter box inside
+the list, because the closed chip is only "🇪🇬 +20" wide. Matching is the
+search's (folded Arabic, prefix first): "اسكندري" finds "الاسكندريه", "معادي"
+gives المعادي / المعادي الجديده / زهراء المعادي.
+
+**This reverses two earlier calls**, on purpose:
+
+- **Phones no longer get the OS picker.** The sort control and every select
+  used to hand phones the native wheel/sheet ("the OS picker beats a popover on
+  a phone"). Typing to filter needs our own list at every width, and a mixed
+  site was the thing being unified. Tapping a place field on a phone raises
+  the keyboard, which is what typing in the field means.
+  **Not tested on a real handset** — this sandbox has no software keyboard.
+- **The dial-code picker is no longer native.** It was native so the closed
+  state *was* the value. That contract is kept a different way: the native
+  select still holds the value and the trigger only paints it, repainted on
+  every change path, including programmatic `.value =`.
+
+### Every phone field has a dial-code picker (Ahmed, 2026-12-08)
+
+"Include country code in every field that has a phone number." Checkout,
+gift recipient, contact, profile, login and register now use the same
+`phone_field()` with the picker, Egypt first; before, four of them were a
+bare input and two had a fixed `+20` chip. Read as "a picker", not "a +20
+label" — if a fixed chip was meant, `country_select=False` restores it per
+field. The order's contact phone is saved as "+20 10…".
 
 ### Content width narrows on laptops (Ahmed, 2026-12-08)
 
@@ -1881,14 +1969,9 @@ the `btn-elevate` CTA, the bare 3D hero icon above the title. Nothing new was
 invented at the token level, but the *composition* is in-house and **needs the
 designer's sign-off before launch**, alongside the Arabic copy on it.
 
-The one genuinely new control is the **country dial-code picker**. That is a
-deliberate departure from the decision recorded above this section — Egypt-only,
-so `phone_field()` paints a fixed `+20` chip and not a picker. It is scoped:
-`phone_field(country_select=True)` is passed **on this page alone**; login,
-register and checkout keep the fixed chip. The reasoning is that a Google
-account is the one entry point that is plausibly not Egyptian, since it carries
-no country signal of its own. **If the client confirms Egypt-only accounts, drop
-the argument and this page falls back to the fixed chip with no other change.**
+The one genuinely new control is the **country dial-code picker**. It started
+on this page alone; since 2026-12-08 it is on **every** phone field (see
+"Every phone field has a dial-code picker" in §3).
 The 21 dial codes in `COUNTRY_CODES` are public ITU codes, not client data.
 
 Two smaller things settled while building it:

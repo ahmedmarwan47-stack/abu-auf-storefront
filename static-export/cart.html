@@ -25,8 +25,8 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=3f9b9e8bc5" />
-    <link rel="stylesheet" href="styles.css?v=f100eea911" />
+    <link rel="stylesheet" href="tailwind.css?v=8d3d508479" />
+    <link rel="stylesheet" href="styles.css?v=a20aae4711" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
          64x64. It replaced the glossy 3D spec-leaf.png, which was our pick.
@@ -40,8 +40,8 @@
          always defined window.ABUAUF_I18N by the time scripts.js boots and
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
-    <script defer src="i18n-en.js?v=1553336b41"></script>
-    <script defer src="scripts.js?v=26db88fbe1"></script>
+    <script defer src="i18n-en.js?v=9a6371b8cc"></script>
+    <script defer src="scripts.js?v=19491ef359"></script>
   </head>
   <body data-page="cart" data-path="/cart" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -57,13 +57,89 @@
       <section data-reveal class="pt-6">
         <div class="flex flex-col gap-4 mx-auto px-4 max-w-[1536px]">
           <nav aria-label="مسار التنقل" class="flex flex-wrap items-center gap-2 text-sm"><a href="index.html" class="link-sweep text-neutral-secondary hover:text-primary transition-colors">الرئيسية</a><span aria-hidden="true" class="text-neutral-outline">/</span><span class="font-semibold text-[#062A1C]">سلة التسوق</span></nav>
-          <h1 class="font-bold text-[#062A1C] text-3xl xl:text-5xl">سلة التسوق</h1>
         </div>
       </section>
 
       <!-- ============================== CART ============================== -->
-      <section data-reveal class="py-8 xl:py-10">
+      <section data-reveal class="pt-4 pb-8 xl:pb-10">
         <div class="items-start gap-6 lg:gap-8 grid grid-cols-1 lg:grid-cols-[1fr_380px] mx-auto px-4 max-w-[1536px]">
+
+
+          <!-- Line items — the 1fr track (inline-start / right in RTL). -->
+          <!-- Title + lines. pt-4 above = the gap page_header puts between
+               crumbs and title; gap-8 below = the old section's py-8, so
+               below lg the page reads exactly as before. -->
+          <div class="flex flex-col gap-8 xl:gap-10 lg:order-1 min-w-0">
+            <h1 class="font-bold text-[#062A1C] text-3xl xl:text-5xl">سلة التسوق</h1>
+            <div class="bg-white shadow-custom4 px-6 py-2 rounded-[20px] min-w-0" data-cart-lines>
+              <!-- The thumb, stepper and price chip are all shrink-0 and with
+                   gaps come to ~302px, so in a 295px column they squeezed the
+                   title to zero width — product names vanished on mobile. Let
+                   the row wrap below sm so the stepper and price drop to a
+                   second line, and hold a floor under the title. -->
+              <!-- data-cart-static: server-rendered so the page is not blank
+                   without JS, but the cart store owns this list once it boots
+                   and clears these on its first render. -->
+              <article data-cart-static class="flex flex-wrap sm:flex-nowrap items-center gap-4 py-5 border-neutral-divider border-b">
+                <img src="images/abuauf/products/6223006310759.webp" alt="تمر صحاري بالشيكولاته و اللوز - 300 جم" class="bg-interaction-base p-2 rounded-xl w-20 h-20 object-contain shrink-0" loading="lazy" />
+                <div class="flex flex-col flex-1 gap-1 min-w-[7rem]">
+                  <h3 class="font-semibold text-[#062A1C] text-base line-clamp-2">تمر صحاري بالشيكولاته و اللوز - 300 جم</h3>
+                  <span class="text-neutral-secondary text-xs">250 جم</span>
+                  <button type="button" class="mt-1 text-accent-error text-xs underline self-start">حذف</button>
+                </div>
+                <div data-stepper class="inline-flex items-center gap-1 p-1 border border-neutral-divider rounded-full shrink-0">
+                  <button type="button" data-step="-1" class="place-items-center grid size-9 text-[#062A1C] transition-colors hover:bg-interaction-base rounded-full" aria-label="إنقاص"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                  <span data-qty class="min-w-[2ch] font-semibold text-[#062A1C] text-sm text-center latin">1</span>
+                  <button type="button" data-step="1" class="place-items-center grid size-9 bg-cta hover:bg-cta-hover text-white transition-colors rounded-full" aria-label="زيادة"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                </div>
+                <span class="bg-accent-yellow px-2 py-0.5 rounded font-bold text-[#062A1C] text-sm latin shrink-0">EGP 220</span>
+              </article>
+              <!-- The thumb, stepper and price chip are all shrink-0 and with
+                   gaps come to ~302px, so in a 295px column they squeezed the
+                   title to zero width — product names vanished on mobile. Let
+                   the row wrap below sm so the stepper and price drop to a
+                   second line, and hold a floor under the title. -->
+              <!-- data-cart-static: server-rendered so the page is not blank
+                   without JS, but the cart store owns this list once it boots
+                   and clears these on its first render. -->
+              <article data-cart-static class="flex flex-wrap sm:flex-nowrap items-center gap-4 py-5 border-neutral-divider border-b">
+                <img src="images/abuauf/products/2000102000000.webp" alt="قراصيا بدون نواه - 100 جم" class="bg-interaction-base p-2 rounded-xl w-20 h-20 object-contain shrink-0" loading="lazy" />
+                <div class="flex flex-col flex-1 gap-1 min-w-[7rem]">
+                  <h3 class="font-semibold text-[#062A1C] text-base line-clamp-2">قراصيا بدون نواه - 100 جم</h3>
+                  <span class="text-neutral-secondary text-xs">250 جم</span>
+                  <button type="button" class="mt-1 text-accent-error text-xs underline self-start">حذف</button>
+                </div>
+                <div data-stepper class="inline-flex items-center gap-1 p-1 border border-neutral-divider rounded-full shrink-0">
+                  <button type="button" data-step="-1" class="place-items-center grid size-9 text-[#062A1C] transition-colors hover:bg-interaction-base rounded-full" aria-label="إنقاص"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                  <span data-qty class="min-w-[2ch] font-semibold text-[#062A1C] text-sm text-center latin">1</span>
+                  <button type="button" data-step="1" class="place-items-center grid size-9 bg-cta hover:bg-cta-hover text-white transition-colors rounded-full" aria-label="زيادة"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                </div>
+                <span class="bg-accent-yellow px-2 py-0.5 rounded font-bold text-[#062A1C] text-sm latin shrink-0">EGP 72.5</span>
+              </article>
+              <!-- The thumb, stepper and price chip are all shrink-0 and with
+                   gaps come to ~302px, so in a 295px column they squeezed the
+                   title to zero width — product names vanished on mobile. Let
+                   the row wrap below sm so the stepper and price drop to a
+                   second line, and hold a floor under the title. -->
+              <!-- data-cart-static: server-rendered so the page is not blank
+                   without JS, but the cart store owns this list once it boots
+                   and clears these on its first render. -->
+              <article data-cart-static class="flex flex-wrap sm:flex-nowrap items-center gap-4 py-5 border-neutral-divider border-b">
+                <img src="images/abuauf/products/6223011437304.webp" alt="تمر صحارى بالشيكولاته غامقه باللوز - 300 جرام" class="bg-interaction-base p-2 rounded-xl w-20 h-20 object-contain shrink-0" loading="lazy" />
+                <div class="flex flex-col flex-1 gap-1 min-w-[7rem]">
+                  <h3 class="font-semibold text-[#062A1C] text-base line-clamp-2">تمر صحارى بالشيكولاته غامقه باللوز - 300 جرام</h3>
+                  <span class="text-neutral-secondary text-xs">250 جم</span>
+                  <button type="button" class="mt-1 text-accent-error text-xs underline self-start">حذف</button>
+                </div>
+                <div data-stepper class="inline-flex items-center gap-1 p-1 border border-neutral-divider rounded-full shrink-0">
+                  <button type="button" data-step="-1" class="place-items-center grid size-9 text-[#062A1C] transition-colors hover:bg-interaction-base rounded-full" aria-label="إنقاص"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                  <span data-qty class="min-w-[2ch] font-semibold text-[#062A1C] text-sm text-center latin">1</span>
+                  <button type="button" data-step="1" class="place-items-center grid size-9 bg-cta hover:bg-cta-hover text-white transition-colors rounded-full" aria-label="زيادة"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                </div>
+                <span class="bg-accent-yellow px-2 py-0.5 rounded font-bold text-[#062A1C] text-sm latin shrink-0">EGP 220</span>
+              </article>
+            </div>
+          </div>
 
           <!-- Summary on the LEFT at lg, matching the checkout/payment layout
                (Ahmed, 2026-08-05): the 380px column is the grid's SECOND track,
@@ -223,83 +299,14 @@
               <p data-cart-warning hidden class="flex items-start gap-2 text-accent-error text-xs leading-5"><span class="w-4 h-4 shrink-0 mt-px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5.32171 9.68293C7.73539 5.41199 8.94222 3.27651 10.5983 2.72681C11.5093 2.4244 12.4907 2.4244 13.4017 2.72681C15.0578 3.27651 16.2646 5.41199 18.6783 9.68293C21.092 13.9539 22.2988 16.0893 21.9368 17.8293C21.7376 18.7866 21.2469 19.6549 20.535 20.3097C19.241 21.5 16.8274 21.5 12 21.5C7.17265 21.5 4.75897 21.5 3.46496 20.3097C2.75308 19.6549 2.26239 18.7866 2.06322 17.8293C1.70119 16.0893 2.90803 13.9539 5.32171 9.68293Z" stroke="currentColor" stroke-width="1.5"/><path d="M12.2422 17V13C12.2422 12.5286 12.2422 12.2929 12.0957 12.1464C11.9493 12 11.7136 12 11.2422 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.992 9H12.001" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>متبقي <span class="latin" data-cart-shortfall></span> لاستكمال الحد الأدنى للطلب</span></p>
             </div>
           </aside>
-
-          <!-- Line items — the 1fr track (inline-start / right in RTL). -->
-          <div class="bg-white shadow-custom4 px-6 py-2 rounded-[20px] lg:order-1 min-w-0" data-cart-lines>
-              <!-- The thumb, stepper and price chip are all shrink-0 and with
-                   gaps come to ~302px, so in a 295px column they squeezed the
-                   title to zero width — product names vanished on mobile. Let
-                   the row wrap below sm so the stepper and price drop to a
-                   second line, and hold a floor under the title. -->
-              <!-- data-cart-static: server-rendered so the page is not blank
-                   without JS, but the cart store owns this list once it boots
-                   and clears these on its first render. -->
-              <article data-cart-static class="flex flex-wrap sm:flex-nowrap items-center gap-4 py-5 border-neutral-divider border-b">
-                <img src="images/abuauf/products/6223006310759.webp" alt="تمر صحاري بالشيكولاته و اللوز - 300 جم" class="bg-interaction-base p-2 rounded-xl w-20 h-20 object-contain shrink-0" loading="lazy" />
-                <div class="flex flex-col flex-1 gap-1 min-w-[7rem]">
-                  <h3 class="font-semibold text-[#062A1C] text-base line-clamp-2">تمر صحاري بالشيكولاته و اللوز - 300 جم</h3>
-                  <span class="text-neutral-secondary text-xs">250 جم</span>
-                  <button type="button" class="mt-1 text-accent-error text-xs underline self-start">حذف</button>
-                </div>
-                <div data-stepper class="inline-flex items-center gap-1 p-1 border border-neutral-divider rounded-full shrink-0">
-                  <button type="button" data-step="-1" class="place-items-center grid size-9 text-[#062A1C] transition-colors hover:bg-interaction-base rounded-full" aria-label="إنقاص"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
-                  <span data-qty class="min-w-[2ch] font-semibold text-[#062A1C] text-sm text-center latin">1</span>
-                  <button type="button" data-step="1" class="place-items-center grid size-9 bg-cta hover:bg-cta-hover text-white transition-colors rounded-full" aria-label="زيادة"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
-                </div>
-                <span class="bg-accent-yellow px-2 py-0.5 rounded font-bold text-[#062A1C] text-sm latin shrink-0">EGP 220</span>
-              </article>
-              <!-- The thumb, stepper and price chip are all shrink-0 and with
-                   gaps come to ~302px, so in a 295px column they squeezed the
-                   title to zero width — product names vanished on mobile. Let
-                   the row wrap below sm so the stepper and price drop to a
-                   second line, and hold a floor under the title. -->
-              <!-- data-cart-static: server-rendered so the page is not blank
-                   without JS, but the cart store owns this list once it boots
-                   and clears these on its first render. -->
-              <article data-cart-static class="flex flex-wrap sm:flex-nowrap items-center gap-4 py-5 border-neutral-divider border-b">
-                <img src="images/abuauf/products/2000102000000.webp" alt="قراصيا بدون نواه - 100 جم" class="bg-interaction-base p-2 rounded-xl w-20 h-20 object-contain shrink-0" loading="lazy" />
-                <div class="flex flex-col flex-1 gap-1 min-w-[7rem]">
-                  <h3 class="font-semibold text-[#062A1C] text-base line-clamp-2">قراصيا بدون نواه - 100 جم</h3>
-                  <span class="text-neutral-secondary text-xs">250 جم</span>
-                  <button type="button" class="mt-1 text-accent-error text-xs underline self-start">حذف</button>
-                </div>
-                <div data-stepper class="inline-flex items-center gap-1 p-1 border border-neutral-divider rounded-full shrink-0">
-                  <button type="button" data-step="-1" class="place-items-center grid size-9 text-[#062A1C] transition-colors hover:bg-interaction-base rounded-full" aria-label="إنقاص"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
-                  <span data-qty class="min-w-[2ch] font-semibold text-[#062A1C] text-sm text-center latin">1</span>
-                  <button type="button" data-step="1" class="place-items-center grid size-9 bg-cta hover:bg-cta-hover text-white transition-colors rounded-full" aria-label="زيادة"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
-                </div>
-                <span class="bg-accent-yellow px-2 py-0.5 rounded font-bold text-[#062A1C] text-sm latin shrink-0">EGP 72.5</span>
-              </article>
-              <!-- The thumb, stepper and price chip are all shrink-0 and with
-                   gaps come to ~302px, so in a 295px column they squeezed the
-                   title to zero width — product names vanished on mobile. Let
-                   the row wrap below sm so the stepper and price drop to a
-                   second line, and hold a floor under the title. -->
-              <!-- data-cart-static: server-rendered so the page is not blank
-                   without JS, but the cart store owns this list once it boots
-                   and clears these on its first render. -->
-              <article data-cart-static class="flex flex-wrap sm:flex-nowrap items-center gap-4 py-5 border-neutral-divider border-b">
-                <img src="images/abuauf/products/6223011437304.webp" alt="تمر صحارى بالشيكولاته غامقه باللوز - 300 جرام" class="bg-interaction-base p-2 rounded-xl w-20 h-20 object-contain shrink-0" loading="lazy" />
-                <div class="flex flex-col flex-1 gap-1 min-w-[7rem]">
-                  <h3 class="font-semibold text-[#062A1C] text-base line-clamp-2">تمر صحارى بالشيكولاته غامقه باللوز - 300 جرام</h3>
-                  <span class="text-neutral-secondary text-xs">250 جم</span>
-                  <button type="button" class="mt-1 text-accent-error text-xs underline self-start">حذف</button>
-                </div>
-                <div data-stepper class="inline-flex items-center gap-1 p-1 border border-neutral-divider rounded-full shrink-0">
-                  <button type="button" data-step="-1" class="place-items-center grid size-9 text-[#062A1C] transition-colors hover:bg-interaction-base rounded-full" aria-label="إنقاص"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
-                  <span data-qty class="min-w-[2ch] font-semibold text-[#062A1C] text-sm text-center latin">1</span>
-                  <button type="button" data-step="1" class="place-items-center grid size-9 bg-cta hover:bg-cta-hover text-white transition-colors rounded-full" aria-label="زيادة"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
-                </div>
-                <span class="bg-accent-yellow px-2 py-0.5 rounded font-bold text-[#062A1C] text-sm latin shrink-0">EGP 220</span>
-              </article>
-          </div>
         </div>
       </section>
 
       <!-- =========================== SHOP MORE =========================== -->
+      <!-- No "عرض المزيد" button (Ahmed, 2026-12-08). -->
       <section data-reveal class="py-12">
         <div class="mx-auto px-4 max-w-[1536px]">
-          <div class="flex flex-wrap justify-between items-center gap-4 mb-10"><h2 class="font-bold text-[#062A1C] text-3xl xl:text-4xl">تسوق اكتر</h2><a href="shop.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors px-6 py-2.5 text-sm border border-cta text-cta hover:bg-interaction-base ">عرض المزيد</a></div>
+          <div class="flex flex-wrap justify-between items-center gap-4 mb-10"><h2 class="font-bold text-[#062A1C] text-3xl xl:text-4xl">تسوق اكتر</h2></div>
           
           <div class="relative carousel " style="--carousel-gap:24px">
             <div class="carousel-track">

@@ -4,892 +4,1709 @@
   "gov_en": "Cairo",
   "branches": [
    {
+    "title": "Town Hospital New Cairo",
+    "title_ar": "مستشفي تاون",
+    "slug": "town-hospital-new-cairo",
+    "address": "مستشفي تاون - الحي الثاني - التجمع الخامس أمام سوبر ماركت المحلاوي وبجوار التامينات الاجتماعيه",
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/muxwzgpwG7DywXsg6",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Hyper Badr, Foodcourt",
+    "title_ar": "هايبر بدر فود كوت",
+    "slug": "hyper-badr-foodcourt",
+    "address": "هايبر بدر طريق الروبيكي تقاطع مصر السويس الدور الأول بجوار أبو السيد",
+    "area": "مدينة بدر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/TukGgMkavuVZC2Na7",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Shorouk BUE",
+    "title_ar": "BUE الشروق",
+    "slug": "shorouk-bue",
+    "address": "الطريق الأوسطى مدينة الشروق داخل الجامعة البريطانيه",
+    "area": "الشروق",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/b9WXMaytnz39ieBL9",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Silver Star Downtown",
+    "title_ar": "سيلفر ستار داون تاون",
+    "slug": "silver-star-downtown",
+    "address": "سيلفر ستار داون تاون مجمع البنوك بجوار مطعم بشندي التجمع الخامس",
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/tBVaqd9d7gtEymsq9",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Abdel-Khaleq Tharwat",
+    "title_ar": "عبدالخالق ثروت",
+    "slug": "abdel-khaleq-tharwat",
+    "address": "١٩ عبدالخالق ثروت بجانب كرم الشام و بلبن",
+    "area": "وسط البلد",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/7FwYNomAViJtjyNYA",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Teleperformance Saja F4",
+    "title_ar": "تيليبيرفورمانس ساجا F4",
+    "slug": "teleperformance-saja-f4",
+    "address": "مول ساجا 2 امتداد رمسيس بجوار بنزينه شيل أوت المشير الدور الرابع",
+    "area": "التجمع",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/GmkUdLrsyhWCT3179",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Mivida Aeterna",
+    "title_ar": "مفيدا ايترنا",
+    "slug": "mivida-aeterna",
+    "address": "كومباوند مفيدا بوابه ٢ بعد صينيه النادي أمام صيدليه الطرشوبي مبني مفيدا ايترنا",
+    "area": "التجمع",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/GahThKKnDYDkjJCV6",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Heliopolis Club",
+    "title_ar": "نادى هليوبوليس",
+    "slug": "heliopolis-club",
+    "address": "بوابه ٣ نادى هليوبوليس امام قصر الاتحاديه اول شارع الميرغنى",
+    "area": "هليوبوليس",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/T4ZnSZ1bUgHi32ue8",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Abu Dawood AlZahiri",
+    "title_ar": "ابو داوود الظاهري",
+    "slug": "abu-dawood-alzahiri",
+    "address": "13 ابو داوود الظاهري بجانب البنك الكويتي الوطني",
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/JPEQhDhNoogk6Agk9",
+    "type": "branch",
+    "closed": false
+   },
+   {
     "title": "Al-Zohour Sports Club",
+    "title_ar": "نادى الزهور",
     "slug": "al-zohour-sports-club",
     "address": "شارع يوسف عباس، الأستاد،نادى الزهور الرياضى",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/BMxeVPq4JPVZcdMUA",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "ChillOut AlRehab 3 Towers \"to go\"",
+    "title_ar": "شيل اوت الرحاب 3 تاورز\"تو جو\"",
     "slug": "chillout-alrehab-3-towers-to-go",
     "address": "بنزينه شيل اوت الرحاب امام بوابه ٢٠ الرحاب مبني العباسي جروب",
-    "phone": ""
+    "area": "الرحاب",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/1paCvGNeRnPTcbAg7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Degla Maadi",
+    "title_ar": "دجلة المعادي",
     "slug": "degla-maadi",
     "address": "22 شارع 233 - دجلة المعادي",
-    "phone": ""
+    "area": "المعادي",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/L9QG7ekWZpXwNSqg6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Nozha Hospital",
+    "title_ar": "مستشفي النزهة",
     "slug": "nozha-hospital",
     "address": "9 شارع الرشيدي شيراتون - مستشفى النزهة الدولى",
-    "phone": ""
+    "area": "شيراتون",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/2Qo5NGqZTwnkprTM7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Auto Samir Rayan",
+    "title_ar": "اوتو سمير ريان",
     "slug": "auto-samir-rayan",
     "address": "Auto Samir Rayan - Nasr City Branch، النصر، السريات الشرقية، ثان مدينة نصر، محافظة القاهرة‬ 4435013",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/kK4NNtMnKiz25LpY6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Strip Way 6 October",
+    "title_ar": "ستريب واي 6 اكتوبر",
     "slug": "strip-way-6-october",
     "address": "6 اكتوبر المتميز ستريب واي بجانب بلبن",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/qCazPZNThzjB6Chd7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Al Ahly SC Nasr City",
+    "title_ar": "النادي الأهلي - مدينة نصر",
     "slug": "al-ahly-sc-nasr-city",
     "address": "شارع حسن المأمون - امام البوابة الرئيسية - داخل النادي الاهلي مدينة نصر 3/4",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/9kP5f4FMeXfubUCR8?g_st=aw",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Shams Club",
+    "title_ar": "نادي الشمس",
     "slug": "shams-club",
     "address": "نادى الشمس بوابه ١",
-    "phone": ""
+    "area": "القاهرة",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/eWXQp6yEvfP7DVFT7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Obour Golf City",
-    "slug": "obour-golf-city-2",
+    "title_ar": "جولف العبور",
+    "slug": "obour-golf-city",
     "address": "مدينه  العبور - مول  جولف سيتي بجوار ايجي بنك",
-    "phone": ""
+    "area": "العبور",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/t1yCadJQ9sqfknyx7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Aljazeera Academy",
+    "title_ar": "اكاديمية الجزيرة",
     "slug": "aljazeera-academy",
     "address": "اكاديمية الجزيرة شارع الصفا من شارع ٩ المقطم",
-    "phone": ""
+    "area": "المقطم",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/XsisNB53DkuqZmQ16",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Al Rehab Club",
+    "title_ar": "نادي الرحاب",
     "slug": "al-rehab-club",
     "address": "بوابة 8 - نادي الرحاب - بجوار الكيدز اريا",
-    "phone": ""
+    "area": "الرحاب",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/hyuGKGy5emx1fwMR8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Abbasiya to go",
+    "title_ar": "العباسية تو جو",
     "slug": "abbasiya-to-go",
     "address": "ميدان العباسية - بجوار ايتوال",
-    "phone": ""
+    "area": "العباسيه",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/Bb6fByx6Crt8sMwK7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Shoubra-Al-Khalafawi",
+    "title_ar": "شبرا - الخلفاوي",
     "slug": "shoubra-al-khalafawi",
     "address": "ميدان الخلفاوي - شبرا - بجوار حواوشي الرفاعي",
-    "phone": ""
+    "area": "شبرا",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/j2JBQXNLxcQA9EZa9?g_st=iw",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Al Matareya To Go",
+    "title_ar": "المطرية تو جو",
     "slug": "al-matareya-to-go",
     "address": "18 شارع الحرية من ميدان المطرية بجوار كشري الخديوي",
-    "phone": ""
+    "area": "المطرية",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/P1ThbD8y3m9Vfax9A",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Tahrir Square",
+    "title_ar": "ميدان التحرير",
     "slug": "tahrir-square",
     "address": "15 ميدان التحرير - بجوار KFC",
-    "phone": ""
+    "area": "وسط البلد",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/UHJU94AehnqqsLqx5",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Sherif St.",
+    "title_ar": "شارع شريف",
     "slug": "sherif-st",
     "address": "١٣ شارع شريف وسط البلد بجانب وزاره الأوقاف",
-    "phone": ""
+    "area": "وسط البلد",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/c4VM3P1fJi3FgYu27",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Al Husseini to go",
+    "title_ar": "الحسيني تو جو",
     "slug": "al-husseini-to-go",
     "address": "الحسيني مول التجمع بجانب كمبوند النخيل الاول القاهرة الجديدة محافظه القاهرة",
-    "phone": ""
+    "area": "القاهرة الجديدة",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/QgtpeeRQtzSKS2tBA",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Mostafa El Nahas",
+    "title_ar": "مصطفي النحاس",
     "slug": "mostafa-el-nahas",
     "address": "16مصطفي النحاس، المنطقة السادسة، مدينة نصر بجوار بيتزا بريموس",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/aqhY9D6EQBktMzM67",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Al Qasr Al Ainy",
+    "title_ar": "القصر العيني",
     "slug": "al-qasr-al-ainy",
     "address": "93 شارع القصر العيني محل رقم 13/9 بجانب روزا اليوسف",
-    "phone": ""
+    "area": "وسط البلد",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/QX7FJT9c3cxH7xTp6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Hadayek Al Kobba",
+    "title_ar": "حدائق القبة",
     "slug": "hadayek-al-kobba",
     "address": "156 شارع مصر والسودان بجوار مطعم أسماك اليوم",
-    "phone": ""
+    "area": "حدائق القبة",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/c8J8HnhMnahZZ6wE8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Al-Ahly Club Al-Jazira",
+    "title_ar": "النادي الاهلى الجزيرة",
     "slug": "al-ahly-club-al-jazira",
     "address": "استاد التتش امام بوابة الصالات",
-    "phone": ""
+    "area": "الزمالك",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/ahi3wAVxyLpubKaJA",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Sixty Walk Mall",
+    "title_ar": "مول سيكستي ووك",
     "slug": "sixty-walk-mall",
     "address": "العاصمه الاداريه الحي الحكومي بجوار وزارة المالية مول سيكستي",
-    "phone": ""
+    "area": "العاصمة الادارية الجديدة",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/apP5cMxSoHVr6bAo7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Up Town-Moktam",
+    "title_ar": "اب تاون-المقطم",
     "slug": "up-town-moktam",
     "address": "البلازا الجديده امام سيلستا جاردنز",
-    "phone": ""
+    "area": "المقطم",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/r3KheWF8sx4ARhCe6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Shoubra 2",
+    "title_ar": "شبرا 2",
     "slug": "shoubra-2",
     "address": "٤١ أ شارع شبرا",
-    "phone": ""
+    "area": "شبرا",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/9Had4yBkSaHBG9BD8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Qasr El-Nil",
+    "title_ar": "قصر النيل",
     "slug": "qasr-el-nil",
     "address": "56 قصر النيل امام بنك وفا و اسكندرية",
-    "phone": ""
+    "area": "وسط البلد",
+    "phone": "",
+    "map": "https://goo.gl/maps/VwrGXTnJqUWqeNpE7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Panda ElMaadi",
+    "title_ar": "باندا المعادى",
     "slug": "panda-elmaadi",
     "address": "7 أ كورنيش النيل، برج دلة، قسم المعادي، القاهرة",
-    "phone": ""
+    "area": "المعادي",
+    "phone": "",
+    "map": "https://maps.google.com/maps?q=29.961395631.2472813&z=17&hl=en",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Morshedy Degla View",
+    "title_ar": "مرشدي دجله فيو",
     "slug": "morshedy-degla-view",
     "address": "الهضبه الوسطى شارع صلاح الدين بوابه B31 امام كارفور و فرع اديداس",
-    "phone": ""
+    "area": "المقطم",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/mYUn1PgKxC12mZjXA",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Morshedy One Kattameya",
+    "title_ar": "مرشدي وان قطاميه",
     "slug": "morshedy-one-kattameya",
     "address": "وان قطامية - مجمع المرشدى - ميدان محمد زكى - مبنى 214",
-    "phone": ""
+    "area": "القطاميه",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/akdvbWgJtGTUUg7S8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Bavaria Town El-Maadi",
+    "title_ar": "المعادي بافاريا تاون",
     "slug": "bavaria-town-el-maadi",
     "address": "عماره 12 بافاريا تاون بجوار EG-Bank-امام البارون",
-    "phone": ""
+    "area": "المعادي",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/f1bTqVRgSAeGRNc98",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "City Center Maadi 2",
+    "title_ar": "سيتي سنتر معادى",
     "slug": "city-center-maadi-2",
     "address": "الطريق الدائري - بساتين الشرقية - البساتين - القاهرة",
-    "phone": ""
+    "area": "المعادي",
+    "phone": "",
+    "map": "https://goo.gl/maps/UhuQfiBRGZyJdbRa9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Tseppas - Genena Mall",
+    "title_ar": "تسيباس - جنينة مول",
     "slug": "tseppas-genena-mall",
     "address": "9 شارع البطراوي، جنينة مول، مدينة نصر",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/CnRxwhD31VjUz6wBA",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Girls College",
+    "title_ar": "كلية البنات",
     "slug": "girls-college",
     "address": "كلية البنات- الميرغنى- داخل الكلية",
-    "phone": ""
+    "area": "هليوبوليس",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/oJc4GeXNtvpCGhuRA",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "College of Education",
+    "title_ar": "كلية تربية",
     "slug": "college-of-education",
     "address": "كلية تربية أمام بنزينة شيل أوت روكسى داخل الكلية",
-    "phone": ""
+    "area": "هليوبوليس",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/jeu5QFPEp1jUtSRF6",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Ain Shams University 3",
+    "title_ar": "جامعة عين شمس 3",
     "slug": "ain-shams-university-3",
     "address": "جامعة عين شمس - كلية الأداب",
-    "phone": ""
+    "area": "العباسيه",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/ubdBiMwJz1ofBZKc9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Ain Shams Law",
+    "title_ar": "جامعة عين شمس 2",
     "slug": "ain-shams-law",
     "address": "جامعة عين شمس - كلية الحقوق",
-    "phone": ""
+    "area": "العباسيه",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/AV7oNVy3zv1ELvBz8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "AirPort T2-G",
+    "title_ar": "مطار القاهرة T2-G",
     "slug": "airport-t2-g",
     "address": "مطار سفر٢ -امام الجراج المتعدد",
-    "phone": ""
+    "area": "النزهه الجديده",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/2yj2q8Lvr3SYtuPr7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Metro Heliopolis",
+    "title_ar": "مترو ماركت-روكسي",
     "slug": "metro-heliopolis",
     "address": "18شارع الخليفة المأمون، منشية البكري ‬",
-    "phone": ""
+    "area": "هليوبوليس",
+    "phone": "",
+    "map": "https://goo.gl/maps/ZwDZ33Zw1CN4V7p96",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Metro Ahly Club",
+    "title_ar": "مترو ماركت-الكوربة",
     "slug": "metro-ahly-club",
     "address": "17 شارع الأهرام، أمام سينما نورماندى , الكوربة",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://goo.gl/maps/PfzRCZBsfqWScjW87",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Madinaty Food Hall",
+    "title_ar": "مدينتي فود هول",
     "slug": "madinaty-food-hall",
     "address": "مول اوبن اير-مبني F",
-    "phone": ""
+    "area": "مدينتي",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/Pm5vHeCrZzbdhYqNA",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "East Hub Madinaty",
+    "title_ar": "ايست هب مدينتى",
     "slug": "east-hub-madinaty",
     "address": "مول ايست هب مدينتي امام الكرفت زون",
-    "phone": ""
+    "area": "مدينتي",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/LmRxShwCr9NDhxUv9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Residence Hotel",
+    "title_ar": "فندق ريزيدنس",
     "slug": "residence-hotel",
     "address": "فندق ريزيدانس - التجمع الأول- داخل الفندق",
-    "phone": ""
+    "area": "التجمع الاول",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/c6NshQgjNERzeHsk7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Petrojet Booth",
+    "title_ar": "بتروجيت",
     "slug": "petrojet-booth",
     "address": "فرع بتروجيت بداخل الشركة مواعيد العمل من الأحد للخميس من الساعة ٨ صباحاً حتى الساعة ٣ مساءا",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/DEcvdLuLSUQzod6x9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Pearl Mall",
+    "title_ar": "بيرل مول",
     "slug": "pearl-mall",
     "address": "بيرل مول تقاطع شارع التسعين على المحور الرئيسي",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/WeWSBfsk8K3n1qxa6",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Heliopolis star",
+    "title_ar": "نجمه هليوبوليس",
     "slug": "heliopolis-star",
     "address": "Star of Heliopolis (Gamal Salama) Mohamed Naguib Axis",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/qfcBCgXbxRdEoeSYA",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Spinneys Maxim Mall",
+    "title_ar": "سبينيس مكسيم مول",
     "slug": "spinneys-maxim-mall",
     "address": "شارع التسعين الشمالي, ماكسيم مول, التجمع الخامس",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/BUTj1tZqDmwayizEA",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Wadi Degla - Settlement",
+    "title_ar": "وادى دجلة - التجمع",
     "slug": "wadi-degla-settlement",
     "address": "كومبوند النخيل - التجمع الاول - نادى وادى دجلة - منطقة التنس",
-    "phone": ""
+    "area": "التجمع الاول",
+    "phone": "",
+    "map": "",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "South Gate New cairo",
+    "title_ar": "ساوس جيت",
     "slug": "south-gate-new-cairo",
     "address": "شارع ال ٩٠ مول ساوس جيت بجوار بنك مصر الجهه الاماميه الموازيه لمول كونكورد بلازا",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/fEpFjhn1sr9hrEg27",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Metro Market-Panorama Mall",
+    "title_ar": "مترو ماركت-بانوراما مول",
     "slug": "metro-market-panorama-mall",
     "address": "بداخل بانوراما الشروق مول مدينة الشروق ، القاهرة الجديدة",
-    "phone": ""
+    "area": "الشروق",
+    "phone": "",
+    "map": "https://goo.gl/maps/1E5CmFJsmkEng2QX8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Spinneys Al-Shorouk",
+    "title_ar": "سبينيس-الشروق",
     "slug": "spinneys-al-shorouk",
     "address": "سيتي بلازا مول-طريق الشهدا - بجوار الجامعة البريطانية وأكاديمية الشروق - الشروق",
-    "phone": ""
+    "area": "الشروق",
+    "phone": "",
+    "map": "https://goo.gl/maps/VkVNNBsXX8HqpUBp6",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Royal House Al Shorouk",
+    "title_ar": "رويال هاوس الشروق",
     "slug": "royal-house-al-shorouk",
     "address": "طريق السادات بجوار مول Terrace , الشروق",
-    "phone": ""
+    "area": "الشروق",
+    "phone": "",
+    "map": "https://goo.gl/maps/LSKuW4Tvc53u3C8p8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Shorouk Sky Plaza",
+    "title_ar": "سكاى بلازا الشروق",
     "slug": "shorouk-sky-plaza",
     "address": "مدينة الشروق، بوابة 1 طريق مصر الإسماعيلية",
-    "phone": ""
+    "area": "الشروق",
+    "phone": "",
+    "map": "https://goo.gl/maps/JEVCiy2TCjcXVQKg7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Shoubra",
+    "title_ar": "شبرا",
     "slug": "shoubra",
     "address": "70 شارع شبرا , بين مسرة و روض الفرج.",
-    "phone": ""
+    "area": "شبرا",
+    "phone": "",
+    "map": "https://goo.gl/maps/LJ8N6abPWV491AQ99",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Carrefour-Helwan",
+    "title_ar": "كارفور-حلوان",
     "slug": "carrefour-helwan",
     "address": "شارع مصطفى فهمي، حلوان، القاهرة‬",
-    "phone": ""
+    "area": "حلوان",
+    "phone": "",
+    "map": "https://goo.gl/maps/dVhXCUZZfWGza32T9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Helwan University",
+    "title_ar": "جامعة حلوان",
     "slug": "helwan-university",
     "address": "جامعة حلوان - بجوار السنتر التجاري - و مدرج 4",
-    "phone": ""
+    "area": "حلوان",
+    "phone": "",
+    "map": "https://goo.gl/maps/BCQWNDqhB2KFAR1D8",
+    "type": "booth",
+    "closed": true
    },
    {
     "title": "Helwan",
+    "title_ar": "حلوان",
     "slug": "helwan",
     "address": "40 شارع راغب تقاطع شارع محمد سيد احمد امام كنتاكي و مطعم جاد",
-    "phone": ""
+    "area": "حلوان",
+    "phone": "",
+    "map": "https://goo.gl/maps/iBv2jCzVxnwu9tgT7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Metro Market-Al Mokattam",
+    "title_ar": "مترو ماركت-المقطم",
     "slug": "metro-market-al-mokattam",
     "address": "المقطم 16 ش 9 ميدان النافورة المقطم, القاهرة امام البنك الاهلى المصرى",
-    "phone": ""
+    "area": "المقطم",
+    "phone": "",
+    "map": "https://goo.gl/maps/yDxBR4RZXMhLJw8X8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Mokattam",
+    "title_ar": "المقطم",
     "slug": "mokattam",
     "address": "23 شارع 9 , المقطم.",
-    "phone": ""
+    "area": "المقطم",
+    "phone": "",
+    "map": "https://goo.gl/maps/etMZwjQigyL2rXTW9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Open Air 2 - Madinty",
+    "title_ar": "أوبن اير 2 - مدينتي",
     "slug": "open-air-2-madinty",
     "address": "اوبن اير مول -بجوار كريستال عصفور",
-    "phone": ""
+    "area": "مدينتي",
+    "phone": "",
+    "map": "https://goo.gl/maps/EsHa2vU3j3VQdHPH7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Open Air 3 - Madinty",
+    "title_ar": "أوبن اير 3 - مدينتي",
     "slug": "open-air-3-madinty",
     "address": "اوبن اير مول-Kids Area-قطعة C",
-    "phone": ""
+    "area": "مدينتي",
+    "phone": "",
+    "map": "https://goo.gl/maps/hgwPzLJ9DWqhdsPp9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Madinaty-Craft Zone",
+    "title_ar": "مدينتي - كرافت زون",
     "slug": "madinaty-craft-zone",
     "address": "الكرافت زون , مدينتي - القاهرة الجديدة",
-    "phone": ""
+    "area": "مدينتي",
+    "phone": "",
+    "map": "https://goo.gl/maps/U9wUDiDNgE9tmY1J9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Madinaty",
+    "title_ar": "مدينتى",
     "slug": "madinaty",
     "address": "طريق مدينتي امام كارفور",
-    "phone": ""
+    "area": "مدينتي",
+    "phone": "",
+    "map": "https://goo.gl/maps/37Trn15YFRUAPmbL8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Egypt Station 2",
+    "title_ar": "محطة مصر 2",
     "slug": "egypt-station-2",
     "address": "محطة مصر ,ميدان رمسيس، الفجالة، الأزبكية، محافظة القاهرة‬ أمام المحطة",
-    "phone": ""
+    "area": "الظاهر",
+    "phone": "",
+    "map": "https://goo.gl/maps/xCpugxzkiTpMLg189",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Egypt Station 1",
+    "title_ar": "محطة مصر 1",
     "slug": "egypt-station-1",
     "address": "محطة مصر ,ميدان رمسيس، الفجالة، الأزبكية، محافظة القاهرة‬",
-    "phone": ""
+    "area": "الظاهر",
+    "phone": "",
+    "map": "https://goo.gl/maps/xCpugxzkiTpMLg189",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Civilization Museum",
+    "title_ar": "متحف الحضارة",
     "slug": "civilization-museum",
     "address": "متحف الحضارة - الفسطاط",
-    "phone": ""
+    "area": "المقطم",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/Kh6HwDatBpo4xtTa9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "El Manial",
+    "title_ar": "المنيل",
     "slug": "el-manial",
     "address": "٨١شارع المنيل الرئيسي.",
-    "phone": ""
+    "area": "المنيل",
+    "phone": "",
+    "map": "https://goo.gl/maps/yhqCevNgGcXrNjQJ7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Zamalek Taha Husein",
+    "title_ar": "طه حسين",
     "slug": "zamalek-taha-husein",
     "address": "٢ طه حسين أمام اليمامة سنتر بجوار بنك الكويت الوطني.",
-    "phone": ""
+    "area": "الزمالك",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/Ux8HGCLXh9oNTFrr6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Zamalek Brazil",
+    "title_ar": "شارع البرازيل- الزمالك",
     "slug": "zamalek-brazil",
     "address": "5 شارع البرازيل، الزمالك امام اورانج",
-    "phone": ""
+    "area": "الزمالك",
+    "phone": "",
+    "map": "https://goo.gl/maps/dztma2e4jg4zdWby5",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Adly Mansour Metro Station",
+    "title_ar": "محطة مترو عدلي منصور",
     "slug": "adly-mansour-metro-station",
     "address": "محطه عدلي منصور المركزيه موقف العاشر داخل المحطة",
-    "phone": ""
+    "area": "النزهه الجديده",
+    "phone": "",
+    "map": "https://goo.gl/maps/cCoGeE3rBNz1in5k6",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Seoudi Market-City Stars",
+    "title_ar": "سعودي ماركت-سيتي ستارز",
     "slug": "seoudi-market-city-stars",
     "address": "شارع عمر ابن الخطاب، سيتي ستارز مول ، مدينة نصر",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://goo.gl/maps/sui4wWBJmfvKeo12A",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour Golf Salah Salem",
-    "slug": "carrefour-golf-salah-salem-road",
+    "title_ar": "كارفور-الجولف\"طريق صلاح سالم",
+    "slug": "carrefour-golf-salah-salem",
     "address": "طريق صلاح سالم بجوار دار القوات الجوية - م.نصر -القاهرة",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://goo.gl/maps/tEqrwqnYuwrQCM5J7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Global Medical City",
+    "title_ar": "جلوبال ميديكال سيتي",
     "slug": "global-medical-city",
     "address": "المنطقة السادسة . مدينة نصر .القاهرة",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://goo.gl/maps/C4ewx5x9xt84e68B8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour- City Center Almaza",
+    "title_ar": "كارفور – سيتي سنتر الماظة",
     "slug": "carrefour-city-center-almaza",
     "address": "طريق السويس، شيراتون المطار، مدينة نصر‬.",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://goo.gl/maps/w1ZJy375FvhWq5xH9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour-Tiba Mall",
+    "title_ar": "كارفور- طيبة مول",
     "slug": "carrefour-tiba-mall",
     "address": "4 شارع انور المفتى من طريق النصر, مدينة نصر",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://goo.gl/maps/MFcKoio1uPU662iX6",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Panda Market",
+    "title_ar": "بنده ماركت",
     "slug": "panda-market",
     "address": "7 طريق النصر، المنطقة السادسة، مدينة نصر",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://goo.gl/maps/BRFsEG73CparcMdGA",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Metro Market-Al Ahly Club",
+    "title_ar": "مترو ماركت -شارع النادي الاهلي",
     "slug": "metro-market-al-ahly-club",
     "address": "84 حسن مأمون، المنطقة السادسة،شارع النادي الاهلي, مدينة نصر",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://goo.gl/maps/ibr5k1hsfwyyZXbq5",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Metro Genena Mall",
-    "slug": "metro-market-gnena-mall",
+    "title_ar": "مترو ماركت- جنينه مول",
+    "slug": "metro-genena-mall",
     "address": "6 شارع البطراوي خلف جنينة مول، مدينة نصر",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://goo.gl/maps/ngYEA4fk8mYRYz1X7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Go Bus",
+    "title_ar": "جوباص",
     "slug": "go-bus",
     "address": "الحي السادس، بجوار شركة زانوسى , مدينة نصر، القاهرة",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://goo.gl/maps/xATXybKmy4P9xy58A",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "City Stars 3",
+    "title_ar": "سيتي ستارز 3",
     "slug": "city-stars-3",
     "address": "شارع عمر ابن الخطاب، سيتي ستارز مول , الدور الرابع، مدينة نصر",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://goo.gl/maps/g1iT1qSxeRaWcif26",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "City Stars 1",
+    "title_ar": "سيتي ستارز1",
     "slug": "city-stars-1",
     "address": "شارع عمر ابن الخطاب، سيتي ستارز مول , الدور الاول، مدينة نصر",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://goo.gl/maps/g1iT1qSxeRaWcif26",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Makram Ebeid",
+    "title_ar": "مكرم عبيد",
     "slug": "makram-ebeid",
     "address": "90 شارع مكرم عبيد، مدينة نصر بجوار كافيه بينوس",
-    "phone": ""
+    "area": "مدينه نصر",
+    "phone": "",
+    "map": "https://goo.gl/maps/eDkUf1DMsP2pevNm6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Carrefour-Tora Al Asmnt",
+    "title_ar": "كارفور-طرة الأسمنت",
     "slug": "carrefour-tora-al-asmnt",
     "address": "٥٥ كورنيش النيل، طرة الأسمنت، المعادي",
-    "phone": ""
+    "area": "المعادي",
+    "phone": "",
+    "map": "https://goo.gl/maps/M8gRuY2H26spMKZX7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Metro Market-Maadi",
+    "title_ar": "مترو ماركت-المعادي",
     "slug": "metro-market-maadi",
     "address": "53 طريق مصر حلوان الزراعي، المعادي.",
-    "phone": ""
+    "area": "المعادي",
+    "phone": "",
+    "map": "https://goo.gl/maps/S5GeHJFNGnqJkhw69",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour-New Maadi",
+    "title_ar": "كارفور -المعادي الجديدة",
     "slug": "carrefour-new-maadi",
     "address": "كارفور نيو معادي",
-    "phone": ""
+    "area": "المعادي الجديده",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/pn5MGmXFKGCN6LPb7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Spinneys-Zahraa Al-Maadi",
+    "title_ar": "سبينس - زهراء المعادي",
     "slug": "spinneys-zahraa-al-maadi",
     "address": "مول 50 , زهراء المعادي - القاهرة",
-    "phone": ""
+    "area": "زهراء المعادي",
+    "phone": "",
+    "map": "https://goo.gl/maps/LhAUQZqTZqSa2dpQA",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Oscar Grand Stores - Maadi",
+    "title_ar": "أوسكار جراند ستورز -المعادي",
     "slug": "oscar-grand-stores-maadi",
     "address": "شارع الزهراء الرئيسي ف زهراء المعادي برج ريحانه بلازا بجوار فودافون",
-    "phone": ""
+    "area": "المعادي",
+    "phone": "",
+    "map": "https://goo.gl/maps/yYnzajoRb87Z9GFKA",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Spinneys-Maadi",
+    "title_ar": "سبينيس- معادي",
     "slug": "spinneys-maadi",
     "address": "شارع 250 , السرايات الغربيه - امام جراند مول المعادى .",
-    "phone": ""
+    "area": "المعادي",
+    "phone": "",
+    "map": "https://goo.gl/maps/zzJK2bNZR2SFVS8A7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Watanya El-Maadi",
+    "title_ar": "وطنية - المعادي",
     "slug": "watanya-el-maadi",
     "address": "طريق صقر قريش امام بنك مصر متفرع من شارع النصر بجوار المعونة الأمريكية و ماكدونالدز",
-    "phone": ""
+    "area": "المعادي",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/XfSSSiQYn3UjNxXL6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Wadi Degla Maadi",
+    "title_ar": "وادي دجلة المعادي",
     "slug": "wadi-degla-maadi",
     "address": "الشطر الرابع زهراء المعادي قريب من المسجد الكويتي داخل النادي بوابة 4",
-    "phone": ""
+    "area": "المعادي",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/osbhsb4jPVThDyZR7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Maadi Laselki St.",
+    "title_ar": "المعادي شارع اللاسلكي",
     "slug": "maadi-laselki-st",
     "address": "شارع 216 . عزبة فهمي. من شارع اللاسلكي",
-    "phone": ""
+    "area": "المعادي",
+    "phone": "",
+    "map": "https://goo.gl/maps/KQ9P67kNMutU4UEc8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "El Maadi",
-    "slug": "9-maadi-street",
+    "title_ar": "المعادي- شارع9",
+    "slug": "el-maadi",
     "address": "62 شارع 9 بجوار محطة ثكنات المعادى بجوار دنكن دونتس",
-    "phone": ""
+    "area": "المعادي",
+    "phone": "",
+    "map": "https://goo.gl/maps/NpH1VCqTiSXcEAwA6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Maadi 50",
+    "title_ar": "المعادى 50",
     "slug": "maadi-50",
     "address": "شارع الخمسين زهراء المعادى بجوار كنتاكى و بنك QNB",
-    "phone": ""
+    "area": "المعادي",
+    "phone": "",
+    "map": "https://goo.gl/maps/hfmjGV8SZVM2jED56",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Metro Market-Al Rehab",
+    "title_ar": "مترو ماركت – الرحاب",
     "slug": "metro-market-al-rehab",
     "address": "مول الرحاب -الدور الارضي-شارع طلعت مصطفي",
-    "phone": ""
+    "area": "الرحاب",
+    "phone": "",
+    "map": "https://goo.gl/maps/7unXh2dT6mU8M31Q9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour - Al Rehab",
+    "title_ar": "كارفور- الرحاب",
     "slug": "carrefour-al-rehab",
     "address": "افينيو مول - مجموعة 130 الرحاب 2, مدينة الرحاب",
-    "phone": ""
+    "area": "الرحاب",
+    "phone": "",
+    "map": "https://goo.gl/maps/YgT9F7Kymfu4hfDP9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Fathalla Market-Al Rehab",
+    "title_ar": "فتح الله ماركت - الرحاب",
     "slug": "fathalla-market-al-rehab",
     "address": "محور السادات، اول القاهرة الجديدة، محافظة القاهرة‬",
-    "phone": ""
+    "area": "الرحاب",
+    "phone": "",
+    "map": "https://goo.gl/maps/LZhZve8kxJrkaJHc7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Watania-Al Rehab",
+    "title_ar": "وطنية - الرحاب",
     "slug": "watania-al-rehab",
     "address": "أمام بوابة 1 الرحاب - محور تحرير القاهرة",
-    "phone": ""
+    "area": "الرحاب",
+    "phone": "",
+    "map": "https://goo.gl/maps/sA5ikk1JVTHkai2b9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Gateway Mall - Al Rehab",
+    "title_ar": "جيت واي مول - الرحاب",
     "slug": "gateway-mall-al-rehab",
     "address": "مول جيت واى بجانب الفا ماركت بوابه 13 .الرحاب",
-    "phone": ""
+    "area": "الرحاب",
+    "phone": "",
+    "map": "https://goo.gl/maps/M2Skfw4pNEAqtD9G8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Avenue Mall -Al Rehab",
+    "title_ar": "أفينيو مول - الرحاب",
     "slug": "avenue-mall-al-rehab",
     "address": "مول افينيو بجوار السجل المدني الدور الثاني , القاهرة الجديدة ، الرحاب ، القاهرة",
-    "phone": ""
+    "area": "الرحاب",
+    "phone": "",
+    "map": "https://goo.gl/maps/E5hpiSJcoJ41C9Yr9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Al Rehab - Eastern Market",
+    "title_ar": "الرحاب - السوق الشرقي",
     "slug": "al-rehab-eastern-market",
     "address": "منطقة المطاعم ، الرحاب السوق الشرقي ، مدينة الرحاب ، محافظة القاهرة",
-    "phone": ""
+    "area": "الرحاب",
+    "phone": "",
+    "map": "https://goo.gl/maps/9NsrymCfMnZCbqPG8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "ChillOut AlRehab",
+    "title_ar": "شيل أوت الرحاب",
     "slug": "chillout-alrehab",
     "address": "بنزينه شيل أوت - الرحاب - القاهره الجديده.",
-    "phone": ""
+    "area": "الرحاب",
+    "phone": "",
+    "map": "https://goo.gl/maps/RWfKL1BueiUhKYEg7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Spinneys-Arena Mall",
+    "title_ar": "سبينيس- مول أرينا",
     "slug": "spinneys-arena-mall",
     "address": "مجمع البنوك ، شارع التسعين , اول القاهرة الجديدة .",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/wp2YqwJcDG2ev9H47",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Al Far Market",
+    "title_ar": "الفار ماركت",
     "slug": "al-far-market",
     "address": "شارع التسعين الجنوبي ، التجمع الخامس, امام كونكورد بلازا مول",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/hBdajgjKRiKwizs68",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Oscar Grand Stores-Tagamoa",
+    "title_ar": "أوسكار جراند ستورز-التجمع",
     "slug": "oscar-grand-stores-tagamoa",
     "address": "القطعة 425 - ش التسعين قطاع 3 - التجمع الخامس, القاهرة الجديدة.",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/WGGrVAAs7xQn2VzMA",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Petrojet",
+    "title_ar": "بتروجيت",
     "slug": "petrojet",
     "address": "فرع بتروجيت بداخل الشركة مواعيد العمل من الأحد للخميس من الساعة ٨ صباحاً حتى الساعة ٣ مساءا",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/RNM7WKXUCoMwfNEa7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "El Far Market Arabella",
+    "title_ar": "محمود الفار ماركت - ارابيلا",
     "slug": "el-far-market-arabella",
     "address": "ماركت محمود الفار - ارابيلا بلازا - التجمع الثالث",
-    "phone": ""
+    "area": "التجمع الثالث",
+    "phone": "",
+    "map": "https://goo.gl/maps/MLyYqA9gUZh9svem9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Seoudi Market-Water Way",
+    "title_ar": "سعودي ماركت – ووتر واي",
     "slug": "seoudi-market-water-way",
     "address": "22 أ - ذا ووتر واى كومبوند المستثمرين الشمالية, القاهرة الجديدة, داخل دبليو مول - الدور الارضى.",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/PBMyhgdMvvtP4qYL7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Fresh Food Market-Point 90",
+    "title_ar": "فريش فوود ماركت-بوينت 90",
     "slug": "fresh-food-market-point-90",
     "address": "امام الجامعه الامريكية بوابة 5- بوينت 90 مول",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/7w54UNjQNtxoVqAL8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour-Mega Mall",
+    "title_ar": "كارفور-ميجا مول",
     "slug": "carrefour-mega-mall",
     "address": "كارفور میجا مول – التجمع الخامس",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/Pyu7w1onEUXwidoz5",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Al-Manara 2",
+    "title_ar": "المناره 2",
     "slug": "al-manara-2",
     "address": "المركز الدولى للمؤتمرات محور المشير طنطاوى- بجوار قاعه 4",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/XzdhdTJMkSDMxhAQ9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Al-Manara 1",
+    "title_ar": "المناره 1",
     "slug": "al-manara-1",
     "address": "المركز الدولى للمؤتمرات محور المشير طنطاوى- بجوار قاعه 1",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/XzdhdTJMkSDMxhAQ9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Spinneys-Pearl Des Rois",
+    "title_ar": "سبينيس- بيرل دي روا",
     "slug": "spinneys-pearl-des-rois",
     "address": "اخر شارع الجامعه الامريكيه بجانب بنك مصر - منفذ بيع اسبينس بيرل دي روا- التجمع الثالث",
-    "phone": ""
+    "area": "التجمع الثالث",
+    "phone": "",
+    "map": "https://goo.gl/maps/PfknvHxXunu6vrrY8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Géant Supermarket",
-    "slug": "geant-supermarket",
+    "title_ar": "سوبر ماركت Géant",
+    "slug": "g-ant-supermarket",
     "address": "محطة شيل اوت الشويفات, بجانب فندق تريومف - التجمع الخامس , القاهرة الجديدة",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/r6HM1SAJ2zmK56Ho7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour - Mirage Mall",
+    "title_ar": "كارفور -ميراج مول",
     "slug": "carrefour-mirage-mall",
     "address": "كارفور ماركت - ميراج مول - التجمع الاول",
-    "phone": ""
+    "area": "التجمع الاول",
+    "phone": "",
+    "map": "https://goo.gl/maps/c3VxYAYnWKCENm9h7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour - Mivida",
+    "title_ar": "كارفور -ميفيدا",
     "slug": "carrefour-mivida",
     "address": "شارع التسعين , كمبوند ميفيدا-التجمع الخامس",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/wqik8ufv9WKBNHW1A",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour-Al Hamad Mall",
+    "title_ar": "كارفور-الحمد مول",
     "slug": "carrefour-al-hamad-mall",
     "address": "79 Axis, اول القاهرة الجديدة،بجانب سیتى فیستفیال مول",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/h4PbnaCPcYB3CrP27",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "District 5 Mall",
+    "title_ar": "District 5 مول",
     "slug": "district-5-mall",
     "address": "مول district 5 طريق العين السخنة-المنطقة الصناعية",
-    "phone": ""
+    "area": "القطاميه",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/RAsQs8hgjBAGEewk8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Mivida",
+    "title_ar": "ميفيدا",
     "slug": "mivida",
     "address": "التجمع الخامس بعد الجامعه الامريكيه , صينيه النادي داخل كومبوند ميفيدا",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/W5wAKE9HK9nkw5fY6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Lulu Market-New Cairo",
+    "title_ar": "لولو ماركت-القاهرة الجديدة",
     "slug": "lulu-market-new-cairo",
     "address": "التجمع الاول مول لولو ماركت بجوار اكاديميه الشركه الدور الاول",
-    "phone": ""
+    "area": "التجمع الاول",
+    "phone": "",
+    "map": "https://goo.gl/maps/3hyfFLWgvHtgtBWF9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Agora Mall",
+    "title_ar": "أجورا مول",
     "slug": "agora-mall",
     "address": "مول أجورا-الدور الارضي- التجمع الخامس",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/tDFSwg3iHs7r7Cie7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "The Park Mall",
-    "slug": "park-mall",
+    "title_ar": "بارك مول",
+    "slug": "the-park-mall",
     "address": "بارك مول التجمع الخامس امام هايبر لولو ماركت بجانب فندق بورتو كايرو أمام الجامعه الامريكيه",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/zjRa5qDosrUr8KJf8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Lake House",
+    "title_ar": "ليك هاوس",
     "slug": "lake-house",
     "address": "ليك هاوس شارع التسعين بجوار فندق دوسيد داخل نادى ليك هاوس",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/aCDviJhqmrHgzXqj7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Arabella",
+    "title_ar": "أرابيلا مول",
     "slug": "arabella",
     "address": "أرابيلا مول الجديد ، التجمع الثالث، بجوار صيدلية عز الدين القاهرة الجديدة.",
-    "phone": ""
+    "area": "التجمع الثالث",
+    "phone": "",
+    "map": "https://goo.gl/maps/hzDm6h8BC2dC4UHS8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Concord Plaza",
+    "title_ar": "كونكورد بلازا",
     "slug": "concord-plaza",
     "address": "شارع التسعين، التجمع الخامس كونكورد بلازا مول",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/DZ5c5rx7bzUtnkDJ9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Down Town Mall",
+    "title_ar": "الداون تاون مول",
     "slug": "down-town-mall",
     "address": "شارع التسعين مول الداون تاون، التجمع الخامس",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/ZtVDDa38EhpdKSn68",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Lake View",
+    "title_ar": "ليك فيو",
     "slug": "lake-view",
     "address": "شارع التسعين، خلف مستشفى القوات الجويه التجمع الخامس",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/TjutLCT46KNRJBsW6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "ChillOut AlShouyfat",
+    "title_ar": "شيل أوت الشويفات",
     "slug": "chillout-alshouyfat",
     "address": "مدخل الشويفات - أول مدخل كومبوند الجولف القطاميه - بنزينه شيل أوت.",
-    "phone": ""
+    "area": "القطاميه",
+    "phone": "",
+    "map": "https://goo.gl/maps/upnXQ4b6jMZZ2RcX6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "CFC 2",
+    "title_ar": "كايرو فيستيفال سيتي 2",
     "slug": "cfc-2",
     "address": "تقاطع الدائري مع شارع التسعين، امام النافوره بجوار اكاديمية الشرطة",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/ea2n2gkGVzUvfgUZ8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Cairo Festival City 1",
+    "title_ar": "كايرو فيستيفال سيتي 1",
     "slug": "cairo-festival-city-1",
     "address": "تقاطع الدائري مع شارع التسعين، امام النافوره بجوار اكاديمية الشرطة",
-    "phone": ""
+    "area": "التجمع الخامس",
+    "phone": "",
+    "map": "https://goo.gl/maps/gMdKQZVhuY1tGbqb6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Ain Shams University",
+    "title_ar": "جامعة عين شمس",
     "slug": "ain-shams-university",
     "address": "جامعة عين شمس - كلية التجارة",
-    "phone": ""
+    "area": "العباسيه",
+    "phone": "",
+    "map": "https://goo.gl/maps/LGGAzW8ZAf7pYVz49",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Metro Market - Roxi",
+    "title_ar": "مترو ماركت-روكسي",
     "slug": "metro-market-roxi",
     "address": "18شارع الخليفة المأمون، منشية البكري",
-    "phone": ""
+    "area": "هليوبوليس",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/dNCbvm9bXqNdUqEN9",
+    "type": "booth",
+    "closed": false
    },
    {
-    "title": "Negmet Heliopolisa-Gamee Square",
+    "title": "Negmet Heliopolis-Gamee Square",
+    "title_ar": "نجمة هليوبوليس - ميدان الجامع",
     "slug": "negmet-heliopolis-gamee-square",
     "address": "5 شارع الرمله، البستان، قسم مصر الجديدة، محافظة القاهرة‬",
-    "phone": ""
+    "area": "هليوبوليس",
+    "phone": "",
+    "map": "https://goo.gl/maps/RPTeZwdiEZ9x8q1B8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "AirPort T1",
+    "title_ar": "مطار القاهرة T1",
     "slug": "airport-t1",
     "address": "مطار 1 القديم",
-    "phone": ""
+    "area": "النزهه الجديده",
+    "phone": "",
+    "map": "https://goo.gl/maps/q3bVw53xkvkSTyVY6",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "AirPort T3-F",
+    "title_ar": "مطار القاهرة T3-F",
     "slug": "airport-t3-f",
     "address": "المطار الجديد 3 - ممر F",
-    "phone": ""
+    "area": "النزهه الجديده",
+    "phone": "",
+    "map": "https://goo.gl/maps/dwB7C6nbsmmdHup27",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "AirPort T3-G",
+    "title_ar": "مطار القاهرة T3-G",
     "slug": "airport-t3-g",
     "address": "مطار 3 الجديد - ممر G",
-    "phone": ""
+    "area": "النزهه الجديده",
+    "phone": "",
+    "map": "https://goo.gl/maps/LNAnfYghUxvz4DKa7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Metro Market - El Korba",
+    "title_ar": "مترو ماركت-الكوربة",
     "slug": "metro-market-el-korba",
     "address": "17 شارع الأهرام، أمام سينما نورماندى , الكوربة",
-    "phone": ""
+    "area": "هليوبوليس",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/Q7vhuuwMsdtVpo889",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Royal House Market-Merryland",
+    "title_ar": "رويال هاوس ماركت - الميريلاند",
     "slug": "royal-house-market-merryland",
     "address": "6 شارع روكسى امام حديقه الميريلاند خلف عمارات عثمان احمد عثمان-رويال هاوس ماركت",
-    "phone": ""
+    "area": "هليوبوليس",
+    "phone": "",
+    "map": "https://goo.gl/maps/uC2VYyj3SZkE62Su9",
+    "type": "booth",
+    "closed": false
    },
    {
-    "title": "Negmet Heliopolis - Sheraton",
-    "slug": "negmet-heliopolis-sheraton",
+    "title": "Negmet Heliopolis - Shiraton",
+    "title_ar": "نجمة هليوبوليس - شيراتون",
+    "slug": "negmet-heliopolis-shiraton",
     "address": "ماركت جمال سلامه بجانب مرور النزهه - شيراتون",
-    "phone": ""
+    "area": "شيراتون",
+    "phone": "",
+    "map": "https://goo.gl/maps/sKcGtVEQjMbaUdHP8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour - Al Zaytoun",
+    "title_ar": "كارفور- الزيتون",
     "slug": "carrefour-al-zaytoun",
     "address": "العزيز بالله، الزيتون الشرقية، الزيتون",
-    "phone": ""
+    "area": "الزيتون",
+    "phone": "",
+    "map": "https://goo.gl/maps/g4cbyDvgDC7GZoZv7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour - Saraya Mall",
+    "title_ar": "كارفور- سرايا مول",
     "slug": "carrefour-saraya-mall",
     "address": "إمتداد شارع ولي العهد، حدائق القبة",
-    "phone": ""
+    "area": "حدائق القبة",
+    "phone": "",
+    "map": "https://goo.gl/maps/kMsrucabsiAM358w7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Oscar Grand Stores - Heliopolis",
+    "title_ar": "أوسكار جراند ستورز- هليوبوليس",
     "slug": "oscar-grand-stores-heliopolis",
     "address": "105 عمر بن الخطاب، الماظة، مصر الجديدة‬",
-    "phone": ""
+    "area": "هليوبوليس",
+    "phone": "",
+    "map": "https://goo.gl/maps/4KKGJUEM8DrTzxRH9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "AirPort T2",
+    "title_ar": "مطار القاهرة T2",
     "slug": "airport-t2",
     "address": "المطار الجديد صالة 2",
-    "phone": ""
+    "area": "النزهه الجديده",
+    "phone": "",
+    "map": "https://goo.gl/maps/acYTr6K66V12g5gV7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "lulu Heliopolis",
-    "slug": "lulu-market-heliopolis",
+    "title_ar": "لولو ماركت - هيليوبوليس",
+    "slug": "lulu-heliopolis",
     "address": "مول لولو ديستريكت-وادي دجلة بعد بنزينة وطنية",
-    "phone": ""
+    "area": "هليوبوليس",
+    "phone": "",
+    "map": "https://goo.gl/maps/GeCYYoKvbGXBM4sE7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Sheraton Heliopolis",
+    "title_ar": "شيراتون هليوبوليس",
     "slug": "sheraton-heliopolis",
     "address": "24 شارع سيد زكريا شيراتون امام سلينترو",
-    "phone": ""
+    "area": "شيراتون",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/NWTWrwyHT5gVJUUU9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "City Center Almaza",
+    "title_ar": "سيتي سنتر ألماظة",
     "slug": "city-center-almaza",
     "address": "مطار الماظة، شيراتون المطار ، القاهرة",
-    "phone": ""
+    "area": "النزهه الجديده",
+    "phone": "",
+    "map": "https://goo.gl/maps/xzShV5NhMo6VGCfd7",
+    "type": "branch",
+    "closed": false
    },
    {
-    "title": "Almaza Avenue",
-    "slug": "almaza-avenue",
+    "title": "Almaza Avenue branch",
+    "title_ar": "ألماظة افينيو",
+    "slug": "almaza-avenue-branch",
     "address": "مول ألماظة أفينيو الجديد بجوار مستشفى مصر الطيران - هليوبوليس",
-    "phone": ""
+    "area": "هليوبوليس",
+    "phone": "",
+    "map": "https://goo.gl/maps/xvBehnUFj96AgD8H6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "El Korba",
-    "slug": "el-korba-branch",
+    "title_ar": "الكوربه",
+    "slug": "el-korba",
     "address": "١٨ CIB شارع نزيه خليفة مصر الجديدة امام مستشفى الثورة بجوار بنك",
-    "phone": ""
+    "area": "هليوبوليس",
+    "phone": "",
+    "map": "https://goo.gl/maps/v9PCxE8ibNvozbct7",
+    "type": "branch",
+    "closed": false
    },
    {
-    "title": "Merghany",
-    "slug": "merghany",
+    "title": "Merghany branch",
+    "title_ar": "فرع الميرغنى",
+    "slug": "merghany-branch",
     "address": "١٠٥ شارع السيد المرغني، مصر الجديدة بجوار تورتينا الحلوانى",
-    "phone": ""
-   }
-  ]
- },
- {
-  "gov": "الفيوم",
-  "gov_en": "El Fayom",
-  "branches": [
-   {
-    "title": "Fayom",
-    "slug": "fayom",
-    "address": "مول دله أو The Get شارع جمال عبدالناصر بجوار RGS Tower للملابس و بجوار مطعم مصر",
-    "phone": ""
+    "area": "هليوبوليس",
+    "phone": "",
+    "map": "https://goo.gl/maps/DBJRkhjaqMo7LzAd7",
+    "type": "branch",
+    "closed": false
    }
   ]
  },
@@ -898,352 +1715,719 @@
   "gov_en": "Giza",
   "branches": [
    {
+    "title": "Go Bus Giza",
+    "title_ar": "جو باص الجيزه",
+    "slug": "go-bus-giza",
+    "address": "محطة جو باص 18 شارع مراد الجيزة",
+    "area": "الجيزه",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/dLuoDnyTJLAfJ1Ro7",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Dina Farms",
+    "title_ar": "مزارع دينا",
+    "slug": "dina-farms",
+    "address": "مزارع دينا الطريق الصحراوي بجانب محطه طاقه",
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/rWXjVpHGWcdQjDcY9",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "District 9",
+    "title_ar": "ديسركت 9",
+    "slug": "district-9",
+    "address": "مول أول طريق الفيوم أمام الأهرامات بداخل المول بجوار بريموس بيتزا و كارفور",
+    "area": "الجيزه",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/Hrf5kMmCCSqaNr9R9?g_st=aw",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Beverly Hills Club",
+    "title_ar": "نادي بيفرلي هيلز",
+    "slug": "beverly-hills-club",
+    "address": "نادي بيفرلي هيلز اكتوبر",
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/M3rhJiM5z1E2hrENA",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Concentrix",
+    "title_ar": "كونسنتركس",
+    "slug": "concentrix",
+    "address": "مبني concentrix B2 -القرية الذكية اكتوبر",
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/xA9mQYU8t2u8qnJK7",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Al-Talbiya",
+    "title_ar": "الطالبيه",
+    "slug": "al-talbiya",
+    "address": "300 شارع الطالبيه هرم بجانب صيدله الحوفي",
+    "area": "الهرم",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/dKF22o8UEtYWBi279",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Golf Residence",
+    "title_ar": "جولف ريسدنس",
+    "slug": "golf-residence",
+    "address": "حدائق اكتوبر امام مساكن دهشور",
+    "area": "حدائق اكتوبر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/LmNAc6RAxvrFTXE37?g_st=iwb",
+    "type": "branch",
+    "closed": false
+   },
+   {
     "title": "Sodic",
+    "title_ar": "سوديك",
     "slug": "sodic",
     "address": "اب ويست داون سوديك بافرلي هيلز",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/g6WtRytf2zjwr1JF8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "G Yard Octobar",
+    "title_ar": "جي يارد",
     "slug": "g-yard-octobar",
     "address": "حدائق اكتوبر شارع زويل بجوار مول الحسن",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/8MRbDgwhzyZJmV3S7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Mariouteya",
+    "title_ar": "المريوطيه",
     "slug": "mariouteya",
     "address": "103ش فيصل - محطة المريوطيه بجوار ڤودافون",
-    "phone": ""
+    "area": "فيصل",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/SwCt9LSGVprUrF3t9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Zamalek sc - to go",
+    "title_ar": "نادي الزمالك - تو جو",
     "slug": "zamalek-sc-to-go",
     "address": "نادي الزمالك بوابة 2 داخل النادي",
-    "phone": ""
+    "area": "المهندسين",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/wZXfejNJtxo7Jwop7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Al Batal Ahmed Abdel Aziz Street",
+    "title_ar": "البطل احمد عبدالعزيز",
     "slug": "al-batal-ahmed-abdel-aziz-street",
     "address": "29 شارع البطل احمد عبد العزيز - المهندسين",
-    "phone": ""
+    "area": "المهندسين",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/BTYHX7VeDp1p5s1X8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Hadayek Al-Ahram 2",
+    "title_ar": "حدائق الأهرام 2",
     "slug": "hadayek-al-ahram-2",
     "address": "حدائق الاهرام البوابه الأولى - 291أ شارع الثروة المعدنية",
-    "phone": ""
+    "area": "الهرم",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/LQFtiJ8UdzH3DzW69",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Cairo University 3",
+    "title_ar": "جامعة القاهرة 3",
     "slug": "cairo-university-3",
     "address": "الباب الرئيسي بجوار القبة امام مبني الساعة-جامعة القاهرة",
-    "phone": ""
+    "area": "فيصل",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/gRmEB3dvES9tMVe98",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Hadayek Al-Ahram",
+    "title_ar": "حدائق الأهرام",
     "slug": "hadayek-al-ahram",
     "address": "حدائق الأهرام - البوابه الرابعه بوابه مينا شارع الجيش بجوار قويدر للحلويات",
-    "phone": ""
+    "area": "حدائق الاهرام",
+    "phone": "",
+    "map": "https://www.google.com/maps?q=29.96515925093412,31.092617511749268&z=17&hl=en",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Rofayda Hospital",
+    "title_ar": "مستشفي رفيدة",
     "slug": "rofayda-hospital",
     "address": "داخل مستشفي رفيدة- 27محور كريزي واتر مدخل2",
-    "phone": ""
+    "area": "شيخ زايد",
+    "phone": "",
+    "map": "https://www.google.com/maps/place/Rofayda+Maternity/@30.0219799,31.0066168,193m/data=!3m1!1e3!4m10!1m2!2m1!1z2YXYs9iq2LTZgdmKINix2YjZgdmK2K_Ypw!3m6!1s0x14585a12436daa17:0xf9bd1d1974912bb3!8m2!3d30.0219799!4d31.0066168!15sChnZhdiz2KrYtNmB2Yog2LHZiNmB2YrYr9inkgESbWF0ZXJuaXR5X2hvc3BpdGFs4AEA!16sg11c1s3glcr?entry=ttu&g_ep=EgoyMDI0MDkwNC4wIKXMDSoASAFQAw",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour Mall of Egypt",
+    "title_ar": "كارفور -مول مصر",
     "slug": "carrefour-mall-of-egypt",
     "address": "مول مصر، مدينة السادس من أكتوبر - الجيزة",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/mGpt23XTbsidEKgp9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Cairo University - October",
+    "title_ar": "جامعه القاهرة- أكتوبر",
     "slug": "cairo-university-october",
     "address": "جامعه القاهره بجوار كلية طب اسنان - مدخل زايد 1 بجوار هايبر وان - اكتوبر",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/4taZ6oTsHUEcJjui6",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Wadi Degla October 2",
+    "title_ar": "وادي دجلة اكتوبر 2",
     "slug": "wadi-degla-october-2",
     "address": "6اكتوبر الحي الاول- نادي وادي دجله 2 - بجوار محطه اتوبيس مصر",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/6fe2UH9E1ghRr2Ea8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Wadi Degla October",
+    "title_ar": "وادى دجلة اكتوبر",
     "slug": "wadi-degla-october",
     "address": "وادي دجلة اكتوبر ع طريق الواحات بجوار مول مصر - وعلي دخلة جهينة",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/7dR3vQjQcwDu4VwF7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Hadaba Al Ahram",
+    "title_ar": "هضبة الأهرام",
     "slug": "hadaba-al-ahram",
     "address": "عماره ٤١٣ ن شارع الجيش البوابه الرابعة حدائق الأهرام بجوار فرع فودافون",
-    "phone": ""
+    "area": "حدائق اكتوبر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/s37kof3FLGMDKD6RA",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Faisal",
+    "title_ar": "فيصل",
     "slug": "faisal",
     "address": "عمارة 282 - مطبعة فيصل - بجوار الرفاعي",
-    "phone": ""
+    "area": "فيصل",
+    "phone": "",
+    "map": "https://goo.gl/maps/RxueBhjpYcPfNoLK8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Carrefour - Beverly Hills",
+    "title_ar": "كارفور-بيفرلي هيلز",
     "slug": "carrefour-beverly-hills",
     "address": "داخل ويست سكوير مول - سوديك ويست، بفرلى هيلز - الشيخ زايد",
-    "phone": ""
+    "area": "شيخ زايد",
+    "phone": "",
+    "map": "https://goo.gl/maps/hHauSx8Kda9rdpmV7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Metro Market - Sheikh Zayed",
+    "title_ar": "مترو ماركت -الشيخ زايد",
     "slug": "metro-market-sheikh-zayed",
     "address": "الشيخ زايد - مدخل بالم هيلز",
-    "phone": ""
+    "area": "شيخ زايد",
+    "phone": "",
+    "map": "https://goo.gl/maps/nKaGpVpGVKXvocdy9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Spinneys Mall of Arabia",
+    "title_ar": "سبينيس- مول العرب",
     "slug": "spinneys-mall-of-arabia",
     "address": "ميدان جهينة - السادس من أكتوبر",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/ruGv2iuQv1NCL3FP8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Fresh Food Market-Palm Hills",
+    "title_ar": "فريش فوود ماركت-بالم هيلز",
     "slug": "fresh-food-market-palm-hills",
     "address": "طريق الشباب، الشيخ زايد، أكتوبر",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/dhFkW3HjuzWuwzFs9",
+    "type": "booth",
+    "closed": false
    },
    {
-    "title": "Hyper 10 Booth 3",
-    "slug": "hyper-one-october-3",
+    "title": "Hyper 1 Booth 3",
+    "title_ar": "هايبر وان -أكتوبر(3)",
+    "slug": "hyper-1-booth-3",
     "address": "مدخل زايد ، داخل هايبر وان، السادس من أكتوبر، الجيزة",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/Liu5We4PBj5Y5w6R8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour-Dandy Mall",
+    "title_ar": "كارفور- داندي مول",
     "slug": "carrefour-dandy-mall",
     "address": "طريق القاهرة - الإسكندرية الصحراوي، الجيزة.",
-    "phone": ""
+    "area": "ابو رواش",
+    "phone": "",
+    "map": "https://goo.gl/maps/7F8JNqxsavTShnns7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Best Way-October",
+    "title_ar": "بيست واي- اكتوبر",
     "slug": "best-way-october",
     "address": "إدن مول , الجزيرة , الشيخ زايد",
-    "phone": ""
+    "area": "شيخ زايد",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/vtffmtGVbSfWpWyW8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Seoudi Market-Beverly Hills",
+    "title_ar": "سعودي ماركت – بيفرلي هيلز",
     "slug": "seoudi-market-beverly-hills",
     "address": "ستريب مول - بيفرلي هيلز، 6 أكتوبر",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/EmhHbK41KLCvbA7E9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Seoudi Market-Dream Land",
+    "title_ar": "سعودي ماركت – دريم لاند",
     "slug": "seoudi-market-dream-land",
     "address": "طريق الواحات، قسم أول 6 أكتوبر،الجيزة",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/XFQd5UpTgDY8VZsw9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Metro Market-El Yasmeen",
+    "title_ar": "مترو ماركت – الياسمين",
     "slug": "metro-market-el-yasmeen",
     "address": "مشروع لا سيتى - الحى الثامن، قسم أول 6 أكتوبر",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/YW9ZezWGwHJ8C3Fh7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Panda Mall-October",
+    "title_ar": "بنده مول-أكتوبر",
     "slug": "panda-mall-october",
     "address": "المحورالمركزي - ميدان الحرية ,أكتوبر",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/XtiaD4ART5WmPvpJ9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Seoudi Market-Zayed 2000",
+    "title_ar": "سعودي ماركت – زايد 2000",
     "slug": "seoudi-market-zayed-2000",
     "address": "كومباوند زايد 2000، مدخل 9 الشيخ زايد,أكتوبر",
-    "phone": ""
+    "area": "شيخ زايد",
+    "phone": "",
+    "map": "https://goo.gl/maps/sBA3Dy4AKEqCakYY9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Hyper Salmaniyah Booth",
-    "slug": "hyper-one-salmaniyah-2",
+    "title_ar": "هايبروان-السلمانية 2",
+    "slug": "hyper-salmaniyah-booth",
     "address": "هايبر 1 السلمانية، طريق الصحراوي",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/XQ9qLD5gD6hWBF4W9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Hyper Selmaneyah",
-    "slug": "hyper-one-salmaniya-1",
+    "title_ar": "هايبروان-السلمانية 1",
+    "slug": "hyper-selmaneyah",
     "address": "هايبر 1 السلمانية، طريق الصحراوي",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/3tKtxmL3dhP3HNda9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Americana Plaza",
+    "title_ar": "أمريكانا بلازا",
     "slug": "americana-plaza",
     "address": "أمريكانا بلازا , مدينة الشيخ زايد , أكتوبر.",
-    "phone": ""
+    "area": "شيخ زايد",
+    "phone": "",
+    "map": "https://goo.gl/maps/GAsoAAmx9eB9Lvc77",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Twin Tower - Shiekh Zayed",
+    "title_ar": "توين تاور-الشيخ زايد",
     "slug": "twin-tower-shiekh-zayed",
     "address": "الشيخ زايد- مبنى c",
-    "phone": ""
+    "area": "شيخ زايد",
+    "phone": "",
+    "map": "https://goo.gl/maps/XHwViRC7FvepX6YJ8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Hyper One-October (2)",
+    "title_ar": "هايبر وان -أكتوبر(2)",
     "slug": "hyper-one-october-2",
     "address": "مدخل زايد 1، بجانب موقف السيارات الصغير, هايبر وان، السادس من أكتوبر، الجيزة",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/DyarWYbospHCv4B46",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Hyper One-October (1)",
+    "title_ar": "هايبر وان -أكتوبر(1)",
     "slug": "hyper-one-october-1",
     "address": "مدخل زايد 1 بجوار موقف السيارات الكبير، هايبر وان، السادس من أكتوبر، الجيزة",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/2fNbYcyLNCeYT5L86",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Walk of Cairo - Sheikh Zayed",
+    "title_ar": "واك أوف كايرو-الشيخ زايد",
     "slug": "walk-of-cairo-sheikh-zayed",
     "address": "الكيلو 38 مصر إسكندرية الصحرواي بجوار بوابة سوديك - مول Walk Of Cairo",
-    "phone": ""
+    "area": "شيخ زايد",
+    "phone": "",
+    "map": "https://goo.gl/maps/wkb3PA73h7Rw7z6Q7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Mall of Arabia ( Food Court )",
+    "title_ar": "مول العرب (الفود كورت)",
     "slug": "mall-of-arabia-food-court",
     "address": "بداخل مول العرب في منطقة الفود كورت، ميدان جهينه، 6 أكتوبر، بوابه 2",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/AF67GBxqRRR6Zt9q9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Mall of Arabia",
+    "title_ar": "مول العرب",
     "slug": "mall-of-arabia",
     "address": "ميدان جهينه - 6 أكتوبر – بوابه 2",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/AF67GBxqRRR6Zt9q9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "New Giza Club",
-    "slug": "new-giza",
+    "title_ar": "نيو جيزة",
+    "slug": "new-giza-club",
     "address": "نادى نيو جيزة الجديد - طريق مصر أسكندرية الصحراوى - خلف حازم حسن - 6 أكتوبر",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/KJ8rPUD1TNhqxemY9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Mall of Egypt",
+    "title_ar": "مول مصر",
     "slug": "mall-of-egypt",
     "address": "مول مصر، بجوار مجمع المطاعم , مدينة السادس من أكتوبر",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/xHzLPjVPxNDt5p7MA",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "ChillOut Oct",
+    "title_ar": "شيل أوت أكتوبر",
     "slug": "chillout-oct",
     "address": "بنزينه شيل أوت - الخمايل - محور 26 يوليو - 6 أكتوبر",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/dsCaca8PBDGpRE2q7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Palm Hills",
+    "title_ar": "بالم هيلز",
     "slug": "palm-hills",
     "address": "شارع ٨٨، نادي بالم هيلز، ٦ أكتوبر بجوار اكاديمية برشلونه",
-    "phone": ""
+    "area": "6 اكتوبر",
+    "phone": "",
+    "map": "https://goo.gl/maps/9iiMh8a8YKUmQ4bf6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Arkan",
-    "slug": "2059",
+    "title_ar": "أركان",
+    "slug": "arkan",
     "address": "الشيخ زايد مول اركان امام زايد 2000 الدور الارضى المكتب الرئيسى",
-    "phone": ""
+    "area": "شيخ زايد",
+    "phone": "",
+    "map": "https://goo.gl/maps/2YATGiFytrbVSHrh9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Fresco Mart",
+    "title_ar": "فريسكو مارت",
     "slug": "fresco-mart",
     "address": "36 شارع النخيل من سليمان اباظه , المهندسيين",
-    "phone": ""
+    "area": "المهندسين",
+    "phone": "",
+    "map": "https://goo.gl/maps/sPoDB1UPfDRUDZgN6",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Metro-Gamaet El Dewal",
+    "title_ar": "مترو ماركت-جامعة الدول",
     "slug": "metro-gamaet-el-dewal",
     "address": "28 شارع جامعه الدول أمام كوستا كافيه -المهندسين",
-    "phone": ""
+    "area": "المهندسين",
+    "phone": "",
+    "map": "https://goo.gl/maps/S2WUPgvrk6t3o5gFA",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Lebanon Square",
+    "title_ar": "ميدان لبنان",
     "slug": "lebanon-square",
     "address": "53 شارع لبنان بجوار لابوار و H&M و أمام بنك الأستثمار العربى",
-    "phone": ""
+    "area": "المهندسين",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/DbfrpmWC9XNvTkGv5",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Syria",
+    "title_ar": "سوريا",
     "slug": "syria",
     "address": "43 شارع سوريا متفرع من شارع جامعة الدول العربيه امام مترو ماركت",
-    "phone": ""
+    "area": "المهندسين",
+    "phone": "",
+    "map": "https://goo.gl/maps/yheupLtCAqGUW1Aa6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Mohandeseen Aswan",
+    "title_ar": "مهندسين أسوان",
     "slug": "mohandeseen-aswan",
     "address": "11 شارع الجزائر ، ميدان أسوان",
-    "phone": ""
+    "area": "المهندسين",
+    "phone": "",
+    "map": "https://goo.gl/maps/YDHh4LmA7Ppbf9R46",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Spinneys Al-Haram",
+    "title_ar": "سبينيس-الهرم",
     "slug": "spinneys-al-haram",
     "address": "46 شارع الهرم - داخل جالاكسي مول - بجوار كريستال مول",
-    "phone": ""
+    "area": "الهرم",
+    "phone": "",
+    "map": "https://goo.gl/maps/dDbyDprEDBKArQjC9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour-Zezenia",
+    "title_ar": "كارفور-زيزينيا",
     "slug": "carrefour-zezenia",
     "address": "230 شارع الاهرام - العمرانية - الهرم، الجيزة",
-    "phone": ""
+    "area": "الهرم",
+    "phone": "",
+    "map": "https://goo.gl/maps/X8PRceRYeGhNJzky5",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Metro Market-Haram",
+    "title_ar": "مترو ماركت-الهرم",
     "slug": "metro-market-haram",
     "address": "١١٢ أ شارع العريش، الهرم,الجيزة",
-    "phone": ""
+    "area": "الهرم",
+    "phone": "",
+    "map": "https://goo.gl/maps/JmydEHQUoozuvBvA8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour-Al Haram",
+    "title_ar": "كارفور-الهرم",
     "slug": "carrefour-al-haram",
     "address": "٢٢ شارع الهرم، الجيزة",
-    "phone": ""
+    "area": "الهرم",
+    "phone": "",
+    "map": "https://goo.gl/maps/rwT2w3vs94WWr7kd8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Al Haram",
+    "title_ar": "الهرم",
     "slug": "al-haram",
     "address": "اخر شارع الهرم بجوار مطعم جاد ومحل ضجه - مشعل",
-    "phone": ""
+    "area": "الهرم",
+    "phone": "",
+    "map": "https://goo.gl/maps/dRYskbh4xfUYbSdR9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Cairo University 2",
+    "title_ar": "جامعة القاهرة 2",
     "slug": "cairo-university-2",
     "address": "جامعة القاهرة 2 -عند مكتبة ثقه بين كلية تجارة و كلية حقوق و كلية علوم",
-    "phone": ""
+    "area": "فيصل",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/HvG3SAXgNVVm6kre8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Cairo University",
+    "title_ar": "جامعة القاهرة",
     "slug": "cairo-university",
     "address": "كلية دار العلوم - بجوار المكتبة المركزية - جامعة القاهرة",
-    "phone": ""
+    "area": "فيصل",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/R1Ca6vkqARVP3pU18",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Metro Market-Cairo University",
+    "title_ar": "مترو ماركت-جامعة القاهرة",
     "slug": "metro-market-cairo-university",
     "address": "مترو ماركت، جامعة القاهرة، الجيزة",
-    "phone": ""
+    "area": "فيصل",
+    "phone": "",
+    "map": "https://goo.gl/maps/HYsM6fHBCpQHD5Pz6",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour-El Mohafza",
+    "title_ar": "كارفور-المحافظة",
     "slug": "carrefour-el-mohafza",
     "address": "كارفور المحافظة, الجيزة",
-    "phone": ""
+    "area": "الهرم",
+    "phone": "",
+    "map": "https://goo.gl/maps/EGKs5Yhgi2bpoVnBA",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Metro Market-Dokki",
+    "title_ar": "مترو ماركت-الدقي",
     "slug": "metro-market-dokki",
     "address": "5 شارع المساحة، متفرع من ميدان المساحة، قريب من المدرسة الالمانية الانجيلية الثانوية بالقاهرة الدقي ، الجيزة",
-    "phone": ""
+    "area": "الدقي",
+    "phone": "",
+    "map": "https://goo.gl/maps/qPspMLZNPm1MwZSS9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Shooting Club",
+    "title_ar": "نادي الصيد",
     "slug": "shooting-club",
     "address": "20 نادي الصيد بجوار بنك اسكندرية - وبعد حلوانى الدمياطى",
-    "phone": ""
+    "area": "المهندسين",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/EFNydWS3JTYpA1Nz9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Dokki",
+    "title_ar": "الدقى",
     "slug": "dokki",
     "address": "٦٢ شارع مصدق الدقي بجوار شاورما ابو رامز",
-    "phone": ""
+    "area": "الدقي",
+    "phone": "",
+    "map": "https://goo.gl/maps/3MCNJZGrN1qkTG5V8",
+    "type": "branch",
+    "closed": false
    }
   ]
  },
@@ -1252,268 +2436,599 @@
   "gov_en": "Alexandria",
   "branches": [
    {
-    "title": "Porto Marina",
-    "slug": "porto-marina-2",
-    "address": "مارينا 3 _بجوار مدخل بوابة مارينا 3",
-    "phone": ""
+    "title": "Sidi Gaber",
+    "title_ar": "سيدى جابر",
+    "slug": "sidi-gaber",
+    "address": "21 شارع المشير - سيدي جابر - الاسكندرية",
+    "area": "سيدى جابر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/J7vroT8uGhRbcsxw5",
+    "type": "branch",
+    "closed": false
    },
    {
-    "title": "Seashell Playa",
-    "slug": "seashell-playa",
-    "address": "داخل قريه سي شيل بالا امام مسجد القريه",
-    "phone": ""
+    "title": "Al-Suyouf",
+    "title_ar": "السيوف",
+    "slug": "al-suyouf",
+    "address": "دوران السيوف بجوار حلواني كلاسيك",
+    "area": "السيوف",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/JC6kM93aHVVvK4hn9",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Glym",
+    "title_ar": "جليم",
+    "slug": "glym",
+    "address": "27 شارع مصطفى فهمي جليم امام مسجد البخاري",
+    "area": "جليم",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/znzebKtvV4fpvUJ39",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Sporting",
+    "title_ar": "سبورتينج",
+    "slug": "sporting",
+    "address": "216 شارع بورسعيد سبورتينج بجوار فودافون",
+    "area": "سبورتينج",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/spz5f9row6t9H57z7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Daniel St. Alex",
+    "title_ar": "النبي دانيال",
     "slug": "daniel-st-alex",
     "address": "عقار 5،7 طريق الحرية مع 36 النبي دانيال امام برجر وهمي - العطارين - اسكندرية",
-    "phone": ""
+    "area": "العطارين",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/7BbudMZiWpZeT8hj6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Mandara Alex",
+    "title_ar": "المندرة",
     "slug": "mandara-alex",
     "address": "15 شارع وردة اليازجي مع جمال عبد الناصر المندرة بحري",
-    "phone": ""
+    "area": "المندرة",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/LTmgP2LDF8J438N2A",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Louran",
+    "title_ar": "لوران",
     "slug": "louran",
     "address": "212 عبدالسلام عارف بين ترام لوران وثروت",
-    "phone": ""
-   },
-   {
-    "title": "Zahran Badr",
-    "slug": "zahran-badr",
-    "address": "قرية بدر -امام زهران ماركت– كيلو 82.5 طريق اسكندريه مطروح الساحلى الدولى",
-    "phone": ""
-   },
-   {
-    "title": "Al Balah",
-    "slug": "al-balah",
-    "address": "قرية البلاح بجانب مدخل القرية- الكيلو 65",
-    "phone": ""
-   },
-   {
-    "title": "Seashell",
-    "slug": "seashell",
-    "address": "قرية سى شيل امام منطقة ملاعب التنس",
-    "phone": ""
-   },
-   {
-    "title": "North coast Hacienda",
-    "slug": "hacienda-bay",
-    "address": "هاسيندا باي بجانب مترو ماركت - بجوار مكتب كهرباء هاسيندا باي",
-    "phone": ""
-   },
-   {
-    "title": "Imperium Marassi",
-    "slug": "marassi-m-porium",
-    "address": "مول  M Porium - امام منطقة سيدي عبدالرحمن",
-    "phone": ""
-   },
-   {
-    "title": "North coast Almaza Bay",
-    "slug": "almaza-bay",
-    "address": "منطقه مطاعم ترافكو - بجوار مطعم طبالي",
-    "phone": ""
-   },
-   {
-    "title": "North coast Amwaj",
-    "slug": "amwaj",
-    "address": "قريه امواج مول ريفت - بجوار سبينس ماركت",
-    "phone": ""
+    "area": "لوران",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/aRWX3SKLgCwTVfL79",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Zahran Pharaohs",
+    "title_ar": "زهران الفراعنة",
     "slug": "zahran-pharaohs",
     "address": "ش الفراعنه متفرع من ش فؤاد امام عماره مصر للتأمين عمارة رقم 6 -ماركت زهران",
-    "phone": ""
+    "area": "وسط الاسكندريه",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/8Wfb6kdKF1SprRX39",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Wadi Degla",
+    "title_ar": "وادى دجلة",
     "slug": "wadi-degla",
     "address": "طريق القبارى السريع غيط العنب شرق نادي وادي دجلة",
-    "phone": ""
+    "area": "وسط الاسكندريه",
+    "phone": "",
+    "map": "https://www.google.com/maps?q=31.175042,29.9124385&z=17&hl=ar",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Metro Louran",
+    "title_ar": "مترو ماركت - لوران",
     "slug": "metro-louran",
     "address": "25 الفريق إسماعيل سرهنك، سان ستفانو، قسم ثان الرمل، محافظة الإسكندرية",
-    "phone": ""
+    "area": "وسط الاسكندريه",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/zgj8NHraiHXop3mu5",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Metro Zezenia",
+    "title_ar": "مترو ماركت زيزينيا",
     "slug": "metro-zezenia",
     "address": "طريق الحرية 601 - شارع ابو قير - بجوار شركة الاسكندرية لتوزيع الكهرباء - بجوار صيدلية العزبى",
-    "phone": ""
+    "area": "ابو قير",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/bsEzCSkgirbLyNjE7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "El Bitash Alexandria",
+    "title_ar": "البيطاش",
     "slug": "el-bitash-alexandria",
     "address": "البيطاش - البيطاش غرب, الدخيلة, محافظة الاسكندرية امام كازيون",
-    "phone": ""
+    "area": "العجمي",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/87jMFDFD5wfb6oqv8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Carrefour-Kafr Abdo",
+    "title_ar": "كارفور-كفر عبده",
     "slug": "carrefour-kafr-abdo",
     "address": "أبو النواطير - سيدي جابر، الأسكندرية",
-    "phone": ""
+    "area": "شرق الاسكندريه",
+    "phone": "",
+    "map": "https://goo.gl/maps/HVYx19sMDzGTFVxS6",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Fresh Food Market-Alexandria",
+    "title_ar": "فريش فوود ماركت-اسكندرية",
     "slug": "fresh-food-market-alexandria",
     "address": "8-10 شارع الكازينو، سان ستفانو، قسم الرمل.",
-    "phone": ""
+    "area": "شرق الاسكندريه",
+    "phone": "",
+    "map": "https://goo.gl/maps/bEtmL4sdzkkNyBrUA",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour-Green Plaza",
+    "title_ar": "كارفور-جرين بلازا",
     "slug": "carrefour-green-plaza",
     "address": "طريق 14 مايو، سموحة، سيدي جابر",
-    "phone": ""
+    "area": "شرق الاسكندريه",
+    "phone": "",
+    "map": "https://goo.gl/maps/Yc4j8ghXPNgmbdDu9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Raml Station Alex",
-    "slug": "al-raml-station",
+    "title_ar": "محطة الرمل",
+    "slug": "raml-station-alex",
     "address": "شارع القائد ابراهيم - منطقة جراج الخالدين - المنطقه المركزيه - محطة الرمل",
-    "phone": ""
+    "area": "وسط الاسكندريه",
+    "phone": "",
+    "map": "https://goo.gl/maps/PnJFra3aZMbaXh6S6",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour-El-Agamy",
+    "title_ar": "كارفور-العجمي",
     "slug": "carrefour-el-agamy",
     "address": "طريق الإسكندرية - مرسى مطروح، العجمي البحري",
-    "phone": ""
+    "area": "العجمي",
+    "phone": "",
+    "map": "https://goo.gl/maps/Pg2nJdszMTFoxTJk6",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Metro Market-Smouha",
+    "title_ar": "مترو ماركت-سموحه",
     "slug": "metro-market-smouha",
     "address": "شارع ألبرت الاول - داخل مترو ماركت - امام مستشفى بيت النعمه.",
-    "phone": ""
+    "area": "شرق الاسكندريه",
+    "phone": "",
+    "map": "https://goo.gl/maps/H88SynSgtL67ACm1A",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour-City Light",
+    "title_ar": "كارفور-سيتي لايت",
     "slug": "carrefour-city-light",
     "address": "أمين حسونة، السيوف قبلي ، قسم ثان المنتزة.",
-    "phone": ""
+    "area": "ابو قير",
+    "phone": "",
+    "map": "https://goo.gl/maps/pGRANUYnyPbBMs3U8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour-Multaqa",
+    "title_ar": "كارفور الملتقي",
     "slug": "carrefour-multaqa",
     "address": "الشهيد طيار محمود شاكر عبد المنعم، عزبة سعد، سيدي جابر.",
-    "phone": ""
+    "area": "شرق الاسكندريه",
+    "phone": "",
+    "map": "https://goo.gl/maps/9WVrhFpTMaebfYFw5",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour-Al Arouba Mall",
+    "title_ar": "كارفور-مول العروبة",
     "slug": "carrefour-al-arouba-mall",
     "address": "طريق مطار برج العرب - الساحل الشمالى، الذراع البحري، قسم برج العرب",
-    "phone": ""
+    "area": "الساحل الشمالي",
+    "phone": "",
+    "map": "https://goo.gl/maps/LwJnfMgw73GQQqzR7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour-Royal Plaza",
+    "title_ar": "كارفور-رويال بلازا",
     "slug": "carrefour-royal-plaza",
     "address": "العمراوي ، قسم المنتزه .",
-    "phone": ""
+    "area": "ابو قير",
+    "phone": "",
+    "map": "https://goo.gl/maps/X6KTdPBLC9vosphT7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Romanian Camp",
+    "title_ar": "المعسكر الروماني",
     "slug": "romanian-camp",
     "address": "رشدى- شارع المعسكر الرومانى بجوار حلوانى فلوكيجر",
-    "phone": ""
+    "area": "شرق الاسكندريه",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/VgZwGqoeomLNYWgy7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Ganakles",
+    "title_ar": "جناكليس",
     "slug": "ganakles",
     "address": "٦٣٧ طريق الحرية جناكليس بجوار صيدليه اسامة الطيبى",
-    "phone": ""
+    "area": "وسط الاسكندريه",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/rzHAopVWkNBeRU9h6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Smouha Club",
+    "title_ar": "نادي سموحة",
     "slug": "smouha-club",
     "address": "17-19 فيكتور ايمانويل الثالث ، امام البوابة الرئيسية لنادي سموحه",
-    "phone": ""
+    "area": "شرق الاسكندريه",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/sRhqkreXxK7YXgGZA",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Alaqbal Alex",
-    "slug": "al-eqbal",
+    "title_ar": "الاقبال",
+    "slug": "alaqbal-alex",
     "address": "25 شارع الاقبال بجانب ماكدونالدز , لوران , الاسكندرية",
-    "phone": ""
+    "area": "شرق الاسكندريه",
+    "phone": "",
+    "map": "https://goo.gl/maps/y8jjg1dUHqaV2eUf8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Miami Alex",
-    "slug": "miami",
+    "title_ar": "ميامي",
+    "slug": "miami-alex",
     "address": "برج نفرتيتى - تقاطع جمال عبد الناصر مع اسكندر ابراهيم - ميامي الحديقة الاولى برج نفرتيتى - تقاطع جمال عبد الناصر مع اسكندر ابراهيم - امام الاكاديميه العربيه و ماكدونالدز",
-    "phone": ""
+    "area": "ميامي",
+    "phone": "",
+    "map": "https://goo.gl/maps/VSMy9i2YHJTbxPcH9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "City Center Alex 2",
-    "slug": "city-center-alex",
+    "title_ar": "سيتى سنتر أسكندريه",
+    "slug": "city-center-alex-2",
     "address": "سيتى سنتر مول الداون تاون قطاع الطريق الصحراوي",
-    "phone": ""
+    "area": "وسط الاسكندريه",
+    "phone": "",
+    "map": "https://goo.gl/maps/yf2NnCoKuCgBrooi6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Abrahimia",
+    "title_ar": "الابراهيمية",
     "slug": "abrahimia",
     "address": "58 طريق الجيش، الإبراهيمية بحري وسيدي جا، قسم باب شرقي.",
-    "phone": ""
+    "area": "شرق الاسكندريه",
+    "phone": "",
+    "map": "https://goo.gl/maps/25fxomnGARSRPwEv9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Shalalat Alex",
-    "slug": "shalalat",
+    "title_ar": "الشلالات",
+    "slug": "shalalat-alex",
     "address": "116 طريق الحريه اول شارع السلطان حسين.عمارة البنك الاهلي المصري",
-    "phone": ""
+    "area": "شرق الاسكندريه",
+    "phone": "",
+    "map": "https://goo.gl/maps/YzxNg5iZaNvj7LBC9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Kafr Abdo",
+    "title_ar": "كفر عبده",
     "slug": "kafr-abdo",
     "address": "23 شارع سانت جيني ، كفر عبده ، أبو النواتير ، سيدي جابر",
-    "phone": ""
+    "area": "شرق الاسكندريه",
+    "phone": "",
+    "map": "https://goo.gl/maps/2QzBsb5m5sifvyoa9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Smouha",
+    "title_ar": "سموحة",
     "slug": "smouha",
     "address": "شارع ألبرت الاول - امام مستشفى بيت النعمه",
-    "phone": ""
+    "area": "شرق الاسكندريه",
+    "phone": "",
+    "map": "https://goo.gl/maps/V4NQAxAZCvQgJ3ir6",
+    "type": "branch",
+    "closed": false
    }
   ]
  },
  {
-  "gov": "الغربية",
-  "gov_en": "Gharbia",
+  "gov": "القليوبية",
+  "gov_en": "Qaliubiya",
   "branches": [
    {
-    "title": "Al-Mahala",
-    "slug": "al-mahala",
-    "address": "المحله الكبري ميدان المشحمه امام مسجد قادوس الكبير",
-    "phone": ""
+    "title": "Lulu Obour",
+    "title_ar": "لولو العبور",
+    "slug": "lulu-obour",
+    "address": "مدينه العبور الحي الترفيهي امام مستشفى دار اليسر",
+    "area": "العبور",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/LQepiYm4344qd1ZcA",
+    "type": "branch",
+    "closed": false
    },
    {
-    "title": "Tanta Stadium",
-    "slug": "tanta-stadium",
-    "address": "طنطا شارع الاستاد بجوار براند بلبن",
-    "phone": ""
+    "title": "Obour O-Court",
+    "title_ar": "العبورO-Court",
+    "slug": "obour-o-court",
+    "address": "الحي التاسع مول أو كورت العبور بجوار ماركت الفتح",
+    "area": "العبور",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/4Bu7XAA6e2QzXqt36",
+    "type": "branch",
+    "closed": false
    },
    {
-    "title": "Spinneys-Mall Of Tanta",
-    "slug": "spinneys-mall-of-tanta",
-    "address": "مول طنطا بالمنطقة اللوجيستيه بسبرباي",
-    "phone": ""
+    "title": "Obour Golf City",
+    "title_ar": "جولف العبور",
+    "slug": "obour-golf-city",
+    "address": "مدينه  العبور مول  جولف سيتي بجوار ايجي بنك",
+    "area": "العبور",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/t1yCadJQ9sqfknyx7",
+    "type": "branch",
+    "closed": false
    },
    {
-    "title": "Carrefour-Tanta",
-    "slug": "carrefour-tanta",
-    "address": "طريق طنطا - المحلة الكبري، طنطا,الغربية",
-    "phone": ""
+    "title": "Banha Kornish Nile",
+    "title_ar": "بنها كورنيش النيل",
+    "slug": "banha-kornish-nile",
+    "address": "شارع بنها كورنيش النيل بجوار صيدلية العزبي",
+    "area": "القليوبية",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/b4buU4RC7zMd3WLt9",
+    "type": "branch",
+    "closed": false
    },
    {
-    "title": "Tanta El Bahr St.",
-    "slug": "tanta-el-bahr-st",
-    "address": "شارع البحر-بجوار صيدناوي-قسم اول طنطا-الغربية",
-    "phone": ""
+    "title": "Shoubra El Kheima",
+    "title_ar": "شبرا الخيمه",
+    "slug": "shoubra-el-kheima",
+    "address": "الشارع الجديد بجوار بالبن بعد كوبرى مسطرد",
+    "area": "شبرا الخيمة",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/Uey7956bDL8Fy6o78",
+    "type": "branch",
+    "closed": false
    },
    {
-    "title": "Mall Of Tanta",
-    "slug": "mall-of-tanta",
-    "address": "مول طنطا بالمنطقة اللوجيستيه بسبرباي الدور التانى",
-    "phone": ""
+    "title": "Obour Town Stars Mall",
+    "title_ar": "العبور تاون ستارز مول",
+    "slug": "obour-town-stars-mall",
+    "address": "العبور تاون ستارز مول بجوار بنك مصر الحى السابع",
+    "area": "العبور",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/23dq9J4hfcworuBv9",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Abu Auf-Tseppas Obour",
+    "title_ar": "أبوعوف - تسيباس العبور",
+    "slug": "abu-auf-tseppas-obour",
+    "address": "العبور بجوار سيتى تسيباس نادى العبور",
+    "area": "العبور",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/KxQHZWLJv69q3GD28",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Banha",
+    "title_ar": "بنها",
+    "slug": "banha",
+    "address": "امام نادى الرى و بجوار البنك الاهلى كورنيش النيل بداخل مول نايل فيو امام كارفور و بجوار L.C Wikiki",
+    "area": "القليوبية",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/pcd2YZ1Rb8Lpaz7E9",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Panda-Hyper Market",
+    "title_ar": "بنده-هايبر ماركت",
+    "slug": "panda-hyper-market",
+    "address": "طريق الأسكندريه الزراعي، مدينة قها، مركز طوخ، القليوبية",
+    "area": "القليوبية",
+    "phone": "",
+    "map": "https://goo.gl/maps/cbNXD2z5BHFissSE9",
+    "type": "booth",
+    "closed": false
+   },
+   {
+    "title": "Panda Market-Obour",
+    "title_ar": "بنده ماركت-العبور",
+    "slug": "panda-market-obour",
+    "address": "شارع سلمان الفارسى - الحى الاول, مدينة العبور",
+    "area": "العبور",
+    "phone": "",
+    "map": "https://goo.gl/maps/gcV9u1g8oDiKvR536",
+    "type": "booth",
+    "closed": false
+   },
+   {
+    "title": "Carrefour-Golf City\"Obour\"",
+    "title_ar": "كارفور- جولف سيتي\"العبور\"",
+    "slug": "carrefour-golf-city-obour",
+    "address": "طريق مصر اسماعيلية الصحراوى - جولف سيتى, مدينة العبور",
+    "area": "العبور",
+    "phone": "",
+    "map": "https://goo.gl/maps/PiPkUTXfmA1uGitM6",
+    "type": "booth",
+    "closed": false
+   }
+  ]
+ },
+ {
+  "gov": "الدقهلية",
+  "gov_en": "Dakahlia",
+  "branches": [
+   {
+    "title": "Mansoura Mall",
+    "title_ar": "مول المنصورة",
+    "slug": "mansoura-mall",
+    "address": "طريق رافد جمصه الدولي",
+    "area": "المنصوره",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/v3NExU1i6Gcb1HEs9",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Mansoura Canal Street",
+    "title_ar": "فرع المنصورة شارع الترعة",
+    "slug": "mansoura-canal-street",
+    "address": "العنوان اول شارع الترعه من ناحيه القريه الاولمبيه بجوار عصير الكتب",
+    "area": "المنصوره",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/2VG9KGrhD95dWLuD9",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Prime Mart | Sun Mall",
+    "title_ar": "صن مول (برايم مارت)",
+    "slug": "prime-mart-sun-mall",
+    "address": "ميدان الساعه - عبد السلام عارف، المنصورة (قسم 2)، اول المنصورة، محافظة الدقهلية",
+    "area": "المنصوره",
+    "phone": "",
+    "map": "https://goo.gl/maps/Prf21vaAG8jLW3Be6, Mansoura, Egypt",
+    "type": "booth",
+    "closed": false
+   },
+   {
+    "title": "Wekalet ElMansoura-AlTeraa Street",
+    "title_ar": "وكالة المنصورة-شارع الترعة",
+    "slug": "wekalet-elmansoura-alteraa-street",
+    "address": "شارع الترعة بجوار ميدان الشيماء ,المنصورة",
+    "area": "المنصوره",
+    "phone": "",
+    "map": "https://goo.gl/maps/Nedv2CKj3T5tPVUU7",
+    "type": "booth",
+    "closed": false
+   },
+   {
+    "title": "Wekalet ElMansoura -Suez Street",
+    "title_ar": "وكالة المنصورة-شارع قناة السويس",
+    "slug": "wekalet-elmansoura-suez-street",
+    "address": "شارع قناة السويس , برج الميريلاند ,المنصورة",
+    "area": "المنصوره",
+    "phone": "",
+    "map": "https://goo.gl/maps/juiqmqmrA9ran2Lt7",
+    "type": "booth",
+    "closed": false
+   },
+   {
+    "title": "Carrefour-Mansoura 2",
+    "title_ar": "كارفور-المنصورة 2",
+    "slug": "carrefour-mansoura-2",
+    "address": "خلف استاد المنصورة، الدقهلية",
+    "area": "المنصوره",
+    "phone": "",
+    "map": "https://goo.gl/maps/cxstzsywo3bgPkuR8",
+    "type": "booth",
+    "closed": false
+   },
+   {
+    "title": "Carrefour-Mansoura 1",
+    "title_ar": "كارفور-المنصورة 1",
+    "slug": "carrefour-mansoura-1",
+    "address": "بنيان حي الجامعه بجوار بوابه توشكى -كارفور المنصورة",
+    "area": "المنصوره",
+    "phone": "",
+    "map": "https://goo.gl/maps/zJrK57rfYu15pqrDA",
+    "type": "booth",
+    "closed": false
+   },
+   {
+    "title": "Mansoura Wekala Store",
+    "title_ar": "المنصورة 2",
+    "slug": "mansoura-wekala-store",
+    "address": "شارع عبد السلام عارف - بجوار حى غرب المنصورة وحده رقم 1 الدور الارضى",
+    "area": "المنصوره",
+    "phone": "",
+    "map": "https://goo.gl/maps/iu6M2ARkuuo4Auzv7",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Mansoura Suez Canal Street",
+    "title_ar": "وكالة المنصورة-شارع الترعة",
+    "slug": "mansoura-suez-canal-street",
+    "address": "شارع الترعة بجوار ميدان الشيماء ,المنصورة",
+    "area": "المنصوره",
+    "phone": "",
+    "map": "https://goo.gl/maps/3aV4GEvCDDG3vHdN7",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Mansoura Al-Mashya",
+    "title_ar": "المنصورة",
+    "slug": "mansoura-al-mashya",
+    "address": "شارع الجامعه المشايه السفليه امام نادى النيل",
+    "area": "المنصوره",
+    "phone": "",
+    "map": "https://goo.gl/maps/a2TRUih5NeRd41Gv7",
+    "type": "branch",
+    "closed": false
    }
   ]
  },
@@ -1523,195 +3038,257 @@
   "branches": [
    {
     "title": "Sharm El Sheikh",
+    "title_ar": "مول شرم الشيخ",
     "slug": "sharm-el-sheikh",
     "address": "كيلوباترا مول شرم الشيخ",
-    "phone": ""
+    "area": "شرم الشيخ",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/MhCkHKXp8sW4z7db8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Bestway El Gouna",
+    "title_ar": "بست واى الجونة",
     "slug": "bestway-el-gouna",
     "address": "المنجروفى - داخل ماركت بست واى",
-    "phone": ""
+    "area": "البحر الاحمر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/Y5bobJA3WEY2qvYe8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Bestway-El Ahyaa",
+    "title_ar": "بيست واي- الاحياء",
     "slug": "bestway-el-ahyaa",
     "address": "الأحياء -بجوار حى شمال",
-    "phone": ""
+    "area": "البحر الاحمر",
+    "phone": "",
+    "map": "https://goo.gl/maps/3tbrimyBpENEyzEN8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Spinneys-Senzo Mall",
+    "title_ar": "سبينيس- سينزو مول",
     "slug": "spinneys-senzo-mall",
     "address": "طريق القري سينزو مول",
-    "phone": ""
+    "area": "البحر الاحمر",
+    "phone": "",
+    "map": "https://goo.gl/maps/BsUu8XwrtfHZFAXPA",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Spinneys-El-Dahar",
+    "title_ar": "سبينيس-الدهار",
     "slug": "spinneys-el-dahar",
     "address": "شارع النصر عمارة ريتاج بجانب سوبر ماركت سبينس ، سفن ستارز مول ، الدهار ، الغردقة",
-    "phone": ""
+    "area": "البحر الاحمر",
+    "phone": "",
+    "map": "https://goo.gl/maps/AkFmEJ4qzeFsiGNG8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Best Way-Super Market",
+    "title_ar": "بيست واي- سوبر ماركت",
     "slug": "best-way-super-market",
     "address": "شارع حي البنوك ، الكوثر ، مقابل بنك HSBC",
-    "phone": ""
+    "area": "البحر الاحمر",
+    "phone": "",
+    "map": "https://goo.gl/maps/9PgQyeswj91dut588",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Metro Market-Sheraton Hurghada",
+    "title_ar": "مترو ماركت-شيراتون الغردقة",
     "slug": "metro-market-sheraton-hurghada",
     "address": "ِِِش شيراتون، سقالة، الغردقة، البحر الأحمر",
-    "phone": ""
+    "area": "البحر الاحمر",
+    "phone": "",
+    "map": "https://goo.gl/maps/iST2WzEKqgM6pe7k9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour-Hurghada 2",
+    "title_ar": "كارفور-الغردقة 2",
     "slug": "carrefour-hurghada-2",
     "address": "طريق النصر، الغردقة، البحر الأحمر",
-    "phone": ""
+    "area": "البحر الاحمر",
+    "phone": "",
+    "map": "https://goo.gl/maps/t7HaUrnBk1qd2n3N7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Carrefour-Hurghada 1",
+    "title_ar": "كارفور-الغردقة 1",
     "slug": "carrefour-hurghada-1",
     "address": "طريق النصر، الغردقة، البحر الأحمر",
-    "phone": ""
+    "area": "البحر الاحمر",
+    "phone": "",
+    "map": "https://goo.gl/maps/vKjYQRhjgjjpvdYD9",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Sheraton Hurghada",
+    "title_ar": "شيراتون الغردقة",
     "slug": "sheraton-hurghada",
     "address": "مفارق أبو عشره شارع شيراتون امام بنك CIB - شيراتون الغردقة",
-    "phone": ""
+    "area": "البحر الاحمر",
+    "phone": "",
+    "map": "https://goo.gl/maps/HRHqRQp9cBFoYDCbA",
+    "type": "branch",
+    "closed": false
    }
   ]
  },
  {
-  "gov": "كفر الشيخ",
-  "gov_en": "Kafr El sheikh",
+  "gov": "الغربية",
+  "gov_en": "Gharbia",
   "branches": [
    {
-    "title": "Kafr El-Sheikh",
-    "slug": "kafr-el-sheikh",
-    "address": "كفر الشيخ - شارع الجامعه امام كليه تربيه",
-    "phone": ""
+    "title": "Club City Tanta",
+    "title_ar": "سيتي كلوب طنطا",
+    "slug": "club-city-tanta",
+    "address": "شارع الاستاد داخل نادى سيتي كلوب طنطا",
+    "area": "طنطا",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/5sSwXBZZ1T7C2zQA8",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Al-Mahala",
+    "title_ar": "المحله",
+    "slug": "al-mahala",
+    "address": "المحله الكبري ميدان المشحمه امام مسجد قادوس الكبير",
+    "area": "المحله الكبرى",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/UkRW4XQoFb44iMY9A",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Tanta Stadium",
+    "title_ar": "طنطا الاستاد",
+    "slug": "tanta-stadium",
+    "address": "طنطا شارع الاستاد بجوار براند بلبن",
+    "area": "طنطا",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/uDJco2L25xCkomTX9",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Spinneys-Mall Of Tanta",
+    "title_ar": "سبينيس-مول طنطا",
+    "slug": "spinneys-mall-of-tanta",
+    "address": "مول طنطا بالمنطقة اللوجيستيه بسبرباي",
+    "area": "طنطا",
+    "phone": "",
+    "map": "https://goo.gl/maps/kNrQS2YJi4WaKr2bA",
+    "type": "booth",
+    "closed": false
+   },
+   {
+    "title": "Carrefour-Tanta",
+    "title_ar": "كارفور-طنطا",
+    "slug": "carrefour-tanta",
+    "address": "طريق طنطا - المحلة الكبري، طنطا,الغربية",
+    "area": "طنطا",
+    "phone": "",
+    "map": "https://goo.gl/maps/E6wCFYZTcNe6w1oq8",
+    "type": "booth",
+    "closed": false
+   },
+   {
+    "title": "Tanta El Bahr St.",
+    "title_ar": "طنطا شارع البحر",
+    "slug": "tanta-el-bahr-st",
+    "address": "شارع البحر-بجوار صيدناوي-قسم اول طنطا-الغربية",
+    "area": "طنطا",
+    "phone": "",
+    "map": "https://goo.gl/maps/HX1CihpHzzJsH7Xg9",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Mall Of Tanta",
+    "title_ar": "مول طنطا",
+    "slug": "mall-of-tanta",
+    "address": "مول طنطا بالمنطقة اللوجيستيه بسبرباي الدور التانى",
+    "area": "طنطا",
+    "phone": "",
+    "map": "https://goo.gl/maps/scwAqBEU8bTGyRTL9",
+    "type": "branch",
+    "closed": false
    }
   ]
  },
  {
-  "gov": "الغردقة",
-  "gov_en": "Hurghada",
+  "gov": "دمياط",
+  "gov_en": "Domietta",
   "branches": [
    {
-    "title": "Go Bus Hurghada",
-    "slug": "go-bus-hurghada",
-    "address": "شارع النصر - أمام ممشي النصر جو باص",
-    "phone": ""
-   }
-  ]
- },
- {
-  "gov": "القليوبية",
-  "gov_en": "Qaliubiya",
-  "branches": [
-   {
-    "title": "Obour O-Court",
-    "slug": "obour-o-court",
-    "address": "الحي التاسع مول أو كورت العبور بجوار ماركت الفتح",
-    "phone": ""
+    "title": "Damietta ElBandar",
+    "title_ar": "دمياط البندر",
+    "slug": "damietta-elbandar",
+    "address": "شارع عمر افندي مكان فرع فودافون القديم بمول نقابه التطبيقيين",
+    "area": "دمياط",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/5jgM8TBv8T9mssp26",
+    "type": "branch",
+    "closed": false
    },
    {
-    "title": "Obour Golf City",
-    "slug": "obour-golf-city",
-    "address": "مدينه  العبور مول  جولف سيتي بجوار ايجي بنك",
-    "phone": ""
+    "title": "Ras El Bar",
+    "title_ar": "راس البر",
+    "slug": "ras-el-bar",
+    "address": "راس البر منطقه اللسان شارع 44 خلف فندق السلام بجوار ماركت بهنس",
+    "area": "اللسان",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/s82zYaPKrDMsiDmJA",
+    "type": "branch",
+    "closed": false
    },
    {
-    "title": "Banha Kornish Nile",
-    "slug": "banha-kornish-nile",
-    "address": "شارع بنها كورنيش النيل بجوار صيدلية العزبي",
-    "phone": ""
+    "title": "Wadi Degla New Damietta",
+    "title_ar": "وادي دجلة دمياط",
+    "slug": "wadi-degla-new-damietta",
+    "address": "دمياط الجديده _ المجاوره 27 نادي وادي دجله - امام كيدز اريا و ‎La Doreeحلواني‎",
+    "area": "دمياط",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/ocAL15orSeRm83Xz6",
+    "type": "branch",
+    "closed": false
    },
    {
-    "title": "Shoubra El Kheima",
-    "slug": "shoubra-el-kheima",
-    "address": "الشارع الجديد بجوار بالبن بعد كوبرى مسطرد",
-    "phone": ""
+    "title": "New Damietta",
+    "title_ar": "دمياط 2",
+    "slug": "new-damietta",
+    "address": "دمياط الجديده - المركزية - شارع الاستاد - بجوار مطعم سحارة ودويدار للأجهزة الكهربائية",
+    "area": "دمياط",
+    "phone": "",
+    "map": "https://goo.gl/maps/DELkPTNFTLSoMSrJ8",
+    "type": "branch",
+    "closed": false
    },
    {
-    "title": "Obour Town Stars Mall",
-    "slug": "obour-town-stars-mall",
-    "address": "العبور تاون ستارز مول بجوار بنك مصر الحى السابع",
-    "phone": ""
-   },
-   {
-    "title": "Abu Auf-Tseppas Obour",
-    "slug": "abu-auf-tseppas-obour",
-    "address": "العبور بجوار سيتى تسيباس نادى العبور",
-    "phone": ""
-   },
-   {
-    "title": "Banha",
-    "slug": "banha",
-    "address": "امام نادى الرى و بجوار البنك الاهلى كورنيش النيل بداخل مول نايل فيو امام كارفور و بجوار L.C Wikiki",
-    "phone": ""
-   },
-   {
-    "title": "Panda-Hyper Market",
-    "slug": "panda-hyper-market",
-    "address": "طريق الأسكندريه الزراعي، مدينة قها، مركز طوخ، القليوبية",
-    "phone": ""
-   },
-   {
-    "title": "Panda Market-Obour",
-    "slug": "panda-market-obour",
-    "address": "شارع سلمان الفارسى - الحى الاول, مدينة العبور",
-    "phone": ""
-   },
-   {
-    "title": "Carrefour-Golf City\"Obour\"",
-    "slug": "carrefour-golf-cityobour",
-    "address": "طريق مصر اسماعيلية الصحراوى - جولف سيتى, مدينة العبور",
-    "phone": ""
-   }
-  ]
- },
- {
-  "gov": "طنطا",
-  "gov_en": "Tanta",
-  "branches": [
-   {
-    "title": "Wadi Degla Tanta",
-    "slug": "wadi-degla-tanta",
-    "address": "طنطا الجلاء بجوار مساكن السلام نادى وادى دجلة بداخل النادى",
-    "phone": ""
-   }
-  ]
- },
- {
-  "gov": "الشارقة",
-  "gov_en": "Sharjah",
-  "branches": [
-   {
-    "title": "AlZahia Uptown Mall",
-    "slug": "alzahia-uptown-mall",
-    "address": "الزاهية الشارقة - كومباوند اب تاون الزاهية أمام صيدلية ابن سينا - خلف مول سيتى سنتر الزاهية",
-    "phone": ""
-   }
-  ]
- },
- {
-  "gov": "أسوان",
-  "gov_en": "Aswan",
-  "branches": [
-   {
-    "title": "Aswan Mall",
-    "slug": "aswan-mall",
-    "address": "شارع سعد زغلول بجوار محطه قطار أسوان في سكاي مول",
-    "phone": ""
-   },
-   {
-    "title": "Aswan",
-    "slug": "aswan",
-    "address": "97 كورنيش النيل",
-    "phone": ""
+    "title": "Domiatt-El Bahr Street",
+    "title_ar": "دمياط - شارع البحر",
+    "slug": "domiatt-el-bahr-street",
+    "address": "عمارة رقم 141 -كورنيش النيل-زقاق النعماني-قسم رابع بندر دمياط",
+    "area": "دمياط",
+    "phone": "",
+    "map": "https://goo.gl/maps/UFVqGZmNQzWqJHJH6",
+    "type": "branch",
+    "closed": false
    }
   ]
  },
@@ -1721,231 +3298,58 @@
   "branches": [
    {
     "title": "PortSaid Marhaba",
+    "title_ar": "بورسعيد مرحبا",
     "slug": "portsaid-marhaba",
     "address": "شارع طرح البحر بجوار بوابه قريه مرحبا",
-    "phone": ""
+    "area": "بورسعيد",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/jSHHdzJtr7oQPkBa9",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Port Fouad",
+    "title_ar": "بورفؤاد",
     "slug": "port-fouad",
     "address": "شارع العروبه ملك فهمي سرحان عقار رقم 20 بورفؤاد - بورسعيد",
-    "phone": ""
+    "area": "بورفؤاد",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/u6g5Veuz5Ek7j2t7A",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Carrefour Port Fouad",
+    "title_ar": "الفار بور فؤاد",
     "slug": "carrefour-port-fouad",
     "address": "ميدان اسوق حمام - بجوار كنتاكى - بور فؤاد",
-    "phone": ""
+    "area": "بورسعيد",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/ur3EFcTukfV8a2ew7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "PortSaid AlGomhoria",
-    "slug": "july-23-st",
+    "title_ar": "شارع ٢٣ يوليو",
+    "slug": "portsaid-algomhoria",
     "address": "شارع ٢٣ يوليو بجوار بيتزا بينو.",
-    "phone": ""
+    "area": "بورسعيد",
+    "phone": "",
+    "map": "https://goo.gl/maps/Bzw13FVkdpxVdTYV6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Albatros Mall",
+    "title_ar": "مول الباتروس",
     "slug": "albatros-mall",
     "address": "مول الباتروس من جهة الباركينج - شارع طرح البحر",
-    "phone": ""
-   }
-  ]
- },
- {
-  "gov": "دمياط",
-  "gov_en": "Domietta",
-  "branches": [
-   {
-    "title": "Ras El Bar",
-    "slug": "ras-el-bar",
-    "address": "راس البر منطقه اللسان شارع 44 خلف فندق السلام بجوار ماركت بهنس",
-    "phone": ""
-   },
-   {
-    "title": "Wadi Degla New Damietta",
-    "slug": "wadi-degla-new-damietta",
-    "address": "دمياط الجديده _ المجاوره 27 نادي وادي دجله - امام كيدز اريا و ‎La Doreeحلواني‎",
-    "phone": ""
-   },
-   {
-    "title": "New Damietta",
-    "slug": "domiatt-2",
-    "address": "دمياط الجديده - المركزية - شارع الاستاد - بجوار مطعم سحارة ودويدار للأجهزة الكهربائية",
-    "phone": ""
-   },
-   {
-    "title": "Domiatt-El Bahr Street",
-    "slug": "domiatt-el-bahr-street",
-    "address": "عمارة رقم 141 -كورنيش النيل-زقاق النعماني-قسم رابع بندر دمياط",
-    "phone": ""
-   }
-  ]
- },
- {
-  "gov": "البحيرة",
-  "gov_en": "behira",
-  "branches": [
-   {
-    "title": "Damanhour 2 to go",
-    "slug": "damanhour-2-to-go",
-    "address": "٣ شارع عبد السلام الشاذلي بجوار مطعم كنتاكي - دمنهور - البحيره",
-    "phone": ""
-   },
-   {
-    "title": "Damanhour",
-    "slug": "damanhour-2",
-    "address": "١ ش الرويني من عبد السلام الشاذلي أمام بنك الإسكان و التعمير",
-    "phone": ""
-   }
-  ]
- },
- {
-  "gov": "الأقصر",
-  "gov_en": "Luxor",
-  "branches": [
-   {
-    "title": "Luxor",
-    "slug": "luxor",
-    "address": "2 شارع التلفزيون و المدينه المنوره بجوار فرع فودافون و محل منزلك",
-    "phone": ""
-   }
-  ]
- },
- {
-  "gov": "الدقهلية",
-  "gov_en": "Dakahlia",
-  "branches": [
-   {
-    "title": "Mansoura Canal Street",
-    "slug": "mansoura-canal-street",
-    "address": "العنوان اول شارع الترعه من ناحيه القريه الاولمبيه بجوار عصير الكتب",
-    "phone": ""
-   },
-   {
-    "title": "Prime Mart | Sun Mall",
-    "slug": "prime-mart-sun-mall",
-    "address": "ميدان الساعه - عبد السلام عارف، المنصورة (قسم 2)، اول المنصورة، محافظة الدقهلية",
-    "phone": ""
-   },
-   {
-    "title": "Wekalet ElMansoura-AlTeraa Street",
-    "slug": "wekalet-elmansoura-alteraa-street",
-    "address": "شارع الترعة بجوار ميدان الشيماء ,المنصورة",
-    "phone": ""
-   },
-   {
-    "title": "Wekalet ElMansoura -Suez Street",
-    "slug": "wekalet-elmansoura-suez-street",
-    "address": "شارع قناة السويس , برج الميريلاند ,المنصورة",
-    "phone": ""
-   },
-   {
-    "title": "Carrefour-Mansoura 2",
-    "slug": "carrefour-mansoura-2",
-    "address": "خلف استاد المنصورة، الدقهلية",
-    "phone": ""
-   },
-   {
-    "title": "Carrefour-Mansoura 1",
-    "slug": "carrefour-mansoura-1",
-    "address": "بنيان حي الجامعه بجوار بوابه توشكى -كارفور المنصورة",
-    "phone": ""
-   },
-   {
-    "title": "Mansoura Wekala Store",
-    "slug": "mansoura-2",
-    "address": "شارع عبد السلام عارف - بجوار حى غرب المنصورة وحده رقم 1 الدور الارضى",
-    "phone": ""
-   },
-   {
-    "title": "Mansoura Suez Canal Street",
-    "slug": "mansoura-suez-canal-st",
-    "address": "شارع الترعة بجوار ميدان الشيماء ,المنصورة",
-    "phone": ""
-   },
-   {
-    "title": "Mansoura Al-Mashya",
-    "slug": "mansoura",
-    "address": "شارع الجامعه المشايه السفليه امام نادى النيل",
-    "phone": ""
-   }
-  ]
- },
- {
-  "gov": "المنيا",
-  "gov_en": "Minya",
-  "branches": [
-   {
-    "title": "Wadi Degla Minya Club",
-    "slug": "wadi-degla-minya-club",
-    "address": "المنيا الجديدة نادي وادي دجلة",
-    "phone": ""
-   },
-   {
-    "title": "Spinneys El Minya",
-    "slug": "spinneys-el-minya",
-    "address": "سبينيس سيتي سكيب مول - المنيا الجديدة - القطعة الثامنة, امتداد طريق الاوسط, المنيا الجديدة, المنيا",
-    "phone": ""
-   },
-   {
-    "title": "Minya",
-    "slug": "menya",
-    "address": "شارع البحر بداخل فندق جراند اتون.المنيا",
-    "phone": ""
-   }
-  ]
- },
- {
-  "gov": "أسيوط",
-  "gov_en": "Asyut",
-  "branches": [
-   {
-    "title": "Wadi Degla Asyut",
-    "slug": "wadi-degla-asyut",
-    "address": "نادي وادي دجلة الطريق الصحراوى الشرقي اول اسيوط الجديدة",
-    "phone": ""
-   },
-   {
-    "title": "Asyut 2",
-    "slug": "asyut-2",
-    "address": "13- ابراج عثمان بن عفان - شارع الجمهوريه - امام بنك القاهره",
-    "phone": ""
-   },
-   {
-    "title": "Asyut 1",
-    "slug": "asyut-1",
-    "address": "تقسيم الحقوقيين - شارع الجامعه الازهريه (شارع الازهر - اسيوط ثان)",
-    "phone": ""
-   }
-  ]
- },
- {
-  "gov": "دبي",
-  "gov_en": "Dubai",
-  "branches": [
-   {
-    "title": "Dubai Mall",
-    "slug": "dubai-mall",
-    "address": "دبي مول -الدور الثالث بجانب دانكن دونتس وهواوي",
-    "phone": ""
-   },
-   {
-    "title": "Dubai Hills Mall",
-    "slug": "dubai-hills-mall",
-    "address": "دبي هيلز مول -بجانب محل العربية للعود",
-    "phone": ""
-   }
-  ]
- },
- {
-  "gov": "ديرا",
-  "gov_en": "Deira",
-  "branches": [
-   {
-    "title": "City Centre Deira",
-    "slug": "city-centre-deira",
-    "address": "وحده BR008 - بجانب الانصاري للصرافه - ديرا سيتي سنتر",
-    "phone": ""
+    "area": "بورسعيد",
+    "phone": "",
+    "map": "https://goo.gl/maps/bPgPyXyNkSFMu6q69",
+    "type": "branch",
+    "closed": false
    }
   ]
  },
@@ -1955,63 +3359,58 @@
   "branches": [
    {
     "title": "Dreams Market-Telal",
+    "title_ar": "دريمز ماركت - تلال",
     "slug": "dreams-market-telal",
     "address": "تلال دريمز ماركت بجانب قريه تلال السخنه",
-    "phone": ""
+    "area": "العين السخنه",
+    "phone": "",
+    "map": "https://goo.gl/maps/iNEqbbfcTD3qXEjR7",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Dreams Market- La Vista",
+    "title_ar": "دريمز ماركت - لافيستا",
     "slug": "dreams-market-la-vista",
     "address": "لافيستا دريمز ماركت. بجانب قريه بورتو ساوث بيتش",
-    "phone": ""
+    "area": "العين السخنه",
+    "phone": "",
+    "map": "https://goo.gl/maps/AkFmEJ4qzeFsiGNG8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Porto Sokhna",
-    "slug": "best-way-ain-sokhna",
+    "title_ar": "بورتو السخنه",
+    "slug": "porto-sokhna",
     "address": "زهران ماركت داخل بورتو السخنة",
-    "phone": ""
+    "area": "العين السخنه",
+    "phone": "",
+    "map": "https://maps.google.com/maps?q=29.443893632.4818987&z=17&hl=en",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Suez Al-Shohadaa",
+    "title_ar": "السويس-الشهداء",
     "slug": "suez-al-shohadaa",
     "address": "السويس شارع الشهداء امام اردوور برج الصفوه",
-    "phone": ""
+    "area": "السويس",
+    "phone": "",
+    "map": "https://goo.gl/maps/sDeBEN375ps4sjCM8",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Suez-Sporting City",
+    "title_ar": "السويس-المدينة الرياضية",
     "slug": "suez-sporting-city",
     "address": "برج مهاود شارع المدينة الرياضية, بجانب دوكلاند ,الملاحة الجديدة , محافظة السويس.",
-    "phone": ""
-   }
-  ]
- },
- {
-  "gov": "جنوب سيناء",
-  "gov_en": "South Sinai",
-  "branches": [
-   {
-    "title": "SOHO Square-Sharm El Sheikh",
-    "slug": "soho-square-sharm-el-sheikh",
-    "address": "سوهو مول داخل سوهو سكوار أمام فندق ساڤو",
-    "phone": ""
-   },
-   {
-    "title": "Go Bus Mall-Sharm El Sheikh",
-    "slug": "go-bus-mall-sharm-el-sheikh",
-    "address": "حي النور بجوار مستشفي شرم الشيخ الدولي",
-    "phone": ""
-   }
-  ]
- },
- {
-  "gov": "المنوفية",
-  "gov_en": "Menoufia",
-  "branches": [
-   {
-    "title": "Spinneys Sadat",
-    "slug": "spinneys-sadat",
-    "address": "سفن ستارز مول- المنطقة الخامسة المحور المركزي - امام منطقة البنوك",
-    "phone": ""
+    "area": "السويس",
+    "phone": "",
+    "map": "https://goo.gl/maps/26wu7ME7CE5gbJGK9",
+    "type": "branch",
+    "closed": false
    }
   ]
  },
@@ -2021,27 +3420,440 @@
   "branches": [
    {
     "title": "Carrefour-Al Zagazig",
+    "title_ar": "كارفور-الزقازيق",
     "slug": "carrefour-al-zagazig",
     "address": "طريق القنايات - الزقازيق، شيبة النكارية، الزقازيق، الشرقية.",
-    "phone": ""
+    "area": "الزقازيق",
+    "phone": "",
+    "map": "https://goo.gl/maps/RNKpc5ptYuiw139c8",
+    "type": "booth",
+    "closed": false
    },
    {
     "title": "Zagazig",
+    "title_ar": "الزقازيق",
     "slug": "zagazig",
     "address": "شارع الدكتور طلبة عويضه (برج المصطفي) بجوار مستشفي صلاح سالم-القوميه-الشرقية",
-    "phone": ""
+    "area": "الزقازيق",
+    "phone": "",
+    "map": "https://goo.gl/maps/kiaSdPGWC7nRAost6",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Cross 10 Mall",
+    "title_ar": "كروس تن مول",
     "slug": "cross-10-mall",
     "address": "كروس تن مول بجوار هايبر وان",
-    "phone": ""
+    "area": "العاشر من رمضان",
+    "phone": "",
+    "map": "https://goo.gl/maps/YT6fPxgf2ja8j96B7",
+    "type": "branch",
+    "closed": false
    },
    {
     "title": "Hyper 10th Of Ramadan",
+    "title_ar": "هايبرالعاشر من رمضان",
     "slug": "hyper-10th-of-ramadan",
     "address": "طريق مصر-الإسماعيليه الصحراوي كيلو 52 , مدينة العاشر من رمضان , الشرقية",
-    "phone": ""
+    "area": "العاشر من رمضان",
+    "phone": "",
+    "map": "https://goo.gl/maps/Eu3oGaZ3JrgpSLfe9",
+    "type": "branch",
+    "closed": false
+   }
+  ]
+ },
+ {
+  "gov": "البحيرة",
+  "gov_en": "behira",
+  "branches": [
+   {
+    "title": "Club City Damanhour",
+    "title_ar": "سيتي كلوب دمنهور",
+    "slug": "club-city-damanhour",
+    "address": "نادى سيتى كلوب شارع عبدالسلام الشاذلى بداخل النادى دمنهور",
+    "area": "دمنهور",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/M76Miq2mbpG1FZQM7",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Damanhour 2 to go",
+    "title_ar": "دمنهور 2 تو جو",
+    "slug": "damanhour-2-to-go",
+    "address": "٣ شارع عبد السلام الشاذلي بجوار مطعم كنتاكي - دمنهور - البحيره",
+    "area": "دمنهور",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/MQ4XK2xzRjyuYCbg7",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Damanhour",
+    "title_ar": "دمنهور",
+    "slug": "damanhour",
+    "address": "١ ش الرويني من عبد السلام الشاذلي أمام بنك الإسكان و التعمير",
+    "area": "دمنهور",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/bPi4VjbJ3sH9afjT8",
+    "type": "branch",
+    "closed": false
+   }
+  ]
+ },
+ {
+  "gov": "المنيا",
+  "gov_en": "Minya",
+  "branches": [
+   {
+    "title": "Wadi Degla Minya Club",
+    "title_ar": "وادي دجلة المنيا",
+    "slug": "wadi-degla-minya-club",
+    "address": "المنيا الجديدة نادي وادي دجلة",
+    "area": "المنيا",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/r9WmDMV8HsC9x5Ai7",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Spinneys El Minya",
+    "title_ar": "سبينيس سيتي سكيب مول - المنيا الجديدة",
+    "slug": "spinneys-el-minya",
+    "address": "سبينيس سيتي سكيب مول - المنيا الجديدة - القطعة الثامنة, امتداد طريق الاوسط, المنيا الجديدة, المنيا",
+    "area": "المنيا",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/WDKQWiTq9AdYwqX38",
+    "type": "booth",
+    "closed": false
+   },
+   {
+    "title": "Minya",
+    "title_ar": "المنيا",
+    "slug": "minya",
+    "address": "شارع البحر بداخل فندق جراند اتون.المنيا",
+    "area": "المنيا",
+    "phone": "",
+    "map": "https://goo.gl/maps/yMzbLrXGLmCGFgj47",
+    "type": "branch",
+    "closed": false
+   }
+  ]
+ },
+ {
+  "gov": "أسيوط",
+  "gov_en": "Asyut",
+  "branches": [
+   {
+    "title": "Wadi Degla Asyut",
+    "title_ar": "نادي وادي دجلة-اسيوط",
+    "slug": "wadi-degla-asyut",
+    "address": "نادي وادي دجلة الطريق الصحراوى الشرقي اول اسيوط الجديدة",
+    "area": "اسيوط",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/Tpvc2tVfLn1YaiPAA",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Asyut 2",
+    "title_ar": "أسيوط 2",
+    "slug": "asyut-2",
+    "address": "13- ابراج عثمان بن عفان - شارع الجمهوريه - امام بنك القاهره",
+    "area": "اسيوط",
+    "phone": "",
+    "map": "https://goo.gl/maps/K4D4KwDHogRZrHyy6",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Asyut 1",
+    "title_ar": "1 أسيوط",
+    "slug": "asyut-1",
+    "address": "تقسيم الحقوقيين - شارع الجامعه الازهريه (شارع الازهر - اسيوط ثان)",
+    "area": "اسيوط",
+    "phone": "",
+    "map": "https://goo.gl/maps/1VZGgnKxZcJnu3oL8",
+    "type": "branch",
+    "closed": false
+   }
+  ]
+ },
+ {
+  "gov": "كفر الشيخ",
+  "gov_en": "Kafr El sheikh",
+  "branches": [
+   {
+    "title": "Club City Kafr El Sheikh",
+    "title_ar": "سيتي كلوب كفر الشيخ",
+    "slug": "club-city-kafr-el-sheikh",
+    "address": "فرع سيتي كلوب كفر الشيخ بجوار قسم اول كفر الشيخ",
+    "area": "كفر الشيخ",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/YaZG9adg26VZri668",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Kafr El-Sheikh",
+    "title_ar": "كفر الشيخ",
+    "slug": "kafr-el-sheikh",
+    "address": "كفر الشيخ - شارع الجامعه امام كليه تربيه",
+    "area": "كفر الشيخ",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/gLvHTFZax8DWi4Hz8",
+    "type": "branch",
+    "closed": false
+   }
+  ]
+ },
+ {
+  "gov": "المنوفية",
+  "gov_en": "Menoufia",
+  "branches": [
+   {
+    "title": "Club City Shebeen El Kom",
+    "title_ar": "سيتي كلوب شبين الكوم",
+    "slug": "club-city-shebeen-el-kom",
+    "address": "شبين الكوم سيتي كلوب شارع الاستاد",
+    "area": "شبين الكوم",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/5KogwEaiqT9FWdvU6",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Spinneys Sadat",
+    "title_ar": "سبينيس-السادات",
+    "slug": "spinneys-sadat",
+    "address": "سفن ستارز مول- المنطقة الخامسة المحور المركزي - امام منطقة البنوك",
+    "area": "المنوفية",
+    "phone": "",
+    "map": "https://goo.gl/maps/mjwynBeeV8NHBcC56",
+    "type": "booth",
+    "closed": false
+   }
+  ]
+ },
+ {
+  "gov": "أسوان",
+  "gov_en": "Aswan",
+  "branches": [
+   {
+    "title": "Aswan Mall",
+    "title_ar": "مول أسوان",
+    "slug": "aswan-mall",
+    "address": "شارع سعد زغلول بجوار محطه قطار أسوان في سكاي مول",
+    "area": "اسوان",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/UDdtgsT1KGZhaHDS6",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Aswan",
+    "title_ar": "اسوان",
+    "slug": "aswan",
+    "address": "97 كورنيش النيل",
+    "area": "مدينة اسوان",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/uwGTq7KUN8Xm5eDQA",
+    "type": "branch",
+    "closed": false
+   }
+  ]
+ },
+ {
+  "gov": "دبي",
+  "gov_en": "Dubai",
+  "branches": [
+   {
+    "title": "Dubai Mall",
+    "title_ar": "دبي مول",
+    "slug": "dubai-mall",
+    "address": "دبي مول -الدور الثالث بجانب دانكن دونتس وهواوي",
+    "area": "",
+    "phone": "",
+    "map": "https://g.page/the-dubai-mall-657?share",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Dubai Hills Mall",
+    "title_ar": "دبي هيلز مول",
+    "slug": "dubai-hills-mall",
+    "address": "دبي هيلز مول -بجانب محل العربية للعود",
+    "area": "",
+    "phone": "",
+    "map": "https://goo.gl/maps/Jc9Za383znseXwBn9",
+    "type": "branch",
+    "closed": false
+   }
+  ]
+ },
+ {
+  "gov": "جنوب سيناء",
+  "gov_en": "South Sinai",
+  "branches": [
+   {
+    "title": "SOHO Square-Sharm El Sheikh",
+    "title_ar": "ميدان سوهو-شرم الشيخ",
+    "slug": "soho-square-sharm-el-sheikh",
+    "address": "سوهو مول داخل سوهو سكوار أمام فندق ساڤو",
+    "area": "شرم الشيخ",
+    "phone": "",
+    "map": "https://g.page/SOHO-Square-Sharm?share",
+    "type": "branch",
+    "closed": false
+   },
+   {
+    "title": "Go Bus Mall-Sharm El Sheikh",
+    "title_ar": "مول جوباص-شرم الشيخ",
+    "slug": "go-bus-mall-sharm-el-sheikh",
+    "address": "حي النور بجوار مستشفي شرم الشيخ الدولي",
+    "area": "شرم الشيخ",
+    "phone": "",
+    "map": "https://goo.gl/maps/eSTJtpUXcZCCSRow6",
+    "type": "branch",
+    "closed": false
+   }
+  ]
+ },
+ {
+  "gov": "الاسماعلية",
+  "gov_en": "Ismailia",
+  "branches": [
+   {
+    "title": "Ismailia",
+    "title_ar": "الاسماعلية",
+    "slug": "ismailia",
+    "address": "بنادي الجوهره امام مديريه الامن",
+    "area": "الاسماعلية",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/MZtZt8MR7LmzAydv8",
+    "type": "branch",
+    "closed": false
+   }
+  ]
+ },
+ {
+  "gov": "مرسى مطروح",
+  "gov_en": "Marsa Matrouh",
+  "branches": [
+   {
+    "title": "Marsa Matrouh",
+    "title_ar": "مرسى مطروح",
+    "slug": "marsa-matrouh",
+    "address": "شارع اسكندرية قدام مسجد العوام",
+    "area": "مرسى مطروح",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/4kGLS9f6467aw9gU9",
+    "type": "branch",
+    "closed": false
+   }
+  ]
+ },
+ {
+  "gov": "الفيوم",
+  "gov_en": "El Fayom",
+  "branches": [
+   {
+    "title": "Fayom",
+    "title_ar": "الفيوم",
+    "slug": "fayom",
+    "address": "مول دله أو The Get شارع جمال عبدالناصر بجوار RGS Tower للملابس و بجوار مطعم مصر",
+    "area": "الفيوم",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/fze2afmHZ4EQJojR8",
+    "type": "branch",
+    "closed": false
+   }
+  ]
+ },
+ {
+  "gov": "الغردقة",
+  "gov_en": "Hurghada",
+  "branches": [
+   {
+    "title": "Go Bus Hurghada",
+    "title_ar": "جو باص الغردقة",
+    "slug": "go-bus-hurghada",
+    "address": "شارع النصر - أمام ممشي النصر جو باص",
+    "area": "الغردقة",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/ZSDcwT72YjVUJWxm9",
+    "type": "branch",
+    "closed": false
+   }
+  ]
+ },
+ {
+  "gov": "طنطا",
+  "gov_en": "Tanta",
+  "branches": [
+   {
+    "title": "Wadi Degla Tanta",
+    "title_ar": "نادي وادي دجلة-طنطا",
+    "slug": "wadi-degla-tanta",
+    "address": "طنطا الجلاء بجوار مساكن السلام نادى وادى دجلة بداخل النادى",
+    "area": "طنطا",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/oX1sZXnr5K36GuPn7",
+    "type": "branch",
+    "closed": false
+   }
+  ]
+ },
+ {
+  "gov": "الشارقة",
+  "gov_en": "Sharjah",
+  "branches": [
+   {
+    "title": "AlZahia Uptown Mall",
+    "title_ar": "الزاهية اب تاون",
+    "slug": "alzahia-uptown-mall",
+    "address": "الزاهية الشارقة - كومباوند اب تاون الزاهية أمام صيدلية ابن سينا - خلف مول سيتى سنتر الزاهية",
+    "area": "الزاهية",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/AXz7LT2JxAu29r7e9",
+    "type": "branch",
+    "closed": false
+   }
+  ]
+ },
+ {
+  "gov": "الأقصر",
+  "gov_en": "Luxor",
+  "branches": [
+   {
+    "title": "Luxor",
+    "title_ar": "الأقصر",
+    "slug": "luxor",
+    "address": "2 شارع التلفزيون و المدينه المنوره بجوار فرع فودافون و محل منزلك",
+    "area": "الأقصر",
+    "phone": "",
+    "map": "https://maps.app.goo.gl/aAZgAanipHrenu4X6",
+    "type": "branch",
+    "closed": false
+   }
+  ]
+ },
+ {
+  "gov": "ديرا",
+  "gov_en": "Deira",
+  "branches": [
+   {
+    "title": "City Centre Deira",
+    "title_ar": "ديرا سيتي سنتر",
+    "slug": "city-centre-deira",
+    "address": "وحده BR008 - بجانب الانصاري للصرافه - ديرا سيتي سنتر",
+    "area": "",
+    "phone": "",
+    "map": "https://goo.gl/maps/rwn9uZkqdGAdpkwy8",
+    "type": "branch",
+    "closed": false
    }
   ]
  }

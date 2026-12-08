@@ -535,13 +535,17 @@ def _render(p, offer=None):
                  delivery area: [data-loc-promise] is repainted by scripts.js
                  (paintLocation) from the same store the header location
                  dropdown writes, so the two can never name different places.
-                 The baked text is the default area, for no-JS. -->
-            <div class="flex flex-wrap justify-between items-center gap-3 bg-interaction-base px-4 py-3 rounded-xl">
+                 The baked text is the default area, for no-JS.
+                 Slim (Mark's review, 2026-12-08): 40px, not 68. The link keeps
+                 a 44px hit area through -my-3/py-3 without making the box
+                 taller.
+            -->
+            <div class="flex flex-wrap justify-between items-center gap-x-3 gap-y-1 bg-interaction-base px-4 py-2.5 rounded-xl">
               <span class="flex items-center gap-2 min-w-0 font-semibold text-primary text-sm">
                 <span class="place-items-center grid bg-primary rounded-full text-white size-5 text-xs shrink-0" aria-hidden="true">✓</span>
                 <span>التوصيل خلال 60 دقيقة في <span data-loc-promise data-i18n-skip>الشروق، القاهرة</span></span>
               </span>
-              <button type="button" data-open="location" class="min-h-11 font-semibold text-cta text-sm underline shrink-0">تغيير المنطقة</button>
+              <button type="button" data-open="location" class="-my-3 py-3 font-semibold text-cta text-sm underline shrink-0">تغيير المنطقة</button>
             </div>
 {offer_link}
 

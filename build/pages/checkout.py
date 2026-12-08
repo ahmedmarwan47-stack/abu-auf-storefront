@@ -9,7 +9,7 @@ import json
 
 from catalog import BRANCH_GROUPS, e, in_category, money
 from components import (
-    checkout_summary, field, page, radio_card, select_field,
+    checkout_summary, field, page, phone_field, radio_card, select_field,
 )
 from _payment import ICON_COD, _marks
 
@@ -39,17 +39,18 @@ def build():
     # checkout carries this payload; the other 30 pages have no store picker
     # and should not pay for one.
     #
-    # Governorate -> branch, NOT the skill's City -> Area -> branch: the
-    # client's `branches.json` has no area field on any of its 316 branches,
-    # so a third level would have to be invented. Two real levels beat three
-    # where one is made up. Addresses come along because a shopper choosing
-    # between four branches in one governorate needs to tell them apart, and
-    # `phone` is deliberately omitted — every one of the 316 is empty
-    # (DESIGN-NOTES §1).
+    # Governorate -> area -> branch (Ahmed, 2026-12-08). The area is the
+    # client's own `area_ar`, from the branch endpoint build/fetch_branches.py
+    # reads — the old snapshot had no area field, which is why this was two
+    # levels until now. Names are the client's Arabic ones where they exist.
+    # Temporarily closed branches are left out: you cannot collect from one.
+    # Addresses come along because four branches in one area still need
+    # telling apart; `phone` is omitted — every one is empty (DESIGN-NOTES §1).
     store_tree = json.dumps(
         [{"gov": g["gov"],
-          "branches": [{"t": b["title"], "a": b.get("address", "")}
-                       for b in g["branches"]]}
+          "branches": [{"t": b.get("title_ar") or b["title"],
+                        "a": b.get("address", ""), "r": b.get("area", "")}
+                       for b in g["branches"] if not b.get("closed")]}
          for g in BRANCH_GROUPS],
         ensure_ascii=False, separators=(",", ":"),
     )
@@ -115,73 +116,80 @@ def build():
                    field beside the phone, the email under them. -->
               <div class="gap-4 grid sm:grid-cols-2">
 {field("الاسم بالكامل", "full-name", required=True, autocomplete="name")}
-{field("رقم الهاتف", "phone", "tel", required=True)}
+{phone_field("رقم الهاتف", "phone")}
               </div>
 {field("البريد الالكتروني", "email", "email", required=True)}
             </fieldset>
 
-            <!-- Delivery time and method (Ahmed, 2026-12-06): each shows ONLY
-                 its chosen option, as a plain read-only line — اليوم / توصيل
-                 by default. The link sits BESIDE THAT LINE (the thing it
-                 changes), not beside the title, and says and does what the
-                 live site's does (abuauf.egp.cloudhosta.com/checkout):
-                 "حدد اليوم والوقت" opens the date/time picker, "اختر الفرع"
-                 the branch picker. No radio list is ever shown; a pick only
-                 becomes the answer when its picker confirms. Once one is, the
-                 SAME link turns into the way back (data-label-back:
-                 "التوصيل خلال 60 دقيقة" / "التوصيل للعنوان"); changing the pick
-                 itself is a tap on the line, which reopens its picker.
-                 Side by side at xl with a vertical rule between them: the
-                 second group's border-s, centred in the column gap by its ps-6.
-                 Not at lg: at 1024 each half is ~270px and the scheduled slot,
-                 the fee line and the gift reason all wrap; stacked until xl.
+            <!-- Delivery time, method and address (Ahmed, 2026-12-08, to his
+                 two Figma states, nodes 5419:24608 / 5417:24612). One column,
+                 32px between sections. Each section's link sits at the END of
+                 its title row, and the chosen option below it is ONE line:
+                 icon, then "title • detail" at 16px ("اليوم • خلال 60 دقيقة",
+                 "الاستلام من الفرع • <branch>").
 
-                 The legend is the fieldset's first child (with mb-3, as the
-                 other fieldsets here: a rendered legend takes no flex gap).
+                 Delivering: time, then the address, whose title row carries
+                 "اختر الفرع" ([data-pick-proxy] — it presses the method
+                 group's own link, so the pick still goes through the branch
+                 picker and commitPendingPick). The method section is hidden:
+                 "توصيل" is the default and needs no line of its own.
+                 Picking up: time, then طريقة التوصيل with the branch and
+                 "التوصيل للعنوان" to undo it; the address is hidden+disabled.
 
-                 scripts.js sets [data-collapsed] and unhides the links. Without
-                 JS every card shows as a plain radio and the defaults stand. -->
-            <div class="items-stretch gap-x-6 gap-y-8 grid xl:grid-cols-2">
-            <fieldset class="min-w-0" data-choice="time">
-              <legend class="mb-3 font-bold text-[#062A1C] text-lg">وقت التوصيل</legend>
-              <div class="flex flex-wrap justify-between items-center gap-x-3">
-                <div class="choice-options flex sm:flex-row flex-col flex-1 gap-3 min-w-0">
+                 The links open their pickers straight away; a pick only
+                 becomes the answer when its picker confirms. Tapping a
+                 picker line reopens its picker to change the pick.
+
+                 Titles are <h2> + aria-labelledby rather than <legend>: a
+                 legend that is not the fieldset's first child names nothing,
+                 and the title has to share a row with its link.
+
+                 scripts.js sets [data-collapsed], unhides the links and hides
+                 the method section. Without JS every card shows as a plain
+                 radio and the defaults stand. -->
+            <fieldset class="min-w-0" data-choice="time" aria-labelledby="h-time">
+              <div class="flex justify-between items-center gap-3 mb-3">
+                <h2 id="h-time" class="font-bold text-[#062A1C] text-lg">وقت التوصيل</h2>
+                <button type="button" data-choice-pick="later" data-choice-default="now"
+                        data-label-pick="حدد اليوم والوقت" data-label-back="التوصيل خلال 60 دقيقة" hidden
+                        class="-my-3 py-3 font-semibold text-cta text-sm text-end underline underline-offset-4 shrink-0">حدد اليوم والوقت</button>
+              </div>
+              <div class="choice-options flex sm:flex-row flex-col gap-3 min-w-0">
 {radio_card("delivery-time", "now", "اليوم", "خلال 60 دقيقة", ICON_CAL, checked=True)}
 {radio_card("delivery-time", "later", "اختر موعداً", "", ICON_CAL,
             meta_key="later", meta_prompt="حدد اليوم والوقت", opens="schedule", meta_below=True)}
-                </div>
-                <button type="button" data-choice-pick="later" data-choice-default="now"
-                        data-label-pick="حدد اليوم والوقت" data-label-back="التوصيل خلال 60 دقيقة" hidden
-                        class="min-h-11 font-semibold text-cta text-sm text-end underline underline-offset-4 shrink-0">حدد اليوم والوقت</button>
               </div>
             </fieldset>
 
-            <fieldset class="xl:ps-6 xl:border-s xl:border-neutral-divider min-w-0" data-choice="method">
-              <legend class="mb-3 font-bold text-[#062A1C] text-lg">طريقة التوصيل</legend>
-              <div class="flex flex-wrap justify-between items-center gap-x-3">
-                <div class="choice-options flex sm:flex-row flex-col flex-1 gap-3 min-w-0">
+            <fieldset class="min-w-0" data-choice="method" aria-labelledby="h-method">
+              <div class="flex justify-between items-center gap-3 mb-3">
+                <h2 id="h-method" class="font-bold text-[#062A1C] text-lg">طريقة التوصيل</h2>
+                <button type="button" data-choice-pick="pickup" data-choice-default="delivery"
+                        data-label-pick="اختر توصيل من الفرع" data-label-back="التوصيل للعنوان" hidden
+                        class="-my-3 py-3 font-semibold text-cta text-sm text-end underline underline-offset-4 shrink-0">اختر توصيل من الفرع</button>
+              </div>
+              <div class="choice-options flex sm:flex-row flex-col gap-3 min-w-0">
 {radio_card("delivery-method", "delivery", "توصيل", "برسوم توصيل إضافية", ICON_TRUCK, checked=True)}
-                  <div class="flex flex-1 min-w-0" data-pickup-option>
+                <div class="flex flex-1 min-w-0" data-pickup-option>
 {radio_card("delivery-method", "pickup", "الاستلام من الفرع", "", ICON_STORE,
             blocked_note="غير متاح لطلبات الهدايا",
             meta_key="pickup", meta_prompt="اختر الفرع", opens="storepicker", meta_below=True)}
-                  </div>
                 </div>
-                <button type="button" data-choice-pick="pickup" data-choice-default="delivery"
-                        data-label-pick="اختر الفرع" data-label-back="التوصيل للعنوان" hidden
-                        class="min-h-11 font-semibold text-cta text-sm text-end underline underline-offset-4 shrink-0">اختر الفرع</button>
-                <!-- A gift order rules pickup out; the link gives way to the
-                     reason rather than vanishing. -->
-                <span data-choice-blocked hidden class="max-w-[160px] text-neutral-secondary text-xs leading-[18px] text-end shrink-0">الاستلام غير متاح لطلبات الهدايا</span>
               </div>
             </fieldset>
-            </div>
 
             <!-- Hidden AND disabled while pickup is chosen: there is nothing to
                  deliver to, and a disabled fieldset takes its required fields
                  out of validation with it. -->
-            <fieldset class="flex flex-col gap-4" data-delivery-address>
-              <legend class="mb-3 font-bold text-[#062A1C] text-lg">عنوان التوصيل</legend>
+            <fieldset class="flex flex-col gap-3" data-delivery-address aria-labelledby="h-address">
+              <div class="flex justify-between items-center gap-3">
+                <h2 id="h-address" class="font-bold text-[#062A1C] text-lg">عنوان التوصيل</h2>
+                <button type="button" data-pick-proxy="method" hidden
+                        class="-my-3 py-3 font-semibold text-cta text-sm text-end underline underline-offset-4 shrink-0">اختر توصيل من الفرع</button>
+                <!-- A gift order rules pickup out; the link gives way to the
+                     reason rather than vanishing. -->
+                <span data-pick-proxy-blocked hidden class="max-w-[160px] text-neutral-secondary text-xs leading-[18px] text-end shrink-0">الاستلام غير متاح لطلبات الهدايا</span>
+              </div>
 
               <!-- SAVED ADDRESSES — signed-in shoppers only. Cards side by
                    side (Ahmed, 2026-12-06), as many to a row as fit and then
@@ -214,26 +222,12 @@ def build():
 {select_field("المدينة", "city", GOVERNORATES, required=True)}
                 <div class="gap-4 grid sm:grid-cols-2">
 {select_field("الحي", "district", CAIRO_AREAS, required=True)}
-{select_field("المنطقة", "area", CAIRO_AREAS, required=True)}
+                <!-- Typed, not picked (Mark's review, 2026-12-08): the
+                     district list already narrows the place; the area is the
+                     shopper's own words. -->
+{field("المنطقة", "area", required=True)}
                 </div>
 {field("رقم العقار و الشارع", "street", required=True)}
-                <div class="flex flex-col gap-2">
-                  <span class="font-medium text-neutral-secondary text-sm">نوع العقار<span class="text-accent-error">*</span></span>
-                  <div class="flex items-center gap-6">
-                    <label class="flex items-center gap-2 min-h-11 cursor-pointer">
-                      <input type="radio" name="property-type" value="apartment" checked class="accent-[#163300] w-4 h-4" />
-                      <span class="text-[#062A1C] text-sm">شقة</span>
-                    </label>
-                    <label class="flex items-center gap-2 min-h-11 cursor-pointer">
-                      <input type="radio" name="property-type" value="villa" class="accent-[#163300] w-4 h-4" />
-                      <span class="text-[#062A1C] text-sm">فيلا</span>
-                    </label>
-                  </div>
-                </div>
-                <div class="gap-4 grid grid-cols-2 max-w-[320px]">
-{field("الطابق", "floor")}
-{field("رقم الشقة", "apartment", required=True)}
-                </div>
               </fieldset>
             </fieldset>
 

@@ -326,7 +326,7 @@ def sort_select(options, label="ترتيب حسب"):
             <div class="relative shrink-0 text-start" data-fancy-select>
               <!-- Native select: the source of truth, the mobile control (the OS
                    picker beats a custom popover on a phone) and the no-JS
-                   fallback. On desktop, initFancySelect() hides this and shows
+                   fallback. initFancySelect() hides this and shows
                    the custom trigger; a pick there writes back here + fires
                    change, so the listing sort (which reads this value) is
                    untouched. -->
@@ -340,13 +340,13 @@ def sort_select(options, label="ترتيب حسب"):
                    the native select; JS switches it to `hidden xl:block`. -->
               <div class="hidden" data-fancy-ui>
                 <button type="button" data-fancy-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="{e(label)}"
-                        class="inline-flex items-center gap-2 bg-interaction-base hover:bg-interaction-tertiary-hover px-4 py-2 rounded-full font-semibold text-[#062A1C] text-sm transition-colors">
+                        class="inline-flex items-center gap-2 xl:bg-interaction-base xl:hover:bg-interaction-tertiary-hover px-0 xl:px-4 py-2 rounded-full font-semibold text-[#062A1C] text-sm transition-colors">
                   <span class="text-cta shrink-0">{_SORT_ICON}</span>
                   <span data-fancy-label class="whitespace-nowrap">{first_text}</span>
                   <span class="text-neutral-secondary w-3.5 h-3.5 shrink-0 pointer-events-none">{_SORT_CHEVRON}</span>
                 </button>
                 <ul role="listbox" tabindex="-1" data-fancy-pop
-                    class="hidden top-full end-0 z-40 absolute bg-white shadow-custom3 mt-2 p-1.5 border border-neutral-divider rounded-2xl min-w-[220px]">{li}
+                    class="hidden top-full start-0 xl:start-auto xl:end-0 z-40 absolute bg-white shadow-custom3 mt-2 p-1.5 border border-neutral-divider rounded-2xl min-w-[220px]">{li}
                 </ul>
               </div>
             </div>"""
@@ -1375,12 +1375,12 @@ def _country_select(name, selected="+20"):
     what the open list is for.
     """
     opts = "".join(
-        '<option value="%s"%s>%s %s %s</option>'
-        % (e(code), " selected" if code == selected else "", flag, code, e(ar))
+        '<option value="%s" data-dd-short="%s %s" data-dd-name="%s"%s>%s %s %s</option>'
+        % (e(code), flag, code, e(ar), " selected" if code == selected else "", flag, code, e(ar))
         for flag, ar, code in COUNTRY_CODES
     )
     return (
-        '<select id="%s-country" name="%s-country" aria-label="كود الدولة" '
+        '<select id="%s-country" name="%s-country" aria-label="كود الدولة" autocomplete="tel-country-code" data-dd-filter '
         'class="country-select bg-transparent ps-3.5 pe-2 py-3 outline-none '
         'font-semibold text-[#062A1C] text-sm shrink-0">%s</select>'
         % (e(name), e(name), opts)
@@ -1388,16 +1388,18 @@ def _country_select(name, selected="+20"):
 
 
 def phone_field(label="رقم الموبايل", name="mobile", required=True, value="",
-                help_text="", country_select=False, error_id="", required_when=""):
+                help_text="", country_select=True, error_id="", required_when="",
+                autocomplete=None):
     """Mobile input with a country prefix (Ahmed, 2026-08-04): a flag + dial
     code on the leading side, then an LTR number field. The whole control is
     `dir=ltr` so the code sits on the visual left and the digits read
     left-to-right, like a phone number, inside the RTL form.
 
-    `country_select=True` swaps the fixed Egypt chip for a real dial-code
-    picker — used by the Google mobile-capture page, where the account may
-    well have been created outside Egypt. Everywhere else the prefix stays
-    fixed at +20 (DESIGN-NOTES §3).
+    Every phone field carries the dial-code picker (Ahmed, 2026-12-08:
+    "include country code in every field that has a phone number"), Egypt
+    first. `country_select=False` still gives the fixed +20 chip if a field
+    ever needs it. A stored local number ("0109809839") loses its trunk 0,
+    or the field would read +20 0109… (DESIGN-NOTES §3).
 
     `required_when` — see `_required_star()`.
 
@@ -1408,7 +1410,11 @@ def phone_field(label="رقم الموبايل", name="mobile", required=True, v
     """
     star = _required_star(required, required_when)
     when = f' data-required-when="{e(required_when)}"' if required_when else ""
-    hints = _field_hints(name, "tel")
+    # The dial code is its own control, so the number is the NATIONAL part:
+    # plain `tel` would let autofill paste "+20 10…" after the +20.
+    hints = _field_hints(name, "tel", autocomplete or "tel-national")
+    if value.startswith("0") and not value.startswith("00"):
+        value = value[1:]
     help_html = (f'<p class="text-neutral-secondary text-xs">{e(help_text)}</p>'
                  if help_text else "")
     described = f' aria-describedby="{e(error_id)}" aria-errormessage="{e(error_id)}"' if error_id else ""
@@ -1468,7 +1474,7 @@ def select_field(label, name, options, required=False, wrap=""):
     return f"""
                 <div class="flex flex-col gap-1.5 {wrap}">
                   <label for="{e(name)}" class="font-medium text-neutral-secondary text-sm">{e(label)}{star}</label>
-                  <select id="{e(name)}" name="{e(name)}"{' required' if required else ''}{hints}
+                  <select id="{e(name)}" name="{e(name)}"{' required' if required else ''}{hints} data-dd-filter
                           class="select-control bg-white px-4 py-3 border-2 border-neutral-divider focus:border-cta rounded-xl outline-none w-full text-[#062A1C] text-base transition-colors">
                     <option value="">اختر</option>{opts}
                   </select>
@@ -1498,13 +1504,9 @@ def gift_toggle():
     which only makes sense once *who is ordering* has been answered. Opening
     the form with it put the recipient's name above the buyer's own.
 
-    The terms are stated on the card because two of the three change what the
-    shopper gets — no prices on the invoice, no cash on delivery — and finding
-    that out at the payment step is finding out too late. They sit OUTSIDE the
-    collapsing panel and are always visible: they describe what turning the
-    switch on will do, so hiding them behind it would mean the consequences
-    could only be read after accepting them. Only the recipient fields
-    collapse, being the part that genuinely does not exist until you gift.
+    The terms (no prices on the invoice, no cash on delivery) open with the
+    switch, above the recipient fields (Ahmed, 2026-12-08). They were always
+    visible until then; the card is now a single row until gifting is on.
 
     The recipient fields are NOT `required`. The panel is collapsed when gifting
     is off, and a required field inside a collapsed panel blocks submission with
@@ -1535,7 +1537,7 @@ def gift_toggle():
                    recipient fields stack in ONE column: the summary column is
                    380px, and two half-width phone fields in it would be ~150px
                    each. -->
-              <div class="bg-white p-4 border border-neutral-divider rounded-xl" data-gift-card>
+              <div class="bg-white px-4 py-2 border border-neutral-divider rounded-xl" data-gift-card>
                 <input type="checkbox" id="gift-order" data-switch data-gift-switch class="sr-only" />
                 <label for="gift-order" class="flex items-center gap-3 min-h-11 cursor-pointer">
                   <span class="place-items-center grid bg-accent-green/10 rounded-full text-accent-green size-8 shrink-0">
@@ -1544,20 +1546,24 @@ def gift_toggle():
                   <span class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm">إرسال الطلب كهدية</span>
                   <span class="switch shrink-0" aria-hidden="true"><span class="switch__knob"></span></span>
                 </label>
-                <!-- The terms sit OUTSIDE the collapsing panel, so they are
-                     readable with the switch off (Ahmed, 2026-07-26). They
-                     describe what turning it ON will do — no prices on the
-                     invoice, no cash on delivery — so putting them behind it
-                     meant you could only read the consequences after accepting
-                     them. Only the recipient fields collapse. -->
-                <ul class="flex flex-col gap-1 mt-3 pt-3 border-neutral-divider border-t text-neutral-secondary text-xs leading-[18px]">{terms}
-                </ul>
+                <!-- The terms open WITH the switch now (Ahmed, 2026-12-08:
+                     "make these points [hidden] until I tick it on"),
+                     reversing the 2026-07-26 call that kept them always
+                     visible. They lead the panel, above the recipient fields,
+                     and nothing is lost: no cash on delivery is still enforced
+                     at the payment step whatever the shopper read. -->
                 <div class="gift-panel" data-gift-panel aria-hidden="true">
                   <div>
-                    <div class="flex flex-col gap-3 mt-4">
+                    <ul class="flex flex-col gap-1 mt-3 pt-3 border-neutral-divider border-t text-neutral-secondary text-xs leading-[18px]">{terms}
+                    </ul>
+                    <!-- pb-2 lives in here, inside the clipped wrapper: the
+                         card is py-2 so it sits low when closed (Ahmed,
+                         2026-12-08), and padding on the collapsing wrapper
+                         itself would hold the 0fr row open. -->
+                    <div class="flex flex-col gap-3 mt-4 pb-2">
                       <p class="font-semibold text-[#062A1C] text-sm">بيانات المستلم</p>
 {field("اسم المستلم", "recipient-name", autocomplete="off")}
-{field("رقم هاتف المستلم", "recipient-phone", "tel", autocomplete="off")}
+{phone_field("رقم هاتف المستلم", "recipient-phone", required=False, autocomplete="off")}
                     </div>
                   </div>
                 </div>
@@ -1579,7 +1585,7 @@ def checkout_summary(lines_html, subtotal, total, delivery_fee, interactive=True
       * the item list  — `[data-summary]`, collapsible on phones (collapsed it
         shows the total), always open at `lg`
       * the extras     — gift, note, wallet, promo
-      * the totals     — "ملخص الدفع"
+      * the totals     — "ملخص الدفع" (one card with the extras on phones)
 
     At `lg` the aside is the sticky left column holding all three. Below `lg` it
     is `display: contents`, so its three parts become grid items of the page
@@ -1644,12 +1650,18 @@ def checkout_summary(lines_html, subtotal, total, delivery_fee, interactive=True
               </div>
             </div>
 
+            <!-- Extras + totals: ONE card on phones (Ahmed, 2026-12-08), the
+                 totals under a hairline, last before the CTA. At lg the
+                 wrapper is `contents`, so both stay direct children of the
+                 sticky column with its gap-5, exactly as before. -->
+            <div class="flex lg:contents flex-col gap-4 order-4 bg-white shadow-custom4 p-4 rounded-[20px] min-w-0">
+
             <!-- Order extras -->
-            <div data-summary-extras class="flex flex-col gap-4 order-4 lg:order-none bg-white lg:bg-transparent shadow-custom4 lg:shadow-none p-4 lg:p-0 rounded-[20px] lg:rounded-none min-w-0">{extras_inner}
+            <div data-summary-extras class="flex flex-col gap-4 min-w-0">{extras_inner}
             </div>
 
-            <!-- Payment summary — last before the CTA on phones. -->
-            <div data-summary-totals class="flex flex-col gap-3 order-5 lg:order-none bg-white lg:bg-transparent shadow-custom4 lg:shadow-none p-4 lg:p-0 rounded-[20px] lg:rounded-none min-w-0">
+            <!-- Payment summary -->
+            <div data-summary-totals class="flex flex-col gap-3 pt-4 lg:pt-0 border-neutral-divider border-t lg:border-t-0 min-w-0">
               <h2 class="lg:hidden font-bold text-[#062A1C] text-base">ملخص الدفع</h2>
               <div class="flex flex-col gap-2 lg:pt-4 lg:border-neutral-divider lg:border-t text-sm">
                 <div class="flex justify-between">
@@ -1673,6 +1685,7 @@ def checkout_summary(lines_html, subtotal, total, delivery_fee, interactive=True
                 <span class="font-bold text-[#062A1C] text-base">الإجمالي</span>
                 <span class="font-bold text-[#062A1C] text-2xl latin" data-cart-total>EGP {money(total)}</span>
               </div>
+            </div>
             </div>
           </aside>"""
 
@@ -1853,7 +1866,7 @@ def radio_card(name, value, heading, sub="", icon="", checked=False, accent=Fals
     gift card, and it only paints when the card is actually chosen, which is
     the distinction that was wanted in the first place.
     """
-    sub_html = f'<span class="text-neutral-secondary text-xs">{e(sub)}</span>' if sub else ""
+    sub_html = f'<span class="radio-card__sub text-neutral-secondary text-xs">{e(sub)}</span>' if sub else ""
     icon_html = f'<span class="text-cta shrink-0">{icon}</span>'
     # `blocked_note` renders in the RADIO DOT's place, not under the card
     # (Ahmed, 2026-07-26): while the option is unavailable there is nothing to
@@ -1881,7 +1894,7 @@ def radio_card(name, value, heading, sub="", icon="", checked=False, accent=Fals
     # line ("اختر موعداً / حدد اليوم والوقت") and a resolved answer replaces it
     # in the same place.
     if meta_key and meta_below:
-        sub_html = (f'<span data-opt-meta="{e(meta_key)}" class="opt-meta opt-meta--below is-prompt '
+        sub_html = (f'<span data-opt-meta="{e(meta_key)}" class="radio-card__sub opt-meta opt-meta--below is-prompt '
                     f'text-xs leading-[18px]">{e(meta_prompt)}</span>')
         meta_html = ""
     # `data-opens` makes selecting the row ALSO open its picker, so choosing
@@ -1905,7 +1918,7 @@ def radio_card(name, value, heading, sub="", icon="", checked=False, accent=Fals
                   <span class="flex justify-between items-center gap-3 bg-white px-5 py-4 border-2 border-neutral-divider peer-checked:border-cta rounded-xl transition-colors h-full{' radio-card-accent' if accent else ''}">
                     <span class="radio-card__body flex items-center gap-3 min-w-0">
                       {icon_html}
-                      <span class="flex flex-col min-w-0">
+                      <span class="radio-card__text flex flex-col min-w-0">
                         <span class="font-semibold text-[#062A1C] text-base">{e(heading)}</span>
                         {sub_html}
                       </span>

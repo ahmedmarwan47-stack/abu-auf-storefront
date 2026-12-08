@@ -25,8 +25,8 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=3f9b9e8bc5" />
-    <link rel="stylesheet" href="styles.css?v=f100eea911" />
+    <link rel="stylesheet" href="tailwind.css?v=8d3d508479" />
+    <link rel="stylesheet" href="styles.css?v=a20aae4711" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
          64x64. It replaced the glossy 3D spec-leaf.png, which was our pick.
@@ -40,8 +40,8 @@
          always defined window.ABUAUF_I18N by the time scripts.js boots and
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
-    <script defer src="i18n-en.js?v=1553336b41"></script>
-    <script defer src="scripts.js?v=26db88fbe1"></script>
+    <script defer src="i18n-en.js?v=9a6371b8cc"></script>
+    <script defer src="scripts.js?v=19491ef359"></script>
   </head>
   <body data-page="register" data-path="/register" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -114,9 +114,9 @@
                   <span class="flex justify-between items-center gap-3 bg-white px-5 py-4 border-2 border-neutral-divider peer-checked:border-cta rounded-xl transition-colors h-full">
                     <span class="radio-card__body flex items-center gap-3 min-w-0">
                       <span class="text-cta shrink-0"><svg viewBox="0 0 24 24" fill="#25D366" class="w-5 h-5"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.1-1.47-1.1-2.8 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.11.6-.07.16-.18.69-.8.88-1.08.18-.27.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.2.53.32.07.11.07.66-.17 1.34Z"/></svg></span>
-                      <span class="flex flex-col min-w-0">
+                      <span class="radio-card__text flex flex-col min-w-0">
                         <span class="font-semibold text-[#062A1C] text-base">رقم الموبايل</span>
-                        <span class="text-neutral-secondary text-xs">رمز التحقق على واتساب</span>
+                        <span class="radio-card__sub text-neutral-secondary text-xs">رمز التحقق على واتساب</span>
                       </span>
                     </span>
                     <span class="radio-dot shrink-0" aria-hidden="true"></span>
@@ -139,9 +139,9 @@
                   <span class="flex justify-between items-center gap-3 bg-white px-5 py-4 border-2 border-neutral-divider peer-checked:border-cta rounded-xl transition-colors h-full">
                     <span class="radio-card__body flex items-center gap-3 min-w-0">
                       <span class="text-cta shrink-0"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m2 7 10 6 10-6" stroke="currentColor" stroke-width="1.7"/></svg></span>
-                      <span class="flex flex-col min-w-0">
+                      <span class="radio-card__text flex flex-col min-w-0">
                         <span class="font-semibold text-[#062A1C] text-base">البريد الالكتروني</span>
-                        <span class="text-neutral-secondary text-xs">رمز التحقق على الإيميل</span>
+                        <span class="radio-card__sub text-neutral-secondary text-xs">رمز التحقق على الإيميل</span>
                       </span>
                     </span>
                     <span class="radio-dot shrink-0" aria-hidden="true"></span>
@@ -153,7 +153,7 @@
                 <div class="flex flex-col gap-1.5" data-phone-field>
                   <label for="phone" class="font-medium text-neutral-secondary text-sm">رقم الموبايل<span class="text-accent-error">*</span></label>
                   <div dir="ltr" data-phone-box class="flex items-stretch bg-white border-2 border-neutral-divider focus-within:border-cta rounded-xl overflow-hidden transition-colors">
-                    <span class="flex items-center gap-1.5 ps-3.5 pe-3 shrink-0 font-semibold text-[#062A1C] text-sm"><span class="text-base leading-none" aria-hidden="true">🇪🇬</span><span class="latin">+20</span></span>
+                    <select id="phone-country" name="phone-country" aria-label="كود الدولة" autocomplete="tel-country-code" data-dd-filter class="country-select bg-transparent ps-3.5 pe-2 py-3 outline-none font-semibold text-[#062A1C] text-sm shrink-0"><option value="+20" data-dd-short="🇪🇬 +20" data-dd-name="مصر" selected>🇪🇬 +20 مصر</option><option value="+966" data-dd-short="🇸🇦 +966" data-dd-name="السعودية">🇸🇦 +966 السعودية</option><option value="+971" data-dd-short="🇦🇪 +971" data-dd-name="الإمارات">🇦🇪 +971 الإمارات</option><option value="+965" data-dd-short="🇰🇼 +965" data-dd-name="الكويت">🇰🇼 +965 الكويت</option><option value="+974" data-dd-short="🇶🇦 +974" data-dd-name="قطر">🇶🇦 +974 قطر</option><option value="+973" data-dd-short="🇧🇭 +973" data-dd-name="البحرين">🇧🇭 +973 البحرين</option><option value="+968" data-dd-short="🇴🇲 +968" data-dd-name="عُمان">🇴🇲 +968 عُمان</option><option value="+962" data-dd-short="🇯🇴 +962" data-dd-name="الأردن">🇯🇴 +962 الأردن</option><option value="+961" data-dd-short="🇱🇧 +961" data-dd-name="لبنان">🇱🇧 +961 لبنان</option><option value="+970" data-dd-short="🇵🇸 +970" data-dd-name="فلسطين">🇵🇸 +970 فلسطين</option><option value="+964" data-dd-short="🇮🇶 +964" data-dd-name="العراق">🇮🇶 +964 العراق</option><option value="+249" data-dd-short="🇸🇩 +249" data-dd-name="السودان">🇸🇩 +249 السودان</option><option value="+218" data-dd-short="🇱🇾 +218" data-dd-name="ليبيا">🇱🇾 +218 ليبيا</option><option value="+216" data-dd-short="🇹🇳 +216" data-dd-name="تونس">🇹🇳 +216 تونس</option><option value="+213" data-dd-short="🇩🇿 +213" data-dd-name="الجزائر">🇩🇿 +213 الجزائر</option><option value="+212" data-dd-short="🇲🇦 +212" data-dd-name="المغرب">🇲🇦 +212 المغرب</option><option value="+90" data-dd-short="🇹🇷 +90" data-dd-name="تركيا">🇹🇷 +90 تركيا</option><option value="+44" data-dd-short="🇬🇧 +44" data-dd-name="بريطانيا">🇬🇧 +44 بريطانيا</option><option value="+1" data-dd-short="🇺🇸 +1" data-dd-name="الولايات المتحدة">🇺🇸 +1 الولايات المتحدة</option><option value="+49" data-dd-short="🇩🇪 +49" data-dd-name="ألمانيا">🇩🇪 +49 ألمانيا</option><option value="+33" data-dd-short="🇫🇷 +33" data-dd-name="فرنسا">🇫🇷 +33 فرنسا</option></select>
                     <!-- The prefix/number divider is a standalone rule, NOT a
                          border on the chip: `my-2.5` insets it top and bottom so
                          it stops short of the field's rounded edges. It stays
@@ -168,7 +168,7 @@
                          runs of a spaced number: "100 123 4567" was painted as
                          "4567 123 100" on login, register and here. A single
                          run has nothing to reorder. -->
-                    <input type="tel" id="phone" name="phone" required autocomplete="tel" dir="ltr" value=""
+                    <input type="tel" id="phone" name="phone" required autocomplete="tel-national" dir="ltr" value=""
                            placeholder="1001234567"
                            class="flex-1 bg-transparent px-3 py-3 outline-none min-w-0 text-[#062A1C] text-base latin" />
                   </div>

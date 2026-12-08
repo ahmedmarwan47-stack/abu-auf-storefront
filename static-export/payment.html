@@ -25,8 +25,8 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=3f9b9e8bc5" />
-    <link rel="stylesheet" href="styles.css?v=f100eea911" />
+    <link rel="stylesheet" href="tailwind.css?v=8d3d508479" />
+    <link rel="stylesheet" href="styles.css?v=a20aae4711" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
          64x64. It replaced the glossy 3D spec-leaf.png, which was our pick.
@@ -40,8 +40,8 @@
          always defined window.ABUAUF_I18N by the time scripts.js boots and
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
-    <script defer src="i18n-en.js?v=1553336b41"></script>
-    <script defer src="scripts.js?v=26db88fbe1"></script>
+    <script defer src="i18n-en.js?v=9a6371b8cc"></script>
+    <script defer src="scripts.js?v=19491ef359"></script>
   </head>
   <body data-page="checkout" data-path="/payment" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -178,8 +178,14 @@
               </div>
             </div>
 
+            <!-- Extras + totals: ONE card on phones (Ahmed, 2026-12-08), the
+                 totals under a hairline, last before the CTA. At lg the
+                 wrapper is `contents`, so both stay direct children of the
+                 sticky column with its gap-5, exactly as before. -->
+            <div class="flex lg:contents flex-col gap-4 order-4 bg-white shadow-custom4 p-4 rounded-[20px] min-w-0">
+
             <!-- Order extras -->
-            <div data-summary-extras class="flex flex-col gap-4 order-4 lg:order-none bg-white lg:bg-transparent shadow-custom4 lg:shadow-none p-4 lg:p-0 rounded-[20px] lg:rounded-none min-w-0">
+            <div data-summary-extras class="flex flex-col gap-4 min-w-0">
 
               <div data-promo class="contents">
                 <div data-promo-applied hidden class="flex items-center gap-2 bg-[#E9F3E6] px-3 py-2 rounded-xl">
@@ -218,8 +224,8 @@
               </div>
             </div>
 
-            <!-- Payment summary — last before the CTA on phones. -->
-            <div data-summary-totals class="flex flex-col gap-3 order-5 lg:order-none bg-white lg:bg-transparent shadow-custom4 lg:shadow-none p-4 lg:p-0 rounded-[20px] lg:rounded-none min-w-0">
+            <!-- Payment summary -->
+            <div data-summary-totals class="flex flex-col gap-3 pt-4 lg:pt-0 border-neutral-divider border-t lg:border-t-0 min-w-0">
               <h2 class="lg:hidden font-bold text-[#062A1C] text-base">ملخص الدفع</h2>
               <div class="flex flex-col gap-2 lg:pt-4 lg:border-neutral-divider lg:border-t text-sm">
                 <div class="flex justify-between">
@@ -243,6 +249,7 @@
                 <span class="font-bold text-[#062A1C] text-base">الإجمالي</span>
                 <span class="font-bold text-[#062A1C] text-2xl latin" data-cart-total>EGP 322.5</span>
               </div>
+            </div>
             </div>
           </aside>
 

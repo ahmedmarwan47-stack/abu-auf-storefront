@@ -8,7 +8,7 @@ inputs (the "very wide inputs" complaint). The password card is gone — auth is
 passwordless now (mobile + OTP), so there is no password to change.
 """
 from _account import CUSTOMER, account_page, account_title, card
-from components import dob_field, email_readonly, field, gender_field
+from components import dob_field, email_readonly, field, gender_field, phone_field
 
 SLUG = "my-account-profile.html"
 
@@ -27,7 +27,7 @@ def build():
                      dashboard shows a verify prompt), not edited on this form. -->
 {email_readonly(CUSTOMER['email'])}
 
-{field("رقم الهاتف", "phone", "tel", value=CUSTOMER['phone'], required=True)}
+{phone_field("رقم الهاتف", "phone", value=CUSTOMER['phone'])}
 
 {dob_field(dob_day, dob_month, dob_year)}
 

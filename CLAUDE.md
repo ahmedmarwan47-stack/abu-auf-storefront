@@ -218,7 +218,7 @@ twice to get a layout. `syncCheckoutFlow()` derives everything shown from what
 is chosen (address hidden+disabled for pickup, methods hidden when the wallet
 covers the bill, CTA label) — call it after any
 programmatic `.checked`, which fires no event. Delivery time/method are
-read-only tiles that never expand: the link beside the chosen line (`[data-choice-pick]`, "حدد اليوم والوقت" / "اختر الفرع", as on the live checkout) opens the picker directly, and once that pick stands the same link (`data-label-back`) restores the default; a card with `data-opens` is committed only by
+read-only one-line statements ("title • detail", 16px) that never expand, stacked one column (Ahmed's Figma, 2026-12-08): the link at the end of each section's title row (`[data-choice-pick]`, "حدد اليوم والوقت" / "اختر الفرع", as on the live checkout) opens the picker directly. Delivering, the method section is hidden and its link ("اختر توصيل من الفرع") appears on the address title row as `[data-pick-proxy]`, which just presses the real one, and once that pick stands the same link (`data-label-back`) restores the default; a card with `data-opens` is committed only by
 its picker's confirm (`pendingPick` / `commitPendingPick()`). Submit validates
 with `reportValidity()`, then COD/Etisalat/wallet → `placeOrder()`, card →
 `abuauf:pendingOrder` + `payment.html`. The card page is guarded by
@@ -252,13 +252,28 @@ The identity strip on that page is painted from the pending record at runtime,
 never baked into the markup, and carries **`data-i18n-skip`** — it shows a
 person's name and email, and the i18n walk is keyed on exact Arabic strings.
 
-`phone_field(country_select=True)` swaps the fixed `+20` chip for a real dial
-code `<select>`, used on that page **alone** (DESIGN-NOTES §3). It is a native
-select on purpose: the closed state IS the submitted value, so the painted
-country cannot drift from the sent one — the same contract as `aria-pressed` on
-the favourites button. Its width cap is **measured, not chosen**; read the
-comment in `styles.css` before changing it, because two passes at 320px clipped
-the dial code itself, which is the one thing the cap must never eat.
+**Every phone field carries the dial-code picker** (Ahmed, 2026-12-08) —
+`phone_field()` defaults to `country_select=True`, Egypt first; the old fixed
+`+20` chip is still one argument away. Phone inputs go through `phone_field()`
+and nothing else (checkout, gift recipient, contact, profile, login, register,
+complete-mobile). The number is `tel-national`; the code is its own field
+(`<name>-country`), and a stored local number loses its trunk `0`.
+
+**Shared dropdown** — `initDropdowns()` enhances every `select.select-control`
+and `select.country-select` into the sort control's look (trigger + white list
+with a check), at **every width**: phones no longer get the OS picker. The
+native `<select>` stays the source of truth (value, `required`, change events)
+and stays focusable, invisible, so `reportValidity()` still works; the trigger
+is a pure paint of it, repainted on `.value =` (instance property hook), option
+rebuilds, language switch and `disabled`/`hidden` flips. `data-dd-filter` makes it
+typeable (fold-matched, prefix first): on a place list (governorate, city,
+area, district) **the field itself is the text input** (`.dd-combo`, Ahmed
+2026-12-08), on the dial code a filter box sits inside the list. Typed text
+that is never picked reverts to the value on close. The list is **portalled to `<body>`** and stops its own
+click/pointerdown/keydown, so a pick inside the header location menu or a sheet
+is never read as an outside click. New selects need nothing: give them
+`select-control` and they are enhanced. The sort control keeps its own markup
+(`initFancySelect`) but now shows its custom list on phones too.
 
 **Search** — the **only** runtime reader of `catalog.json`. `loadCatalog()`
 fetches it once, lazily, on first modal open and caches the promise; a failed
@@ -495,10 +510,14 @@ single utility class (`styles.css` does this for three controls already).
 - `static-export/data/catalog.json` — 99 products (`nameAr` + English `name`,
   `categorySlug`, price/sale, `images`, `popularityRank`, `sizes`, and the
   client's own Arabic copy in `descAr`/`descHtmlAr`), 12 categories
-- `static-export/data/branches.json` — a list of **25 governorates**, each
-  holding its own `branches` array; 316 branches in total. `len()` on the outer
-  list gives 25, not 316 — use `catalog.BRANCH_COUNT`, which sums the inner
-  ones. **Every `phone` field is empty** and there are no coordinates.
+- `static-export/data/branches.json` — a list of **27 governorates**, each
+  holding its own `branches` array; 336 branches in total. `len()` on the outer
+  list gives 27, not 336 — use `catalog.BRANCH_COUNT`, which sums the inner
+  ones. Written by `build/fetch_branches.py` from the client's
+  `backend.abuauf.com/wp-json/apis/v2/branches-new`: each branch has the
+  client's own `area` (feeds the checkout's governorate → area → branch
+  picker), `title_ar`, a maps link in `map`, and `closed`. **Every `phone`
+  field is empty.
 
 `images` is the product's real gallery, main shot first, and `popularityRank`
 is its real position in the client's 653-product store (1 = best selling).
@@ -532,7 +551,7 @@ does not exist.
 Scrapers: `build/scrape_assets.py`, `build/fetch_arabic_names.py`,
 `build/fill_missing_names.py`, `build/fetch_galleries.py`,
 `build/fetch_popularity.py`, `build/fetch_sizes.py`,
-`build/fetch_descriptions.py`, `build/fetch_recipes.py` (the client's 17
+`build/fetch_descriptions.py`, `build/fetch_branches.py`, `build/fetch_recipes.py` (the client's 17
 recipes → `data/recipes.json`; `recipe.html` renders one — DESIGN-NOTES §1).
 
 `descAr`/`descHtmlAr` are the client's own Arabic `short_description` and
