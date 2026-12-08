@@ -150,12 +150,13 @@ def build():
             <!-- Time (Ahmed, 2026-12-08): the line is the promise alone —
                  "خلال 60 دقيقة", or the picked slot — with no "اليوم" title
                  and no dot (styles.css, [data-choice="time"]), and its link
-                 sits BESIDE that line rather than at the end of the title row.
+                 sits BESIDE that line at lg; below lg it goes to the far (left) end
+                 of the line, as the other sections' links do.
                  flex-wrap: on a narrow phone with a long slot the link drops
                  under the line instead of squeezing it. -->
             <fieldset class="min-w-0" data-choice="time" aria-labelledby="h-time">
               <h2 id="h-time" class="mb-3 font-bold text-[#062A1C] text-lg">وقت التوصيل</h2>
-              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 min-w-0">
+              <div class="flex flex-wrap justify-between lg:justify-start items-center gap-x-4 gap-y-1 min-w-0">
                 <div class="choice-options flex sm:flex-row flex-col gap-3 min-w-0">
 {radio_card("delivery-time", "now", "اليوم", "خلال 60 دقيقة", ICON_CAL, checked=True)}
 {radio_card("delivery-time", "later", "اختر موعداً", "", ICON_CAL,

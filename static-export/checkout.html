@@ -25,7 +25,7 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=3f7e4bec18" />
+    <link rel="stylesheet" href="tailwind.css?v=03cfaff369" />
     <link rel="stylesheet" href="styles.css?v=229d4a861a" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
@@ -169,12 +169,13 @@
             <!-- Time (Ahmed, 2026-12-08): the line is the promise alone —
                  "خلال 60 دقيقة", or the picked slot — with no "اليوم" title
                  and no dot (styles.css, [data-choice="time"]), and its link
-                 sits BESIDE that line rather than at the end of the title row.
+                 sits BESIDE that line at lg; below lg it goes to the far (left) end
+                 of the line, as the other sections' links do.
                  flex-wrap: on a narrow phone with a long slot the link drops
                  under the line instead of squeezing it. -->
             <fieldset class="min-w-0" data-choice="time" aria-labelledby="h-time">
               <h2 id="h-time" class="mb-3 font-bold text-[#062A1C] text-lg">وقت التوصيل</h2>
-              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 min-w-0">
+              <div class="flex flex-wrap justify-between lg:justify-start items-center gap-x-4 gap-y-1 min-w-0">
                 <div class="choice-options flex sm:flex-row flex-col gap-3 min-w-0">
 
                 <!-- min-w-0 on BOTH nested flex children. A flex item's
@@ -485,7 +486,7 @@
                  so the one figure a shopper needs is visible either way.
                  [data-summary-collapsed] is set by scripts.js, never authored,
                  so without JS the list simply stays open. -->
-            <div data-summary class="flex flex-col order-2 lg:order-none bg-white lg:bg-transparent shadow-custom4 lg:shadow-none p-4 lg:p-0 rounded-[20px] lg:rounded-none min-w-0">
+            <div data-summary class="flex flex-col order-2 lg:order-none bg-white lg:bg-transparent shadow-custom4 lg:shadow-none px-4 py-3 lg:p-0 rounded-[20px] lg:rounded-none min-w-0">
               <button type="button" data-summary-toggle aria-expanded="true" aria-controls="summary-body"
                       class="lg:hidden flex items-center gap-3 w-full min-h-11 text-start">
                 <span class="flex flex-col flex-1 min-w-0">

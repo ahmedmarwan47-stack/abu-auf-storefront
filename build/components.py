@@ -1632,7 +1632,7 @@ def checkout_summary(lines_html, subtotal, total, delivery_fee, interactive=True
                  so the one figure a shopper needs is visible either way.
                  [data-summary-collapsed] is set by scripts.js, never authored,
                  so without JS the list simply stays open. -->
-            <div data-summary class="flex flex-col order-2 lg:order-none bg-white lg:bg-transparent shadow-custom4 lg:shadow-none p-4 lg:p-0 rounded-[20px] lg:rounded-none min-w-0">
+            <div data-summary class="flex flex-col order-2 lg:order-none bg-white lg:bg-transparent shadow-custom4 lg:shadow-none px-4 py-3 lg:p-0 rounded-[20px] lg:rounded-none min-w-0">
               <button type="button" data-summary-toggle aria-expanded="true" aria-controls="summary-body"
                       class="lg:hidden flex items-center gap-3 w-full min-h-11 text-start">
                 <span class="flex flex-col flex-1 min-w-0">
