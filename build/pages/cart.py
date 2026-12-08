@@ -124,7 +124,7 @@ def build():
 
       <!-- =========================== SHOP MORE =========================== -->
       <!-- No "عرض المزيد" button (Ahmed, 2026-12-08). -->
-      <section class="py-12">
+      <section class="pt-6 pb-12">
         <div class="mx-auto px-4 max-w-[1536px]">
           {section_heading("تسوق اكتر")}
           {carousel("".join(product_card(x) for x in more))}

@@ -266,10 +266,10 @@ native `<select>` stays the source of truth (value, `required`, change events)
 and stays focusable, invisible, so `reportValidity()` still works; the trigger
 is a pure paint of it, repainted on `.value =` (instance property hook), option
 rebuilds, language switch and `disabled`/`hidden` flips. `data-dd-filter` makes it
-typeable (fold-matched, prefix first): on a place list (governorate, city,
-area, district) **the field itself is the text input** (`.dd-combo`, Ahmed
-2026-12-08), on the dial code a filter box sits inside the list. Typed text
-that is never picked reverts to the value on close. The list is **portalled to `<body>`** and stops its own
+typeable (fold-matched, prefix first) through a **search box at the top of
+the list**, on place lists and the dial code alike (Ahmed, 2026-12-08). Typing
+in the field itself (`.dd-combo`) was tried and reverted on request; the code
+is kept behind `const combo = false` in `enhanceSelect()`. Below `md` a filterable list opens as a **bottom sheet** (title, close, search, dimmed page); the empty "اختر" option is never a row. `data-dd-next="<selector>"` chains a sheet to the select that depends on it (governorate → area). The list is **portalled to `<body>`** and stops its own
 click/pointerdown/keydown, so a pick inside the header location menu or a sheet
 is never read as an outside click. New selects need nothing: give them
 `select-control` and they are enhanced. The sort control keeps its own markup

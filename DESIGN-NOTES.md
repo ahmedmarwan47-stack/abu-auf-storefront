@@ -861,21 +861,32 @@ still enforced at the payment step either way.
 "Unify that drop down style site wide": every select now opens the sort
 control's list — white, hairline border, rounded-2xl, a check on the chosen
 row, the wash on the row under the pointer — via `initDropdowns()`. Place
-lists (governorate, city, area, district) are typed into **in the field
-itself** (Ahmed, same day: "I need the typing to be inside the field"): the
-field is a text input, the list under it filters as you type, and text that is
-never picked reverts to the value. The dial code keeps its filter box inside
-the list, because the closed chip is only "🇪🇬 +20" wide. Matching is the
+lists (governorate, city, area, district) and the dial code filter from a
+**search box at the top of the list**. Typing into the field itself was tried
+the same day and reverted at Ahmed's request; it is switched off, not deleted
+(`const combo = false` in `enhanceSelect()`). Matching is the
 search's (folded Arabic, prefix first): "اسكندري" finds "الاسكندريه", "معادي"
 gives المعادي / المعادي الجديده / زهراء المعادي.
+
+**Below `md` (768px) a filterable list opens as a bottom sheet** (Ahmed,
+2026-12-08): the field's label as its title, a close button, the search box,
+then the rows (44px tall), over a dimmed page; the dimmed area or the close
+button dismisses it. It sits on `visualViewport` so a software keyboard pushes
+it up rather than covering it (not tested on a handset). Lists without a
+search box, and every list at `md` and up, still float under their field.
+A governorate (or city) pick in a sheet **swaps the sheet to its area list**
+(`data-dd-next` names the dependent select): the store picker and the
+delivery-location form. A list with one area or none just closes.
+**The empty "اختر" option is never a row** in any list. It still paints the
+closed field while nothing is chosen, and `required` still rejects it.
 
 **This reverses two earlier calls**, on purpose:
 
 - **Phones no longer get the OS picker.** The sort control and every select
   used to hand phones the native wheel/sheet ("the OS picker beats a popover on
   a phone"). Typing to filter needs our own list at every width, and a mixed
-  site was the thing being unified. Tapping a place field on a phone raises
-  the keyboard, which is what typing in the field means.
+  site was the thing being unified. The search box is not auto-focused on a
+  touch screen, so opening a list does not throw the keyboard up.
   **Not tested on a real handset** — this sandbox has no software keyboard.
 - **The dial-code picker is no longer native.** It was native so the closed
   state *was* the value. That contract is kept a different way: the native

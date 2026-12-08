@@ -1295,7 +1295,7 @@
     return `<form data-location-form class="flex flex-col gap-3" novalidate>
         <label class="block" for="loc-city-${uid}">
           <span class="label">${esc(t("المدينة"))}</span>
-          <select id="loc-city-${uid}" data-loc-city required data-dd-filter class="select-control mt-1 px-3 border border-neutral-divider rounded-lg w-full h-12 text-[#062A1C]"></select>
+          <select id="loc-city-${uid}" data-loc-city required data-dd-filter data-dd-next="[data-loc-area]" class="select-control mt-1 px-3 border border-neutral-divider rounded-lg w-full h-12 text-[#062A1C]"></select>
         </label>
         <label class="block" for="loc-area-${uid}">
           <span class="label">${esc(t("المنطقة"))}</span>
@@ -2255,7 +2255,7 @@
           <div class="gap-3 grid grid-cols-2">
             <label class="block min-w-0">
               <span class="label">${esc(t("المحافظة"))}</span>
-              <select data-store-gov data-dd-filter class="select-control mt-1 px-3 border border-neutral-divider rounded-lg w-full h-12 text-[#062A1C]"></select>
+              <select data-store-gov data-dd-filter data-dd-next="[data-store-area]" class="select-control mt-1 px-3 border border-neutral-divider rounded-lg w-full h-12 text-[#062A1C]"></select>
             </label>
             <label class="block min-w-0">
               <span class="label">${esc(t("المنطقة"))}</span>
@@ -7781,10 +7781,9 @@
      wide"). Every select.select-control and select.country-select gets the
      sort control's look: a trigger that paints the current value, and a white
      floating list with a check on the chosen row. Selects marked
-     data-dd-filter are typed into: the place lists (governorate, city, area,
-     district) make the FIELD itself a text input whose list filters as you
-     type; the narrow dial-code chip keeps a filter box inside its list. Both
-     fold Arabic the way search does, so "اسكندريه" finds "الإسكندرية".
+     data-dd-filter get a search box at the top of their list — the place
+     lists (governorate, city, area, district) and the dial code alike. It
+     folds Arabic the way search does, so "اسكندريه" finds "الإسكندرية".
 
      The native <select> stays the source of truth: it keeps its name, value,
      `required` and its change events, so the checkout, location and store
@@ -7817,11 +7816,12 @@
     const uid = "dd" + ++ddUid;
     const country = select.classList.contains("country-select");
     const filterable = select.hasAttribute("data-dd-filter");
-    // Place lists are typed into the FIELD itself (Ahmed, 2026-12-08): the
-    // trigger is a text input and the list under it filters as you type.
-    // The dial code keeps the filter inside its list — the closed chip is
-    // only "🇪🇬 +20" wide, too small to type into.
-    const combo = filterable && !country;
+    // Every filterable list, place lists included, filters from a search
+    // box at the TOP OF THE LIST (Ahmed, 2026-12-08, restored after a round
+    // of typing into the field itself). The in-field combo below is kept
+    // but switched off; set this back to `filterable && !country` to bring it
+    // back.
+    const combo = false;
     const baseCls =
       select.className.replace(/\b(select-control|country-select)\b/g, "") +
       " dd-trigger" + (country ? " dd-trigger--country" : "") + (combo ? " dd-combo" : "");
@@ -7921,6 +7921,8 @@
     });
     const form = select.form;
     if (form) form.addEventListener("reset", () => setTimeout(paint));
+    // Kept so a chained list (data-dd-next) can open this one by itself.
+    select.ddTrigger = trigger;
     paint();
 
     if (combo) {
@@ -7959,20 +7961,55 @@
     }
   }
 
-  function openDropdown(select, trigger, seed) {
+  function openDropdown(select, trigger, seed, opts) {
     if (ddOpen) ddOpen.close(false);
+    const swap = !!(opts && opts.swap);
     const combo = trigger.classList.contains("dd-combo");
     const filterable = select.hasAttribute("data-dd-filter");
     const touch = window.matchMedia("(hover: none)").matches;
     const focusEl = trigger.ddFocus || trigger;
     const listId = focusEl.getAttribute("aria-controls");
+    /* On phones a searchable list is a BOTTOM SHEET (Ahmed, 2026-12-08):
+       the field's label as its title, a close button, the search box, then
+       the list, over a dimmed page. Below md only; wider screens keep the
+       list floating under the field. Unsearchable selects stay floating at
+       every width — a short list does not need a sheet. */
+    const sheet = filterable && !combo && window.matchMedia("(max-width: 767.98px)").matches;
+    const lab = select.labels && select.labels[0];
+    // A label may WRAP its select (the listing's area filter does), and then
+    // its textContent carries every option too. Read the label's own words:
+    // its text minus anything inside a control or the enhanced dropdown.
+    const labelText = (el) => {
+      const c = el.cloneNode(true);
+      c.querySelectorAll("select, option, button, input, ul, [role=listbox], .dd-native").forEach((n) => n.remove());
+      return c.textContent.replace(/\*/g, "").replace(/\s+/g, " ").trim();
+    };
+    const title = (lab && labelText(lab)) || select.getAttribute("aria-label") || "";
+    const scrim = sheet ? document.createElement("div") : null;
+    if (scrim) {
+      scrim.className = "dd-scrim fixed inset-0 z-[129] bg-black/40" + (swap ? " dd-scrim--held" : "");
+      document.body.appendChild(scrim);
+    }
     const pop = document.createElement("div");
-    pop.className =
-      "dd-pop fixed z-[130] flex flex-col bg-white shadow-custom3 p-1.5 border border-neutral-divider rounded-2xl";
+    pop.className = sheet
+      ? "dd-pop dd-pop--sheet fixed inset-x-0 bottom-0 z-[130] flex flex-col bg-white shadow-custom3 px-4 pt-3 rounded-t-2xl" + (swap ? " dd-pop--swap" : "")
+      : "dd-pop fixed z-[130] flex flex-col bg-white shadow-custom3 p-1.5 border border-neutral-divider rounded-2xl";
     pop.setAttribute("dir", document.documentElement.dir || "rtl");
+    if (sheet) {
+      pop.setAttribute("role", "dialog");
+      pop.setAttribute("aria-modal", "true");
+      if (title) pop.setAttribute("aria-label", title);
+    }
     pop.innerHTML =
+      (sheet
+        ? `<div class="flex justify-between items-center gap-3 mb-2 shrink-0">
+             <p class="font-bold text-[#062A1C] text-base">${esc(title)}</p>
+             <button type="button" data-dd-close aria-label="${esc(t("إغلاق"))}"
+                     class="place-items-center grid -me-2 rounded-full text-[#062A1C] size-11"><span class="w-4 h-4">${ICON.close}</span></button>
+           </div>`
+        : "") +
       (filterable && !combo
-        ? `<div class="flex items-center gap-2 mb-1.5 px-3 border-neutral-divider border-b h-11 shrink-0">
+        ? `<div class="${sheet ? "dd-sheet-search flex items-center gap-2 mb-2 px-3 border border-neutral-divider rounded-lg h-11 shrink-0" : "flex items-center gap-2 mb-1.5 px-3 border-neutral-divider border-b h-11 shrink-0"}">
              <span class="w-4 h-4 text-neutral-secondary shrink-0">${ICON.search}</span>
              <input type="search" data-dd-filter-input autocomplete="off" role="combobox" aria-autocomplete="list"
                     aria-controls="${listId}" aria-expanded="true" placeholder="${esc(t("اكتب للبحث"))}"
@@ -8022,11 +8059,12 @@
       // In the field, its text is the current value until the shopper types;
       // only typed text filters.
       const q = input && (!combo || handle.typed) ? fold(input.value.trim()) : "";
-      // The empty "اختر" prompt row is a placeholder, not an answer: it
-      // leaves the list in the field version, and once typing starts.
+      // The empty "اختر" prompt row is a placeholder, not an answer, so it
+      // is never a row in the list (Ahmed, 2026-12-08). It still paints the
+      // closed field while nothing is chosen.
       rows.forEach((li) => {
         const o = select.options[+li.dataset.ddIndex];
-        li.hidden = ((combo || !!q) && o.value === "") || (!!q && !fold(o.text).includes(q));
+        li.hidden = o.value === "" || (!!q && !fold(o.text).includes(q));
       });
       // Places that START with what was typed come first.
       if (q) {
@@ -8040,6 +8078,16 @@
       place();
     };
     const place = () => {
+      if (sheet) {
+        // Sit on the VISIBLE viewport's floor, so a raised keyboard pushes
+        // the sheet up instead of covering its list.
+        const vv = window.visualViewport;
+        const floor = vv ? window.innerHeight - (vv.height + vv.offsetTop) : 0;
+        const vh = vv ? vv.height : window.innerHeight;
+        pop.style.bottom = Math.max(0, floor) + "px";
+        pop.style.maxHeight = Math.round(Math.min(vh * 0.75, vh - 48)) + "px";
+        return;
+      }
       const r = trigger.getBoundingClientRect();
       const vv = window.visualViewport;
       const vh = vv ? vv.height + vv.offsetTop : window.innerHeight;
@@ -8068,6 +8116,20 @@
       if (select.selectedIndex !== i) {
         select.selectedIndex = i;
         select.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      /* On a phone, a governorate pick SWAPS the sheet to its area list
+         (Ahmed, 2026-12-08): data-dd-next names the select that depends on
+         this one. Its options were refilled by the change above, so it is
+         opened as it now stands; one area (or none) is no choice, and then
+         the sheet just closes. */
+      const nextSel = sheet && select.dataset.ddNext;
+      const scope = select.form || select.closest("[data-modal], [data-sheet], [data-drawer]") || document;
+      const next = nextSel && scope.querySelector(nextSel);
+      const real = next ? [...next.options].filter((o) => o.value !== "").length : 0;
+      if (next && next.ddTrigger && !next.disabled && !next.hidden && real > 1) {
+        close(false);
+        openDropdown(next, next.ddTrigger, undefined, { swap: true });
+        return;
       }
       close(true);
     };
@@ -8112,6 +8174,7 @@
       if (ddOpen !== handle) return;
       ddOpen = null;
       pop.remove();
+      if (scrim) scrim.remove();
       focusEl.setAttribute("aria-expanded", "false");
       focusEl.removeAttribute("aria-activedescendant");
       document.removeEventListener("pointerdown", onOutside, true);
@@ -8142,6 +8205,13 @@
     );
     // Keep focus in the field while a row is pressed.
     if (combo) pop.addEventListener("pointerdown", (e) => e.preventDefault());
+    if (scrim) {
+      // The scrim is outside the list, so onOutside closes on it; stop the
+      // press there so nothing under the dimmed page reads it as a click.
+      ["click", "pointerdown"].forEach((type) => scrim.addEventListener(type, (e) => e.stopPropagation()));
+    }
+    const closeBtn = pop.querySelector("[data-dd-close]");
+    if (closeBtn) closeBtn.addEventListener("click", () => close(true));
     list.addEventListener("click", (e) => choose(e.target.closest("[role=option]")));
     list.addEventListener("pointermove", (e) => {
       const li = e.target.closest("[role=option]");
