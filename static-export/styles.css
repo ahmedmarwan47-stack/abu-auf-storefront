@@ -3621,6 +3621,13 @@ body.loc-gate [data-masthead] [data-navbar] {
 [data-search-field].is-active {
   background-color: #fff;
 }
+/* Its placeholder must stay legible on the 80% plate: the browser default
+   grey measured well under 3:1 against white-over-green. #5F5F5F is the
+   site's secondary ink. */
+.header-search-input::placeholder {
+  color: #5f5f5f;
+  opacity: 1;
+}
 .header-search-input::-webkit-search-cancel-button {
   cursor: pointer;
 }
