@@ -245,7 +245,7 @@ def build():
               <legend class="mb-3 font-bold text-[#062A1C] text-lg">طريقة الدفع</legend>
               <div class="flex flex-col gap-3" data-payment-options>
                 <div class="flex">
-{radio_card("payment-method", "card", "بطاقة ائتمان", "فيزا أو ماستركارد — تُدخل بياناتها في الخطوة التالية",
+{radio_card("payment-method", "card", "بطاقة ائتمان", "فيزا أو ماستركارد",
             _marks("pay-visa.svg", "pay-mastercard.svg"))}
                 </div>
                 <!-- COD is blocked for a gift order, live, on this page — the

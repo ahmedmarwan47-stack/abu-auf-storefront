@@ -398,7 +398,7 @@ UI = {
     "اسم المستلم": "Recipient name",
     "رقم هاتف المستلم": "Recipient phone",
     "بطاقة ائتمان": "Credit card",
-    "فيزا أو ماستركارد — تُدخل بياناتها في الخطوة التالية": "Visa or Mastercard — card details on the next step",
+    "فيزا أو ماستركارد": "Visa or Mastercard",
     "سيتم دفع قيمة الطلب بالكامل من رصيد محفظتك": "Your wallet balance covers this whole order",
     "ستنتقل لصفحة آمنة لإدخال بيانات البطاقة. لن يتغير المبلغ بعد هذه الخطوة.": "You will enter your card details on a secure page. The amount is fixed from this step on.",
     "ادفع": "Pay",
