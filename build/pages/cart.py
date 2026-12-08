@@ -53,7 +53,7 @@ def build():
     body = f"""{page_header("", [("الرئيسية", "index.html"), ("سلة التسوق", None)])}
 
       <!-- ============================== CART ============================== -->
-      <section class="pt-4 pb-8 xl:pb-10">
+      <section class="pt-4 pb-8 lg:pb-11">
         <div class="items-start gap-6 lg:gap-8 grid grid-cols-1 lg:grid-cols-[1fr_380px] mx-auto px-4 max-w-[1536px]">
 
 
@@ -124,7 +124,7 @@ def build():
 
       <!-- =========================== SHOP MORE =========================== -->
       <!-- No "عرض المزيد" button (Ahmed, 2026-12-08). -->
-      <section class="pt-6 pb-12">
+      <section class="pb-12">
         <div class="mx-auto px-4 max-w-[1536px]">
           {section_heading("تسوق اكتر")}
           {carousel("".join(product_card(x) for x in more))}
