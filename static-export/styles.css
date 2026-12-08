@@ -3588,3 +3588,20 @@ body.loc-gate [data-masthead] [data-navbar] {
 .header-search-input::-webkit-search-cancel-button {
   cursor: pointer;
 }
+
+/* Content width narrows on laptops, as abuauf.com's does (Ahmed, 2026-12-08).
+   Live's content blocks use Tailwind's .container, capped at 1280px between
+   1280 and 1535px wide, so a MacBook Air 13.6" (1470px) gets ~95px of margin
+   each side. Ours held the 1536px cap there and content ran 16px from the
+   screen edge. 1312 = live's 1280 text column + our px-4 each side. The cap
+   then widens continuously, reaching 1536 at a 1920 window, so there is no
+   cliff at 1536 (live's own step drops back to a flush edge there) and large
+   screens are exactly as before. One rule, every page; blocks that go
+   full-bleed on purpose (md:max-w-none) are left alone. The header bands use
+   the same class, so the logo stays aligned with the content (live's header
+   alone stays at 1536 - DESIGN-NOTES section 3). */
+@media (min-width: 1280px) {
+  .max-w-\[1536px\]:not(.md\:max-w-none) {
+    max-width: clamp(1312px, calc(100vw - 384px), 1536px);
+  }
+}

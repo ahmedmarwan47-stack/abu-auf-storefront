@@ -794,6 +794,27 @@ pill once the header scrolls away, where it opens the dialog as before; below
 lg it is the icon as before. The live site has only the icon — a deliberate
 deviation.
 
+### Content width narrows on laptops (Ahmed, 2026-12-08)
+
+On a MacBook Air 13.6" (1470px window) the page ran 16px from the screen edge:
+the `max-w-[1536px]` cap does not bind below 1536, so there was nothing but
+`px-4`. Measured on abuauf.com: its content blocks are Tailwind `.container`,
+which caps at **1280px** between 1280 and 1535, leaving ~95px each side at 1470.
+
+One rule at the foot of `styles.css`, from `xl` up:
+`max-width: clamp(1312px, 100vw - 384px, 1536px)` on every `max-w-[1536px]`
+(1312 = live's 1280 column + our `px-4`). Content edge → screen edge:
+16 @1280, 95 @1470, 128 @1536, 208 @1920 (unchanged), 208 + growing beyond.
+Two differences from live, both deliberate:
+
+- **No cliff at 1536.** Live's step drops back to a flush edge at exactly
+  1536px; ours widens continuously, so a 1536–1700 laptop is not cramped.
+- **The header follows the content.** Live's header bands alone stay at 1536,
+  so its logo sits outside the content column on a laptop; ours share the
+  class and stay aligned.
+
+Blocks that go full-bleed on purpose (`md:max-w-none`) are excluded.
+
 ### Favicon is the client's own (Ahmed, 2026-12-06)
 
 `favicon.ico` (site root) and `images/abuauf/brand/favicon.png` are the exact
