@@ -3538,6 +3538,15 @@ input:checked + .radio-card-accent {
   border-radius: 9999px;
   background: #5f5f5f;
 }
+/* Time states only the promise or the slot (Ahmed, 2026-12-08): the card's
+   title ("اليوم" / "اختر موعداً") and the dot go, the detail stands alone.
+   Collapsed only — without JS both cards still need their titles. */
+[data-choice="time"][data-collapsed] .radio-card__text > :first-child:not(.radio-card__sub) {
+  display: none;
+}
+[data-choice="time"][data-collapsed] .radio-card__sub::before {
+  display: none;
+}
 [data-choice][data-collapsed] .radio-card__sub:empty {
   display: none;
 }

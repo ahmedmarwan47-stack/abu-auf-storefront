@@ -147,17 +147,23 @@ def build():
                  scripts.js sets [data-collapsed], unhides the links and hides
                  the method section. Without JS every card shows as a plain
                  radio and the defaults stand. -->
+            <!-- Time (Ahmed, 2026-12-08): the line is the promise alone —
+                 "خلال 60 دقيقة", or the picked slot — with no "اليوم" title
+                 and no dot (styles.css, [data-choice="time"]), and its link
+                 sits BESIDE that line rather than at the end of the title row.
+                 flex-wrap: on a narrow phone with a long slot the link drops
+                 under the line instead of squeezing it. -->
             <fieldset class="min-w-0" data-choice="time" aria-labelledby="h-time">
-              <div class="flex justify-between items-center gap-3 mb-3">
-                <h2 id="h-time" class="font-bold text-[#062A1C] text-lg">وقت التوصيل</h2>
-                <button type="button" data-choice-pick="later" data-choice-default="now"
-                        data-label-pick="حدد اليوم والوقت" data-label-back="التوصيل خلال 60 دقيقة" hidden
-                        class="-my-3 py-3 font-semibold text-cta text-sm text-end underline underline-offset-4 shrink-0">حدد اليوم والوقت</button>
-              </div>
-              <div class="choice-options flex sm:flex-row flex-col gap-3 min-w-0">
+              <h2 id="h-time" class="mb-3 font-bold text-[#062A1C] text-lg">وقت التوصيل</h2>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 min-w-0">
+                <div class="choice-options flex sm:flex-row flex-col gap-3 min-w-0">
 {radio_card("delivery-time", "now", "اليوم", "خلال 60 دقيقة", ICON_CAL, checked=True)}
 {radio_card("delivery-time", "later", "اختر موعداً", "", ICON_CAL,
             meta_key="later", meta_prompt="حدد اليوم والوقت", opens="schedule", meta_below=True)}
+                </div>
+                <button type="button" data-choice-pick="later" data-choice-default="now"
+                        data-label-pick="حدد اليوم والوقت" data-label-back="التوصيل خلال 60 دقيقة" hidden
+                        class="-my-3 py-3 font-semibold text-cta text-sm underline underline-offset-4 shrink-0">حدد اليوم والوقت</button>
               </div>
             </fieldset>
 

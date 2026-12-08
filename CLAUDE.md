@@ -218,7 +218,7 @@ twice to get a layout. `syncCheckoutFlow()` derives everything shown from what
 is chosen (address hidden+disabled for pickup, methods hidden when the wallet
 covers the bill, CTA label) — call it after any
 programmatic `.checked`, which fires no event. Delivery time/method are
-read-only one-line statements ("title • detail", 16px) that never expand, stacked one column (Ahmed's Figma, 2026-12-08): the link at the end of each section's title row (`[data-choice-pick]`, "حدد اليوم والوقت" / "اختر الفرع", as on the live checkout) opens the picker directly. Delivering, the method section is hidden and its link ("اختر توصيل من الفرع") appears on the address title row as `[data-pick-proxy]`, which just presses the real one, and once that pick stands the same link (`data-label-back`) restores the default; a card with `data-opens` is committed only by
+read-only one-line statements ("title • detail", 16px) that never expand, stacked one column (Ahmed's Figma, 2026-12-08): the link at the end of the method and address title rows, and beside the line itself for time, which shows only "خلال 60 دقيقة" or the slot (`[data-choice-pick]`, "حدد اليوم والوقت" / "اختر الفرع", as on the live checkout) opens the picker directly. Delivering, the method section is hidden and its link ("اختر توصيل من الفرع") appears on the address title row as `[data-pick-proxy]`, which just presses the real one, and once that pick stands the same link (`data-label-back`) restores the default; a card with `data-opens` is committed only by
 its picker's confirm (`pendingPick` / `commitPendingPick()`). Submit validates
 with `reportValidity()`, then COD/Etisalat/wallet → `placeOrder()`, card →
 `abuauf:pendingOrder` + `payment.html`. The card page is guarded by

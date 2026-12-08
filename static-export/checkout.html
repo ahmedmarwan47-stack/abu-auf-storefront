@@ -26,7 +26,7 @@
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
     <link rel="stylesheet" href="tailwind.css?v=3f7e4bec18" />
-    <link rel="stylesheet" href="styles.css?v=d81212779c" />
+    <link rel="stylesheet" href="styles.css?v=229d4a861a" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
          64x64. It replaced the glossy 3D spec-leaf.png, which was our pick.
@@ -166,14 +166,16 @@
                  scripts.js sets [data-collapsed], unhides the links and hides
                  the method section. Without JS every card shows as a plain
                  radio and the defaults stand. -->
+            <!-- Time (Ahmed, 2026-12-08): the line is the promise alone —
+                 "خلال 60 دقيقة", or the picked slot — with no "اليوم" title
+                 and no dot (styles.css, [data-choice="time"]), and its link
+                 sits BESIDE that line rather than at the end of the title row.
+                 flex-wrap: on a narrow phone with a long slot the link drops
+                 under the line instead of squeezing it. -->
             <fieldset class="min-w-0" data-choice="time" aria-labelledby="h-time">
-              <div class="flex justify-between items-center gap-3 mb-3">
-                <h2 id="h-time" class="font-bold text-[#062A1C] text-lg">وقت التوصيل</h2>
-                <button type="button" data-choice-pick="later" data-choice-default="now"
-                        data-label-pick="حدد اليوم والوقت" data-label-back="التوصيل خلال 60 دقيقة" hidden
-                        class="-my-3 py-3 font-semibold text-cta text-sm text-end underline underline-offset-4 shrink-0">حدد اليوم والوقت</button>
-              </div>
-              <div class="choice-options flex sm:flex-row flex-col gap-3 min-w-0">
+              <h2 id="h-time" class="mb-3 font-bold text-[#062A1C] text-lg">وقت التوصيل</h2>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 min-w-0">
+                <div class="choice-options flex sm:flex-row flex-col gap-3 min-w-0">
 
                 <!-- min-w-0 on BOTH nested flex children. A flex item's
                      min-width is `auto`, so without these the label column
@@ -224,6 +226,10 @@
                     <span class="radio-dot shrink-0" aria-hidden="true"></span>
                   </span>
                 </label>
+                </div>
+                <button type="button" data-choice-pick="later" data-choice-default="now"
+                        data-label-pick="حدد اليوم والوقت" data-label-back="التوصيل خلال 60 دقيقة" hidden
+                        class="-my-3 py-3 font-semibold text-cta text-sm underline underline-offset-4 shrink-0">حدد اليوم والوقت</button>
               </div>
             </fieldset>
 
