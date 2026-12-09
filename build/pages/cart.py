@@ -77,14 +77,14 @@ def build():
             <div class="flex flex-col gap-4 bg-white shadow-custom4 p-6 rounded-[20px]">
               <h2 class="font-bold text-[#062A1C] text-xl">ملخص السلة</h2>
 {freeship_bar()}
-              <!-- Wallet, promo and the note editor grouped together (Ahmed,
-                   2026-08-04), the same grouping the checkout summary uses, so
-                   the "extras" sit as one block above the totals rather than
-                   scattered around them. -->
+              <!-- Note, wallet, promo — the checkout summary's order (Ahmed,
+                   2026-12-09): the note leads, and whatever changes the price
+                   sits last, directly above the totals. The cart has no gift
+                   switch, so the checkout's gift row simply has no slot here. -->
+              <div>{order_notes()}
+              </div>
 {wallet_toggle()}
 {promo_field()}
-              <div class="pt-1">{order_notes()}
-              </div>
               <div class="flex flex-col gap-2 pt-3 border-neutral-divider border-t text-sm">
                 <div class="flex justify-between">
                   <span class="text-neutral-secondary">مصاريف التوصيل</span>

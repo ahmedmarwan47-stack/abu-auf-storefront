@@ -738,6 +738,9 @@ summary belong to the order.
 **Extras order:** gift, note, then wallet and promo — whatever changes the
 price sits directly above the price. Ahmed's message listed gift / note / promo
 for phones; this keeps that order and adds the wallet beside the promo.
+The **cart page summary** follows the same order (Ahmed, 2026-12-09): note,
+wallet, promo, then the totals. It has no gift switch, so that slot is simply
+absent.
 
 **The sticky summary can be taller than the window** (gift fields open on a
 768px screen). Its `top` is set negative by exactly the overflow, so it scrolls
