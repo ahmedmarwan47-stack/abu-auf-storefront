@@ -582,6 +582,8 @@
     "أطلب الآن": "Order now",
     "اشتري الان": "Buy now",
     "هل لديك برومو كود؟": "Have a promo code?",
+    "أضف كود خصم": "Add discount code",
+    "كود الخصم": "Discount code",
     "توصيل خلال 60 دقيقة": "Delivered within 60 minutes",
     "داخل القاهرة الكبرى، ولباقي المحافظات حسب المنطقة": "Within Greater Cairo, and to other governorates by area",
     "أدخل كود الخصم": "Enter discount code",
@@ -1845,14 +1847,16 @@
              renderCart's syncPromoUI keeps the drawer and the page in step and a
              code applied here drops the total below. The handlers scope to the
              clicked [data-promo], so the two fields never cross wires. -->
-        <div data-promo class="flex flex-col gap-2 py-1 border-neutral-divider border-y">
-          <!-- Always open (Ahmed, 2026-12-06): no closed trigger state anywhere
-               on the site. The question is the field's visible label. -->
-          <div data-promo-box class="flex flex-col gap-2 py-2">
-            <label for="promo-drawer" class="flex items-center gap-2 font-semibold text-[#062A1C] text-sm">
-              <span class="inline-flex text-cta w-[18px] h-[18px] shrink-0" aria-hidden="true"><svg viewBox="0 0 25.2 25.2" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.5799 0.820101C13.4864 -0.273367 11.7136 -0.273367 10.6201 0.820101L9.87077 1.56943C9.08312 2.35708 8.01483 2.79958 6.90092 2.79958H5.6C4.0536 2.79958 2.8 4.05318 2.8 5.59958V6.9005C2.8 8.01441 2.3575 9.0827 1.56985 9.87035L0.8201 10.6201C-0.273368 11.7136 -0.273366 13.4864 0.820102 14.5799L1.56985 15.3296C2.3575 16.1173 2.8 17.1856 2.8 18.2995V19.5996C2.8 21.146 4.0536 22.3996 5.6 22.3996H6.90008C8.01399 22.3996 9.08228 22.8421 9.86993 23.6297L10.6201 24.3799C11.7136 25.4734 13.4864 25.4734 14.5799 24.3799L15.3301 23.6297C16.1177 22.8421 17.186 22.3996 18.2999 22.3996H19.6C21.1464 22.3996 22.4 21.146 22.4 19.5996V18.2995C22.4 17.1856 22.8425 16.1173 23.6301 15.3296L24.3799 14.5799C25.4734 13.4864 25.4734 11.7136 24.3799 10.6201L23.6301 9.87035C22.8425 9.0827 22.4 8.01441 22.4 6.90051V5.59958C22.4 4.05318 21.1464 2.79958 19.6 2.79958H18.2991C17.1852 2.79958 16.1169 2.35708 15.3292 1.56942L14.5799 0.820101ZM16.5649 9.17658C16.9938 8.53324 16.8199 7.66402 16.1766 7.23513C15.5332 6.80624 14.664 6.98008 14.2351 7.62342L8.63513 16.0234C8.20624 16.6668 8.38008 17.536 9.02342 17.9649C9.66676 18.3938 10.536 18.2199 10.9649 17.5766L16.5649 9.17658ZM7.7 11.2C8.8598 11.2 9.8 10.2598 9.8 9.1C9.8 7.9402 8.8598 7 7.7 7C6.5402 7 5.6 7.9402 5.6 9.1C5.6 10.2598 6.5402 11.2 7.7 11.2ZM19.6 16.1C19.6 17.2598 18.6598 18.2 17.5 18.2C16.3402 18.2 15.4 17.2598 15.4 16.1C15.4 14.9402 16.3402 14 17.5 14C18.6598 14 19.6 14.9402 19.6 16.1Z"/></svg></span>
-              ${esc(t("هل لديك برومو كود؟"))}
-            </label>
+        <div data-promo class="flex flex-col gap-2 py-3 border-neutral-divider border-y">
+          <!-- A chip first (Ahmed, 2026-12-09), same markup as promo_field() in
+               components.py: pressing it reveals the field. -->
+          <button type="button" data-promo-chip aria-expanded="false" aria-controls="promo-box-drawer"
+                  class="inline-flex items-center gap-1.5 self-start bg-white hover:bg-interaction-base px-3 border border-neutral-divider rounded-full min-h-9 font-semibold text-[#062A1C] text-[13px] transition-colors">
+            <span class="inline-flex text-cta w-4 h-4 shrink-0" aria-hidden="true"><svg viewBox="0 0 25.2 25.2" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.5799 0.820101C13.4864 -0.273367 11.7136 -0.273367 10.6201 0.820101L9.87077 1.56943C9.08312 2.35708 8.01483 2.79958 6.90092 2.79958H5.6C4.0536 2.79958 2.8 4.05318 2.8 5.59958V6.9005C2.8 8.01441 2.3575 9.0827 1.56985 9.87035L0.8201 10.6201C-0.273368 11.7136 -0.273366 13.4864 0.820102 14.5799L1.56985 15.3296C2.3575 16.1173 2.8 17.1856 2.8 18.2995V19.5996C2.8 21.146 4.0536 22.3996 5.6 22.3996H6.90008C8.01399 22.3996 9.08228 22.8421 9.86993 23.6297L10.6201 24.3799C11.7136 25.4734 13.4864 25.4734 14.5799 24.3799L15.3301 23.6297C16.1177 22.8421 17.186 22.3996 18.2999 22.3996H19.6C21.1464 22.3996 22.4 21.146 22.4 19.5996V18.2995C22.4 17.1856 22.8425 16.1173 23.6301 15.3296L24.3799 14.5799C25.4734 13.4864 25.4734 11.7136 24.3799 10.6201L23.6301 9.87035C22.8425 9.0827 22.4 8.01441 22.4 6.90051V5.59958C22.4 4.05318 21.1464 2.79958 19.6 2.79958H18.2991C17.1852 2.79958 16.1169 2.35708 15.3292 1.56942L14.5799 0.820101ZM16.5649 9.17658C16.9938 8.53324 16.8199 7.66402 16.1766 7.23513C15.5332 6.80624 14.664 6.98008 14.2351 7.62342L8.63513 16.0234C8.20624 16.6668 8.38008 17.536 9.02342 17.9649C9.66676 18.3938 10.536 18.2199 10.9649 17.5766L16.5649 9.17658ZM7.7 11.2C8.8598 11.2 9.8 10.2598 9.8 9.1C9.8 7.9402 8.8598 7 7.7 7C6.5402 7 5.6 7.9402 5.6 9.1C5.6 10.2598 6.5402 11.2 7.7 11.2ZM19.6 16.1C19.6 17.2598 18.6598 18.2 17.5 18.2C16.3402 18.2 15.4 17.2598 15.4 16.1C15.4 14.9402 16.3402 14 17.5 14C18.6598 14 19.6 14.9402 19.6 16.1Z"/></svg></span>
+            ${esc(t("أضف كود خصم"))}
+          </button>
+          <div data-promo-box id="promo-box-drawer" hidden class="flex flex-col gap-2">
+            <label for="promo-drawer" class="sr-only">${esc(t("كود الخصم"))}</label>
             <div class="flex items-center gap-2">
               <input type="text" id="promo-drawer" data-promo-input inputmode="latin" autocomplete="off"
                      placeholder="${esc(t("أدخل كود الخصم"))}"
@@ -6167,12 +6171,39 @@
       const box = wrap.querySelector("[data-promo-box]");
       const appliedEl = wrap.querySelector("[data-promo-applied]");
       const codeEl = wrap.querySelector("[data-promo-applied-code]");
-      // Two states only — the field is ALWAYS open when no code is applied
-      // (Ahmed, 2026-12-06), so there is no trigger to restore.
-      if (box) box.hidden = applied;
+      // Three states (Ahmed, 2026-12-09): the chip, the field it opens, and
+      // the applied chip. A wrapper with no chip is the old always-open field.
+      const chip = wrap.querySelector("[data-promo-chip]");
+      const open = !chip || wrap.dataset.promoOpen === "1";
+      if (chip) {
+        chip.hidden = applied || open;
+        chip.setAttribute("aria-expanded", String(open && !applied));
+      }
+      if (box) box.hidden = applied || !open;
       if (appliedEl) appliedEl.hidden = !applied;
       if (applied && codeEl) codeEl.textContent = code;
     });
+  }
+
+  /* Open or fold one promo field. Folding clears what it held, so the chip
+     never hides a half-typed code or a stale message. */
+  function setPromoOpen(wrap, open, focus) {
+    if (!wrap) return;
+    if (open) wrap.dataset.promoOpen = "1";
+    else delete wrap.dataset.promoOpen;
+    if (!open) {
+      const input = wrap.querySelector("[data-promo-input]");
+      const msg = wrap.querySelector("[data-promo-msg]");
+      if (input) input.value = "";
+      if (msg) {
+        msg.hidden = true;
+        msg.textContent = "";
+      }
+    }
+    syncPromoUI();
+    if (!focus) return;
+    const target = wrap.querySelector(open ? "[data-promo-input]" : "[data-promo-chip]");
+    if (target && !target.closest("[hidden]")) target.focus();
   }
 
   /* Rules a gift order imposes, applied on ARRIVAL as well as on toggle.
@@ -6641,17 +6672,50 @@
        the order), so the submit gesture is wired by hand. Scoped to the field
        that holds focus, like the Apply button. */
     document.addEventListener("keydown", (e) => {
-      if (e.key !== "Enter") return;
-      const input = e.target.closest("[data-promo-input]");
+      if (e.key !== "Enter" && e.key !== "Escape") return;
+      const input = e.target.closest && e.target.closest("[data-promo-input]");
       if (!input) return;
+      const wrap = input.closest("[data-promo]");
+      if (e.key === "Escape") {
+        // Fold back to the chip — only where there is one to fold to. Stops
+        // here so the drawer's own Escape does not close it in the same press.
+        if (!wrap.querySelector("[data-promo-chip]")) return;
+        e.preventDefault();
+        e.stopPropagation();
+        setPromoOpen(wrap, false, true);
+        return;
+      }
       e.preventDefault();
-      applyPromo(input.closest("[data-promo]"));
+      applyPromo(wrap);
+    }, true);
+
+    /* Focus leaving an opened field with nothing typed and no message folds it
+       back to the chip, so a curious tap costs nothing. A typed code or an
+       "invalid" message keeps it open — that is work the shopper would lose. */
+    document.addEventListener("focusout", (e) => {
+      const wrap = e.target.closest && e.target.closest("[data-promo]");
+      if (!wrap || !wrap.querySelector("[data-promo-chip]")) return;
+      if (wrap.dataset.promoOpen !== "1") return;
+      // Only focus leaving the FIELD folds it. The chip blurs as it hides on
+      // the opening press itself — counting that folded the field shut again.
+      if (!e.target.closest("[data-promo-box]")) return;
+      if (e.relatedTarget && wrap.contains(e.relatedTarget)) return;
+      const input = wrap.querySelector("[data-promo-input]");
+      const msg = wrap.querySelector("[data-promo-msg]");
+      if ((input && input.value.trim()) || (msg && !msg.hidden)) return;
+      setPromoOpen(wrap, false);
     });
 
     document.addEventListener("click", (e) => {
 
       /* Promo apply. Lives here rather than in the component so the cart
          page, the drawer and checkout share one implementation. */
+      const promoChip = e.target.closest("[data-promo-chip]");
+      if (promoChip) {
+        setPromoOpen(promoChip.closest("[data-promo]"), true, true);
+        return;
+      }
+
       const promoApply = e.target.closest("[data-promo-apply]");
       if (promoApply) {
         applyPromo(promoApply.closest("[data-promo]"));
@@ -6667,7 +6731,9 @@
           const box = wrap.querySelector("[data-promo-box]");
           const input = wrap.querySelector("[data-promo-input]");
           const msg = wrap.querySelector("[data-promo-msg]");
-          if (box) box.hidden = false; // back to the open field, never closed
+          // Back to the chip where there is one; a chipless field reopens.
+          delete wrap.dataset.promoOpen;
+          if (box && !wrap.querySelector("[data-promo-chip]")) box.hidden = false;
           if (input) input.value = "";
           if (msg) {
             msg.hidden = true;

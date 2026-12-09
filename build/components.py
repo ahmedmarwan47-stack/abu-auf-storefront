@@ -1718,11 +1718,14 @@ def promo_field(readonly=False, uid="field"):
               </div>"""
 
     # Full (editable) promo control below — used by the cart and checkout.
-    # ALWAYS OPEN (Ahmed, 2026-12-06): there is no closed "هل لديك برومو كود؟"
-    # trigger any more, on any page — the drawer's copy in scripts.js follows
-    # the same rule. The question survives as the field's visible LABEL, so the
-    # field is never anonymous. Two states only: the open field, and the
-    # applied chip that replaces it (syncPromoUI swaps them).
+    # A CHIP first (Ahmed, 2026-12-09, to a Shopify-style "Add discount"
+    # reference): a small outlined pill with the seal glyph. Pressing it
+    # reveals the field and focuses it; the always-open field of 2026-12-06 is
+    # retired. Three states, all driven by syncPromoUI off one stored code and
+    # the wrapper's data-promo-open: the chip, the open field, and the applied
+    # chip that replaces both. The cart drawer's copy in scripts.js follows the
+    # same markup. The field folds back to the chip on Escape, or when focus
+    # leaves it with nothing typed and no message showing.
     # NOT a <form>: on checkout it sits inside the place-order form, where a
     # nested form is invalid HTML that browsers un-nest (the Apply button would
     # submit the order) — a button plus an Enter keydown handler gives the same
@@ -1731,11 +1734,13 @@ def promo_field(readonly=False, uid="field"):
     # behalf.
     return f"""
               <div data-promo class="flex flex-col gap-2">
-                <div data-promo-box class="flex flex-col gap-2">
-                  <label for="promo-{uid}" class="flex items-center gap-2 font-semibold text-[#062A1C] text-sm">
-                    <span class="inline-flex text-cta w-[18px] h-[18px] shrink-0" aria-hidden="true">{PROMO_GLYPH}</span>
-                    هل لديك برومو كود؟
-                  </label>
+                <button type="button" data-promo-chip aria-expanded="false" aria-controls="promo-box-{uid}"
+                        class="inline-flex items-center gap-1.5 self-start bg-white hover:bg-interaction-base px-3 border border-neutral-divider rounded-full min-h-9 font-semibold text-[#062A1C] text-[13px] transition-colors">
+                  <span class="inline-flex text-cta w-4 h-4 shrink-0" aria-hidden="true">{PROMO_GLYPH}</span>
+                  أضف كود خصم
+                </button>
+                <div data-promo-box id="promo-box-{uid}" hidden class="flex flex-col gap-2">
+                  <label for="promo-{uid}" class="sr-only">كود الخصم</label>
                   <div class="flex items-center gap-2">
                     <input type="text" id="promo-{uid}" data-promo-input inputmode="latin" autocomplete="off"
                            placeholder="{e('أدخل كود الخصم')}"

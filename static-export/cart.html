@@ -40,8 +40,8 @@
          always defined window.ABUAUF_I18N by the time scripts.js boots and
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
-    <script defer src="i18n-en.js?v=102b188004"></script>
-    <script defer src="scripts.js?v=50407fed5a"></script>
+    <script defer src="i18n-en.js?v=9d81122862"></script>
+    <script defer src="scripts.js?v=85e1d3d7d0"></script>
   </head>
   <body data-page="cart" data-path="/cart" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -157,10 +157,39 @@
                   <div data-freeship-fill class="bg-cta rounded-full h-full transition-[width] duration-500" style="width:0%"></div>
                 </div>
               </div>
-              <!-- Wallet, promo and the note editor grouped together (Ahmed,
-                   2026-08-04), the same grouping the checkout summary uses, so
-                   the "extras" sit as one block above the totals rather than
-                   scattered around them. -->
+              <!-- Note, wallet, promo — the checkout summary's order (Ahmed,
+                   2026-12-09): the note leads, and whatever changes the price
+                   sits last, directly above the totals. The cart has no gift
+                   switch, so the checkout's gift row simply has no slot here. -->
+              <div>
+              <div data-note class="flex flex-col gap-2">
+                <button type="button" data-note-open class="flex items-center gap-2 self-start min-h-11 font-semibold text-cta text-sm">
+                  <span class="place-items-center grid bg-interaction-base rounded-full size-6 shrink-0"><span class="w-3.5 h-3.5"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span>
+                  أضف ملاحظة على الطلب
+                </button>
+                <div data-note-edit hidden class="flex flex-col gap-2">
+                  <!-- aria-label, not placeholder alone: a placeholder disappears
+                       the moment you type, so it cannot be the accessible name. -->
+                  <textarea rows="3" placeholder="أضف ملاحظة على طلبك" aria-label="ملاحظات على الطلب" data-order-note
+                            class="bg-white px-4 py-3 border-2 border-neutral-divider focus:border-cta rounded-xl outline-none w-full text-[#062A1C] text-sm transition-colors"></textarea>
+                  <!-- Compact buttons (Ahmed, 2026-08-04): the save was oversized
+                       for a note editor. Padding-based height (~34px) — still well
+                       above the 24px WCAG 2.5.8 floor. -->
+                  <div class="flex items-center gap-1 self-end">
+                    <button type="button" data-note-cancel class="px-3 py-1.5 font-semibold text-neutral-secondary text-xs">إلغاء</button>
+                    <button type="button" data-order-note-save class="bg-cta hover:bg-cta-hover px-4 py-1.5 rounded-full font-semibold text-white text-xs transition-colors">حفظ الملاحظة</button>
+                  </div>
+                </div>
+                <!-- Filled note: reads as a standard input. The flex-1 button is
+                     the edit trigger (clicking the note text reopens the editor);
+                     the X removes it. Hover cue lives on `.note-filled`. -->
+                <div data-note-view hidden class="note-filled flex items-center gap-2 bg-white px-3 py-2.5 border-2 border-neutral-divider rounded-xl transition-colors">
+                  <span class="shrink-0 text-primary"><span class="block w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><rect x="4" y="3.5" width="16" height="17" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M8 8.5h8M8 12h8M8 15.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span></span>
+                  <button type="button" data-note-edit-btn class="flex-1 min-w-0 text-start text-[#062A1C] text-sm truncate" aria-label="تعديل الملاحظة"><span data-note-text></span></button>
+                  <button type="button" data-note-remove class="place-items-center grid shrink-0 rounded-full size-6 text-neutral-secondary hover:text-accent-error hover:bg-interaction-base transition-colors" aria-label="حذف الملاحظة"><span class="w-3.5 h-3.5"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span></button>
+                </div>
+              </div>
+              </div>
 
             <!-- Light green, not the brand yellow it shipped as (Ahmed,
                  2026-07-26). #E9F3E6 is already this project's "good news"
@@ -209,11 +238,13 @@
             </label>
 
               <div data-promo class="flex flex-col gap-2">
-                <div data-promo-box class="flex flex-col gap-2">
-                  <label for="promo-field" class="flex items-center gap-2 font-semibold text-[#062A1C] text-sm">
-                    <span class="inline-flex text-cta w-[18px] h-[18px] shrink-0" aria-hidden="true"><svg viewBox="0 0 25.2 25.2" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.5799 0.820101C13.4864 -0.273367 11.7136 -0.273367 10.6201 0.820101L9.87077 1.56943C9.08312 2.35708 8.01483 2.79958 6.90092 2.79958H5.6C4.0536 2.79958 2.8 4.05318 2.8 5.59958V6.9005C2.8 8.01441 2.3575 9.0827 1.56985 9.87035L0.8201 10.6201C-0.273368 11.7136 -0.273366 13.4864 0.820102 14.5799L1.56985 15.3296C2.3575 16.1173 2.8 17.1856 2.8 18.2995V19.5996C2.8 21.146 4.0536 22.3996 5.6 22.3996H6.90008C8.01399 22.3996 9.08228 22.8421 9.86993 23.6297L10.6201 24.3799C11.7136 25.4734 13.4864 25.4734 14.5799 24.3799L15.3301 23.6297C16.1177 22.8421 17.186 22.3996 18.2999 22.3996H19.6C21.1464 22.3996 22.4 21.146 22.4 19.5996V18.2995C22.4 17.1856 22.8425 16.1173 23.6301 15.3296L24.3799 14.5799C25.4734 13.4864 25.4734 11.7136 24.3799 10.6201L23.6301 9.87035C22.8425 9.0827 22.4 8.01441 22.4 6.90051V5.59958C22.4 4.05318 21.1464 2.79958 19.6 2.79958H18.2991C17.1852 2.79958 16.1169 2.35708 15.3292 1.56942L14.5799 0.820101ZM16.5649 9.17658C16.9938 8.53324 16.8199 7.66402 16.1766 7.23513C15.5332 6.80624 14.664 6.98008 14.2351 7.62342L8.63513 16.0234C8.20624 16.6668 8.38008 17.536 9.02342 17.9649C9.66676 18.3938 10.536 18.2199 10.9649 17.5766L16.5649 9.17658ZM7.7 11.2C8.8598 11.2 9.8 10.2598 9.8 9.1C9.8 7.9402 8.8598 7 7.7 7C6.5402 7 5.6 7.9402 5.6 9.1C5.6 10.2598 6.5402 11.2 7.7 11.2ZM19.6 16.1C19.6 17.2598 18.6598 18.2 17.5 18.2C16.3402 18.2 15.4 17.2598 15.4 16.1C15.4 14.9402 16.3402 14 17.5 14C18.6598 14 19.6 14.9402 19.6 16.1Z"/></svg></span>
-                    هل لديك برومو كود؟
-                  </label>
+                <button type="button" data-promo-chip aria-expanded="false" aria-controls="promo-box-field"
+                        class="inline-flex items-center gap-1.5 self-start bg-white hover:bg-interaction-base px-3 border border-neutral-divider rounded-full min-h-9 font-semibold text-[#062A1C] text-[13px] transition-colors">
+                  <span class="inline-flex text-cta w-4 h-4 shrink-0" aria-hidden="true"><svg viewBox="0 0 25.2 25.2" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.5799 0.820101C13.4864 -0.273367 11.7136 -0.273367 10.6201 0.820101L9.87077 1.56943C9.08312 2.35708 8.01483 2.79958 6.90092 2.79958H5.6C4.0536 2.79958 2.8 4.05318 2.8 5.59958V6.9005C2.8 8.01441 2.3575 9.0827 1.56985 9.87035L0.8201 10.6201C-0.273368 11.7136 -0.273366 13.4864 0.820102 14.5799L1.56985 15.3296C2.3575 16.1173 2.8 17.1856 2.8 18.2995V19.5996C2.8 21.146 4.0536 22.3996 5.6 22.3996H6.90008C8.01399 22.3996 9.08228 22.8421 9.86993 23.6297L10.6201 24.3799C11.7136 25.4734 13.4864 25.4734 14.5799 24.3799L15.3301 23.6297C16.1177 22.8421 17.186 22.3996 18.2999 22.3996H19.6C21.1464 22.3996 22.4 21.146 22.4 19.5996V18.2995C22.4 17.1856 22.8425 16.1173 23.6301 15.3296L24.3799 14.5799C25.4734 13.4864 25.4734 11.7136 24.3799 10.6201L23.6301 9.87035C22.8425 9.0827 22.4 8.01441 22.4 6.90051V5.59958C22.4 4.05318 21.1464 2.79958 19.6 2.79958H18.2991C17.1852 2.79958 16.1169 2.35708 15.3292 1.56942L14.5799 0.820101ZM16.5649 9.17658C16.9938 8.53324 16.8199 7.66402 16.1766 7.23513C15.5332 6.80624 14.664 6.98008 14.2351 7.62342L8.63513 16.0234C8.20624 16.6668 8.38008 17.536 9.02342 17.9649C9.66676 18.3938 10.536 18.2199 10.9649 17.5766L16.5649 9.17658ZM7.7 11.2C8.8598 11.2 9.8 10.2598 9.8 9.1C9.8 7.9402 8.8598 7 7.7 7C6.5402 7 5.6 7.9402 5.6 9.1C5.6 10.2598 6.5402 11.2 7.7 11.2ZM19.6 16.1C19.6 17.2598 18.6598 18.2 17.5 18.2C16.3402 18.2 15.4 17.2598 15.4 16.1C15.4 14.9402 16.3402 14 17.5 14C18.6598 14 19.6 14.9402 19.6 16.1Z"/></svg></span>
+                  أضف كود خصم
+                </button>
+                <div data-promo-box id="promo-box-field" hidden class="flex flex-col gap-2">
+                  <label for="promo-field" class="sr-only">كود الخصم</label>
                   <div class="flex items-center gap-2">
                     <input type="text" id="promo-field" data-promo-input inputmode="latin" autocomplete="off"
                            placeholder="أدخل كود الخصم"
@@ -239,35 +270,6 @@
                   </span>
                   <button type="button" data-promo-remove class="shrink-0 font-semibold text-accent-error text-xs underline">إلغاء</button>
                 </div>
-              </div>
-              <div class="pt-1">
-              <div data-note class="flex flex-col gap-2">
-                <button type="button" data-note-open class="flex items-center gap-2 self-start min-h-11 font-semibold text-cta text-sm">
-                  <span class="place-items-center grid bg-interaction-base rounded-full size-6 shrink-0"><span class="w-3.5 h-3.5"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span>
-                  أضف ملاحظة على الطلب
-                </button>
-                <div data-note-edit hidden class="flex flex-col gap-2">
-                  <!-- aria-label, not placeholder alone: a placeholder disappears
-                       the moment you type, so it cannot be the accessible name. -->
-                  <textarea rows="3" placeholder="أضف ملاحظة على طلبك" aria-label="ملاحظات على الطلب" data-order-note
-                            class="bg-white px-4 py-3 border-2 border-neutral-divider focus:border-cta rounded-xl outline-none w-full text-[#062A1C] text-sm transition-colors"></textarea>
-                  <!-- Compact buttons (Ahmed, 2026-08-04): the save was oversized
-                       for a note editor. Padding-based height (~34px) — still well
-                       above the 24px WCAG 2.5.8 floor. -->
-                  <div class="flex items-center gap-1 self-end">
-                    <button type="button" data-note-cancel class="px-3 py-1.5 font-semibold text-neutral-secondary text-xs">إلغاء</button>
-                    <button type="button" data-order-note-save class="bg-cta hover:bg-cta-hover px-4 py-1.5 rounded-full font-semibold text-white text-xs transition-colors">حفظ الملاحظة</button>
-                  </div>
-                </div>
-                <!-- Filled note: reads as a standard input. The flex-1 button is
-                     the edit trigger (clicking the note text reopens the editor);
-                     the X removes it. Hover cue lives on `.note-filled`. -->
-                <div data-note-view hidden class="note-filled flex items-center gap-2 bg-white px-3 py-2.5 border-2 border-neutral-divider rounded-xl transition-colors">
-                  <span class="shrink-0 text-primary"><span class="block w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><rect x="4" y="3.5" width="16" height="17" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M8 8.5h8M8 12h8M8 15.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span></span>
-                  <button type="button" data-note-edit-btn class="flex-1 min-w-0 text-start text-[#062A1C] text-sm truncate" aria-label="تعديل الملاحظة"><span data-note-text></span></button>
-                  <button type="button" data-note-remove class="place-items-center grid shrink-0 rounded-full size-6 text-neutral-secondary hover:text-accent-error hover:bg-interaction-base transition-colors" aria-label="حذف الملاحظة"><span class="w-3.5 h-3.5"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span></button>
-                </div>
-              </div>
               </div>
               <div class="flex flex-col gap-2 pt-3 border-neutral-divider border-t text-sm">
                 <div class="flex justify-between">

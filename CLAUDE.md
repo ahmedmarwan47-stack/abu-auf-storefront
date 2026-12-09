@@ -224,7 +224,7 @@ with `reportValidity()`, then COD/Etisalat/wallet → `placeOrder()`, card →
 `abuauf:pendingOrder` + `payment.html`. The card page is guarded by
 `pendingStillMatches()` against `orderTotals()` — the one pure copy of the money
 math, which `renderCart` reads too. Card inputs have **no `name`** and are never
-stored. The promo field is **always open** everywhere. DESIGN-NOTES §3.
+stored. The promo code is a **chip** everywhere ("أضف كود خصم", Ahmed 2026-12-09): `[data-promo-chip]` opens the field, Escape or an empty blur folds it back (`setPromoOpen()`), the applied chip replaces both. DESIGN-NOTES §3.
 
 **Saved addresses at checkout** — signed in with addresses on file, the delivery
 step is radio cards side by side, wrapping (never a sideways scroll), with a full-width dashed "add new" bar below, and the form is **not
