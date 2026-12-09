@@ -463,7 +463,7 @@ made **field-scoped** (`applyPromo(wrap)`, `closest("[data-promo]")`) rather
 than `document.querySelector` first-match, because two fields now coexist on
 `cart.html` — a bare first-match would read and message the wrong one. Enter
 inside the input now applies too (it was Apply-button-only before). Placeholder
-is `أدخل كود الخصم`; the input border is a **single** divider that darkens to
+is `أدخل كود الخصم`. Since 2026-12-09 the field sits behind a **chip** (`[data-promo-chip]`, `setPromoOpen()`; the open state is `data-promo-open` on the wrapper, painted by `syncPromoUI`); the focusout fold ignores the chip's own blur, which Chrome fires as the chip hides on the opening press. The input border is a **single** divider that darkens to
 the CTA ink on focus — no second ring (same "one border" treatment as the
 search field above).
 
@@ -724,7 +724,7 @@ page now, and the second page exists only for a card.
 | Address | hidden and disabled while pickup is chosen; signed-in saved addresses sit side by side as many as fit (`auto-fill, minmax(220px,1fr)`: two in the desktop column, one per row on phones), wrapping, **never a sideways scroll**, with "إضافة عنوان جديد" as a full-width dashed bar below them |
 | Payment method | on this page: card, COD, Etisalat Cash. COD is blocked **live** by the gift switch and hands the selection to card |
 | CTA | "تأكيد الطلب" places the order (COD, Etisalat, or a wallet that covers the whole bill, which hides the methods). "المتابعة للدفع" for a card. No step breadcrumb on checkout or the card page (removed, Ahmed 2026-12-07), and no "العودة لإتمام الطلب" link on the card page — its "تعديل" is the way back |
-| Promo code | **always open, site-wide** (checkout, cart page, cart drawer). No closed trigger state; the question is the field's label |
+| Promo code | **a chip, site-wide** (checkout, cart page, cart drawer; Ahmed 2026-12-09, to a Shopify-style "Add discount" reference, replacing the always-open field of 2026-12-06). "أضف كود خصم" with the seal glyph, outlined pill, 44px. Pressing it swaps in the field (focused); Escape, or focus leaving it with nothing typed and no message, folds it back. A typed code or an "invalid" message keeps it open. The input's label is `sr-only` "كود الخصم" |
 | Gift | compact card **in the summary** on desktop |
 | Phones | summary folds to its header (title, item count, total); the extras (gift, note, wallet, promo) and the payment summary sit at the foot of the form, above the CTA |
 
