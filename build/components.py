@@ -1735,8 +1735,8 @@ def promo_field(readonly=False, uid="field"):
     return f"""
               <div data-promo class="flex flex-col gap-2">
                 <button type="button" data-promo-chip aria-expanded="false" aria-controls="promo-box-{uid}"
-                        class="inline-flex items-center gap-2 self-start bg-white hover:bg-interaction-base px-4 border border-neutral-divider rounded-full min-h-11 font-semibold text-[#062A1C] text-sm transition-colors">
-                  <span class="inline-flex text-cta w-[18px] h-[18px] shrink-0" aria-hidden="true">{PROMO_GLYPH}</span>
+                        class="inline-flex items-center gap-1.5 self-start bg-white hover:bg-interaction-base px-3 border border-neutral-divider rounded-full min-h-9 font-semibold text-[#062A1C] text-[13px] transition-colors">
+                  <span class="inline-flex text-cta w-4 h-4 shrink-0" aria-hidden="true">{PROMO_GLYPH}</span>
                   أضف كود خصم
                 </button>
                 <div data-promo-box id="promo-box-{uid}" hidden class="flex flex-col gap-2">
