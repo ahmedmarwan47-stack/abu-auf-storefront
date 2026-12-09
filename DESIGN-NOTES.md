@@ -2793,3 +2793,13 @@ xl (the site's sheet breakpoint), with the grab handle, 22px top corners and
 85dvh cap the other sheets use; from xl they stay the centred dialog. One
 markup, CSS only (`.modal-shell--sheet`); open, close, Escape and
 tap-outside are the unchanged `.modal-shell` plumbing.
+
+### Drawer delivery line — a line icon, not the 3D scooter (Ahmed, 2026-12-09)
+
+The cart drawer's "توصيل خلال 60 دقيقة" line now uses Hugeicons
+`delivery-truck-01` (free set, MIT, inlined as `ICON.delivery` in
+`scripts.js`, `text-cta`, 24px) instead of `spec-delivery.png`. The 3D scooter
+read as an unrecognisable blob at 24px. The truck is mirrored with
+`rtl:-scale-x-100` so it faces the reading direction in both languages. The
+scooter PNG still serves the home page's spec cards, where it is shown large.
+This is the site's first Hugeicons glyph; the rest of `ICON` is Figma exports.
