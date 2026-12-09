@@ -323,6 +323,12 @@
      `stroke="white"`, so it ignored both.
      --------------------------------------------------------------- */
   const ICON = {
+    // Hugeicons "delivery-truck-01" (free set, MIT), stroke 1.5. Replaced the
+    // 3D scooter PNG in the drawer's delivery line, which read as a blob at
+    // 24px (Ahmed, 2026-12-09). The scooter stays on the home page, where it
+    // is shown large.
+    delivery:
+      '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M19.5 17.5C19.5 18.8807 18.3807 20 17 20C15.6193 20 14.5 18.8807 14.5 17.5C14.5 16.1193 15.6193 15 17 15C18.3807 15 19.5 16.1193 19.5 17.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 17.5C9.5 18.8807 8.38071 20 7 20C5.61929 20 4.5 18.8807 4.5 17.5C4.5 16.1193 5.61929 15 7 15C8.38071 15 9.5 16.1193 9.5 17.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M14.5 17.5H9.5M19.5 17.5H20.2632C20.4831 17.5 20.5931 17.5 20.6855 17.4885C21.3669 17.4036 21.9036 16.8669 21.9885 16.1855C22 16.0931 22 15.9831 22 15.7632V13C22 9.41015 19.0899 6.5 15.5 6.5M2 4H12C13.4142 4 14.1213 4 14.5607 4.43934C15 4.87868 15 5.58579 15 7V15.5M2 12.75V15C2 15.9346 2 16.4019 2.20096 16.75C2.33261 16.978 2.52197 17.1674 2.75 17.299C3.09808 17.5 3.56538 17.5 4.5 17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M2 7H8M2 10H6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>',
     account:
       '<svg viewBox="0 0 29 29" fill="none" class="w-full h-full"><path d="M4.47 22.96C7.43 21.29 10.85 20.33 14.5 20.33s7.07.96 10.03 2.63M18.88 11.58a4.38 4.38 0 1 1-8.75 0 4.38 4.38 0 0 1 8.75 0ZM27.63 14.5A13.13 13.13 0 1 1 1.38 14.5a13.13 13.13 0 0 1 26.25 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     search:
@@ -1907,10 +1913,10 @@
           <a href="shop.html" class="flex justify-center items-center border-cta hover:bg-interaction-base border rounded-full w-full min-h-11 font-semibold text-cta text-sm transition-colors">${esc(t("مواصلة التسوق"))}</a>
         </div>
         <!-- One-line delivery note, no background box (Ahmed, 2026-08-02): the
-             boxed two-line version ate too much of the drawer's height. Scooter
+             boxed two-line version ate too much of the drawer's height. Truck
              icon + a single line; truncates rather than wrapping. -->
         <div class="flex items-center gap-2 mt-1 min-w-0">
-          <img src="images/abuauf/icons/spec-delivery.png" alt="" class="w-6 h-6 shrink-0 object-contain" loading="lazy" />
+          <span class="block text-cta w-6 h-6 shrink-0 rtl:-scale-x-100" aria-hidden="true">${ICON.delivery}</span>
           <p class="text-neutral-secondary text-xs leading-5 truncate">
             <span class="font-semibold text-[#062A1C]">${esc(t("توصيل خلال 60 دقيقة"))}</span> ${esc(t("داخل القاهرة الكبرى"))}
           </p>
