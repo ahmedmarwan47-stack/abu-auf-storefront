@@ -11,7 +11,7 @@ from catalog import BRANCH_GROUPS, e, in_category, money
 from components import (
     checkout_summary, field, page, phone_field, radio_card, select_field,
 )
-from _payment import ICON_COD, _marks
+from _payment import ICON_COD, _marks, card_panel
 
 SLUG = "checkout.html"
 
@@ -239,16 +239,21 @@ def build():
               </fieldset>
             </fieldset>
 
-            <!-- PAYMENT is on this page now (Ahmed, 2026-12-06). Only a card
-                 leaves it — for payment.html, which takes the card details. COD
-                 and Etisalat Cash place the order from here. Every option is a
-                 mark the client's own footer already shows. -->
+            <!-- PAYMENT finishes on this page whatever the method (Ahmed,
+                 2026-12-22). A card opens its fields right under the option,
+                 inside the same outline; the others have nothing to fill in.
+                 Every option is a mark the client's own footer already shows. -->
             <fieldset class="flex flex-col gap-3" data-payment-section>
               <legend class="mb-3 font-bold text-[#062A1C] text-lg">طريقة الدفع</legend>
               <div class="flex flex-col gap-3" data-payment-options>
-                <div class="flex">
+                <div data-card-option class="card-option">
+                  <div class="flex">
+                <!-- card-brands: the detected brand stays lit as the number is
+                     typed, the other dims (data-brand, scripts.js). -->
 {radio_card("payment-method", "card", "بطاقة ائتمان", "فيزا أو ماستركارد",
-            _marks("pay-visa.svg", "pay-mastercard.svg"))}
+            '<span class="card-brands" data-card-brands>' + _marks("pay-visa.svg", "pay-mastercard.svg") + '</span>')}
+                  </div>
+{card_panel()}
                 </div>
                 <!-- COD is blocked for a gift order, live, on this page — the
                      gift card states it, and the switch now sits on the same
@@ -274,10 +279,9 @@ def build():
 {checkout_summary(summary_lines, subtotal, total, DELIVERY_FEE)}
 
           <!-- The CTA, its own grid item: last on phones (after the payment
-               summary), under the form at lg. Its label and destination follow
-               the payment method (scripts.js syncCheckoutCTA): "المتابعة للدفع"
-               for a card, "تأكيد الطلب" for anything paid on delivery or from
-               the wallet. data-cart-checkout keeps the empty / below-minimum
+               summary), under the form at lg. Its label follows the payment
+               method (scripts.js syncCheckoutFlow): "ادفع EGP 262" for a card,
+               "تأكيد الطلب" for anything paid on delivery or from the wallet. data-cart-checkout keeps the empty / below-minimum
                gate renderCart already applies to every checkout CTA. -->
           <div class="flex flex-col gap-3 order-6 lg:order-none lg:col-start-1 lg:row-start-3 min-w-0">
             <button type="submit" data-checkout-submit data-cart-checkout
@@ -285,9 +289,6 @@ def build():
               <span data-cta-label>تأكيد الطلب</span>
               <span data-cta-amount class="latin"></span>
             </button>
-            <p data-cta-card-note hidden class="text-neutral-secondary text-xs text-center leading-[18px]">
-              ستنتقل لصفحة آمنة لإدخال بيانات البطاقة. لن يتغير المبلغ بعد هذه الخطوة.
-            </p>
           </div>
         </form>
       </section>"""

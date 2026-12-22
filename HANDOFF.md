@@ -254,11 +254,9 @@ backdrop (the first-visit gate, `initLocation` in scripts.js). Before sweeping:
 localStorage.setItem("abuauf:location", JSON.stringify({ city: "القاهرة", area: "الشروق" }));
 ```
 
-**The card page needs a pending card order, or it measures checkout.**
-`payment.html` redirects to checkout without one (the amount lock, DESIGN-NOTES
-§3). The record's signature must match the live cart, so the reliable way to
-seed it is to run the real flow once: fill checkout, choose بطاقة ائتمان and
-press المتابعة للدفع. It lasts 30 minutes.
+**Checkout hides its card fields until بطاقة ائتمان is chosen.** To measure them,
+and the declined state under them, choose it and pay with `4000 0000 0000 9995`
+(DESIGN-NOTES §3, "The conversion pass").
 
 **Seed the cart with more than one item, and give some lines a two-digit
 quantity.** Product cards now swap their add button for a `−/n/+` stepper when

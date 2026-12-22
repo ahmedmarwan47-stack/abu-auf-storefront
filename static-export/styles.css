@@ -693,6 +693,430 @@ select {
   }
 }
 
+/* Cart on phones: the same drawer, docked to the BOTTOM edge (Ahmed,
+   2026-12-22). It grows with its content to 88% of the screen; past that the
+   lines and suggestions scroll and the foot stays put. `html` in front of the
+   selectors is only there to outrank the [dir="rtl"] pair above, in both
+   directions. Radius, handle and timing are .bottom-sheet's, so every sheet on
+   the site docks and moves the same way. */
+.cart-head__close {
+  display: none;
+}
+@media (max-width: 767.98px) {
+  html .side-drawer--right[data-drawer="cart"] {
+    top: auto;
+    inset-inline: 0;
+    width: 100%;
+    max-width: none;
+    max-height: 88vh;
+    max-height: 88dvh;
+    border-radius: 22px 22px 0 0;
+    overflow: hidden;
+    transform: translateY(105%);
+    visibility: hidden;
+    transition: transform 0.3s var(--ease-out), visibility 0s 0.3s;
+  }
+  html .side-drawer--right[data-drawer="cart"].is-open {
+    transform: translateY(0);
+    visibility: visible;
+    transition: transform 0.3s var(--ease-out);
+  }
+  [data-drawer="cart"] > .drawer-close {
+    display: none;
+  }
+  [data-drawer="cart"] .cart-head__close {
+    display: grid;
+  }
+  /* The header doubles as the grab area, so the browser must not claim the
+     vertical drag for itself. The bar is the sheet's usual 40x4 handle. */
+  [data-drawer="cart"] .cart-head {
+    position: relative;
+    justify-content: flex-start;
+    padding: 20px 16px 8px;
+    border-bottom: 0;
+    touch-action: none;
+  }
+  [data-drawer="cart"] .cart-head > h2 {
+    margin-inline-end: auto;
+  }
+  [data-drawer="cart"] .cart-head::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    inset-inline: 0;
+    margin-inline: auto;
+    width: 40px;
+    height: 4px;
+    border-radius: 9999px;
+    background: #d9d9d9;
+  }
+  [data-drawer="cart"] .cart-body {
+    flex: 0 1 auto;
+    padding-inline: 16px;
+    overscroll-behavior: contain;
+  }
+  [data-drawer="cart"] [data-upsell] {
+    margin-inline: -16px;
+  }
+  [data-drawer="cart"] [data-upsell] > :first-child {
+    padding-inline: 16px;
+  }
+  [data-drawer="cart"] .upsell-track {
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+  }
+  [data-drawer="cart"] .cart-foot {
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html .side-drawer--right[data-drawer="cart"],
+  html .side-drawer--right[data-drawer="cart"].is-open {
+    transition: none;
+  }
+}
+
+/* The button at the foot of the cart when the basket is under the minimum: a
+   grey plate with dark ink (6.6:1), because it carries the explanation. */
+.cart-cta.is-blocked {
+  background: #e3e5e0;
+  color: #454b45;
+}
+
+/* --- Compact stepper + card ----------------------------------------------
+   One 32px stepper for every tight place: the cart lines, the cards in the
+   cart, the bundle's flavours. − is bare, + carries the CTA fill, + sits on
+   the right in both languages (the ltr rule for [data-*-stepper] below). The
+   visible circle is 32px; ::after carries the press area to 44. */
+.mini-stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  direction: ltr;
+  height: 34px;
+  border: 1px solid #d5dad1;
+  border-radius: 9999px;
+  background: #fff;
+}
+.mini-stepper--line {
+  width: 100px;
+}
+.mini-stepper > span,
+.mini-stepper > output {
+  min-width: 16px;
+  color: #062a1c;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+.mini-step {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  color: #163300;
+  transition: background-color 0.16s var(--ease-out), opacity 0.16s var(--ease-out);
+}
+.mini-step::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.mini-step > span {
+  width: 16px;
+  height: 16px;
+}
+.mini-step--plus {
+  background: #163300;
+  color: #fff;
+}
+.mini-step:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+@media (hover: hover) {
+  .mini-step:not(.mini-step--plus):not(:disabled):hover {
+    background: rgba(22, 51, 0, 0.08);
+  }
+  .mini-step--plus:not(:disabled):hover {
+    background: #185039;
+  }
+}
+
+.upsell-track {
+  display: grid;
+  grid-auto-flow: column;
+  /* Three to the width with the fourth just showing, which is what says the
+     row scrolls now that it has no arrows on phones. */
+  grid-auto-columns: calc((100% - 32px) / 3.15);
+  gap: 8px;
+  padding: 4px 20px 8px;
+  scroll-padding-inline: 20px;
+  scroll-snap-type: x proximity;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.mini-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 8px 6px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.12);
+  scroll-snap-align: start;
+}
+.mini-card__media {
+  position: relative;
+  align-self: stretch;
+  height: 84px;
+  margin-bottom: 20px;
+}
+.mini-card__media img {
+  width: 100%;
+  height: 76px;
+  object-fit: contain;
+}
+.mini-card__fav {
+  position: absolute;
+  top: -4px;
+  inset-inline-end: -2px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: #163300;
+}
+.mini-card__fav > svg {
+  width: 18px;
+  height: 18px;
+}
+.mini-card__fav::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.mini-card__ctl {
+  position: absolute;
+  bottom: -14px;
+  inset-inline: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+.mini-card__ctl .mini-stepper {
+  width: 100%;
+}
+.mini-card__price {
+  padding-inline: 4px;
+  border-radius: 4px;
+  background: linear-gradient(transparent 25%, #edc843 25% 80%, transparent 80%);
+  color: #062a1c;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mini-card__name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 32px;
+  color: #062a1c;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.mini-card__pack {
+  color: #5f5f5f;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* --- Phone navigation ----------------------------------------------------
+   See bottomNavHTML in scripts.js. --tabbar is the bar without the safe area;
+   the page's own padding uses the same number, so the last line of every page
+   clears it. */
+:root {
+  --tabbar: 56px;
+}
+.bottom-nav,
+.tab-panel {
+  display: none;
+}
+@media (max-width: 767.98px) {
+  body:has(.bottom-nav) {
+    padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom));
+  }
+  .bottom-nav {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 85;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: #fff;
+    box-shadow: 0 -1px 0 #e3e5e0, 0 -6px 16px -8px rgba(6, 42, 28, 0.18);
+    transition: transform 0.24s var(--ease-out), visibility 0s;
+  }
+  html.buybar-shown .bottom-nav,
+  html.kb-open .bottom-nav {
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 0.24s var(--ease-out), visibility 0s 0.24s;
+  }
+  .bottom-nav__tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: var(--tabbar);
+    color: #5f5f5f;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+  }
+  .bottom-nav__icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+  }
+  /* Selected: ink, weight, a filled glyph and a 3px bar on the top edge. Never
+     a background wash, which is what a press looks like (CLAUDE.md rule 8). */
+  .bottom-nav__tab.is-active {
+    color: #163300;
+    font-weight: 700;
+  }
+  .bottom-nav__tab.is-active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 32px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: #163300;
+  }
+  .bottom-nav__tab:not(.is-active) [data-set="solid"],
+  .bottom-nav__tab.is-active [data-set="line"] {
+    display: none;
+  }
+  .bottom-nav__tab:active {
+    background: #edefeb;
+  }
+  .bottom-nav__badge {
+    position: absolute;
+    top: -4px;
+    inset-inline-end: -10px;
+    display: grid;
+    place-items: center;
+    min-width: 18px;
+    height: 18px;
+    padding-inline: 4px;
+    border-radius: 9999px;
+    background: #edc843;
+    color: #163300;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+  }
+
+  .tab-panel {
+    position: fixed;
+    top: 0;
+    bottom: calc(var(--tabbar) + env(safe-area-inset-bottom));
+    inset-inline: 0;
+    z-index: 84;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.18s var(--ease-out), transform 0.24s var(--ease-out), visibility 0s 0.24s;
+  }
+  .tab-panel.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.18s var(--ease-out), transform 0.24s var(--ease-out);
+  }
+  html.tab-open [data-sticky-actions] {
+    visibility: hidden;
+  }
+  .tab-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding-block: 8px;
+    border-bottom: 1px solid #edefeb;
+    color: #062a1c;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+  }
+  li:last-child > .tab-row {
+    border-bottom: 0;
+  }
+  /* The language button's own inset would step it out of the list's edge. */
+  .tab-panel [data-open="locale"] {
+    margin-inline-start: -16px;
+  }
+  .tab-row--quiet {
+    min-height: 44px;
+    border-bottom: 0;
+    color: #5f5f5f;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .tab-row__pic,
+  .tab-row__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #edefeb;
+    overflow: hidden;
+  }
+  .tab-row__pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .tab-row__icon {
+    width: 40px;
+    height: 40px;
+    background: none;
+  }
+  .tab-row__icon img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav,
+  .tab-panel,
+  .tab-panel.is-open {
+    transition: none;
+  }
+}
+
 /* Filter chips, inactive state.
    The mobile Collection frame (350:17805) fills these with interaction-base
    and drops the outline; desktop keeps white-on-outline. Expressed here rather
@@ -1579,16 +2003,6 @@ fieldset {
     transition: top 0.32s var(--ease-out);
   }
 }
-/* When the product page's sticky buy bar is up, it and the pill share the top
-   edge on desktop (the bar is top-docked only at lg). Drop the pill beneath the
-   bar so they stop overlapping — the value clears the bar's own height. Scoped
-   to lg because below it the bar docks at the bottom instead and there is no
-   clash. */
-@media (min-width: 1024px) {
-  html.buybar-shown [data-sticky-actions][data-stuck="true"] {
-    top: 140px;
-  }
-}
 /* Mobile gets the same ride-along, on its own terms.
 
    Two things differ from the desktop rule above, both deliberate:
@@ -1718,32 +2132,78 @@ fieldset {
   box-shadow: var(--lift-shadow-sm);
 }
 
-/* Product-page sticky buy bar. Rests off-screen and slides in from its own
-   edge only when initStickyBuyBar adds .is-visible — bottom on mobile, top on
-   desktop. Kept out of flow always, so it never reserves layout space. */
+/* Buy bar — the product page's and the bundle's (.sticky-buybar, product.py and
+   offer.py). It always comes from the BOTTOM (Ahmed, 2026-12-22): full width on
+   the edge below lg, where it takes the bottom nav's place, and from lg a
+   floating card — contained, centred, clear of the edge.
+
+   It used to drop from the top on desktop, under the sticky nav, where it and
+   the floating search/cart pill fought for the same strip.
+
+   `visibility` and not just opacity: hidden has to mean hidden, or Tab walks
+   into a bar nobody can see. */
 .sticky-buybar {
-  transform: translateY(110%);
-  opacity: 0;
-  pointer-events: none;
-  /* Shadow lifts UP from the bottom-docked bar on mobile. */
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid #e3e5e0;
+  background: #fff;
   box-shadow: 0 -8px 24px -12px rgba(6, 42, 28, 0.25);
-  transition: transform 0.32s var(--ease-out), opacity 0.32s var(--ease-out);
-}
-@media (min-width: 1024px) {
-  .sticky-buybar {
-    transform: translateY(-110%);
-    /* Docked at the top on desktop, so the shadow falls DOWN. */
-    box-shadow: 0 8px 24px -12px rgba(6, 42, 28, 0.25);
-  }
+  transform: translateY(110%);
+  visibility: hidden;
+  transition: transform 0.28s var(--ease-out), opacity 0.2s var(--ease-out), visibility 0s 0.28s;
 }
 .sticky-buybar.is-visible {
   transform: translateY(0);
   opacity: 1;
-  pointer-events: auto;
+  visibility: visible;
+  transition: transform 0.28s var(--ease-out), opacity 0.2s var(--ease-out);
+}
+.sticky-buybar__in {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+@media (min-width: 1024px) {
+  .sticky-buybar {
+    bottom: 24px;
+    width: min(880px, 100% - 192px);
+    margin-inline: auto;
+    padding-bottom: 0;
+    border: 1px solid #e3e5e0;
+    border-radius: 20px;
+    box-shadow: 0 16px 40px -8px rgba(6, 42, 28, 0.28), 0 2px 8px rgba(6, 42, 28, 0.08);
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .sticky-buybar__in {
+    gap: 24px;
+    padding: 12px;
+    padding-inline-start: 16px;
+  }
+}
+/* Nothing competes with an open cart, or with the keyboard. */
+body.no-scroll .sticky-buybar {
+  visibility: hidden;
+  opacity: 0;
+}
+@media (max-width: 1023.98px) {
+  html.kb-open .sticky-buybar {
+    visibility: hidden;
+  }
+  /* The page's last line clears the bar, as it does the bottom nav. */
+  body:has(.sticky-buybar) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sticky-buybar {
-    transition: opacity 0.2s linear;
+  .sticky-buybar,
+  .sticky-buybar.is-visible {
+    transform: none;
+    transition: none;
   }
 }
 
@@ -2338,7 +2798,8 @@ input:checked + .radio-card-accent {
    because no stepper child uses a logical inline property. */
 [data-stepper],
 [data-card-stepper],
-[data-cart-stepper] {
+[data-cart-stepper],
+[data-offer-stepper] {
   direction: ltr;
 }
 /* All paint goes on the inner .stepper-face, never the button: the face is
@@ -3365,21 +3826,88 @@ input:checked + .radio-card-accent {
    bundle_card() in components.py, initOffer() in scripts.js.
    =================================================================== */
 
-/* The + is the white circle on the grey track; it lifts on hover. */
-.offer-plus {
-  box-shadow: 0 1px 3px rgba(6, 42, 28, 0.12);
+/* Two flavours to a row at every width (Ahmed, 2026-12-22), and an odd last
+   one takes the whole row. The card lays itself out from its OWN width: see
+   _row() in offer.py. */
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
-.offer-plus:not(:disabled):hover {
-  box-shadow: 0 3px 8px rgba(6, 42, 28, 0.18);
+.offer-row {
+  container-type: inline-size;
+  border: 1px solid #d9d9d9;
+  border-radius: 16px;
+  background: #fff;
+  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+.offer-row:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.offer-cell {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 8px;
+  padding: 8px;
+}
+.offer-cell > img {
+  grid-row: span 2;
+  width: 48px;
+  height: 48px;
+  padding: 2px;
+  border-radius: 12px;
+  background: #edefeb;
+  object-fit: contain;
+}
+.offer-name {
+  color: #062a1c;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.offer-cell .mini-stepper {
+  width: 100%;
+}
+/* 320px phones: the name takes the card's width, photo and stepper under it. */
+@container (max-width: 148px) {
+  .offer-cell {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 4px 6px;
+  }
+  .offer-name {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .offer-cell > img {
+    grid-row: 2;
+    width: 36px;
+    height: 36px;
+  }
+}
+/* Room for one line: the desktop column, and the odd card on a phone. */
+@container (min-width: 250px) {
+  .offer-cell {
+    grid-template-columns: 56px minmax(0, 1fr) 104px;
+    gap: 12px;
+  }
+  .offer-cell > img {
+    grid-row: auto;
+    width: 56px;
+    height: 56px;
+  }
+}
+@media (min-width: 1280px) {
+  .offer-name {
+    font-size: 16px;
+    line-height: 24px;
+  }
 }
 
 /* A flavour card with units in the mix is SELECTED, and selected is painted
    the way CLAUDE.md rule 8 requires — the card's outline takes the ink colour
    and weight, the name goes bold — never a background wash, which is what
    hover uses elsewhere. The card itself has no hover state: its buttons do. */
-.offer-row {
-  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
-}
 .offer-row[data-picked="true"] {
   border-color: #163300;
   box-shadow: inset 0 0 0 1px #163300;
@@ -3387,20 +3915,105 @@ input:checked + .radio-card-accent {
 .offer-row[data-picked="true"] [data-offer-name] {
   font-weight: 700;
 }
-
-.offer-left {
+.offer-cap {
   color: #5f5f5f;
+  font-size: 14px;
+  line-height: 20px;
 }
-.offer-left[data-done="true"] {
-  color: #163300;
+.offer-cap.is-hit {
+  color: #062a1c;
+  font-weight: 700;
 }
-.offer-fill {
-  transition: width 0.35s var(--ease-out);
+
+.offer-slots {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+.offer-slots > i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px dashed #8a938a;
+  border-radius: 8px;
+}
+.offer-slots > i:not(:empty) {
+  border: 1px solid #163300;
+  background: #edefeb;
+}
+.offer-slots img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  animation: slotIn 0.24s var(--ease-out);
+}
+@keyframes slotIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@media (min-width: 1024px) {
+  .offer-slots > i {
+    width: 44px;
+    height: 44px;
+  }
+  .offer-slots img {
+    width: 36px;
+    height: 36px;
+  }
+}
+/* Waiting, the button is a grey plate with dark ink; ready, it is the CTA. */
+.offer-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 9999px;
+  background: #e3e5e0;
+  color: #454b45;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
+}
+.offer-cta.is-ready {
+  background: #163300;
+  color: #fff;
+}
+@media (hover: hover) {
+  .offer-cta.is-ready:hover {
+    background: #185039;
+  }
+}
+@media (min-width: 1024px) {
+  .offer-cta {
+    padding-inline: 24px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .offer-bar .offer-cta {
+    min-width: 240px;
+  }
+}
+/* The offer's photo is trimmed on phones so the flavours start higher. */
+@media (max-width: 767.98px) {
+  body[data-page="offer"] .gallery-plate {
+    max-width: none;
+    aspect-ratio: auto;
+    height: 200px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .offer-fill,
-  .offer-row {
+  .offer-row,
+  .offer-cta {
     transition: none;
+  }
+  .offer-slots img {
+    animation: none;
   }
 }
 
@@ -3479,7 +4092,63 @@ input:checked + .radio-card-accent {
   }
 }
 
-/* Card form: the detected brand stays lit, the other dims. */
+/* Card fields, opened under their own option (card_panel in _payment.py). The
+   option and the fields share ONE outline, so it reads as the option growing
+   rather than as a second box: the radio card gives up its own border here and
+   the wrapper takes it over. Same 0fr -> 1fr technique as the gift panel. */
+.card-option {
+  border: 2px solid #d9d9d9;
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 0.18s var(--ease-out);
+}
+.card-option:has(input[type="radio"]:checked) {
+  border-color: #163300;
+}
+/* Attribute + :checked on purpose: it has to outrank peer-checked:border-cta. */
+.card-option input[type="radio"][name] + span,
+.card-option input[type="radio"][name]:checked + span {
+  margin: -2px;
+  border-color: transparent;
+  background: transparent;
+}
+.card-option:has(input[type="radio"]:focus-visible) {
+  outline: 2px solid #163300;
+  outline-offset: 2px;
+}
+.card-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.28s;
+}
+.card-panel > * {
+  min-height: 0;
+  overflow: hidden;
+}
+.card-panel[data-open] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card-result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #a8200d;
+  border-radius: 12px;
+  background: #fdeeeb;
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-panel,
+  .card-panel[data-open] {
+    transition: none;
+  }
+}
+
+/* The detected brand stays lit, the other dims. */
 .card-brands img {
   transition: opacity 0.15s var(--ease-out);
 }

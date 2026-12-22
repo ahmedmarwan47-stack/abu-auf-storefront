@@ -71,7 +71,9 @@ smart-light's rows opened into variant pickers; ours have no variants. Below
 left the name too narrow at 320). Cards are compact to the smart-light density
 (Ahmed, 2026-11-02): 64px photo, `py-2.5`, and **36px stepper buttons** — under
 the 44px goal, above the 24px floor, chosen because the track sets the card's
-height. The offer's sticky bar follows the site: bottom on mobile, top at lg.
+height. **Superseded 2026-12-22:** two cards per row at every width, slots
+instead of the bar, and the offer's bar at the bottom at every width — see "The
+conversion pass" in §3.
 Selected card = ink outline + bold name (rule 8), never a wash.
 
 The offer's sticky bar sets `html.buybar-shown` exactly as the product
@@ -711,10 +713,53 @@ standing accessibility deviation.
 
 ## 3. Deliberate deviations from the Figma
 
-### One-page checkout; only a card payment leaves it (Ahmed, 2026-12-06)
+### The conversion pass (Ahmed, 2026-12-22)
 
-Checkout was two pages (details → `payment.html` to choose a method). It is one
-page now, and the second page exists only for a card.
+Seven changes meant to raise sales, built here first and handed to the
+developers as a brief. The evidence for and against each, and the test plan, are
+in that brief; this section records what the prototype does and why.
+
+| Change | Now | Replaces |
+|---|---|---|
+| Phone navigation | four tabs on the bottom edge; المنتجات and حسابي open panels above it | hamburger drawer, masthead cart |
+| Phone cart | bottom sheet, up to 88dvh; Back, drag, X or a tap outside close it | side drawer |
+| Cart contents (all widths) | 77–81px lines, one rule, compact suggestion cards, total + one button | 128px lines, free-delivery bar, promo field, "مواصلة التسوق", delivery note |
+| Bundle | two flavours per row at every width, slots as the progress bar, a bar that is always up on phones | one card per row, progress bar, CTA at the foot |
+| Buy bar | floating, contained, from the bottom at `lg` | full-width bar under the sticky nav |
+| Flight | first add only | every `+` |
+| Card payment | fields open inside checkout; a decline offers cash at once | `payment.html` |
+
+**Tab icons are Hugeicons Pro, rounded** (Ahmed, same day): `home-03`,
+`dashboard-square-01`, `shopping-bag-03`, `user`, stroke at rest and solid when
+current, exported from his Figma file `3L07ZPPtu2qPZI5j6v9d71`. The login button
+sits at the foot of the account panel, above the bar.
+
+**The promo field left the cart drawer and sheet** (Ahmed, same day). It stays
+on the cart page and at checkout, always open. A code applied there still counts
+in the drawer's total, and the line under the total says how much it saved.
+
+**The free-delivery bar left the drawer but not the cart page.** The threshold
+itself still works. Nobody has published a test of removing one, so it should be
+measured on order value, not assumed.
+
+**"Phones" is below 768px (`md`)**, where this build already switches header.
+Tablets keep the side drawer and the category row.
+
+**The card answers are simulated.** `askBank()` in scripts.js stands in for the
+gateway and answers from the card number, using the gateways' published test
+numbers: `4000 0000 0000 9995` not enough balance, `4000 0000 0000 0002`
+declined, any other valid number pays. Separate states for a gift order and for a
+bank that does not answer were built and removed (Ahmed, 2026-12-22), so what the
+shopper sees when the gateway times out is **undecided**. **Before launch** the four fields must become the gateway's hosted fields,
+and the server must close the card attempt before it creates the cash order —
+otherwise a late approval charges someone who is also paying cash. Orders placed
+this way carry `afterDecline: true` in `abuauf:lastOrder` so they can be followed
+to delivery.
+
+### One-page checkout (Ahmed, 2026-12-06; the card moved in on 2026-12-22)
+
+Checkout was two pages (details → `payment.html` to choose a method), then one
+page plus a card page. Since 2026-12-22 it is one page whatever the method.
 
 | Area | Now |
 |---|---|
@@ -723,8 +768,8 @@ page now, and the second page exists only for a card.
 | Picker cards (موعد، فرع) | committed **on the picker's confirm**, not on the click. A dismissed picker leaves the previous answer standing |
 | Address | hidden and disabled while pickup is chosen; signed-in saved addresses sit side by side as many as fit (`auto-fill, minmax(220px,1fr)`: two in the desktop column, one per row on phones), wrapping, **never a sideways scroll**, with "إضافة عنوان جديد" as a full-width dashed bar below them |
 | Payment method | on this page: card, COD, Etisalat Cash. COD is blocked **live** by the gift switch and hands the selection to card |
-| CTA | "تأكيد الطلب" places the order (COD, Etisalat, or a wallet that covers the whole bill, which hides the methods). "المتابعة للدفع" for a card. No step breadcrumb on checkout or the card page (removed, Ahmed 2026-12-07), and no "العودة لإتمام الطلب" link on the card page — its "تعديل" is the way back |
-| Promo code | **always open, site-wide** (checkout, cart page, cart drawer). No closed trigger state; the question is the field's label |
+| CTA | "تأكيد الطلب" places the order (COD, Etisalat, or a wallet that covers the whole bill, which hides the methods). "ادفع EGP …" for a card. No step breadcrumb (removed, Ahmed 2026-12-07) |
+| Promo code | **always open** on checkout and the cart page; not in the cart drawer (2026-12-22). No closed trigger state; the question is the field's label |
 | Gift | compact card **in the summary** on desktop |
 | Phones | summary folds to its header (title, item count, total); the extras (gift, note, wallet, promo) and the payment summary sit at the foot of the form, above the CTA |
 
@@ -748,24 +793,21 @@ application, the gift flag and the note, and stores the order under
 `abuauf:lastOrder`. It does **not** debit the wallet balance (there is no
 wallet endpoint, §1), and `thank-you.html` still prints its static order.
 
-### The card page collects card details — a reversal, with guards (Ahmed, 2026-12-06)
+### Card details are collected in checkout — with guards (Ahmed, 2026-12-06 → 12-22)
 
-`payment.html` used to collect no card details on purpose. Ahmed asked for a
-card form, so it has one: number (Luhn, brand detection), name, expiry
-(future), CVC. **None of the inputs has a `name`, nothing is written to
-storage, and submit always prevents the default** — a failure cannot put a card
-number in a URL. **Before launch these four fields must become the payment
-gateway's hosted fields (iframe)**; inputs on our own page are a demo only.
+The build collected no card details on purpose until Ahmed asked for a card
+form. It had its own page (`payment.html`, with a locked pending order) for two
+weeks; the fields now open under بطاقة ائتمان on checkout, so there is no
+hand-off to lock and `abuauf:pendingOrder` is gone. Number (Luhn, brand
+detection), expiry (future), CVC, name. **None of the inputs has a `name`,
+nothing is written to storage, and submit always prevents the default** — a
+failure cannot put a card number in a URL. **Before launch these four fields must
+become the payment gateway's hosted fields (iframe)**; inputs on our own page are
+a demo only.
 
-**The amount is locked.** Checkout writes `abuauf:pendingOrder` (method,
-total, a signature of lines + promo + wallet, contact and delivery answers,
-30-minute expiry). The card page refuses to render without a card record, and
-returns to checkout with a message when the live basket no longer matches it
-(on load, on a change from another tab, and again at the moment of paying).
-There is no wallet switch, promo field, gift switch or "تعديل السلة" link on
-it; changing any of those means going back, which issues a new record. The
-contact and address typed on checkout are kept in `sessionStorage`
-(`abuauf:checkoutDraft`) for that round trip — never anything about payment.
+`amountMoved()` replaces the lock: at the moment of paying (by card, or in cash
+after a decline) the basket is read again, and if its total is not the figure on
+the button, nothing is placed and the shopper is told to look again.
 
 ### Delivery location: a header dropdown, opened by itself on a first visit (Ahmed, 2026-12-06)
 
@@ -1490,6 +1532,9 @@ Two details worth keeping:
 
 ### Search and cart now ride along on mobile too, on a green plate
 
+> Since 2026-12-22 only **search** rides along on phones, as one round button:
+> the cart lives in the bottom nav, which is always on screen.
+
 Ahmed asked for the desktop ride-along on mobile (2026-07-22). The mobile
 masthead scrolls away completely and there is no 48px nav at that width to sit
 under, so once you were a screen down the only route back to the cart was
@@ -1793,8 +1838,8 @@ to the cart, the commit step has nothing left to do.** So:
 - The button beside it is **`اشتري الان`**: it opens the summary drawer to
   carry on, adding one first if the basket is empty of this product, so "buy
   now" always buys something.
-- Every `+` throws a ghost to the cart. With no add button left, that flight is
-  the only motion confirming a press reached the basket.
+- The FIRST `+` throws a ghost to the cart; later presses only move the number
+  and the badge (Ahmed, 2026-12-22 — every `+` used to).
 
 `qty_stepper(cart_bound=True)` marks these with `data-cart-bound`, and
 `initSteppers` skips them deliberately — they are driven by the delegated cart

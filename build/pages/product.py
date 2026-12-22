@@ -417,21 +417,19 @@ def _render(p, offer=None):
         offer_pack = ""
         sticky_html = f"""      <!-- ========================= STICKY BUY BAR =========================
            A re-CTA that appears once the real buy block scrolls above the
-           viewport: fixed to the BOTTOM on mobile, and under the sticky nav at
-           the TOP on desktop (lg). It owns no state — its −/＋ and CTA forward
-           to the real cart-bound stepper and buy button, and its title/price/
-           quantity mirror them, so there is one writer of the cart. Enter/exit
-           and the hidden rest state live in styles.css (.sticky-buybar); JS
+           viewport. Always from the BOTTOM (Ahmed, 2026-12-22): on the edge on
+           phones, a floating card from lg. It owns no state — its −/＋ and CTA
+           forward to the real cart-bound stepper and buy button, and its
+           title/price/quantity mirror them, so there is one writer of the
+           cart. All of its placement lives in styles.css (.sticky-buybar); JS
            only toggles .is-visible. -->
-      <div data-sticky-buybar aria-hidden="true"
-           class="sticky-buybar fixed inset-x-0 bottom-0 lg:bottom-auto lg:top-12 z-30
-                  bg-white border-neutral-divider border-t lg:border-t-0 lg:border-b">
-        <div class="flex items-center gap-3 lg:gap-6 mx-auto px-4 max-w-[1536px] py-3">
+      <div data-sticky-buybar aria-hidden="true" class="sticky-buybar">
+        <div class="sticky-buybar__in">
           <img src="{e(p['image'])}" alt=""
-               class="hidden sm:block bg-interaction-base p-1 rounded-xl w-12 xl:w-14 h-12 xl:h-14 object-contain shrink-0" />
+               class="hidden sm:block bg-interaction-base p-1 rounded-xl w-12 h-12 object-contain shrink-0" />
           <div class="flex flex-col flex-1 min-w-0">
-            <p class="font-bold text-[#062A1C] text-sm xl:text-base truncate">{e(name)}</p>
-            <span data-sticky-price class="font-bold text-primary text-sm xl:text-base latin">EGP {money(p['price'])}</span>
+            <p class="font-bold text-[#062A1C] text-sm lg:text-base leading-5 lg:leading-6 truncate">{e(name)}</p>
+            <span data-sticky-price class="font-bold text-primary text-sm lg:text-base leading-5 lg:leading-6 latin">EGP {money(p['price'])}</span>
           </div>
           <!-- Quantity mirror — buttons forward to the real cart-bound stepper.
                dir="ltr" so the + always sits on the RIGHT (Ahmed, 2026-07-29):
@@ -440,16 +438,19 @@ def _render(p, offer=None):
                but the button order. -->
           <div dir="ltr" class="inline-flex items-center gap-1 bg-white p-1 border border-neutral-divider rounded-full shrink-0">
             <button type="button" data-sticky-step="-1" aria-label="إنقاص"
-                    class="place-items-center grid border border-neutral-divider hover:bg-interaction-base rounded-full size-9 text-[#062A1C] transition-colors"><span class="w-4 h-4">{ICON['minus']}</span></button>
+                    class="place-items-center grid hover:bg-interaction-base disabled:opacity-40 rounded-full size-9 text-[#062A1C] transition-colors"
+                    data-line-dec><span class="w-4 h-4" data-line-dec-minus>{ICON['minus']}</span><span class="w-4 h-4" data-line-dec-trash hidden>{ICON['trash']}</span></button>
             <span data-sticky-qty class="min-w-[2ch] font-bold text-[#062A1C] text-sm text-center latin">1</span>
             <button type="button" data-sticky-step="1" aria-label="زيادة"
                     class="place-items-center grid bg-cta hover:bg-cta-hover rounded-full size-9 text-white transition-colors"><span class="w-4 h-4">{ICON['plus']}</span></button>
           </div>
-          <!-- Buy now — forwards to the real buy CTA, which opens the side cart
-               after the quantity is set (Ahmed, 2026-07-29). This mirrors the
-               main block's own button; it is deliberately NOT a plain add. -->
+          <!-- Forwards to the real buy CTA, which adds one and opens the cart
+               (Ahmed, 2026-07-29). Once the product is in the basket the same
+               press only opens it, so the label says so. Two spans on
+               `hidden`, never one rewritten: the translation keys off the
+               original text nodes. -->
           <button type="button" data-sticky-buy
-                  class="bg-cta hover:bg-cta-hover px-5 xl:px-8 py-2.5 rounded-full font-semibold text-white text-sm whitespace-nowrap transition-colors shrink-0">اشتري الان</button>
+                  class="bg-cta hover:bg-cta-hover px-5 lg:px-8 rounded-full min-h-11 font-semibold text-white text-sm whitespace-nowrap transition-colors shrink-0"><span data-buy-idle>اشتري الان</span><span data-buy-held hidden>عرض السلة</span></button>
         </div>
       </div>"""
         _pid = p.get("id", 0)

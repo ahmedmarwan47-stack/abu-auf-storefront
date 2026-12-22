@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>عرض معمول - اختر 4 علب | أبو عوف</title>
     <meta name="description" content="اشتري عرض معمول - اختر 4 علب من أبو عوف أونلاين — جودة عالية وتوصيل سريع لكل مصر." />
     <meta name="theme-color" content="#163300" />
@@ -25,8 +25,8 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=7d0669c5bd" />
-    <link rel="stylesheet" href="styles.css?v=e05b5f29a7" />
+    <link rel="stylesheet" href="tailwind.css?v=c97be47cb5" />
+    <link rel="stylesheet" href="styles.css?v=414655827c" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
          64x64. It replaced the glossy 3D spec-leaf.png, which was our pick.
@@ -40,8 +40,8 @@
          always defined window.ABUAUF_I18N by the time scripts.js boots and
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
-    <script defer src="i18n-en.js?v=102b188004"></script>
-    <script defer src="scripts.js?v=50407fed5a"></script>
+    <script defer src="i18n-en.js?v=e62a438656"></script>
+    <script defer src="scripts.js?v=81ff863ce1"></script>
   </head>
   <body data-page="offer" data-path="/offers/maamoul-offer-any-4-boxes" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -213,8 +213,8 @@
             <p class="text-neutral-800 text-base leading-8">حلي فنجان القهوة اليومي المفضل لديك وأضف له لمسة عربية غنية بألذ النكهات مع عرض المعمول من أبوعوف الحصري. اختار 4 علب ووزّعها على النكهات الخمسة زي ما تحب — السعر ثابت مهما اختلف الاختيار.</p>
 
 
-            <div data-offer class="flex flex-col gap-5">
-              <script type="application/json" data-offer-config>{"slug": "maamoul-offer-any-4-boxes", "id": "offer:maamoul-offer-any-4-boxes", "name": "عرض معمول - اختر 4 علب", "price": 250, "size": 4, "maxEach": 2, "image": "images/abuauf/products/330-thumb.webp", "unit": "علبة", "units": "علب", "items": [{"key": "plain", "short": "سادة"}, {"key": "cinnamon", "short": "قرفة"}, {"key": "chocolate", "short": "شيكولاتة"}, {"key": "white-chocolate", "short": "شيكولاتة بيضاء"}, {"key": "strawberry", "short": "فراولة"}]}</script>
+            <div data-offer class="flex flex-col gap-4">
+              <script type="application/json" data-offer-config>{"slug": "maamoul-offer-any-4-boxes", "id": "offer:maamoul-offer-any-4-boxes", "name": "عرض معمول - اختر 4 علب", "price": 250, "priceLabel": "EGP 250", "size": 4, "maxEach": 2, "image": "images/abuauf/products/330-thumb.webp", "items": [{"key": "plain", "short": "سادة", "img": "images/abuauf/offers/maamoul-plain.webp"}, {"key": "cinnamon", "short": "قرفة", "img": "images/abuauf/offers/maamoul-cinnamon.webp"}, {"key": "chocolate", "short": "شيكولاتة", "img": "images/abuauf/offers/maamoul-chocolate.webp"}, {"key": "white-chocolate", "short": "شيكولاتة بيضاء", "img": "images/abuauf/offers/maamoul-white-chocolate.webp"}, {"key": "strawberry", "short": "فراولة", "img": "images/abuauf/offers/maamoul-strawberry.webp"}]}</script>
               <!-- Same yellow marker-band price as every product page. It is
                    the offer's ONE price and never moves with the mix. -->
               <div class="flex flex-wrap items-center gap-3">
@@ -222,185 +222,85 @@
                 <span style="line-height:.6" class="bg-accent-yellow px-3 rounded font-bold text-[#062A1C] text-2xl latin">EGP 250</span>
               </div>
 
-              <!-- Progress, then the cards, then "clear", then the CTA — the
-                   smart-light builder's order, so the add button is always the
-                   last thing in the builder. One text node per word, so the
-                   exact-match dictionary translates each and the English reads
-                   "0 of 4 selected". The count is the same size and weight as the
-                   words around it (Ahmed, 2026-11-02). -->
-              <div class="flex flex-col gap-3">
-                <div class="flex flex-wrap justify-between items-baseline gap-2">
-                  <p class="font-semibold text-[#062A1C] text-base sm:text-lg"><span data-offer-total class="latin">0</span> <span>من</span> <span class="latin">4</span> <span>تم اختيارها</span></p>
-                  <p data-offer-left data-done="false" class="offer-left text-base sm:text-lg">متبقي <span class="latin">4</span> للاختيار</p>
+              <!-- Count and "clear" on one line, the cap under it, then the
+                   cards. One text node per word, so the exact-match dictionary
+                   translates each and the English reads "0 of 4 selected". -->
+              <div class="flex flex-col">
+                <div class="flex justify-between items-center gap-3 min-h-11">
+                  <h2 class="sr-only">اختر النكهات</h2>
+                  <p class="font-semibold text-[#062A1C] text-base leading-6"><span data-offer-total class="latin">0</span> <span>من</span> <span class="latin">4</span> <span>تم اختيارها</span></p>
+                  <button type="button" data-offer-clear hidden
+                          class="min-h-11 font-semibold text-cta text-sm underline underline-offset-4 shrink-0">مسح الكل</button>
                 </div>
-                <div data-offer-bar role="progressbar" aria-label="تقدّم اختيار العرض" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"
-                     class="bg-interaction-base rounded-full h-2 overflow-hidden">
-                  <div data-offer-fill class="offer-fill bg-cta rounded-full h-full" style="width:0%"></div>
-                </div>
-                <p class="text-neutral-secondary text-xs">حد أقصى <span class="latin">2</span> من كل نكهة.</p>
+                <p data-offer-cap class="offer-cap">حد أقصى <span class="latin">2</span> من كل نكهة.</p>
               </div>
 
-              <h2 class="sr-only">اختر النكهات</h2>
-              <ul data-offer-rows class="flex flex-col gap-2">
-                <li data-offer-row data-key="plain" data-picked="false"
-                    class="offer-row items-center gap-x-3 gap-y-2 grid grid-cols-[auto_minmax(0,1fr)] min-[360px]:grid-cols-[auto_minmax(0,1fr)_auto] bg-white px-3 py-2.5 border border-neutral-divider rounded-2xl">
-                  <!-- One grid, two shapes. From 360px: [photo | name | stepper]
-                       on one line. At 320 the stepper left the
-                       name ~75px and clipped "بالشيكولاتة", so the
-                       stepper drops under the name in the same card — the
-                       card never opens or closes, it just reflows. -->
-                  <img src="images/abuauf/offers/maamoul-plain.webp" alt="معمول سادة" loading="lazy"
-                       class="row-span-2 min-[360px]:row-span-1 bg-interaction-base p-1 rounded-xl w-16 h-16 object-contain" />
-                  <span class="flex flex-col gap-1 min-w-0">
-                    <span data-offer-name class="font-semibold text-[#062A1C] text-sm sm:text-base leading-5">معمول سادة</span>
-                    <span class="text-neutral-secondary text-sm">علبة 12 قطعة</span>
-                  </span>
-                  <!-- The stepper as a grey track with the buttons inside it.
-                       dir="ltr" pins + to the right, as the cart drawer does.
-                       size-9 (36px), not the 44px goal: the compact card Ahmed
-                       asked for (2026-11-02, "smaller like smart light") is
-                       sized by this track, and 36px stays well clear of the
-                       24px floor with the count between the two buttons.
-                       DESIGN-NOTES §7. -->
-                  <div dir="ltr" role="group" aria-label="معمول سادة"
-                       class="inline-flex justify-self-end min-[360px]:justify-self-auto items-center gap-0.5 bg-interaction-base p-0.5 rounded-full">
-                    <button type="button" data-offer-step="-1" disabled aria-label="إنقاص معمول سادة"
-                            class="place-items-center grid disabled:opacity-40 hover:bg-white rounded-full size-9 text-[#062A1C] transition-colors disabled:cursor-not-allowed"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
-                    <output data-offer-qty aria-live="polite" class="min-w-[2.5ch] font-bold text-[#062A1C] text-base text-center latin">0</output>
-                    <button type="button" data-offer-step="1" aria-label="زيادة معمول سادة"
-                            class="offer-plus place-items-center grid bg-white disabled:opacity-40 rounded-full size-9 text-[#062A1C] transition-colors disabled:cursor-not-allowed"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+              <ul data-offer-rows class="offer-grid">
+                <li data-offer-row data-key="plain" data-picked="false" class="offer-row">
+                  <div class="offer-cell">
+                    <img src="images/abuauf/offers/maamoul-plain.webp" alt="" loading="lazy" />
+                    <span data-offer-name class="offer-name">سادة</span>
+                    <div data-offer-stepper role="group" aria-label="معمول سادة" class="mini-stepper">
+                      <button type="button" data-offer-step="-1" disabled aria-label="إنقاص معمول سادة" class="mini-step"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                      <output data-offer-qty aria-live="polite" class="latin">0</output>
+                      <button type="button" data-offer-step="1" aria-label="زيادة معمول سادة" class="mini-step mini-step--plus"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                    </div>
                   </div>
                 </li>
-                <li data-offer-row data-key="cinnamon" data-picked="false"
-                    class="offer-row items-center gap-x-3 gap-y-2 grid grid-cols-[auto_minmax(0,1fr)] min-[360px]:grid-cols-[auto_minmax(0,1fr)_auto] bg-white px-3 py-2.5 border border-neutral-divider rounded-2xl">
-                  <!-- One grid, two shapes. From 360px: [photo | name | stepper]
-                       on one line. At 320 the stepper left the
-                       name ~75px and clipped "بالشيكولاتة", so the
-                       stepper drops under the name in the same card — the
-                       card never opens or closes, it just reflows. -->
-                  <img src="images/abuauf/offers/maamoul-cinnamon.webp" alt="معمول بالقرفة" loading="lazy"
-                       class="row-span-2 min-[360px]:row-span-1 bg-interaction-base p-1 rounded-xl w-16 h-16 object-contain" />
-                  <span class="flex flex-col gap-1 min-w-0">
-                    <span data-offer-name class="font-semibold text-[#062A1C] text-sm sm:text-base leading-5">معمول بالقرفة</span>
-                    <span class="text-neutral-secondary text-sm">علبة 12 قطعة</span>
-                  </span>
-                  <!-- The stepper as a grey track with the buttons inside it.
-                       dir="ltr" pins + to the right, as the cart drawer does.
-                       size-9 (36px), not the 44px goal: the compact card Ahmed
-                       asked for (2026-11-02, "smaller like smart light") is
-                       sized by this track, and 36px stays well clear of the
-                       24px floor with the count between the two buttons.
-                       DESIGN-NOTES §7. -->
-                  <div dir="ltr" role="group" aria-label="معمول بالقرفة"
-                       class="inline-flex justify-self-end min-[360px]:justify-self-auto items-center gap-0.5 bg-interaction-base p-0.5 rounded-full">
-                    <button type="button" data-offer-step="-1" disabled aria-label="إنقاص معمول بالقرفة"
-                            class="place-items-center grid disabled:opacity-40 hover:bg-white rounded-full size-9 text-[#062A1C] transition-colors disabled:cursor-not-allowed"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
-                    <output data-offer-qty aria-live="polite" class="min-w-[2.5ch] font-bold text-[#062A1C] text-base text-center latin">0</output>
-                    <button type="button" data-offer-step="1" aria-label="زيادة معمول بالقرفة"
-                            class="offer-plus place-items-center grid bg-white disabled:opacity-40 rounded-full size-9 text-[#062A1C] transition-colors disabled:cursor-not-allowed"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                <li data-offer-row data-key="cinnamon" data-picked="false" class="offer-row">
+                  <div class="offer-cell">
+                    <img src="images/abuauf/offers/maamoul-cinnamon.webp" alt="" loading="lazy" />
+                    <span data-offer-name class="offer-name">قرفة</span>
+                    <div data-offer-stepper role="group" aria-label="معمول بالقرفة" class="mini-stepper">
+                      <button type="button" data-offer-step="-1" disabled aria-label="إنقاص معمول بالقرفة" class="mini-step"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                      <output data-offer-qty aria-live="polite" class="latin">0</output>
+                      <button type="button" data-offer-step="1" aria-label="زيادة معمول بالقرفة" class="mini-step mini-step--plus"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                    </div>
                   </div>
                 </li>
-                <li data-offer-row data-key="chocolate" data-picked="false"
-                    class="offer-row items-center gap-x-3 gap-y-2 grid grid-cols-[auto_minmax(0,1fr)] min-[360px]:grid-cols-[auto_minmax(0,1fr)_auto] bg-white px-3 py-2.5 border border-neutral-divider rounded-2xl">
-                  <!-- One grid, two shapes. From 360px: [photo | name | stepper]
-                       on one line. At 320 the stepper left the
-                       name ~75px and clipped "بالشيكولاتة", so the
-                       stepper drops under the name in the same card — the
-                       card never opens or closes, it just reflows. -->
-                  <img src="images/abuauf/offers/maamoul-chocolate.webp" alt="معمول بالشيكولاتة" loading="lazy"
-                       class="row-span-2 min-[360px]:row-span-1 bg-interaction-base p-1 rounded-xl w-16 h-16 object-contain" />
-                  <span class="flex flex-col gap-1 min-w-0">
-                    <span data-offer-name class="font-semibold text-[#062A1C] text-sm sm:text-base leading-5">معمول بالشيكولاتة</span>
-                    <span class="text-neutral-secondary text-sm">علبة 12 قطعة</span>
-                  </span>
-                  <!-- The stepper as a grey track with the buttons inside it.
-                       dir="ltr" pins + to the right, as the cart drawer does.
-                       size-9 (36px), not the 44px goal: the compact card Ahmed
-                       asked for (2026-11-02, "smaller like smart light") is
-                       sized by this track, and 36px stays well clear of the
-                       24px floor with the count between the two buttons.
-                       DESIGN-NOTES §7. -->
-                  <div dir="ltr" role="group" aria-label="معمول بالشيكولاتة"
-                       class="inline-flex justify-self-end min-[360px]:justify-self-auto items-center gap-0.5 bg-interaction-base p-0.5 rounded-full">
-                    <button type="button" data-offer-step="-1" disabled aria-label="إنقاص معمول بالشيكولاتة"
-                            class="place-items-center grid disabled:opacity-40 hover:bg-white rounded-full size-9 text-[#062A1C] transition-colors disabled:cursor-not-allowed"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
-                    <output data-offer-qty aria-live="polite" class="min-w-[2.5ch] font-bold text-[#062A1C] text-base text-center latin">0</output>
-                    <button type="button" data-offer-step="1" aria-label="زيادة معمول بالشيكولاتة"
-                            class="offer-plus place-items-center grid bg-white disabled:opacity-40 rounded-full size-9 text-[#062A1C] transition-colors disabled:cursor-not-allowed"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                <li data-offer-row data-key="chocolate" data-picked="false" class="offer-row">
+                  <div class="offer-cell">
+                    <img src="images/abuauf/offers/maamoul-chocolate.webp" alt="" loading="lazy" />
+                    <span data-offer-name class="offer-name">شيكولاتة</span>
+                    <div data-offer-stepper role="group" aria-label="معمول بالشيكولاتة" class="mini-stepper">
+                      <button type="button" data-offer-step="-1" disabled aria-label="إنقاص معمول بالشيكولاتة" class="mini-step"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                      <output data-offer-qty aria-live="polite" class="latin">0</output>
+                      <button type="button" data-offer-step="1" aria-label="زيادة معمول بالشيكولاتة" class="mini-step mini-step--plus"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                    </div>
                   </div>
                 </li>
-                <li data-offer-row data-key="white-chocolate" data-picked="false"
-                    class="offer-row items-center gap-x-3 gap-y-2 grid grid-cols-[auto_minmax(0,1fr)] min-[360px]:grid-cols-[auto_minmax(0,1fr)_auto] bg-white px-3 py-2.5 border border-neutral-divider rounded-2xl">
-                  <!-- One grid, two shapes. From 360px: [photo | name | stepper]
-                       on one line. At 320 the stepper left the
-                       name ~75px and clipped "بالشيكولاتة", so the
-                       stepper drops under the name in the same card — the
-                       card never opens or closes, it just reflows. -->
-                  <img src="images/abuauf/offers/maamoul-white-chocolate.webp" alt="معمول بالشيكولاتة البيضاء" loading="lazy"
-                       class="row-span-2 min-[360px]:row-span-1 bg-interaction-base p-1 rounded-xl w-16 h-16 object-contain" />
-                  <span class="flex flex-col gap-1 min-w-0">
-                    <span data-offer-name class="font-semibold text-[#062A1C] text-sm sm:text-base leading-5">معمول بالشيكولاتة البيضاء</span>
-                    <span class="text-neutral-secondary text-sm">علبة 12 قطعة</span>
-                  </span>
-                  <!-- The stepper as a grey track with the buttons inside it.
-                       dir="ltr" pins + to the right, as the cart drawer does.
-                       size-9 (36px), not the 44px goal: the compact card Ahmed
-                       asked for (2026-11-02, "smaller like smart light") is
-                       sized by this track, and 36px stays well clear of the
-                       24px floor with the count between the two buttons.
-                       DESIGN-NOTES §7. -->
-                  <div dir="ltr" role="group" aria-label="معمول بالشيكولاتة البيضاء"
-                       class="inline-flex justify-self-end min-[360px]:justify-self-auto items-center gap-0.5 bg-interaction-base p-0.5 rounded-full">
-                    <button type="button" data-offer-step="-1" disabled aria-label="إنقاص معمول بالشيكولاتة البيضاء"
-                            class="place-items-center grid disabled:opacity-40 hover:bg-white rounded-full size-9 text-[#062A1C] transition-colors disabled:cursor-not-allowed"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
-                    <output data-offer-qty aria-live="polite" class="min-w-[2.5ch] font-bold text-[#062A1C] text-base text-center latin">0</output>
-                    <button type="button" data-offer-step="1" aria-label="زيادة معمول بالشيكولاتة البيضاء"
-                            class="offer-plus place-items-center grid bg-white disabled:opacity-40 rounded-full size-9 text-[#062A1C] transition-colors disabled:cursor-not-allowed"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                <li data-offer-row data-key="white-chocolate" data-picked="false" class="offer-row">
+                  <div class="offer-cell">
+                    <img src="images/abuauf/offers/maamoul-white-chocolate.webp" alt="" loading="lazy" />
+                    <span data-offer-name class="offer-name">شيكولاتة بيضاء</span>
+                    <div data-offer-stepper role="group" aria-label="معمول بالشيكولاتة البيضاء" class="mini-stepper">
+                      <button type="button" data-offer-step="-1" disabled aria-label="إنقاص معمول بالشيكولاتة البيضاء" class="mini-step"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                      <output data-offer-qty aria-live="polite" class="latin">0</output>
+                      <button type="button" data-offer-step="1" aria-label="زيادة معمول بالشيكولاتة البيضاء" class="mini-step mini-step--plus"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                    </div>
                   </div>
                 </li>
-                <li data-offer-row data-key="strawberry" data-picked="false"
-                    class="offer-row items-center gap-x-3 gap-y-2 grid grid-cols-[auto_minmax(0,1fr)] min-[360px]:grid-cols-[auto_minmax(0,1fr)_auto] bg-white px-3 py-2.5 border border-neutral-divider rounded-2xl">
-                  <!-- One grid, two shapes. From 360px: [photo | name | stepper]
-                       on one line. At 320 the stepper left the
-                       name ~75px and clipped "بالشيكولاتة", so the
-                       stepper drops under the name in the same card — the
-                       card never opens or closes, it just reflows. -->
-                  <img src="images/abuauf/offers/maamoul-strawberry.webp" alt="معمول بالفراولة" loading="lazy"
-                       class="row-span-2 min-[360px]:row-span-1 bg-interaction-base p-1 rounded-xl w-16 h-16 object-contain" />
-                  <span class="flex flex-col gap-1 min-w-0">
-                    <span data-offer-name class="font-semibold text-[#062A1C] text-sm sm:text-base leading-5">معمول بالفراولة</span>
-                    <span class="text-neutral-secondary text-sm">علبة 12 قطعة</span>
-                  </span>
-                  <!-- The stepper as a grey track with the buttons inside it.
-                       dir="ltr" pins + to the right, as the cart drawer does.
-                       size-9 (36px), not the 44px goal: the compact card Ahmed
-                       asked for (2026-11-02, "smaller like smart light") is
-                       sized by this track, and 36px stays well clear of the
-                       24px floor with the count between the two buttons.
-                       DESIGN-NOTES §7. -->
-                  <div dir="ltr" role="group" aria-label="معمول بالفراولة"
-                       class="inline-flex justify-self-end min-[360px]:justify-self-auto items-center gap-0.5 bg-interaction-base p-0.5 rounded-full">
-                    <button type="button" data-offer-step="-1" disabled aria-label="إنقاص معمول بالفراولة"
-                            class="place-items-center grid disabled:opacity-40 hover:bg-white rounded-full size-9 text-[#062A1C] transition-colors disabled:cursor-not-allowed"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
-                    <output data-offer-qty aria-live="polite" class="min-w-[2.5ch] font-bold text-[#062A1C] text-base text-center latin">0</output>
-                    <button type="button" data-offer-step="1" aria-label="زيادة معمول بالفراولة"
-                            class="offer-plus place-items-center grid bg-white disabled:opacity-40 rounded-full size-9 text-[#062A1C] transition-colors disabled:cursor-not-allowed"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                <li data-offer-row data-key="strawberry" data-picked="false" class="offer-row">
+                  <div class="offer-cell">
+                    <img src="images/abuauf/offers/maamoul-strawberry.webp" alt="" loading="lazy" />
+                    <span data-offer-name class="offer-name">فراولة</span>
+                    <div data-offer-stepper role="group" aria-label="معمول بالفراولة" class="mini-stepper">
+                      <button type="button" data-offer-step="-1" disabled aria-label="إنقاص معمول بالفراولة" class="mini-step"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                      <output data-offer-qty aria-live="polite" class="latin">0</output>
+                      <button type="button" data-offer-step="1" aria-label="زيادة معمول بالفراولة" class="mini-step mini-step--plus"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
+                    </div>
                   </div>
                 </li>
               </ul>
 
-              <div>
-                <button type="button" data-offer-clear
-                        class="min-h-11 font-semibold text-cta text-base underline underline-offset-4">مسح الكل</button>
+              <!-- At lg the button is here, under the flavours, and the
+                   floating bar repeats it once this one is off screen. On
+                   phones there is only the bar, which never leaves. -->
+              <div data-offer-cta-block class="hidden lg:flex items-center gap-4">
+                <span data-offer-slots class="offer-slots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <button type="button" data-offer-add aria-disabled="true" class="offer-cta flex-1"><span data-offer-label>اختر <span class="latin">4</span></span></button>
               </div>
-
-              <div data-offer-cta-block class="flex flex-col gap-3">
-                <button type="button" data-offer-add disabled
-                        class="btn-elevate bg-cta hover:bg-cta-hover disabled:bg-neutral-divider py-4 sm:py-5 rounded-full w-full font-semibold text-white disabled:text-neutral-secondary text-base sm:text-lg transition-colors disabled:cursor-not-allowed">
-                  <span data-offer-label>أضف <span class="latin">4</span> للمتابعة</span>
-                </button>
-                <p class="text-neutral-secondary text-sm text-center">السعر ثابت مهما اختلف توزيع النكهات.</p>
-              </div>
+              <p class="text-neutral-secondary text-sm leading-5 lg:text-center">السعر ثابت مهما اختلف توزيع النكهات.</p>
             </div>
             <!-- The delivery promise sits RIGHT UNDER the CTA (Ahmed,
                  2026-12-06), as on the live product page, which reads
@@ -833,8 +733,8 @@
                          button itself would regress the audited 44px floor,
                          and growing the control would resize the card on the
                          add-button swap. -->
-                    <button type="button" data-card-step="-1" aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
+                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
                     <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
                     <button type="button" data-card-step="1" aria-label="زيادة"
                             class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
@@ -903,8 +803,8 @@
                          button itself would regress the audited 44px floor,
                          and growing the control would resize the card on the
                          add-button swap. -->
-                    <button type="button" data-card-step="-1" aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
+                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
                     <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
                     <button type="button" data-card-step="1" aria-label="زيادة"
                             class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
@@ -973,8 +873,8 @@
                          button itself would regress the audited 44px floor,
                          and growing the control would resize the card on the
                          add-button swap. -->
-                    <button type="button" data-card-step="-1" aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
+                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
                     <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
                     <button type="button" data-card-step="1" aria-label="زيادة"
                             class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
@@ -1043,8 +943,8 @@
                          button itself would regress the audited 44px floor,
                          and growing the control would resize the card on the
                          add-button swap. -->
-                    <button type="button" data-card-step="-1" aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
+                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
                     <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
                     <button type="button" data-card-step="1" aria-label="زيادة"
                             class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
@@ -1113,8 +1013,8 @@
                          button itself would regress the audited 44px floor,
                          and growing the control would resize the card on the
                          add-button swap. -->
-                    <button type="button" data-card-step="-1" aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
+                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
                     <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
                     <button type="button" data-card-step="1" aria-label="زيادة"
                             class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
@@ -1183,8 +1083,8 @@
                          button itself would regress the audited 44px floor,
                          and growing the control would resize the card on the
                          add-button swap. -->
-                    <button type="button" data-card-step="-1" aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
+                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
                     <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
                     <button type="button" data-card-step="1" aria-label="زيادة"
                             class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
@@ -1253,8 +1153,8 @@
                          button itself would regress the audited 44px floor,
                          and growing the control would resize the card on the
                          add-button swap. -->
-                    <button type="button" data-card-step="-1" aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
+                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
                     <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
                     <button type="button" data-card-step="1" aria-label="زيادة"
                             class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
@@ -1323,8 +1223,8 @@
                          button itself would regress the audited 44px floor,
                          and growing the control would resize the card on the
                          add-button swap. -->
-                    <button type="button" data-card-step="-1" aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
+                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
                     <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
                     <button type="button" data-card-step="1" aria-label="زيادة"
                             class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
@@ -1393,8 +1293,8 @@
                          button itself would regress the audited 44px floor,
                          and growing the control would resize the card on the
                          add-button swap. -->
-                    <button type="button" data-card-step="-1" aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
+                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
                     <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
                     <button type="button" data-card-step="1" aria-label="زيادة"
                             class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
@@ -1463,8 +1363,8 @@
                          button itself would regress the audited 44px floor,
                          and growing the control would resize the card on the
                          add-button swap. -->
-                    <button type="button" data-card-step="-1" aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
+                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
                     <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
                     <button type="button" data-card-step="1" aria-label="زيادة"
                             class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
@@ -1521,18 +1421,14 @@
       </section>
 
 
-      <div data-offer-sticky aria-hidden="true"
-           class="sticky-buybar fixed inset-x-0 bottom-0 lg:bottom-auto lg:top-12 z-30
-                  bg-white border-neutral-divider border-t lg:border-t-0 lg:border-b">
-        <div class="flex items-center gap-3 lg:gap-6 mx-auto px-4 max-w-[1536px] py-3">
-          <img src="images/abuauf/products/330-thumb.webp" alt=""
-               class="hidden sm:block bg-interaction-base p-1 rounded-xl w-12 xl:w-14 h-12 xl:h-14 object-contain shrink-0" />
-          <div class="flex flex-col flex-1 min-w-0">
-            <p class="font-bold text-[#062A1C] text-sm xl:text-base truncate">عرض معمول - اختر 4 علب</p>
-            <span class="text-neutral-secondary text-xs"><span data-offer-total class="latin">0</span> / <span class="latin">4</span> · <span class="font-bold text-primary latin">EGP 250</span></span>
+      <div data-offer-sticky class="sticky-buybar offer-bar">
+        <div class="sticky-buybar__in">
+          <div class="hidden lg:flex flex-col flex-1 min-w-0">
+            <p class="font-bold text-[#062A1C] text-base leading-6 truncate">عرض معمول - اختر 4 علب</p>
+            <span class="font-bold text-primary text-base leading-6 latin">EGP 250</span>
           </div>
-          <button type="button" data-offer-sticky-add tabindex="-1"
-                  class="bg-cta hover:bg-cta-hover disabled:bg-cta-light px-5 xl:px-8 py-2.5 rounded-full font-semibold text-white disabled:text-neutral-secondary text-sm whitespace-nowrap transition-colors shrink-0">أضف للسلة</button>
+          <span data-offer-slots class="offer-slots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <button type="button" data-offer-add aria-disabled="true" class="offer-cta flex-1 lg:flex-none"><span data-offer-label>اختر <span class="latin">4</span></span></button>
         </div>
       </div>
     </main>

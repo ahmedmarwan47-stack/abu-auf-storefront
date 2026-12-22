@@ -1573,13 +1573,10 @@ def gift_toggle():
               </div>"""
 
 
-def checkout_summary(lines_html, subtotal, total, delivery_fee, interactive=True):
+def checkout_summary(lines_html, subtotal, total, delivery_fee):
     """
-    The order summary shared by checkout and the card-payment page.
-
-    It lives here rather than in either page because those two screens must
-    never be able to print different numbers for the same basket. Same hooks on
-    both (`data-cart-lines`, `data-cart-subtotal`, `data-cart-discount`,
+    The order summary on checkout. Same hooks as the cart page
+    (`data-cart-lines`, `data-cart-subtotal`, `data-cart-discount`,
     `data-cart-total`), so renderCart in scripts.js remains the single renderer.
     The build-time figures are a pre-boot placeholder only.
 
@@ -1599,30 +1596,16 @@ def checkout_summary(lines_html, subtotal, total, delivery_fee, interactive=True
 
     Extras order: note, gift, then the two MONEY controls, so whatever changes
     the price sits directly above the price.
-
-    `interactive=False` is the card-payment step: the shopper must not be able
-    to change anything about the MONEY there, so the wallet switch, the promo
-    field and the gift switch are dropped — an applied code shows as a locked
-    chip and the wallet as a line in the totals. The order note is not money
-    and stays editable (Ahmed, 2026-08-05). The "تعديل" link back to the cart
-    is dropped too: it leads to the one page that changes the amount.
     """
-    edit_link = ('<a href="cart.html" class="link-sweep font-semibold text-cta text-sm">تعديل</a>'
-                 if interactive else "")
-    if interactive:
-        # The note leads and the gift switch follows it, at every width
-        # (Ahmed, 2026-12-08). Wallet and promo stay last, beside the price.
-        extras_inner = f"""
+    edit_link = '<a href="cart.html" class="link-sweep font-semibold text-cta text-sm">تعديل</a>'
+    # The note leads and the gift switch follows it, at every width (Ahmed,
+    # 2026-12-08). Wallet and promo stay last, beside the price.
+    extras_inner = f"""
               <div>{order_notes()}
               </div>
 {gift_toggle()}
 {wallet_toggle()}
 {promo_field(uid="checkout")}"""
-    else:
-        extras_inner = f"""
-{promo_field(readonly=True)}
-              <div>{order_notes()}
-              </div>"""
     return f"""
           <aside aria-label="ملخص الطلب"
                  class="contents lg:flex lg:flex-col lg:gap-5 lg:bg-white lg:shadow-custom4 lg:p-6 lg:rounded-[20px] lg:sticky lg:top-4 lg:self-start lg:col-start-2 lg:row-start-2 lg:row-span-2 min-w-0">
@@ -1650,7 +1633,7 @@ def checkout_summary(lines_html, subtotal, total, delivery_fee, interactive=True
                 <div>
                   <div class="flex flex-col gap-4 pt-4 lg:pt-0 lg:max-h-[296px] lg:overflow-y-auto" data-cart-lines>{lines_html}
                   </div>
-                  {('<div class="lg:hidden pt-3 text-end">' + edit_link + '</div>') if edit_link else ''}
+                  <div class="lg:hidden pt-3 text-end">{edit_link}</div>
                 </div>
               </div>
             </div>
@@ -1695,28 +1678,10 @@ def checkout_summary(lines_html, subtotal, total, delivery_fee, interactive=True
           </aside>"""
 
 
-def promo_field(readonly=False, uid="field"):
+def promo_field(uid="field"):
     """
     Promo code — the control that replaced a dead link.
-
-    `readonly=True` is the payment step (Ahmed, 2026-08-03): a code is entered
-    earlier, so payment must SHOW an applied code but never let you edit or
-    remove it — and show nothing at all when none was applied. That is exactly
-    the `data-promo-applied` chip with no trigger, no input and no إلغاء button.
-    syncPromoUI already drives it (it only touches whichever of open/box/applied
-    it finds), so the read-only wrapper just carries the chip. `contents` on the
-    wrapper keeps it out of the summary's flex flow, so the whole block
-    collapses to zero height — no stray gap — until a code is actually applied.
     """
-    if readonly:
-        return f"""
-              <div data-promo class="contents">
-                <div data-promo-applied hidden class="flex items-center gap-2 bg-[#E9F3E6] px-3 py-2 rounded-xl">
-                  <img src="images/abuauf/icons/discount-tag-3d.png" alt="" class="w-auto h-8 shrink-0" />
-                  <span class="min-w-0 text-[#163300] text-sm truncate">تم تطبيق <span class="font-bold latin" data-promo-applied-code></span></span>
-                </div>
-              </div>"""
-
     # Full (editable) promo control below — used by the cart and checkout.
     # ALWAYS OPEN (Ahmed, 2026-12-06): there is no closed "هل لديك برومو كود؟"
     # trigger any more, on any page — the drawer's copy in scripts.js follows
@@ -1764,7 +1729,7 @@ def promo_field(readonly=False, uid="field"):
               </div>"""
 
 
-def order_notes(readonly=False):
+def order_notes():
     """
     Order note — reworked from an accordion to the same trigger → input →
     applied pattern as the promo field (Ahmed, 2026-08-04), so it groups with
@@ -1772,12 +1737,7 @@ def order_notes(readonly=False):
     cart and checkout; scripts.js persists it under abuauf:orderNote and swaps
     the three states off the stored note (initOrderNotes -> syncNoteUI).
 
-    `readonly=True` is the PAYMENT step (Ahmed, 2026-08-04): a note added on the
-    previous step is shown but can't be edited or removed here — there is no
-    trigger, no editor and no remove X, and the whole block is hidden when no
-    note was left. syncNoteUI reveals it and fills the text.
-
-    Three states (interactive only):
+    Three states:
       - TRIGGER (default, closed): a "+ أضف ملاحظة على الطلب" button that opens
         the editor, mirroring the promo trigger's affordance (a glyph chip then
         the label).
@@ -1787,17 +1747,6 @@ def order_notes(readonly=False):
         (anywhere but the X) reopens the editor; `.note-filled` (styles.css)
         gives it a hover cue so a shopper knows the note is editable.
     """
-    if readonly:
-        # Locked view for the payment step: note glyph + text, no controls.
-        # Hidden until syncNoteUI finds a stored note.
-        return f"""
-              <div data-note data-note-readonly hidden class="flex flex-col gap-2">
-                <span class="font-semibold text-neutral-secondary text-xs">ملاحظة الطلب</span>
-                <div class="flex items-center gap-2 bg-interaction-base px-3 py-2.5 border border-neutral-divider rounded-xl">
-                  <span class="shrink-0 text-primary"><span class="block w-4 h-4">{ICON['note']}</span></span>
-                  <span class="flex-1 min-w-0 text-[#062A1C] text-sm" data-note-text></span>
-                </div>
-              </div>"""
     return f"""
               <div data-note class="flex flex-col gap-2">
                 <button type="button" data-note-open class="flex items-center gap-2 self-start min-h-11 font-semibold text-cta text-sm">
@@ -2184,8 +2133,8 @@ def product_card(p, slide=True, cat=None):
                          button itself would regress the audited 44px floor,
                          and growing the control would resize the card on the
                          add-button swap. -->
-                    <button type="button" data-card-step="-1" aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4">{ICON['minus']}</span></span></button>
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
+                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus>{ICON['minus']}</span><span class="w-4 h-4" data-line-dec-trash hidden>{ICON['trash']}</span></span></button>
                     <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
                     <button type="button" data-card-step="1" aria-label="زيادة"
                             class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4">{ICON['plus']}</span></span></button>
@@ -2605,7 +2554,7 @@ def page(title_text, description, body, page_id, path, main_class="overflow-x-cl
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{e(title_text)}</title>
     <meta name="description" content="{e(description)}" />
     {social}

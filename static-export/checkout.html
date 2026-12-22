@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>إتمام عملية الشراء | أبو عوف</title>
     <meta name="description" content="أكمل بيانات التوصيل وأتمم طلبك من أبو عوف بأمان." />
     <meta name="theme-color" content="#163300" />
@@ -25,8 +25,8 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=7d0669c5bd" />
-    <link rel="stylesheet" href="styles.css?v=e05b5f29a7" />
+    <link rel="stylesheet" href="tailwind.css?v=c97be47cb5" />
+    <link rel="stylesheet" href="styles.css?v=414655827c" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
          64x64. It replaced the glossy 3D spec-leaf.png, which was our pick.
@@ -40,8 +40,8 @@
          always defined window.ABUAUF_I18N by the time scripts.js boots and
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
-    <script defer src="i18n-en.js?v=102b188004"></script>
-    <script defer src="scripts.js?v=50407fed5a"></script>
+    <script defer src="i18n-en.js?v=e62a438656"></script>
+    <script defer src="scripts.js?v=81ff863ce1"></script>
   </head>
   <body data-page="checkout" data-path="/checkout" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -377,14 +377,17 @@
               </fieldset>
             </fieldset>
 
-            <!-- PAYMENT is on this page now (Ahmed, 2026-12-06). Only a card
-                 leaves it — for payment.html, which takes the card details. COD
-                 and Etisalat Cash place the order from here. Every option is a
-                 mark the client's own footer already shows. -->
+            <!-- PAYMENT finishes on this page whatever the method (Ahmed,
+                 2026-12-22). A card opens its fields right under the option,
+                 inside the same outline; the others have nothing to fill in.
+                 Every option is a mark the client's own footer already shows. -->
             <fieldset class="flex flex-col gap-3" data-payment-section>
               <legend class="mb-3 font-bold text-[#062A1C] text-lg">طريقة الدفع</legend>
               <div class="flex flex-col gap-3" data-payment-options>
-                <div class="flex">
+                <div data-card-option class="card-option">
+                  <div class="flex">
+                <!-- card-brands: the detected brand stays lit as the number is
+                     typed, the other dims (data-brand, scripts.js). -->
 
                 <!-- min-w-0 on BOTH nested flex children. A flex item's
                      min-width is `auto`, so without these the label column
@@ -401,7 +404,7 @@
                   <input type="radio" name="payment-method" value="card" class="peer sr-only" />
                   <span class="flex justify-between items-center gap-3 bg-white px-5 py-4 border-2 border-neutral-divider peer-checked:border-cta rounded-xl transition-colors h-full">
                     <span class="radio-card__body flex items-center gap-3 min-w-0">
-                      <span class="text-cta shrink-0"><span class="flex items-center gap-1.5 shrink-0"><img src="images/abuauf/payments/pay-visa.svg" alt="" class="h-6 w-auto object-contain" /><img src="images/abuauf/payments/pay-mastercard.svg" alt="" class="h-6 w-auto object-contain" /></span></span>
+                      <span class="text-cta shrink-0"><span class="card-brands" data-card-brands><span class="flex items-center gap-1.5 shrink-0"><img src="images/abuauf/payments/pay-visa.svg" alt="" class="h-6 w-auto object-contain" /><img src="images/abuauf/payments/pay-mastercard.svg" alt="" class="h-6 w-auto object-contain" /></span></span></span>
                       <span class="radio-card__text flex flex-col min-w-0">
                         <span class="font-semibold text-[#062A1C] text-base">بطاقة ائتمان</span>
                         <span class="radio-card__sub text-neutral-secondary text-xs">فيزا أو ماستركارد</span>
@@ -410,6 +413,65 @@
                     <span class="radio-dot shrink-0" aria-hidden="true"></span>
                   </span>
                 </label>
+                  </div>
+
+                  <div data-card-panel class="card-panel">
+                    <fieldset data-card-fields disabled class="min-w-0">
+                      <legend class="sr-only">بيانات البطاقة</legend>
+                      <div class="flex flex-col gap-4 px-4 sm:px-5 pt-1 pb-5">
+
+                      <div class="flex flex-col gap-1.5 min-w-0" data-card-field>
+                        <label for="card-number" class="font-medium text-neutral-secondary text-sm leading-5">رقم البطاقة<span class="text-accent-error">*</span></label>
+                        <input type="text" id="card-number" autocomplete="cc-number" inputmode="numeric" dir="ltr"
+                               maxlength="23" placeholder="0000 0000 0000 0000" required aria-describedby="card-number-err"
+                               class="bg-white px-4 py-3 border-2 border-neutral-divider focus:border-cta rounded-xl outline-none w-full min-w-0 text-[#062A1C] text-base text-start transition-colors latin" />
+                        <p id="card-number-err" data-card-error hidden class="text-accent-error text-xs leading-[18px]"></p>
+                      </div>
+                      <div class="gap-3 sm:gap-4 grid grid-cols-2">
+
+                      <div class="flex flex-col gap-1.5 min-w-0" data-card-field>
+                        <label for="card-exp" class="font-medium text-neutral-secondary text-sm leading-5">تاريخ الانتهاء<span class="text-accent-error">*</span></label>
+                        <input type="text" id="card-exp" autocomplete="cc-exp" inputmode="numeric" dir="ltr"
+                               maxlength="7" placeholder="MM / YY" required aria-describedby="card-exp-err"
+                               class="bg-white px-4 py-3 border-2 border-neutral-divider focus:border-cta rounded-xl outline-none w-full min-w-0 text-[#062A1C] text-base text-start transition-colors latin" />
+                        <p id="card-exp-err" data-card-error hidden class="text-accent-error text-xs leading-[18px]"></p>
+                      </div>
+
+                      <div class="flex flex-col gap-1.5 min-w-0" data-card-field>
+                        <label for="card-cvc" class="font-medium text-neutral-secondary text-sm leading-5">رمز الأمان (CVV)<span class="text-accent-error">*</span></label>
+                        <input type="text" id="card-cvc" autocomplete="cc-csc" inputmode="numeric" dir="ltr"
+                               maxlength="4" placeholder="123" required aria-describedby="card-cvc-err"
+                               class="bg-white px-4 py-3 border-2 border-neutral-divider focus:border-cta rounded-xl outline-none w-full min-w-0 text-[#062A1C] text-base text-start transition-colors latin" />
+                        <p id="card-cvc-err" data-card-error hidden class="text-accent-error text-xs leading-[18px]"></p>
+                      </div>
+                      </div>
+                      <!-- Text, not digits, so it is its own markup rather than
+                           a flag on _card_input. -->
+                      <div class="flex flex-col gap-1.5 min-w-0" data-card-field>
+                        <label for="card-name" class="font-medium text-neutral-secondary text-sm leading-5">الاسم على البطاقة<span class="text-accent-error">*</span></label>
+                        <input type="text" id="card-name" autocomplete="cc-name" dir="ltr" required aria-describedby="card-name-err"
+                               placeholder="AHMED MOHAMED"
+                               class="bg-white px-4 py-3 border-2 border-neutral-divider focus:border-cta rounded-xl outline-none w-full min-w-0 text-[#062A1C] text-base text-start uppercase transition-colors latin" />
+                        <p id="card-name-err" data-card-error hidden class="text-accent-error text-xs leading-[18px]"></p>
+                      </div>
+
+                      <div data-card-result hidden tabindex="-1" role="group" aria-labelledby="card-reason" class="card-result">
+                        <p class="flex items-center gap-2 font-bold text-accent-error text-base leading-6">
+                          <span class="w-6 h-6 shrink-0" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5.32171 9.68293C7.73539 5.41199 8.94222 3.27651 10.5983 2.72681C11.5093 2.4244 12.4907 2.4244 13.4017 2.72681C15.0578 3.27651 16.2646 5.41199 18.6783 9.68293C21.092 13.9539 22.2988 16.0893 21.9368 17.8293C21.7376 18.7866 21.2469 19.6549 20.535 20.3097C19.241 21.5 16.8274 21.5 12 21.5C7.17265 21.5 4.75897 21.5 3.46496 20.3097C2.75308 19.6549 2.26239 18.7866 2.06322 17.8293C1.70119 16.0893 2.90803 13.9539 5.32171 9.68293Z" stroke="currentColor" stroke-width="1.5"/><path d="M12.2422 17V13C12.2422 12.5286 12.2422 12.2929 12.0957 12.1464C11.9493 12 11.7136 12 11.2422 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.992 9H12.001" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                          <span id="card-reason" data-card-reason></span>
+                        </p>
+                        <p class="text-[#062A1C] text-sm leading-5">لم نستلم أي مبلغ، وطلبك محفوظ كما هو.</p>
+                        <button type="button" data-card-cod
+                                class="flex justify-center items-center bg-cta hover:bg-cta-hover mt-1 px-4 py-2.5 rounded-full w-full min-h-12 font-semibold text-white text-base leading-6 text-center transition-colors"><span>أكمل الطلب بالدفع عند الاستلام</span></button>
+                      </div>
+
+                      <p class="flex items-start gap-2 text-neutral-secondary text-xs leading-[18px]">
+                        <span aria-hidden="true">🔒</span>
+                        <span>بيانات البطاقة لا تُحفظ على هذا الجهاز ولا تُرسل إلا لبوابة الدفع عند التأكيد.</span>
+                      </p>
+                      </div>
+                    </fieldset>
+                  </div>
                 </div>
                 <!-- COD is blocked for a gift order, live, on this page — the
                      gift card states it, and the switch now sits on the same
@@ -768,10 +830,9 @@
           </aside>
 
           <!-- The CTA, its own grid item: last on phones (after the payment
-               summary), under the form at lg. Its label and destination follow
-               the payment method (scripts.js syncCheckoutCTA): "المتابعة للدفع"
-               for a card, "تأكيد الطلب" for anything paid on delivery or from
-               the wallet. data-cart-checkout keeps the empty / below-minimum
+               summary), under the form at lg. Its label follows the payment
+               method (scripts.js syncCheckoutFlow): "ادفع EGP 262" for a card,
+               "تأكيد الطلب" for anything paid on delivery or from the wallet. data-cart-checkout keeps the empty / below-minimum
                gate renderCart already applies to every checkout CTA. -->
           <div class="flex flex-col gap-3 order-6 lg:order-none lg:col-start-1 lg:row-start-3 min-w-0">
             <button type="submit" data-checkout-submit data-cart-checkout
@@ -779,9 +840,6 @@
               <span data-cta-label>تأكيد الطلب</span>
               <span data-cta-amount class="latin"></span>
             </button>
-            <p data-cta-card-note hidden class="text-neutral-secondary text-xs text-center leading-[18px]">
-              ستنتقل لصفحة آمنة لإدخال بيانات البطاقة. لن يتغير المبلغ بعد هذه الخطوة.
-            </p>
           </div>
         </form>
       </section>

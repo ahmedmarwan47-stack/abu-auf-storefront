@@ -13,9 +13,9 @@ bar — and swaps ONLY the purchase controls for the builder below. Nothing on
 the product page is cut, and a change to it reaches the offer automatically.
 
 The builder rows are rendered here, once; initOffer() in scripts.js repaints
-numbers and disabled states from the JSON config, so focus survives every
+numbers, slots and button labels from the JSON config, so focus survives every
 press (the same reason the cart drawer is a keyed reconcile, not an innerHTML
-swap). With JS off the page is the full product page with a disabled button.
+swap).
 """
 import json
 
@@ -27,42 +27,57 @@ SLUG = offer_slug(BUNDLES[0])
 
 
 def _row(b, it):
-    """One flavour, one card — and it stays one card. It never expands into
-    variant lines or a picker the way the smart-light rows did: the flavour IS
-    the choice, so the stepper on the card is the whole interaction."""
-    sub = (f'<span class="text-neutral-secondary text-sm">{e(b["unit_ar"])} {e(b["pack_ar"])}</span>'
-           if b.get("pack_ar") else "")
-    name = e(it["ar"])
+    """One flavour, one compact card, two to a row (Ahmed, 2026-12-22).
+
+    Photo, SHORT name, stepper — nothing the card's neighbours repeat: "معمول"
+    is in the page title and "12 قطعة لكل علبة" is the line under it, so on the
+    card they only pushed the button down the page.
+
+    Two shapes off the card's OWN width, not the screen's (a container query
+    in styles.css, .offer-cell): narrow, the stepper sits under the name; from
+    250px, all three share one line. So a card is right on a phone, in the
+    desktop column at any width, and as the odd last card that spans both
+    columns."""
+    name = e(it["short"])
     return f"""
-                <li data-offer-row data-key="{e(it['key'])}" data-picked="false"
-                    class="offer-row items-center gap-x-3 gap-y-2 grid grid-cols-[auto_minmax(0,1fr)] min-[360px]:grid-cols-[auto_minmax(0,1fr)_auto] bg-white px-3 py-2.5 border border-neutral-divider rounded-2xl">
-                  <!-- One grid, two shapes. From 360px: [photo | name | stepper]
-                       on one line. At 320 the stepper left the
-                       name ~75px and clipped "بالشيكولاتة", so the
-                       stepper drops under the name in the same card — the
-                       card never opens or closes, it just reflows. -->
-                  <img src="{e(it['img'])}" alt="{name}" loading="lazy"
-                       class="row-span-2 min-[360px]:row-span-1 bg-interaction-base p-1 rounded-xl w-16 h-16 object-contain" />
-                  <span class="flex flex-col gap-1 min-w-0">
-                    <span data-offer-name class="font-semibold text-[#062A1C] text-sm sm:text-base leading-5">{name}</span>
-                    {sub}
-                  </span>
-                  <!-- The stepper as a grey track with the buttons inside it.
-                       dir="ltr" pins + to the right, as the cart drawer does.
-                       size-9 (36px), not the 44px goal: the compact card Ahmed
-                       asked for (2026-11-02, "smaller like smart light") is
-                       sized by this track, and 36px stays well clear of the
-                       24px floor with the count between the two buttons.
-                       DESIGN-NOTES §7. -->
-                  <div dir="ltr" role="group" aria-label="{name}"
-                       class="inline-flex justify-self-end min-[360px]:justify-self-auto items-center gap-0.5 bg-interaction-base p-0.5 rounded-full">
-                    <button type="button" data-offer-step="-1" disabled aria-label="إنقاص {name}"
-                            class="place-items-center grid disabled:opacity-40 hover:bg-white rounded-full size-9 text-[#062A1C] transition-colors disabled:cursor-not-allowed"><span class="w-4 h-4">{ICON['minus']}</span></button>
-                    <output data-offer-qty aria-live="polite" class="min-w-[2.5ch] font-bold text-[#062A1C] text-base text-center latin">0</output>
-                    <button type="button" data-offer-step="1" aria-label="زيادة {name}"
-                            class="offer-plus place-items-center grid bg-white disabled:opacity-40 rounded-full size-9 text-[#062A1C] transition-colors disabled:cursor-not-allowed"><span class="w-4 h-4">{ICON['plus']}</span></button>
+                <li data-offer-row data-key="{e(it['key'])}" data-picked="false" class="offer-row">
+                  <div class="offer-cell">
+                    <img src="{e(it['img'])}" alt="" loading="lazy" />
+                    <span data-offer-name class="offer-name">{name}</span>
+                    <div data-offer-stepper role="group" aria-label="{e(it['ar'])}" class="mini-stepper">
+                      <button type="button" data-offer-step="-1" disabled aria-label="إنقاص {e(it['ar'])}" class="mini-step"><span>{ICON['minus']}</span></button>
+                      <output data-offer-qty aria-live="polite" class="latin">0</output>
+                      <button type="button" data-offer-step="1" aria-label="زيادة {e(it['ar'])}" class="mini-step mini-step--plus"><span>{ICON['plus']}</span></button>
+                    </div>
                   </div>
                 </li>"""
+
+
+# Above this many the slots would wrap or shrink past recognition, so the bar
+# counts instead: "2 من 12".
+MAX_SLOTS = 6
+
+
+def _slots(b):
+    """One box per unit in the bundle, filled with the picked flavour's photo
+    as the shopper goes (initOffer). It is the progress bar: it says how many,
+    how many left AND which, in the same space. Decorative to a screen reader,
+    which gets the count from [data-offer-total] instead."""
+    if b["size"] > MAX_SLOTS:
+        return (f'<span class="font-bold text-[#062A1C] text-base whitespace-nowrap shrink-0">'
+                f'<span data-offer-total class="latin">0</span> <span>من</span> '
+                f'<span class="latin">{b["size"]}</span></span>')
+    return ('<span data-offer-slots class="offer-slots" aria-hidden="true">'
+            + '<i></i>' * b["size"] + '</span>')
+
+
+def _cta(b, cls=""):
+    """The builder's button, drawn twice (in the page at lg, in the bar) and
+    painted once: initOffer writes every [data-offer-add] together. Not
+    `disabled` while the bundle is short — a press then scrolls to the
+    flavours, which is more use than a dead button."""
+    return (f'<button type="button" data-offer-add aria-disabled="true" class="offer-cta {cls}">'
+            f'<span data-offer-label>اختر <span class="latin">{b["size"]}</span></span></button>')
 
 
 def pack_html(b):
@@ -79,12 +94,11 @@ def builder_html(b):
         "id": "offer:" + b["slug"],
         "name": b["name_ar"],
         "price": b["price"],
+        "priceLabel": f"EGP {money(b['price'])}",
         "size": size,
         "maxEach": b.get("max_each"),
         "image": b["images"][0],
-        "unit": b["unit_ar"],
-        "units": b["unit_plural_ar"],
-        "items": [{"key": it["key"], "short": it["short"]} for it in b["items"]],
+        "items": [{"key": it["key"], "short": it["short"], "img": it["img"]} for it in b["items"]],
     }
     # `</` can never appear inside the JSON, so it cannot close the script tag.
     config_json = json.dumps(config, ensure_ascii=False).replace("</", "<\\/")
@@ -93,12 +107,12 @@ def builder_html(b):
         if b.get("compare_at") else ""
     )
     cap_note = (
-        f'<p class="text-neutral-secondary text-xs">حد أقصى <span class="latin">{b["max_each"]}</span> من كل نكهة.</p>'
+        f'<p data-offer-cap class="offer-cap">حد أقصى <span class="latin">{b["max_each"]}</span> من كل نكهة.</p>'
         if b.get("max_each") else ""
     )
     rows = "".join(_row(b, it) for it in b["items"])
     return f"""
-            <div data-offer class="flex flex-col gap-5">
+            <div data-offer class="flex flex-col gap-4">
               <script type="application/json" data-offer-config>{config_json}</script>
               <!-- Same yellow marker-band price as every product page. It is
                    the offer's ONE price and never moves with the mix. -->
@@ -107,60 +121,48 @@ def builder_html(b):
                 <span style="line-height:.6" class="bg-accent-yellow px-3 rounded font-bold text-[#062A1C] text-2xl latin">EGP {money(b["price"])}</span>
               </div>
 
-              <!-- Progress, then the cards, then "clear", then the CTA — the
-                   smart-light builder's order, so the add button is always the
-                   last thing in the builder. One text node per word, so the
-                   exact-match dictionary translates each and the English reads
-                   "0 of 4 selected". The count is the same size and weight as the
-                   words around it (Ahmed, 2026-11-02). -->
-              <div class="flex flex-col gap-3">
-                <div class="flex flex-wrap justify-between items-baseline gap-2">
-                  <p class="font-semibold text-[#062A1C] text-base sm:text-lg"><span data-offer-total class="latin">0</span> <span>من</span> <span class="latin">{size}</span> <span>تم اختيارها</span></p>
-                  <p data-offer-left data-done="false" class="offer-left text-base sm:text-lg">متبقي <span class="latin">{size}</span> للاختيار</p>
-                </div>
-                <div data-offer-bar role="progressbar" aria-label="تقدّم اختيار العرض" aria-valuemin="0" aria-valuemax="{size}" aria-valuenow="0"
-                     class="bg-interaction-base rounded-full h-2 overflow-hidden">
-                  <div data-offer-fill class="offer-fill bg-cta rounded-full h-full" style="width:0%"></div>
+              <!-- Count and "clear" on one line, the cap under it, then the
+                   cards. One text node per word, so the exact-match dictionary
+                   translates each and the English reads "0 of 4 selected". -->
+              <div class="flex flex-col">
+                <div class="flex justify-between items-center gap-3 min-h-11">
+                  <h2 class="sr-only">اختر النكهات</h2>
+                  <p class="font-semibold text-[#062A1C] text-base leading-6"><span data-offer-total class="latin">0</span> <span>من</span> <span class="latin">{size}</span> <span>تم اختيارها</span></p>
+                  <button type="button" data-offer-clear hidden
+                          class="min-h-11 font-semibold text-cta text-sm underline underline-offset-4 shrink-0">مسح الكل</button>
                 </div>
                 {cap_note}
               </div>
 
-              <h2 class="sr-only">اختر النكهات</h2>
-              <ul data-offer-rows class="flex flex-col gap-2">{rows}
+              <ul data-offer-rows class="offer-grid">{rows}
               </ul>
 
-              <div>
-                <button type="button" data-offer-clear
-                        class="min-h-11 font-semibold text-cta text-base underline underline-offset-4">مسح الكل</button>
+              <!-- At lg the button is here, under the flavours, and the
+                   floating bar repeats it once this one is off screen. On
+                   phones there is only the bar, which never leaves. -->
+              <div data-offer-cta-block class="hidden lg:flex items-center gap-4">
+                {_slots(b)}
+                {_cta(b, "flex-1")}
               </div>
-
-              <div data-offer-cta-block class="flex flex-col gap-3">
-                <button type="button" data-offer-add disabled
-                        class="btn-elevate bg-cta hover:bg-cta-hover disabled:bg-neutral-divider py-4 sm:py-5 rounded-full w-full font-semibold text-white disabled:text-neutral-secondary text-base sm:text-lg transition-colors disabled:cursor-not-allowed">
-                  <span data-offer-label>أضف <span class="latin">{size}</span> للمتابعة</span>
-                </button>
-                <p class="text-neutral-secondary text-sm text-center">السعر ثابت مهما اختلف توزيع النكهات.</p>
-              </div>
+              <p class="text-neutral-secondary text-sm leading-5 lg:text-center">السعر ثابت مهما اختلف توزيع النكهات.</p>
             </div>"""
 
 
 def sticky_html(b):
-    """The product page's sticky bar, for an offer: forwards to
-    [data-offer-add], owns no state. Same placement as the product page's bar
-    — bottom on mobile, under the sticky nav at lg (Ahmed, 2026-11-02)."""
+    """The bundle's bar: the slots and the button, on the bottom edge. Always
+    on screen on phones, where it stands in for the bottom nav; at lg the same
+    floating card as the product page's, up whenever the button in the page is
+    not (Ahmed, 2026-12-22). It is painted by initOffer from the same draft as
+    the page, so the two cannot disagree."""
     return f"""
-      <div data-offer-sticky aria-hidden="true"
-           class="sticky-buybar fixed inset-x-0 bottom-0 lg:bottom-auto lg:top-12 z-30
-                  bg-white border-neutral-divider border-t lg:border-t-0 lg:border-b">
-        <div class="flex items-center gap-3 lg:gap-6 mx-auto px-4 max-w-[1536px] py-3">
-          <img src="{e(b["images"][0])}" alt=""
-               class="hidden sm:block bg-interaction-base p-1 rounded-xl w-12 xl:w-14 h-12 xl:h-14 object-contain shrink-0" />
-          <div class="flex flex-col flex-1 min-w-0">
-            <p class="font-bold text-[#062A1C] text-sm xl:text-base truncate">{e(b["name_ar"])}</p>
-            <span class="text-neutral-secondary text-xs"><span data-offer-total class="latin">0</span> / <span class="latin">{b["size"]}</span> · <span class="font-bold text-primary latin">EGP {money(b["price"])}</span></span>
+      <div data-offer-sticky class="sticky-buybar offer-bar">
+        <div class="sticky-buybar__in">
+          <div class="hidden lg:flex flex-col flex-1 min-w-0">
+            <p class="font-bold text-[#062A1C] text-base leading-6 truncate">{e(b["name_ar"])}</p>
+            <span class="font-bold text-primary text-base leading-6 latin">EGP {money(b["price"])}</span>
           </div>
-          <button type="button" data-offer-sticky-add tabindex="-1"
-                  class="bg-cta hover:bg-cta-hover disabled:bg-cta-light px-5 xl:px-8 py-2.5 rounded-full font-semibold text-white disabled:text-neutral-secondary text-sm whitespace-nowrap transition-colors shrink-0">أضف للسلة</button>
+          {_slots(b)}
+          {_cta(b, "flex-1 lg:flex-none")}
         </div>
       </div>"""
 

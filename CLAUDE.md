@@ -115,11 +115,15 @@ the layout, or the offer silently loses whatever the product page gains next.
 `[data-product]` host. `initOffer()` repaints server-rendered rows (never
 innerHTML), keeps the draft under `abuauf:offer:<slug>`, and adds ONE cart line
 `offer:<slug>:<mix>` carrying `mix`/`offer`, printed by `offerMixHTML()`. Real
-photos only — DESIGN-NOTES §1. The builder's order is fixed (Ahmed,
-2026-11-02, to the smart-light reference): progress → one bordered card per
-flavour that **never expands or collapses** → مسح الكل → the CTA last. Cards
-are compact (64px photo, 36px stepper buttons). The offer's sticky bar uses the
-product page's placement: bottom on mobile, under the nav at `lg`.
+photos only — DESIGN-NOTES §1. The builder (Ahmed, 2026-12-22): count and
+مسح الكل on one line, then **two flavour cards per row at every width** — short
+name, photo, stepper, laid out from the card's OWN width by a container query,
+an odd last card spanning both — then the slots and the CTA. **The slots are the
+progress bar**: one box per unit, filled with the picked flavour's photo; above
+`MAX_SLOTS` (6) they become a count. Short of a full bundle the CTA is
+`aria-disabled`, not `disabled`, and scrolls to the flavours. The bar is always
+up on phones (there is no in-page CTA and no bottom nav on this page) and, from
+`lg`, whenever the in-page CTA is off screen.
 
 **Free gift with every pack** — `GIFT_OFFERS` in `build/catalog.py` maps a
 product id to the ids its gift can be chosen from; `gift_picker()` renders the
@@ -140,11 +144,40 @@ for a `−/n/+` control (`[data-card-stepper]`, `[data-card-step]`,
 `[data-card-qty]`). It is not separate state: `syncCardSteppers()` runs on every
 `cart:change` and reads the store by the card's `data-id`, so every card for the
 same product stays in step, the drawer and the cards agree, and a reload
-restores it. Stepping below 1 removes the line and the add button returns. Each
-`+` fires the flight again — that repetition is the point, don't quietly drop
-it. The control and the add button carry the **same `basis-[104px]`** so they
+restores it. Stepping below 1 removes the line and the add button returns. **Only the add button flies the
+product in; `+` and `−` never do** (Ahmed, 2026-12-22, reversing the earlier
+"every + repeats it"): the number rolls and the badge ticks at once. Same rule
+on the product page (first `+` only) and nothing flies from inside the cart.
+`−` is bare and turns into the bin at 1; `+` carries the CTA fill; `+` is on the
+right in both languages. The control and the add button carry the **same `basis-[104px]`** so they
 wrap identically and the card never changes height on the swap; read the `basis`
 vs `min-width` note in `DESIGN-NOTES.md` §8 before touching those numbers.
+
+**Phone navigation (below `md`)** — `bottomNavHTML()`: الرئيسية, المنتجات,
+السلة, حسابي. There is no hamburger and no masthead cart on phones; the header is
+logo + search. المنتجات and حسابي open `.tab-panel`s that sit ABOVE the bar.
+Its icons are Hugeicons Pro, rounded (Ahmed's Figma): `TAB_ICON` holds the
+stroke drawing (at rest) and the solid one (current tab) of each; CSS shows one.
+The login button is a fixed foot of the account panel, never its first row.
+**One thing owns the bottom edge at a time:** the nav is not rendered at checkout
+or on an offer page, and steps aside for the buy bar (`html.buybar-shown`) and
+the keyboard (`html.kb-open`). The cart and the panels push one history entry so
+Back closes them, and make the page behind `inert` (`holdPage()` /
+`releasePage()`) — any new way of opening or closing an overlay has to go through
+`openOverlay()` / `closeOverlay()` or that bookkeeping breaks.
+
+**Cart drawer = cart sheet** — one node, `[data-drawer="cart"]`: a side drawer
+from `md`, docked to the bottom on phones by CSS alone. Lines are
+`cartLineCompactHTML()` there and `cartLineHTML()` on the cart page. Lines, ONE
+rule, suggestions, then a foot with the total and one button that never scrolls
+away; under the minimum the button itself says what is missing. No promo field,
+no free-delivery bar, no "مواصلة التسوق" (Ahmed, 2026-12-22; the bar is still on
+the cart page). Suggestions are chosen when the cart opens (`syncUpsell()`), so a
+card added from there stays put and becomes its stepper.
+
+**Buy bar** — `.sticky-buybar`, shared by the product and offer pages, always
+from the BOTTOM: on the edge below `lg`, a floating card (880px at most, 24px up)
+from `lg`. Placement is all in `styles.css`; `buyBarSwitch()` owns when it shows.
 
 **Motion** — `flyTo(source, target, ghostHTML?, opts?)` arcs a fixed-position
 clone to a destination and resolves on landing; `pulse(el)` is the landing beat.
@@ -156,8 +189,7 @@ the ghost swell in mid-air. Keep the stages separate — a single keyframe list 
 both grows and travels has to compromise its easing and the throw starts before
 the eye has found the object. The pick-up is a CSS transition on an inner
 `.fly-ghost__plate`, kicked off with `void ghost.offsetWidth` and **not** `rAF`,
-which does not fire in a background tab. `opts.quick` is the tighter version
-used for stepper repeats. The destination is clamped into the viewport, so a
+which does not fire in a background tab. The destination is clamped into the viewport, so a
 click that lands before `[data-sticky-actions]` has stuck does not throw the
 item off the top of the screen.
 `badgeHold` freezes the *displayed* cart count while a ghost is in flight so
@@ -210,7 +242,7 @@ inputs: the paint runs from the first star up to the chosen one, which no
 `:checked` sibling selector expresses. `aria-pressed`'s sibling contract applies
 — `aria-checked` is the state and CSS paints off that alone.
 
-**Checkout is one page; only a card leaves it** (Ahmed, 2026-12-06) — the
+**Checkout is one page and nothing leaves it** (Ahmed, 2026-12-22) — the
 whole page grid is one `<form data-checkout-form novalidate>`. The summary
 `<aside>` is `contents` below `lg`, so its three parts (items, extras, totals)
 are re-placed by `order-*` around the form on phones; never render a control
@@ -219,12 +251,19 @@ is chosen (address hidden+disabled for pickup, methods hidden when the wallet
 covers the bill, CTA label) — call it after any
 programmatic `.checked`, which fires no event. Delivery time/method are
 read-only one-line statements ("title • detail", 16px) that never expand, stacked one column (Ahmed's Figma, 2026-12-08): the link at the end of the method and address title rows, and beside the line itself for time, which shows only "خلال 60 دقيقة" or the slot (`[data-choice-pick]`, "حدد اليوم والوقت" / "اختر الفرع", as on the live checkout) opens the picker directly. Delivering, the method section is hidden and its link ("اختر توصيل من الفرع") appears on the address title row as `[data-pick-proxy]`, which just presses the real one, and once that pick stands the same link (`data-label-back`) restores the default; a card with `data-opens` is committed only by
-its picker's confirm (`pendingPick` / `commitPendingPick()`). Submit validates
-with `reportValidity()`, then COD/Etisalat/wallet → `placeOrder()`, card →
-`abuauf:pendingOrder` + `payment.html`. The card page is guarded by
-`pendingStillMatches()` against `orderTotals()` — the one pure copy of the money
-math, which `renderCart` reads too. Card inputs have **no `name`** and are never
-stored. The promo field is **always open** everywhere. DESIGN-NOTES §3.
+its picker's confirm (`pendingPick` / `commitPendingPick()`). Submit checks the form with
+`reportValidity()`, then the card's own fields, then `amountMoved()` (another tab
+changed the basket, code or wallet since the button's figure was painted), then
+`placeOrder()`. **A card opens its fields under its own option** (`card_panel()`
+in `_payment.py`; the inputs have **no `name`** and are never stored).
+`askBank()` is the one stand-in for the gateway: it answers from the card number,
+using published test numbers (…9995 no balance, …0002 declined,
+any other valid number pays). A decline opens under the fields with **one**
+button that finishes the order in cash — no "try another card" button (Ahmed);
+touching a field brings Pay back. A gift order gets the same message
+without the cash button, and Pay stays. No other card states (Ahmed).
+**The promo field is on the cart page and at checkout, always open, and nowhere
+else** — it is deliberately not in the cart drawer/sheet. DESIGN-NOTES §3.
 
 **Saved addresses at checkout** — signed in with addresses on file, the delivery
 step is radio cards side by side, wrapping (never a sideways scroll), with a full-width dashed "add new" bar below, and the form is **not
@@ -456,7 +495,7 @@ These have each cost real time. Read them.
 
 ```bash
 npm install                               # once; Tailwind CLI (v3) for the CSS build
-python3 build/build.py                    # 37 page(s) + 99 fanned-out, no missing assets,
+python3 build/build.py                    # 36 page(s) + 99 fanned-out, no missing assets,
                                           # and rebuilds static-export/tailwind.css
 node --check static-export/scripts.js
 grep -ril 'koueider\|kouider' static-export/   # must return nothing

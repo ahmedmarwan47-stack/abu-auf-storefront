@@ -258,7 +258,6 @@
       "/shop": "shop.html",
       "/cart": "cart.html",
       "/checkout": "checkout.html",
-      "/payment": "payment.html",
       "/thank-you": "thank-you.html",
       "/login": "login.html",
       "/register": "register.html",
@@ -329,7 +328,6 @@
       '<svg viewBox="0 0 29 29" fill="none" class="w-full h-full"><path d="M27.63 27.63 18.88 18.88M21.79 11.58a10.21 10.21 0 1 1-20.42 0 10.21 10.21 0 0 1 20.42 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     location:
       '<svg viewBox="0 0 22 20" fill="none" class="w-full h-full"><path d="M16.75 11.75c-3 0-4 2-4 2h-3l-.14-.22c-.86-1.35-1.29-2.03-1.87-2.52-.51-.43-1.11-.76-1.75-.96-.72-.23-1.53-.23-3.13-.23H.75M16.75 11.75c3 0 4 2 4 2M16.75 11.75 15.23 3.38c-.17-.94-.26-1.4-.5-1.75a2 2 0 0 0-.84-.71c-.39-.17-.86-.17-1.81-.17h-.33M3.75 6.75h2M.75 3.75h4M15.75 5.75h1.42a1.5 1.5 0 0 0 .58-2.9c-.2-.09-.42-.1-.58-.1H15.25M6.75 15.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM18.75 16.75a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    menu: '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M20 7H7M20 12H4M16 17H4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     /* An actual globe. The asset named icon-globe.svg is a chevron-down (a
        misnamed Figma export) — using it as a globe put a dropdown arrow
        beside every language row in the locale popup. */
@@ -382,6 +380,12 @@
     // arriving rather than the same one changing meaning.
     trash:
       '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    // The same two paths as the product page's heart (fav_btn in
+    // components.py): outline at rest, solid once saved.
+    heart:
+      '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 20.5s-7.5-4.6-7.5-9.6a4.4 4.4 0 0 1 7.5-3.1 4.4 4.4 0 0 1 7.5 3.1c0 5-7.5 9.6-7.5 9.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+    heartFull:
+      '<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 20.5s-7.5-4.6-7.5-9.6a4.4 4.4 0 0 1 7.5-3.1 4.4 4.4 0 0 1 7.5 3.1c0 5-7.5 9.6-7.5 9.6Z"/></svg>',
     clock:
       '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   };
@@ -1512,43 +1516,28 @@
                    </div>
                  </div>`
         }
-        <!-- Both side groups are flex-1, so the logo sits dead-centre no
-             matter how many controls each side holds — matching the live
-             site's mx-auto logo without a transform, which keeps it RTL-safe.
-             min-w-0 because a flex-1 child otherwise cannot shrink below its
-             content (the most common bug class in this codebase).
-             Live packs these at 36x36; ours stay 44x44 for WCAG 2.5.5, which
-             is the project's standing accessibility deviation. -->
+        <!-- Logo and search, nothing else (Ahmed, 2026-12-22): the hamburger
+             and the cart moved into the bottom nav (bottomNavHTML), so the
+             logo takes the start edge and search the end. Checkout keeps its
+             bare centred logo. -->
         <div class="relative flex items-center ${checkout ? "justify-center" : "justify-between"} gap-2 bg-primary px-4 py-2 text-white">
           ${
             checkout
               ? ""
-              : `<div class="flex flex-1 items-center gap-1 min-w-0">
-                   <button type="button" data-open="menu" class="place-items-center grid shrink-0 size-11 -ms-2" aria-label="Menu"><span class="w-6 h-6">${ICON.menu}</span></button>
-                 </div>`
+              : ""
           }
           <a href="index.html" class="block shrink-0"><img src="images/abuauf/brand/logo-abuauf-white.webp" alt="أبو عوف" class="w-[120px] h-[31px] object-contain" /></a>
           ${
             checkout
               ? ""
-              : `<!-- Same data-sticky-actions hook as the desktop masthead, so one
-                       scroll handler drives both and they can never disagree about
-                       whether the page has scrolled. The mobile masthead scrolls
-                       away completely - there is no sticky nav at this width - so
-                       without this, search and cart leave the screen entirely and
-                       the only way back to the cart is to scroll to the top. It
-                       also gives the fly-to-cart flight a real on-screen target on
-                       mobile instead of the clamp-to-edge fallback. Parked and
-                       painted by the max-width rule in styles.css. -->
-                 <div data-sticky-actions class="flex flex-1 justify-end items-center gap-1 min-w-0">
+              : `<!-- Same data-sticky-actions hook as the desktop masthead, so
+                       one scroll handler drives both. On phones the masthead
+                       scrolls away completely and this parks as a single round
+                       search button (the max-width rule in styles.css); the
+                       cart is always on screen in the bottom nav. -->
+                 <div data-sticky-actions class="flex justify-end items-center min-w-0">
                    <button type="button" data-open="search" class="place-items-center grid shrink-0 size-11" aria-label="بحث">
                      <img src="images/abuauf/icons/icon-search.svg" alt="" class="w-5 h-5" />
-                   </button>
-                   <button type="button" data-open="cart" class="relative place-items-center grid bg-cta shrink-0 rounded-full text-white size-11" aria-label="السلة">
-                     <span class="w-7 h-7" data-cart-glyph>${ICON.cart}</span>
-                     <!-- Yellow chip ringed in the masthead green, matching the
-                          desktop badge so the two mastheads never disagree. -->
-                     <span class="-top-1 -end-1 absolute place-items-center grid bg-accent-yellow ring-2 ring-primary rounded-full w-5 h-5 font-bold text-[10px] text-[#163300] latin" data-cart-count>2</span>
                    </button>
                  </div>`
           }
@@ -1734,294 +1723,274 @@
   /* ---------------------------------------------------------------
      Overlays: backdrop, cart drawer, mobile menu, search, location
      --------------------------------------------------------------- */
-  function overlaysHTML() {
-    const menuLinks = MAIN_MENU.map(
-      (i) => `
-      <li class="border-b border-neutral-100">
-        <a href="${pageHref(i.url)}" class="flex items-center justify-between min-h-11 py-3.5 text-textSecondary font-medium">${esc(t(i.name))}${i.children ? `<span class="w-4 h-4 text-neutral-secondary">${ICON.arrowRight}</span>` : ""}</a>
-      </li>`,
-    ).join("");
-    const supportLinks = SUPPORT_MENU.map(
-      (i) =>
-        `<li><a href="${pageHref(i.url)}" class="flex items-center min-h-11 py-2 text-neutral-secondary text-sm">${esc(t(i.title))}</a></li>`,
-    ).join("");
+  /* The compact product card (Ahmed's reference, 2026-12-22): three to a
+     375px screen. Photo with the heart in its far corner and ONE control over
+     the photo's bottom edge — a + that opens into − n + — then the price on
+     its marker band, the name on two lines, the pack size.
 
+     A plain [data-product] host, so add, stepper and heart are the same
+     delegated handlers every other card uses; only the paint is its own
+     (.mini-card in styles.css). */
+  function miniCardHTML(p) {
+    return `
+        <article class="mini-card" data-product data-id="${esc(p.id)}" data-name="${esc(p.name)}"
+                 data-price="${p.price}" data-image="${esc(p.img)}">
+          <div class="mini-card__media">
+            <button type="button" data-fav-toggle aria-pressed="false" aria-label="أضف إلى المفضلة" class="fav-btn mini-card__fav">${ICON.heart}${ICON.heartFull}</button>
+            <a href="product-${esc(p.id)}.html" tabindex="-1" aria-hidden="true"><img data-product-img src="${esc(p.img)}" alt="" loading="lazy" /></a>
+            <div class="mini-card__ctl">
+              <button type="button" data-add-to-cart aria-label="اضف الى السلة" class="mini-step mini-step--plus"><span>${ICON.plus}</span></button>
+              <div data-card-stepper hidden class="mini-stepper">
+                <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus>${ICON.minus}</span><span data-line-dec-trash hidden>${ICON.trash}</span></button>
+                <span data-card-qty class="latin">1</span>
+                <button type="button" data-card-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span>${ICON.plus}</span></button>
+              </div>
+            </div>
+          </div>
+          <span class="mini-card__price latin">EGP ${p.price}</span>
+          <a href="product-${esc(p.id)}.html" class="mini-card__name">${esc(p.short)}</a>
+          <span class="mini-card__pack">${esc(p.pack)}</span>
+        </article>`;
+  }
+
+  /* ---------------------------------------------------------------
+     Phone navigation (Ahmed, 2026-12-22: "more appy")
+
+     Four tabs on the bottom edge below md, in place of the hamburger and the
+     masthead's cart button. المنتجات and حسابي open full-height panels ABOVE
+     the bar, so the bar stays under the thumb and one tap switches between
+     them; السلة opens the cart sheet and carries the count.
+
+     One thing owns the bottom edge at a time. The bar is not rendered at
+     checkout or on an offer page (its own bar is always up), steps aside for
+     the product page's buy bar (html.buybar-shown), and goes away while a
+     field has the keyboard up (html.kb-open). All of that is styles.css,
+     under .bottom-nav.
+     --------------------------------------------------------------- */
+  /* Hugeicons Pro, rounded: the stroke set at rest, the solid set for the tab
+     you are on (Ahmed's Figma, 2026-12-22). Exported as they are, two real
+     drawings each: never fake the solid one by filling the outline. */
+  const TAB_ICON = {
+    // home-03
+    home: {
+      line: '<path d="M8.99932 22L8.74868 18.4911C8.61394 16.6046 10.108 15 11.9993 15C13.8906 15 15.3847 16.6046 15.25 18.4911L14.9993 22" stroke-width="1.5" stroke="currentColor"/><path d="M7.02099 4.6L5.58114 5.64106C3.65403 7.03443 2.69047 7.73112 2.25617 8.74938C1.82186 9.76763 1.99837 10.9162 2.35139 13.2135L2.65243 15.1724C3.15287 18.4289 3.40309 20.0572 4.571 21.0286C5.73891 22 7.44633 22 10.8612 22H13.1388C16.5537 22 18.2611 22 19.429 21.0286C20.5969 20.0572 20.8471 18.4289 21.3476 15.1724L21.6486 13.2135C22.0016 10.9162 22.1781 9.76763 21.7438 8.74938C21.3095 7.73112 20.346 7.03443 18.4189 5.64106L16.979 4.6C14.5817 2.86667 13.3831 2 12 2C10.6169 2 9.41829 2.86667 7.02099 4.6Z" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor"/>',
+      solid: '<path d="M9.52396 1.99594C10.3598 1.52688 11.1341 1.25 12.0002 1.25C12.8662 1.25 13.6405 1.52688 14.4764 1.99594C15.2863 2.45043 16.2143 3.12145 17.3813 3.96523L17.3813 3.96525L18.8903 5.05633C19.8269 5.73347 20.5749 6.2743 21.1391 6.77487C21.7216 7.29173 22.1574 7.807 22.4339 8.45513C22.7109 9.10469 22.7779 9.77045 22.7407 10.5381C22.7049 11.2789 22.5675 12.1726 22.3963 13.2871L22.081 15.3387C21.8376 16.9225 21.6438 18.1837 21.3591 19.1662C21.0647 20.1821 20.65 20.9887 19.9088 21.6052C19.1706 22.2192 18.2913 22.4926 17.2171 22.6231C16.8515 22.6675 16.4524 22.6964 16.0167 22.7151L16.2481 18.554C16.4191 16.0923 14.4682 14 11.9994 14C9.53054 14 7.57961 16.0923 7.75069 18.554L7.98199 22.7151C7.54694 22.6963 7.14839 22.6675 6.78321 22.6231C5.70906 22.4926 4.82973 22.2192 4.09156 21.6052C3.35031 20.9887 2.9356 20.1821 2.6412 19.1662C2.3565 18.1836 2.16271 16.9225 1.91934 15.3387L1.60408 13.2872C1.43279 12.1727 1.29543 11.2789 1.25957 10.5381C1.2224 9.77045 1.28941 9.10469 1.56645 8.45513C1.84289 7.807 2.2787 7.29173 2.86125 6.77487C3.42544 6.27429 4.17345 5.73346 5.10999 5.05632L6.61902 3.96524C7.78602 3.12145 8.71406 2.45043 9.52396 1.99594ZM9.98698 22.7494C10.2518 22.75 10.5265 22.75 10.8112 22.75H13.1891C13.4733 22.75 13.7474 22.75 14.0118 22.7494L14.252 18.4277L14.2525 18.4199C14.3459 17.1122 13.3103 16 11.9994 16C10.6884 16 9.65279 17.1122 9.74619 18.4199L9.74676 18.4277L9.98698 22.7494Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>',
+    },
+    // dashboard-square-01
+    products: {
+      line: '<path d="M6 22C4.45956 22 3.68934 22 3.12353 21.6533C2.80693 21.4593 2.54074 21.1931 2.34673 20.8765C2 20.3107 2 19.5404 2 18C2 16.4596 2 15.6893 2.34673 15.1235C2.54074 14.8069 2.80693 14.5407 3.12353 14.3467C3.68934 14 4.45956 14 6 14C7.54044 14 8.31066 14 8.87647 14.3467C9.19307 14.5407 9.45926 14.8069 9.65327 15.1235C10 15.6893 10 16.4596 10 18C10 19.5404 10 20.3107 9.65327 20.8765C9.45926 21.1931 9.19307 21.4593 8.87647 21.6533C8.31066 22 7.54044 22 6 22Z" stroke-width="1.5" stroke="currentColor"/><path d="M18 22C16.4596 22 15.6893 22 15.1235 21.6533C14.8069 21.4593 14.5407 21.1931 14.3467 20.8765C14 20.3107 14 19.5404 14 18C14 16.4596 14 15.6893 14.3467 15.1235C14.5407 14.8069 14.8069 14.5407 15.1235 14.3467C15.6893 14 16.4596 14 18 14C19.5404 14 20.3107 14 20.8765 14.3467C21.1931 14.5407 21.4593 14.8069 21.6533 15.1235C22 15.6893 22 16.4596 22 18C22 19.5404 22 20.3107 21.6533 20.8765C21.4593 21.1931 21.1931 21.4593 20.8765 21.6533C20.3107 22 19.5404 22 18 22Z" stroke-width="1.5" stroke="currentColor"/><path d="M6 10C4.45956 10 3.68934 10 3.12353 9.65327C2.80693 9.45926 2.54074 9.19307 2.34673 8.87647C2 8.31066 2 7.54044 2 6C2 4.45956 2 3.68934 2.34673 3.12353C2.54074 2.80693 2.80693 2.54074 3.12353 2.34673C3.68934 2 4.45956 2 6 2C7.54044 2 8.31066 2 8.87647 2.34673C9.19307 2.54074 9.45926 2.80693 9.65327 3.12353C10 3.68934 10 4.45956 10 6C10 7.54044 10 8.31066 9.65327 8.87647C9.45926 9.19307 9.19307 9.45926 8.87647 9.65327C8.31066 10 7.54044 10 6 10Z" stroke-width="1.5" stroke="currentColor"/><path d="M18 10C16.4596 10 15.6893 10 15.1235 9.65327C14.8069 9.45926 14.5407 9.19307 14.3467 8.87647C14 8.31066 14 7.54044 14 6C14 4.45956 14 3.68934 14.3467 3.12353C14.5407 2.80693 14.8069 2.54074 15.1235 2.34673C15.6893 2 16.4596 2 18 2C19.5404 2 20.3107 2 20.8765 2.34673C21.1931 2.54074 21.4593 2.80693 21.6533 3.12353C22 3.68934 22 4.45956 22 6C22 7.54044 22 8.31066 21.6533 8.87647C21.4593 9.19307 21.1931 9.45926 20.8765 9.65327C20.3107 10 19.5404 10 18 10Z" stroke-width="1.5" stroke="currentColor"/>',
+      solid: '<path d="M6.03656 1.25C6.7757 1.24999 7.38322 1.24998 7.87471 1.29671C8.38544 1.34527 8.84779 1.44953 9.26834 1.70725C9.68586 1.9631 10.0369 2.31414 10.2928 2.73166C10.5505 3.15221 10.6547 3.61456 10.7033 4.12529C10.75 4.61678 10.75 5.22429 10.75 5.96343V5.96344V6.03656V6.03658C10.75 6.77571 10.75 7.38322 10.7033 7.87471C10.6547 8.38544 10.5505 8.84779 10.2928 9.26834C10.0369 9.68586 9.68586 10.0369 9.26834 10.2928C8.84779 10.5505 8.38544 10.6547 7.87471 10.7033C7.38322 10.75 6.77571 10.75 6.03658 10.75H6.03656H5.96344H5.96343C5.22429 10.75 4.61678 10.75 4.12529 10.7033C3.61456 10.6547 3.15221 10.5505 2.73166 10.2928C2.31414 10.0369 1.9631 9.68586 1.70725 9.26834C1.44953 8.84779 1.34527 8.38544 1.29671 7.87471C1.24998 7.38322 1.24999 6.7757 1.25 6.03656V6.03655V5.96345V5.96344C1.24999 5.2243 1.24998 4.61679 1.29671 4.12529C1.34527 3.61456 1.44953 3.15221 1.70725 2.73166C1.9631 2.31414 2.31414 1.9631 2.73166 1.70725C3.15221 1.44953 3.61456 1.34527 4.12529 1.29671C4.61678 1.24998 5.2243 1.24999 5.96344 1.25H5.96345H6.03655H6.03656Z" fill="currentColor"/><path d="M6.03656 13.25C6.7757 13.25 7.38322 13.25 7.87471 13.2967C8.38544 13.3453 8.84779 13.4495 9.26834 13.7072C9.68586 13.9631 10.0369 14.3141 10.2928 14.7317C10.5505 15.1522 10.6547 15.6146 10.7033 16.1253C10.75 16.6168 10.75 17.2243 10.75 17.9634V17.9634V18.0366V18.0366C10.75 18.7757 10.75 19.3832 10.7033 19.8747C10.6547 20.3854 10.5505 20.8478 10.2928 21.2683C10.0369 21.6859 9.68586 22.0369 9.26834 22.2928C8.84779 22.5505 8.38544 22.6547 7.87471 22.7033C7.38322 22.75 6.77571 22.75 6.03658 22.75H6.03656H5.96344H5.96343C5.22429 22.75 4.61678 22.75 4.12529 22.7033C3.61456 22.6547 3.15221 22.5505 2.73166 22.2928C2.31414 22.0369 1.9631 21.6859 1.70725 21.2683C1.44953 20.8478 1.34527 20.3854 1.29671 19.8747C1.24998 19.3832 1.24999 18.7757 1.25 18.0366V18.0365V17.9635V17.9634C1.24999 17.2243 1.24998 16.6168 1.29671 16.1253C1.34527 15.6146 1.44953 15.1522 1.70725 14.7317C1.9631 14.3141 2.31414 13.9631 2.73166 13.7072C3.15221 13.4495 3.61456 13.3453 4.12529 13.2967C4.61678 13.25 5.2243 13.25 5.96344 13.25H5.96345H6.03655H6.03656Z" fill="currentColor"/><path d="M18.0366 1.25C18.7757 1.24999 19.3832 1.24998 19.8747 1.29671C20.3854 1.34527 20.8478 1.44953 21.2683 1.70725C21.6859 1.9631 22.0369 2.31414 22.2928 2.73166C22.5505 3.15221 22.6547 3.61456 22.7033 4.12529C22.75 4.61678 22.75 5.22429 22.75 5.96343V5.96344V6.03656V6.03658C22.75 6.77571 22.75 7.38322 22.7033 7.87471C22.6547 8.38544 22.5505 8.84779 22.2928 9.26834C22.0369 9.68586 21.6859 10.0369 21.2683 10.2928C20.8478 10.5505 20.3854 10.6547 19.8747 10.7033C19.3832 10.75 18.7757 10.75 18.0366 10.75H18.0366H17.9634H17.9634C17.2243 10.75 16.6168 10.75 16.1253 10.7033C15.6146 10.6547 15.1522 10.5505 14.7317 10.2928C14.3141 10.0369 13.9631 9.68586 13.7072 9.26834C13.4495 8.84779 13.3453 8.38544 13.2967 7.87471C13.25 7.38322 13.25 6.7757 13.25 6.03656V6.03655V5.96345V5.96344C13.25 5.2243 13.25 4.61679 13.2967 4.12529C13.3453 3.61456 13.4495 3.15221 13.7072 2.73166C13.9631 2.31414 14.3141 1.9631 14.7317 1.70725C15.1522 1.44953 15.6146 1.34527 16.1253 1.29671C16.6168 1.24998 17.2243 1.24999 17.9634 1.25H17.9635H18.0365H18.0366Z" fill="currentColor"/><path d="M18.0366 13.25C18.7757 13.25 19.3832 13.25 19.8747 13.2967C20.3854 13.3453 20.8478 13.4495 21.2683 13.7072C21.6859 13.9631 22.0369 14.3141 22.2928 14.7317C22.5505 15.1522 22.6547 15.6146 22.7033 16.1253C22.75 16.6168 22.75 17.2243 22.75 17.9634V17.9634V18.0366V18.0366C22.75 18.7757 22.75 19.3832 22.7033 19.8747C22.6547 20.3854 22.5505 20.8478 22.2928 21.2683C22.0369 21.6859 21.6859 22.0369 21.2683 22.2928C20.8478 22.5505 20.3854 22.6547 19.8747 22.7033C19.3832 22.75 18.7757 22.75 18.0366 22.75H18.0366H17.9634H17.9634C17.2243 22.75 16.6168 22.75 16.1253 22.7033C15.6146 22.6547 15.1522 22.5505 14.7317 22.2928C14.3141 22.0369 13.9631 21.6859 13.7072 21.2683C13.4495 20.8478 13.3453 20.3854 13.2967 19.8747C13.25 19.3832 13.25 18.7757 13.25 18.0366V18.0365V17.9635V17.9634C13.25 17.2243 13.25 16.6168 13.2967 16.1253C13.3453 15.6146 13.4495 15.1522 13.7072 14.7317C13.9631 14.3141 14.3141 13.9631 14.7317 13.7072C15.1522 13.4495 15.6146 13.3453 16.1253 13.2967C16.6168 13.25 17.2243 13.25 17.9634 13.25H17.9635H18.0365H18.0366Z" fill="currentColor"/>',
+    },
+    // shopping-bag-03
+    cart: {
+      line: '<path d="M3.42688 12.2985L3.06164 14.4413C2.4643 17.946 2.16562 19.6983 3.08533 20.8491C4.00504 22 5.70406 22 9.1021 22H14.8979C18.2959 22 19.995 22 20.9147 20.8491C21.8344 19.6983 21.5357 17.946 20.9384 14.4413L20.5731 12.2985C20.1414 9.76583 19.9256 8.49951 19.0709 7.74975C18.2161 7 16.9883 7 14.5327 7H9.46734C7.01171 7 5.78389 7 4.92914 7.74975C4.0744 8.49951 3.85856 9.76583 3.42688 12.2985Z" stroke-width="1.5" stroke="currentColor"/><path d="M7.5 9L7.71501 5.98983C7.87559 3.74176 9.7462 2 12 2C14.2538 2 16.1244 3.74176 16.285 5.98983L16.5 9" stroke-width="1.5" stroke-linecap="round" stroke="currentColor"/>',
+      solid: '<path d="M14.5839 6.375C15.7682 6.37498 16.7296 6.37496 17.4988 6.47498C18.3026 6.57949 18.9857 6.80239 19.5654 7.31093C20.1415 7.8162 20.4645 8.47121 20.6999 9.26802C20.9273 10.0378 21.0954 11.024 21.3044 12.2502L21.3044 12.2503L21.6874 14.4975L21.6874 14.4975C21.9779 16.2013 22.2089 17.5567 22.245 18.6276C22.2821 19.7278 22.1212 20.6658 21.5006 21.4424C20.8744 22.2259 20.0045 22.5651 18.9463 22.7229C17.9265 22.875 16.6064 22.875 14.9607 22.875H14.9607H9.03931H9.03928C7.39361 22.875 6.07347 22.875 5.05369 22.7229C3.99552 22.5651 3.12563 22.2259 2.49943 21.4424C1.87881 20.6658 1.71794 19.7278 1.75501 18.6276C1.7911 17.5567 2.02213 16.2013 2.31255 14.4975L2.69558 12.2503C2.90457 11.024 3.07266 10.0378 3.30009 9.26802C3.53552 8.47121 3.85853 7.8162 4.43457 7.31093C5.01432 6.80239 5.69744 6.57949 6.50119 6.47498C7.27039 6.37496 8.23183 6.37498 9.4161 6.375H9.41612H14.5839H14.5839Z" fill="currentColor"/><path d="M12 3.125C10.2709 3.125 8.83571 4.46132 8.71251 6.18608L8.4975 9.19625C8.45815 9.74713 7.97968 10.1618 7.4288 10.1225C6.87791 10.0831 6.46324 9.60463 6.50258 9.05375L6.7176 6.04359C6.91555 3.27221 9.22161 1.125 12 1.125C14.7785 1.125 17.0845 3.27221 17.2825 6.04359L17.4975 9.05375C17.5368 9.60463 17.1222 10.0831 16.5713 10.1225C16.0204 10.1618 15.5419 9.74713 15.5026 9.19625L15.2876 6.18608C15.1644 4.46132 13.7292 3.125 12 3.125Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>',
+    },
+    // user
+    account: {
+      line: '<path d="M6.57757 15.4816C9.89519 13.5061 14.1048 13.5061 17.4224 15.4816C18.8372 16.324 22.5466 18.0441 20.2873 20.1966C19.1837 21.248 17.9545 22 16.4091 22H7.59087C6.04549 22 4.81631 21.248 3.71266 20.1966C1.45336 18.0441 5.1628 16.324 6.57757 15.4816Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M16.5 6.5C16.5 8.98528 14.4853 11 12 11C9.51472 11 7.5 8.98528 7.5 6.5C7.5 4.01472 9.51472 2 12 2C14.4853 2 16.5 4.01472 16.5 6.5Z" stroke-width="1.5" stroke="currentColor"/>',
+      solid: '<path d="M17.8063 14.8372C17.9226 14.9064 18.0663 14.9875 18.229 15.0793C18.9418 15.4814 20.0193 16.0893 20.7575 16.8118C21.2191 17.2637 21.6578 17.8592 21.7375 18.5888C21.8223 19.3646 21.4839 20.0927 20.8048 20.7396C19.6334 21.8556 18.2276 22.75 16.4093 22.75H7.59104C5.77274 22.75 4.36695 21.8556 3.1955 20.7396C2.51649 20.0927 2.17802 19.3646 2.26283 18.5888C2.34257 17.8592 2.78123 17.2637 3.2429 16.8118C3.98106 16.0893 5.05857 15.4814 5.77139 15.0793C5.93404 14.9875 6.07773 14.9064 6.19404 14.8372C9.74809 12.7209 14.2523 12.7209 17.8063 14.8372Z" fill="currentColor"/><path d="M6.75018 6.5C6.75018 3.6005 9.10068 1.25 12.0002 1.25C14.8997 1.25 17.2502 3.6005 17.2502 6.5C17.2502 9.39949 14.8997 11.75 12.0002 11.75C9.10068 11.75 6.75018 9.39949 6.75018 6.5Z" fill="currentColor"/>',
+    },
+  };
+  const tabIcon = (k, set) =>
+    `<svg viewBox="0 0 24 24" fill="none" data-set="${set || "line"}" class="w-full h-full">${TAB_ICON[k][set || "line"]}</svg>`;
+
+  /* Which tab the current page belongs to; "" where none does. The cart never
+     claims one: it is a sheet, not a place. */
+  function pageTab() {
+    const p = currentPath();
+    if (p === "/") return "home";
+    if (/^\/(my-account|login|register|verify|complete-mobile|forget-password|reset-password)/.test(p)) return "account";
+    if (/^\/(shop|products?|offers?)(\/|$)/.test(p)) return "products";
+    return "";
+  }
+
+  function bottomNavHTML() {
+    if (isCheckout() || document.body.dataset.page === "offer") return "";
+    const tab = (key, label, attrs, tag) =>
+      `<${tag || "button type=\"button\""} data-tab="${key}" ${attrs} class="bottom-nav__tab">
+         <span class="bottom-nav__icon"${key === "cart" ? " data-cart-glyph" : ""}>${tabIcon(key)}${tabIcon(key, "solid")}${
+           key === "cart" ? '<span class="bottom-nav__badge latin" data-cart-count hidden>0</span>' : ""
+         }</span>
+         <span>${esc(t(label))}</span>
+       </${tag ? "a" : "button"}>`;
+    return `<nav data-bottom-nav class="bottom-nav" aria-label="${esc(t("التنقل الرئيسي"))}">
+      ${tab("home", "الرئيسية", 'href="index.html"', "a")}
+      ${tab("products", "المنتجات", 'data-open="menu" aria-expanded="false"')}
+      ${tab("cart", "السلة", 'data-open="cart"')}
+      ${tab("account", "حسابي", 'data-open="account" aria-expanded="false"')}
+    </nav>`;
+  }
+
+  /* Selected = the open panel, else the page you are on. aria-current names
+     the page only; the panel's own state is aria-expanded on its tab. */
+  function paintTabs(openKey) {
+    const open = openKey === "menu" ? "products" : openKey === "account" ? "account" : "";
+    const here = pageTab();
+    document.querySelectorAll("[data-tab]").forEach((el) => {
+      const k = el.dataset.tab;
+      el.classList.toggle("is-active", k === (open || here));
+      if (k === here) el.setAttribute("aria-current", "page");
+      else el.removeAttribute("aria-current");
+      if (el.hasAttribute("aria-expanded")) el.setAttribute("aria-expanded", k === open ? "true" : "false");
+    });
+  }
+
+  /* The two panels. Products is the category list the hamburger used to hold,
+     with the categories' own photographs. Account is everything else it held —
+     support links, language, sign-in and sign-out — plus the account pages for
+     a signed-in shopper; paintAccountLinks flips the [data-anon-only] /
+     [data-authed-only] halves as it does everywhere else. */
+  function tabPanelsHTML() {
+    if (isCheckout()) return "";
+    const chev = `<span class="w-4 h-4 text-neutral-secondary shrink-0 rtl:scale-flip">${ICON.arrowRight}</span>`;
+    const head = (label) => `
+      <div class="flex justify-between items-center gap-3 px-4 py-2 border-neutral-divider border-b min-h-14 shrink-0">
+        <h2 class="font-bold text-[#062A1C] text-xl leading-7">${esc(t(label))}</h2>
+        <button type="button" data-close class="place-items-center grid hover:bg-interaction-base rounded-full size-11 -me-2 text-[#062A1C]" aria-label="${esc(t("إغلاق"))}"><span class="w-5 h-5">${ICON.close}</span></button>
+      </div>`;
+    const cats = [{ name: "كل المنتجات", url: "/shop" }]
+      .concat(MAIN_MENU)
+      .map(
+        (i) => `
+        <li><a href="${pageHref(i.url)}" class="tab-row">
+          <span class="tab-row__pic">${i.image ? `<img src="${i.image}" alt="" loading="lazy" />` : `<span class="w-6 h-6 text-cta">${tabIcon("products")}</span>`}</span>
+          <span class="flex-1 min-w-0">${esc(t(i.name))}</span>${chev}</a></li>`,
+      )
+      .join("");
+    const mine = [
+      ["طلباتي", "/my-account/orders", "orders-3d"],
+      ["المفضلة", "/my-account/favorites", "favorites-3d"],
+      ["عناويني", "/my-account/addresses", "addresses-3d"],
+      ["محفظتي", "/my-account/wallet", "wallet-3d"],
+      ["القسائم", "/my-account/vouchers", "voucher-3d"],
+      ["نقاطي", "/my-account/point", "points-3d"],
+      ["بيانات الحساب", "/my-account/profile", "profile-3d"],
+    ]
+      .map(
+        ([label, url, icon]) => `
+        <li><a href="${pageHref(url)}" class="tab-row">
+          <span class="tab-row__icon"><img src="images/abuauf/icons/${icon}.png" alt="" loading="lazy" /></span>
+          <span class="flex-1 min-w-0">${esc(t(label))}</span>${chev}</a></li>`,
+      )
+      .join("");
+    const help = SUPPORT_MENU.map(
+      (i) => `<li><a href="${pageHref(i.url)}" class="tab-row tab-row--quiet"><span class="flex-1 min-w-0">${esc(t(i.title))}</span></a></li>`,
+    ).join("");
+    return `
+    <section data-drawer="menu" class="tab-panel" aria-label="${esc(t("المنتجات"))}">
+      ${head("المنتجات")}
+      <ul class="flex-1 px-4 py-2 min-h-0 overflow-y-auto">${cats}</ul>
+    </section>
+    <section data-drawer="account" class="tab-panel" aria-label="${esc(t("حسابي"))}">
+      ${head("حسابي")}
+      <div class="flex-1 px-4 py-4 min-h-0 overflow-y-auto">
+        <ul data-authed-only hidden class="mb-6">${mine}</ul>
+        <p class="mb-1 font-semibold text-neutral-secondary text-sm leading-5">${esc(t("روابط أخرى"))}</p>
+        <ul>${help}</ul>
+        <div class="flex justify-between items-center gap-3 mt-4 pt-4 border-neutral-divider border-t min-h-11">
+          ${countryButton()}
+          <button type="button" data-logout data-authed-only hidden class="flex items-center gap-2 min-h-11 font-semibold text-accent-error text-sm">
+            <span class="w-[18px] h-[18px]">${ICON.logout}</span>${esc(t("تسجيل الخروج"))}</button>
+        </div>
+      </div>
+      <div data-anon-only class="px-4 py-3 border-neutral-divider border-t shrink-0">
+        <a href="${pageHref("/login")}" class="flex justify-center items-center bg-cta rounded-full min-h-12 font-semibold text-white text-base">${esc(t("تسجيل الدخول"))}</a>
+      </div>
+    </section>`;
+  }
+
+  function overlaysHTML() {
     /* Seed contents for a first-ever visit, so the drawer and cart page are
        not empty on a fresh browser. Real catalogue items. Once the shopper
        touches the cart this is never consulted again — Cart owns state. */
     /* (kept in CART_SEED at module scope) */
 
-    /* "قد يعجبك أيضا" upsell — real catalogue items.
-     *
-     * Each row is a `[data-product]` host carrying the real catalogue id,
-     * name, price and image, because `productFrom()` walks up to the nearest
-     * `[data-product]` and bails when there isn't one. Without it the "اضف"
-     * button had `data-add-to-cart` but no product behind it, so the handler
-     * returned silently and the button did nothing at all.
-     *
-     * The first row used to be "مارشميلو بطيخ - 60 جرام" at EGP 30, which
-     * matches NO product in catalog.json and was illustrated with the photo
-     * of a different real product (قراصيا, id 1445). Replaced with a real
-     * catalogue item at the same price so the layout is unchanged.
-     */
-    /* Seven, not the two it shipped with. Two portrait cards are 280px in a
-       380px track, so they fit — the rail had nothing to scroll and the arrows
-       Ahmed asked for would have been decoration on a row that never moved.
-
-       Every one is a real catalogue product: id, Arabic name, price and image
-       all copied from data/catalog.json, and all are top-15 by the client's
-       own popularityRank with a price under EGP 90. That is the honest version
-       of "what people add at the last minute" — impulse-priced items the
-       client actually sells most of — rather than a hand-picked shelf. They
-       are literals here because the drawer is built at boot and scripts.js has
-       no build-time access to the catalogue; if these drift from catalog.json,
-       the prices on the card are what goes stale. */
+    /* Every one is a real catalogue product: id, Arabic name, price and image
+       all copied from data/catalog.json, the ten best sellers by the client's
+       own popularityRank that cost under EGP 90 and are sold in ONE size — so
+       the + on every card adds in one tap. They are literals here because the
+       drawer is built at boot and scripts.js has no build-time access to the
+       catalogue; if these drift from catalog.json, the prices on the card are
+       what goes stale. `pack` is the size off the end of the client's name,
+       printed on its own line under it. */
     const upsell = [
-      { id: "16499", name: "بافس بالجبنة 40 جرام", price: 11, img: "images/abuauf/products/6223011438028.webp" },
-      { id: "16502", name: "بافس بالشطة والليمون 40 جرام", price: 11, img: "images/abuauf/products/6223011438035.webp" },
-      // sizes: 25 جم and 100 جم are separate SKUs at 30 and 121, so this row
-      // gets the same treatment as its card — it routes to the choice instead
-      // of adding a weight nobody picked. If this list gains another
-      // multi-size product, give it `sizes` too.
-      { id: "1631", name: "كرانبيري - 25 جم", price: 30, img: "images/abuauf/products/6223006314092.webp", sizes: 2 },
-      { id: "1320", name: "فول سوداني بالشيكولاتة - 100 جم", price: 35.5, img: "images/abuauf/products/2000208000000.webp" },
-      { id: "1368", name: "بروتين بار براونيز شيكولاتة - 70 جم", price: 65, img: "images/abuauf/products/6223006315341-thumb.webp" },
-      { id: "46238", name: "بسكويت محشو تمر - 12 قطعة", price: 65, img: "images/abuauf/products/image-600x600-1.png" },
-      { id: "1445", name: "قراصيا بدون نواه - 100 جم", price: 72.5, img: "images/abuauf/products/2000102000000.webp" },
+      { id: "16499", short: "بافس بالجبنة", pack: "40 جم", name: "بافس بالجبنة 40 جرام", price: 11, img: "images/abuauf/products/6223011438028.webp" },
+      { id: "1368", short: "بروتين بار براونيز شيكولاتة", pack: "70 جم", name: "بروتين بار براونيز شيكولاتة - 70 جم", price: 65, img: "images/abuauf/products/6223006315341-thumb.webp" },
+      { id: "1320", short: "فول سوداني بالشيكولاتة", pack: "100 جم", name: "فول سوداني بالشيكولاتة - 100 جم", price: 35.5, img: "images/abuauf/products/2000208000000.webp" },
+      { id: "16502", short: "بافس بالشطة والليمون", pack: "40 جم", name: "بافس بالشطة والليمون 40 جرام", price: 11, img: "images/abuauf/products/6223011438035.webp" },
+      { id: "1370", short: "بروتين بار بالشكولاته والقهوه", pack: "70 جم", name: "بروتين بار بالشكولاته والقهوه - 70 جم", price: 65, img: "images/abuauf/products/6223006312388-thumb.webp" },
+      { id: "46238", short: "بسكويت محشو تمر", pack: "12 قطعة", name: "بسكويت محشو تمر - 12 قطعة", price: 65, img: "images/abuauf/products/image-600x600-1.png" },
+      { id: "1445", short: "قراصيا بدون نواه", pack: "100 جم", name: "قراصيا بدون نواه - 100 جم", price: 72.5, img: "images/abuauf/products/2000102000000.webp" },
+      { id: "16494", short: "بافس بالكاتشب", pack: "40 جم", name: "بافس بالكاتشب 40 جرام", price: 11, img: "images/abuauf/products/6223011438011.webp" },
+      { id: "1576", short: "مقرمشات بروتين بالباربيكيو المدخن", pack: "60 جم", name: "مقرمشات بروتين بالباربيكيو المدخن - 60 جرام", price: 20, img: "images/abuauf/products/image-600x600-6.webp" },
+      { id: "1372", short: "بروتين بار بندق", pack: "70 جم", name: "بروتين بار بندق - 70 جم", price: 65, img: "images/abuauf/products/6223006315389-thumb.webp" },
     ]
-      .map(
-        (p) => `
-        <article class="carousel-slide flex flex-col gap-2 bg-white p-2 border border-neutral-divider rounded-2xl w-[136px] shrink-0"
-             data-product data-id="${esc(p.id)}" data-name="${esc(p.name)}"
-             data-price="${p.price}" data-image="${esc(p.img)}"${p.sizes ? ` data-sizes="${p.sizes}"` : ""}>
-          <img src="${p.img}" alt="" class="bg-interaction-base p-1 rounded-xl w-full aspect-square object-contain" loading="lazy" />
-          <!-- Two lines reserved whatever the name's length, so a one-line and
-               a two-line product do not make neighbouring cards different
-               heights in a row that has no other alignment to fall back on. -->
-          <p class="font-medium text-[#062A1C] text-xs leading-4 line-clamp-2 min-h-8">${esc(p.name)}</p>
-          <div class="flex justify-between items-center gap-1">
-            <!-- egp(), not the hand-built "EGP price .00" string this used to
-                 interpolate. That was safe only while every upsell price was a
-                 whole number; the real catalogue has 35.5 and 72.5, which it
-                 would have rendered as "EGP 35.5.00". -->
-            <span class="bg-accent-yellow px-1.5 py-0.5 rounded font-bold text-[#062A1C] text-[10px] latin">${egp(p.price)}</span>
-            <!-- Icon-only, so the accessible name comes from aria-label. It is
-                 the full "اضف الى السلة" rather than "اضف", because a screen
-                 reader gets no help from the basket it is sitting next to.
-                 size-11 keeps the audited 44px tap target: the card is 136px
-                 wide, so the chip and the button fit without shrinking it. -->
-            ${
-              p.sizes
-                ? `<a href="product-${esc(p.id)}.html" data-card-choose aria-label="${esc(t("اختر الحجم"))}"
-                    class="place-items-center grid bg-cta hover:bg-cta-hover shrink-0 rounded-full text-white transition-colors size-11">
-              <span class="w-4 h-4 rtl:scale-flip">${ICON.arrowRight}</span></a>`
-                : `<button type="button" data-add-to-cart aria-label="اضف الى السلة"
-                    class="place-items-center grid bg-cta hover:bg-cta-hover shrink-0 rounded-full text-white transition-colors size-11">
-              <span class="w-4 h-4">${ICON.plus}</span>
-            </button>`
-            }
-          </div>
-        </article>`,
-      )
+      .map(miniCardHTML)
       .join("");
 
-    /* Static shell only — the numbers and disabled state are filled in by
-       renderCart() on every cart:change. */
+    /* The part that never scrolls away: the total, what is in it, and the one
+       button (Ahmed, 2026-12-22). No free-delivery bar, no "continue
+       shopping", and no promo field — the code is entered on the cart page
+       and at checkout. Static shell only; renderCart() fills the figure, the
+       line under it and the button's label on every cart:change. */
     const cartFooter = `
-        <!-- Free-delivery progress. renderCart fills the bar toward FREE_SHIP
-             and flips the copy to the success line once earned; hidden on an
-             empty basket. -->
-        <!-- Free-delivery progress: the "add X more" caption sits ABOVE the bar
-             (Ahmed, 2026-08-04). The discount rows that used to sit directly
-             UNDER the bar were moved down into the totals group, so nothing
-             clutters right below the bar. -->
-        <div data-freeship hidden class="flex flex-col gap-1.5">
-          <p class="text-[#062A1C] text-xs leading-5" data-freeship-msg></p>
-          <div class="bg-interaction-base rounded-full w-full h-2 overflow-hidden">
-            <div data-freeship-fill class="bg-cta rounded-full h-full transition-[width] duration-500" style="width:0%"></div>
-          </div>
+        <div class="flex flex-col min-w-0 shrink-0">
+          <span class="font-bold text-[#062A1C] text-lg leading-7 whitespace-nowrap latin" data-cart-foot-total>${egp(0)}</span>
+          <span class="text-neutral-secondary text-xs leading-4 whitespace-nowrap" data-cart-foot-note></span>
         </div>
-        <!-- Promo code — same [data-promo*] contract as the cart-page field, so
-             renderCart's syncPromoUI keeps the drawer and the page in step and a
-             code applied here drops the total below. The handlers scope to the
-             clicked [data-promo], so the two fields never cross wires. -->
-        <div data-promo class="flex flex-col gap-2 py-1 border-neutral-divider border-y">
-          <!-- Always open (Ahmed, 2026-12-06): no closed trigger state anywhere
-               on the site. The question is the field's visible label. -->
-          <div data-promo-box class="flex flex-col gap-2 py-2">
-            <label for="promo-drawer" class="flex items-center gap-2 font-semibold text-[#062A1C] text-sm">
-              <span class="inline-flex text-cta w-[18px] h-[18px] shrink-0" aria-hidden="true"><svg viewBox="0 0 25.2 25.2" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.5799 0.820101C13.4864 -0.273367 11.7136 -0.273367 10.6201 0.820101L9.87077 1.56943C9.08312 2.35708 8.01483 2.79958 6.90092 2.79958H5.6C4.0536 2.79958 2.8 4.05318 2.8 5.59958V6.9005C2.8 8.01441 2.3575 9.0827 1.56985 9.87035L0.8201 10.6201C-0.273368 11.7136 -0.273366 13.4864 0.820102 14.5799L1.56985 15.3296C2.3575 16.1173 2.8 17.1856 2.8 18.2995V19.5996C2.8 21.146 4.0536 22.3996 5.6 22.3996H6.90008C8.01399 22.3996 9.08228 22.8421 9.86993 23.6297L10.6201 24.3799C11.7136 25.4734 13.4864 25.4734 14.5799 24.3799L15.3301 23.6297C16.1177 22.8421 17.186 22.3996 18.2999 22.3996H19.6C21.1464 22.3996 22.4 21.146 22.4 19.5996V18.2995C22.4 17.1856 22.8425 16.1173 23.6301 15.3296L24.3799 14.5799C25.4734 13.4864 25.4734 11.7136 24.3799 10.6201L23.6301 9.87035C22.8425 9.0827 22.4 8.01441 22.4 6.90051V5.59958C22.4 4.05318 21.1464 2.79958 19.6 2.79958H18.2991C17.1852 2.79958 16.1169 2.35708 15.3292 1.56942L14.5799 0.820101ZM16.5649 9.17658C16.9938 8.53324 16.8199 7.66402 16.1766 7.23513C15.5332 6.80624 14.664 6.98008 14.2351 7.62342L8.63513 16.0234C8.20624 16.6668 8.38008 17.536 9.02342 17.9649C9.66676 18.3938 10.536 18.2199 10.9649 17.5766L16.5649 9.17658ZM7.7 11.2C8.8598 11.2 9.8 10.2598 9.8 9.1C9.8 7.9402 8.8598 7 7.7 7C6.5402 7 5.6 7.9402 5.6 9.1C5.6 10.2598 6.5402 11.2 7.7 11.2ZM19.6 16.1C19.6 17.2598 18.6598 18.2 17.5 18.2C16.3402 18.2 15.4 17.2598 15.4 16.1C15.4 14.9402 16.3402 14 17.5 14C18.6598 14 19.6 14.9402 19.6 16.1Z"/></svg></span>
-              ${esc(t("هل لديك برومو كود؟"))}
-            </label>
-            <div class="flex items-center gap-2">
-              <input type="text" id="promo-drawer" data-promo-input inputmode="latin" autocomplete="off"
-                     placeholder="${esc(t("أدخل كود الخصم"))}"
-                     class="flex-1 bg-white px-3 py-2 border border-neutral-divider focus:border-cta rounded-xl outline-none min-w-0 min-h-11 text-[#062A1C] text-sm transition-colors latin" />
-              <button type="button" data-promo-apply
-                      class="bg-white hover:bg-interaction-base px-4 border border-cta rounded-full min-h-11 font-semibold text-cta text-sm whitespace-nowrap transition-colors">${esc(t("تطبيق"))}</button>
-            </div>
-            <p data-promo-msg hidden class="text-xs leading-5"></p>
-          </div>
-          <div data-promo-applied hidden class="flex justify-between items-center gap-2 bg-[#E9F3E6] px-3 py-2 rounded-xl">
-            <span class="flex items-center gap-2 min-w-0 text-[#163300] text-sm">
-              <img src="images/abuauf/icons/discount-tag-3d.png" alt="" class="w-auto h-8 shrink-0" />
-              <span class="truncate">${esc(t("تم تطبيق"))} <span class="font-bold latin" data-promo-applied-code></span></span>
-            </span>
-            <button type="button" data-promo-remove class="shrink-0 font-semibold text-accent-error text-xs underline">${esc(t("إلغاء"))}</button>
-          </div>
-        </div>
-        <!-- Delivery fee sits WITH the total now (Ahmed, 2026-08-04): free
-             delivery zeroes it here (renderCart writes "مجاني"), so the progress
-             bar completing is reflected right where the shopper reads the bill.
-             No top border — the promo field directly above already carries a
-             bottom border, and a second line here would read as a double rule. -->
-        <div class="flex flex-col gap-2 pt-1">
-          <!-- The wallet-discount row is intentionally NOT in the drawer (Ahmed,
-               2026-08-04): the drawer is a quick preview, so it shows only the
-               promo discount (a code the shopper actively entered) and the final
-               total. The full wallet breakdown lives on the cart/checkout pages.
-               The total below still reflects the wallet spend. -->
-          <div class="flex justify-between items-center text-sm" data-cart-promo-row hidden>
-            <span class="text-neutral-secondary">${esc(t("خصم كود الخصم"))}</span>
-            <span class="inline-flex items-center h-[13px] -me-2 bg-[#E9F3E6] px-2 rounded font-bold text-[#163300] text-sm latin" data-cart-promo-discount></span>
-          </div>
-          <div class="flex justify-between text-sm">
-            <span class="text-neutral-secondary">${esc(t("مصاريف التوصيل"))}</span>
-            <span class="font-semibold text-[#062A1C] latin" data-cart-delivery>${egp(DELIVERY_FEE)}</span>
-          </div>
-          <div class="flex justify-between items-center">
-            <span class="text-neutral-secondary text-sm">${esc(t("الإجمالي"))}</span>
-            <span class="font-bold text-[#062A1C] text-lg latin" data-cart-total>${egp(0)}</span>
-          </div>
-        </div>
-        <!-- Two full-width buttons stacked, not side by side (Ahmed,
-             2026-08-02). "عرض السلة" moved up to the header; its old slot here
-             is now "مواصلة التسوق", which browses all products. Primary label is
-             "إتمام الطلب" (Ahmed, 2026-08-04), matching the cart page. -->
-        <div class="flex flex-col gap-2 mt-1">
-          <a href="checkout.html" data-cart-checkout class="flex justify-center items-center bg-cta hover:bg-cta-hover rounded-full w-full min-h-11 font-semibold text-white text-sm text-center transition-colors">${esc(t("إتمام الطلب"))}</a>
-          <a href="shop.html" class="flex justify-center items-center border-cta hover:bg-interaction-base border rounded-full w-full min-h-11 font-semibold text-cta text-sm transition-colors">${esc(t("مواصلة التسوق"))}</a>
-        </div>
-        <!-- One-line delivery note, no background box (Ahmed, 2026-08-02): the
-             boxed two-line version ate too much of the drawer's height. Scooter
-             icon + a single line; truncates rather than wrapping. -->
-        <div class="flex items-center gap-2 mt-1 min-w-0">
-          <img src="images/abuauf/icons/spec-delivery.png" alt="" class="w-6 h-6 shrink-0 object-contain" loading="lazy" />
-          <p class="text-neutral-secondary text-xs leading-5 truncate">
-            <span class="font-semibold text-[#062A1C]">${esc(t("توصيل خلال 60 دقيقة"))}</span> ${esc(t("داخل القاهرة الكبرى"))}
-          </p>
-        </div>
-        <!-- Same icon width (w-6) and items-center as the delivery note above,
-             so both lines' text starts at exactly the same point from the
-             inline start (Ahmed, 2026-08-04). -->
-        <p data-cart-warning hidden class="flex items-center gap-2 mt-1 text-accent-error text-xs leading-5">
-          <span class="w-6 h-6 shrink-0" aria-hidden="true">${ICON.alert}</span>
-          <span>متبقي <span class="latin" data-cart-shortfall></span> لاستكمال الحد الأدنى للطلب</span>
-        </p>`;
+        <a href="checkout.html" data-cart-checkout data-cart-cta
+           class="cart-cta flex flex-1 justify-center items-center bg-cta hover:bg-cta-hover px-4 rounded-full min-w-0 min-h-12 font-semibold text-white text-sm leading-5 text-center transition-colors">${esc(t("إتمام الطلب"))}</a>`;
 
     return `
     <div data-backdrop class="overlay-backdrop"></div>
 
-    <!-- Cart drawer -->
-    <aside data-drawer="cart" class="side-drawer side-drawer--right" aria-label="سلة التسوق">
-      <!-- Close sits OUTSIDE the panel now (Ahmed, 2026-08-02): a white circle
-           floated just past the drawer's inner edge, over the backdrop. Its old
-           header slot is taken by a "view cart" link to the full cart page. -->
+    <!-- Cart: a side drawer from md, a BOTTOM SHEET on phones (Ahmed,
+         2026-12-22) — same node, same markup, re-docked by styles.css under
+         [data-drawer="cart"]. On phones the header is also the grab area:
+         dragging it down closes the sheet (initSheetDrag), and so does the
+         phone's Back button (openOverlay pushes one history entry).
+
+         Lines, then suggestions, one rule between them. -->
+    <aside data-drawer="cart" class="side-drawer side-drawer--right" role="dialog" aria-modal="true" aria-label="${esc(t("سلة التسوق"))}">
       <button type="button" data-close aria-label="إغلاق"
               class="drawer-close place-items-center grid bg-white shadow-custom3 rounded-full size-8 text-[#062A1C]"><span class="w-3.5 h-3.5">${ICON.close}</span></button>
-      <div class="flex justify-between items-center px-5 py-4 border-neutral-divider border-b">
-        <h2 class="font-bold text-[#062A1C] text-lg">${esc(t("سلة التسوق"))}</h2>
+      <div data-sheet-grab class="cart-head flex justify-between items-center gap-3 px-5 py-4 border-neutral-divider border-b shrink-0">
+        <h2 class="font-bold text-[#062A1C] text-lg leading-7">${esc(t("سلة التسوق"))}</h2>
         <a href="cart.html" class="link-sweep font-semibold text-cta text-sm underline">${esc(t("عرض السلة"))}</a>
+        <button type="button" data-close aria-label="إغلاق"
+                class="cart-head__close place-items-center grid bg-interaction-base rounded-full size-9 text-[#062A1C]"><span class="w-4 h-4">${ICON.close}</span></button>
       </div>
-      <div class="flex-1 px-5 overflow-y-auto">
+      <div class="cart-body flex-1 px-5 min-h-0 overflow-y-auto">
         <div data-cart-lines></div>
-        <!-- Upsell rail. Portrait cards in a looping carousel, with the arrows
-             sitting on the opposite end of the heading row rather than floating
-             over the slides (Ahmed, 2026-07-26). Overlaid arrows are what the
-             page rails do, but they can afford to: they are 1536px wide with
-             room outside the track. In a 420px drawer an overlaid arrow covers
-             a card.
-
-             Reuses the .carousel contract from components.py rather than a
-             second implementation - the class names ARE the API, and this way
-             the drawer inherits the RTL logical-axis scrolling, the once-per-
-             frame update and the idempotent init for free. -->
-        <!-- Full-bleed (Ahmed, 2026-12-08: "remove the crop"): the rail
-             runs to the drawer's edges instead of being cut at its 20px
-             padding, and the padding moves inside the track (px-5, with
-             scroll-px-5 so a snapped card still lines up with the content).
-             Safe only because this block is a DIRECT child of the pane that
-             scrolls: the -mx-5 lands exactly on that pane's padding edge. -->
-        <div class="mt-4 -mx-5 carousel" data-carousel-loop style="--carousel-gap:8px">
+        <!-- Suggestions: three compact cards to the width, swiped, no arrows on
+             phones. Full-bleed (-mx-5 with px-5 inside the track) so cards run
+             to the panel's edges; safe only because this block is a DIRECT
+             child of the pane that scrolls. A product already in the basket is
+             left out when the cart OPENS (syncUpsell) and stays put if it is
+             added from here, so a card never vanishes under the thumb. -->
+        <div data-upsell class="-mx-5 pt-4 pb-5 border-neutral-divider border-t">
           <div class="flex justify-between items-center gap-2 mb-2 px-5">
-            <p class="font-bold text-[#062A1C] text-sm">${esc(t("قد يعجبك أيضا"))}</p>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" class="place-items-center grid bg-interaction-base hover:bg-interaction-tertiary-hover rounded-full text-cta transition size-8 carousel-prev" aria-label="السابق">
+            <p class="font-bold text-[#062A1C] text-base leading-6">${esc(t("قد يعجبك أيضا"))}</p>
+            <div class="hidden md:flex items-center gap-1.5 shrink-0">
+              <button type="button" data-upsell-nav="-1" class="place-items-center grid bg-interaction-base hover:bg-interaction-tertiary-hover rounded-full text-cta transition size-8" aria-label="السابق">
                 <span class="w-4 h-4 rtl:scale-flip">${ICON.arrowLeft}</span>
               </button>
-              <button type="button" class="place-items-center grid bg-interaction-base hover:bg-interaction-tertiary-hover rounded-full text-cta transition size-8 carousel-next" aria-label="التالي">
+              <button type="button" data-upsell-nav="1" class="place-items-center grid bg-interaction-base hover:bg-interaction-tertiary-hover rounded-full text-cta transition size-8" aria-label="التالي">
                 <span class="w-4 h-4 ltr:scale-flip">${ICON.arrowLeft}</span>
               </button>
             </div>
           </div>
-          <div class="px-5 scroll-px-5 carousel-track">${upsell}</div>
+          <div data-upsell-track class="upsell-track no-scrollbar">${upsell}</div>
         </div>
       </div>
-      <div class="flex flex-col gap-2 shadow-cart-overview px-5 py-4 border-neutral-divider border-t">
+      <div data-cart-foot class="cart-foot flex items-center gap-4 shadow-cart-overview px-5 py-3 border-neutral-divider border-t shrink-0">
         ${cartFooter}
       </div>
     </aside>
 
-    <!-- Mobile menu drawer -->
-    <aside data-drawer="menu" class="side-drawer side-drawer--left" aria-label="Menu">
-      <div class="flex justify-between items-center bg-primary px-5 py-4 border-neutral-100 border-b text-white">
-        <img src="images/abuauf/brand/logo-abuauf-white.webp" alt="أبو عوف" class="w-[110px] h-[28px] object-contain" />
-        <button type="button" data-close class="place-items-center grid size-11 -me-2 text-white">${ICON.close}</button>
-      </div>
-      <!-- Only the category/support links scroll; the account + language row is
-           pulled OUT into the sticky footer below so it stays reachable no matter
-           how long the menu grows (Ahmed, 2026-08-05). -->
-      <div class="flex-1 px-5 py-4 overflow-y-auto">
-        <ul>${menuLinks}</ul>
-        <div class="mt-6">
-          <p class="mb-1 text-neutral-secondary text-xs">${esc(t("روابط أخرى"))}</p>
-          <ul>${supportLinks}</ul>
-        </div>
-      </div>
-      <!-- Sticky footer: pinned to the bottom of the drawer (the aside is a
-           flex column, this is shrink-0), opaque so the scrolling list passes
-           behind it. Account access on mobile (Ahmed, 2026-08-05): the utility-
-           bar account link is desktop-only (hidden lg:flex), so paintAccountLinks
-           toggles this anon/authed pair here — sign-in out, dashboard in — the
-           same mechanism the header already uses, always within thumb reach. -->
-      <div class="flex flex-col gap-3 bg-white shadow-[0_-4px_12px_rgba(0,0,0,0.06)] px-5 pt-4 pb-5 border-neutral-divider border-t shrink-0">
-        <!-- Signed OUT: one button, sign in. -->
-        <a href="${pageHref("/login")}" data-anon-only class="flex justify-center items-center min-h-11 py-2.5 border border-cta rounded-full font-medium text-cta text-sm text-center">تسجيل الدخول</a>
-        <!-- Signed IN: the way into the dashboard and the way out. Both are
-             [data-authed-only], so paintAccountLinks flips the pair on
-             auth:change — the same mechanism the header account link already
-             uses, no second source of truth for "is anyone signed in".
-
-             Sign-out is HERE rather than only on the dashboard because the
-             utility bar that carries it on desktop is hidden lg:flex, so on a
-             phone there was no way to sign out at all without first navigating
-             into the account pages (Ahmed). It shares [data-logout] with the
-             dashboard button, so one handler in initAuthUI serves both.
-
-             No greeting row: the drawer opens over the page a shopper is
-             already using, and it does not need to re-introduce them to
-             themselves (Ahmed, 2026-09-13). The two controls are the point. -->
-        <a href="${pageHref("/my-account")}" data-authed-only hidden class="flex justify-center items-center gap-2 bg-cta rounded-full min-h-11 py-2.5 font-medium text-white text-sm text-center">
-          <span class="w-5 h-5">${ICON.account}</span>
-          <span>حسابي</span>
-        </a>
-        <button type="button" data-logout data-authed-only hidden class="flex justify-center items-center gap-2 border-neutral-divider hover:bg-interaction-base border rounded-full min-h-11 py-2.5 font-medium text-accent-error text-sm text-center transition-colors">
-          <span class="w-[18px] h-[18px]">${ICON.logout}</span>
-          <span>تسجيل الخروج</span>
-        </button>
-        <div class="flex justify-center">${countryButton()}</div>
-      </div>
-    </aside>
+    ${tabPanelsHTML()}
+    ${bottomNavHTML()}
 
     <!-- Search modal
 
@@ -2441,6 +2410,7 @@
     cart: '[data-drawer="cart"]',
     order: '[data-drawer="order"]',
     menu: '[data-drawer="menu"]',
+    account: '[data-drawer="account"]',
     search: '[data-modal="search"]',
     video: '[data-modal="video"]',
     locale: '[data-sheet="locale"]',
@@ -2455,17 +2425,85 @@
   };
   let openEl = null;
 
+  /* The cart and the two tab panels behave like screens on a phone, so they
+     carry three things the small pickers do not:
+
+     - BACK closes them. Opening pushes one history entry; Back pops it and the
+       popstate listener closes; any other way of closing takes the entry back
+       out. That last step waits a tick, so close-then-open (one tab straight
+       to another) keeps the entry instead of popping the panel that just
+       opened.
+     - The page behind is `inert`, so Tab and a screen reader stay inside. The
+       bottom nav stays live under a panel — it is how you switch — and goes
+       inert under the cart, which covers it.
+     - Focus goes to the panel's own close button and returns to the opener. */
+  const PHONE = window.matchMedia("(max-width: 767.98px)");
+  const PAGE_PARTS = "#site-header, #main, #site-footer";
+  let backEntry = false;
+  let backTimer = 0;
+  let returnFocus = null;
+
+  function holdPage(key, el, opener) {
+    const panel = el.classList.contains("tab-panel");
+    if (key !== "cart" && !panel) return;
+    document.documentElement.classList.toggle("tab-open", panel);
+    paintTabs(panel ? key : "");
+    document.querySelectorAll(PAGE_PARTS).forEach((n) => (n.inert = true));
+    const nav = document.querySelector("[data-bottom-nav]");
+    if (nav) nav.inert = !panel;
+    if (!returnFocus) returnFocus = opener || document.activeElement;
+    if (key === "cart") syncUpsell();
+    const close = [...el.querySelectorAll("[data-close]")].find((b) => b.offsetParent);
+    // A tab keeps its own focus: the panel opens beside it, not over it.
+    if (close && !panel) setTimeout(() => close.focus({ preventScroll: true }), 60);
+    clearTimeout(backTimer);
+    if (PHONE.matches && !backEntry) {
+      try {
+        history.pushState({ abuaufSheet: true }, "");
+        backEntry = true;
+      } catch (e) {
+        /* file:// in some browsers — Back then leaves the page, as before */
+      }
+    }
+  }
+
+  function releasePage() {
+    document.documentElement.classList.remove("tab-open");
+    paintTabs("");
+    document.querySelectorAll(PAGE_PARTS + ", [data-bottom-nav]").forEach((n) => (n.inert = false));
+    if (returnFocus && returnFocus.isConnected && returnFocus.focus) returnFocus.focus({ preventScroll: true });
+    returnFocus = null;
+    if (backEntry) {
+      clearTimeout(backTimer);
+      backTimer = setTimeout(() => {
+        if (!backEntry || openEl) return;
+        backEntry = false;
+        history.back();
+      }, 0);
+    }
+  }
+
+  window.addEventListener("popstate", () => {
+    if (!backEntry) return;
+    backEntry = false;
+    if (openEl) closeOverlay();
+  });
+
   function openOverlay(key, opener) {
     const sel = openMap[key];
     if (!sel) return;
     const el = document.querySelector(sel);
     const backdrop = document.querySelector("[data-backdrop]");
     if (!el) return;
+    // One panel at a time: a tab pressed over an open panel replaces it.
+    if (openEl && openEl !== el && openEl.classList.contains("tab-panel")) openEl.classList.remove("is-open");
     openEl = el;
     el.classList.remove("is-anchored");
     el.classList.add("is-open");
-    if (backdrop) backdrop.classList.add("is-open");
+    const panel = el.classList.contains("tab-panel");
+    if (backdrop) backdrop.classList.toggle("is-open", !panel);
     document.body.classList.add("no-scroll");
+    holdPage(key, el, opener);
     const player = el.querySelector("[data-video-player]");
     const src = opener && opener.getAttribute("data-video-src");
     if (player && src) {
@@ -2487,7 +2525,7 @@
 
   function closeOverlay() {
     document
-      .querySelectorAll(".side-drawer.is-open, .modal-shell.is-open, .bottom-sheet.is-open")
+      .querySelectorAll(".side-drawer.is-open, .tab-panel.is-open, .modal-shell.is-open, .bottom-sheet.is-open")
       .forEach((el) => el.classList.remove("is-open"));
     document.querySelectorAll("[data-video-player]").forEach((v) => v.pause());
     // The header field's dropdown is the search panel in another mode; a
@@ -2501,6 +2539,54 @@
     if (backdrop) backdrop.classList.remove("is-open");
     document.body.classList.remove("no-scroll");
     openEl = null;
+    releasePage();
+  }
+
+  /* Drag the cart sheet down by its header to close it. Phones only — from md
+     the cart is a side drawer and the header is just a header. Past a quarter
+     of the sheet, or a quick flick, closes; anything less springs back. */
+  function initSheetDrag() {
+    let sheet = null;
+    let startY = 0;
+    let startT = 0;
+    let dy = 0;
+    document.addEventListener("pointerdown", (e) => {
+      const grab = PHONE.matches && e.target.closest("[data-sheet-grab]");
+      if (!grab || e.target.closest("a, button")) return;
+      sheet = grab.closest(".side-drawer");
+      startY = e.clientY;
+      startT = e.timeStamp;
+      dy = 0;
+      sheet.style.transition = "none";
+    });
+    document.addEventListener("pointermove", (e) => {
+      if (!sheet) return;
+      dy = Math.max(0, e.clientY - startY);
+      sheet.style.transform = "translateY(" + dy + "px)";
+    });
+    const end = (e) => {
+      if (!sheet) return;
+      const el = sheet;
+      sheet = null;
+      el.style.transition = "";
+      el.style.transform = "";
+      const speed = dy / Math.max(1, e.timeStamp - startT);
+      if (dy > el.offsetHeight / 4 || (dy > 40 && speed > 0.6)) closeOverlay();
+    };
+    document.addEventListener("pointerup", end);
+    document.addEventListener("pointercancel", end);
+  }
+
+  /* The keyboard and a bar fixed to the bottom edge want the same space, so
+     while a field is being typed into the bars step aside (styles.css,
+     html.kb-open). Buttons, checkboxes and radios raise no keyboard. */
+  function initKeyboardState() {
+    const typing = (el) =>
+      el instanceof Element &&
+      el.matches('textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"])');
+    const root = document.documentElement;
+    document.addEventListener("focusin", (e) => root.classList.toggle("kb-open", typing(e.target)));
+    document.addEventListener("focusout", () => root.classList.remove("kb-open"));
   }
 
   /* ---------------------------------------------------------------
@@ -4193,7 +4279,25 @@
       const opener = e.target.closest("[data-open]");
       if (opener) {
         e.preventDefault();
-        openOverlay(opener.getAttribute("data-open"), opener);
+        const key = opener.getAttribute("data-open");
+        // Pressing the tab of the panel that is already up puts it away.
+        if (opener.matches("[data-tab]") && openEl && openEl === document.querySelector(openMap[key])) closeOverlay();
+        else openOverlay(key, opener);
+        return;
+      }
+      /* الرئيسية on the home page itself: close whatever is over it and go to
+         the top, rather than reload the page the shopper is already on. */
+      if (e.target.closest('[data-tab="home"]') && currentPath() === "/") {
+        e.preventDefault();
+        if (openEl) closeOverlay();
+        window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" });
+        return;
+      }
+      const upsellNav = e.target.closest("[data-upsell-nav]");
+      if (upsellNav) {
+        const track = document.querySelector("[data-upsell-track]");
+        const rtl = document.documentElement.getAttribute("dir") === "rtl" ? -1 : 1;
+        track.scrollBy({ left: rtl * Number(upsellNav.dataset.upsellNav) * track.clientWidth * 0.9, behavior: "smooth" });
         return;
       }
       if (e.target.closest("[data-close]")) {
@@ -4957,6 +5061,7 @@
     if (header) header.innerHTML = headerHTML();
     if (footer) footer.innerHTML = footerHTML();
     if (overlays) overlays.innerHTML = overlaysHTML();
+    paintTabs("");
 
     applyLangToContent();
 
@@ -5186,7 +5291,6 @@
    * being thrown — which is exactly what the single-stage version did.
    *
    * opts.card   — draw the tile chrome. Hearts fly bare (opts omitted).
-   * opts.quick  — tighter and faster, for repeat taps on a card stepper.
    * opts.tag    — small text chip riding along with the tile, e.g. "+1".
    */
   function flyTo(sourceEl, targetEl, ghostHTML, opts) {
@@ -5250,8 +5354,8 @@
     // loop absurdly and a long one still reads as a throw rather than a slide.
     const lift = Math.min(160, Math.hypot(dx, dy) * 0.32) + 40;
 
-    const pickupMs = opts.card ? (opts.quick ? 150 : 230) : 0;
-    const flightMs = opts.quick ? 560 : 700;
+    const pickupMs = opts.card ? 230 : 0;
+    const flightMs = 700;
 
     /* Force a style flush so the transition has a resolved start value to
        move away from. Deliberately NOT requestAnimationFrame: rAF does not
@@ -5323,12 +5427,16 @@
     });
   }
 
-  /* The visible cart button for the current breakpoint. Both exist in the
-     DOM at all times; only one is laid out. */
+  /* The visible cart button for the current breakpoint: the masthead's on
+     desktop, the bottom nav's tab on phones. Both exist in the DOM at all
+     times; only one is laid out. The visibility test is for the nav, which
+     steps aside for the product page's buy bar: a ghost thrown at a tab that
+     is off screen lands nowhere, so there is no flight and the count simply
+     changes. */
   function visibleCartButton() {
     return (
       [...document.querySelectorAll('[data-open="cart"]')].find(
-        (b) => b.getBoundingClientRect().width > 0,
+        (b) => b.getBoundingClientRect().width > 0 && getComputedStyle(b).visibility !== "hidden",
       ) || null
     );
   }
@@ -5402,8 +5510,45 @@
     );
   }
 
+  /* The drawer / sheet line (Ahmed, 2026-12-22: "more compact in height"):
+     one row — 56px photo, name with its price under it, stepper — about 78px
+     against the cart page's 128. Same hooks as the full line below, so the
+     keyed reconcile updates either without knowing which it has. */
+  function cartLineCompactHTML(it) {
+    return `
+      <div class="flex items-center gap-3 py-2.5 border-neutral-divider border-b last:border-b-0" data-cart-line data-id="${esc(String(it.id))}">
+        <img src="${esc(it.image)}" alt="" class="bg-interaction-base p-1 rounded-xl w-14 h-14 object-contain shrink-0" />
+        <div class="flex flex-col flex-1 min-w-0">
+          <p class="font-semibold text-[#062A1C] text-sm leading-5 line-clamp-2">${esc(it.name)}</p>
+          ${offerMixHTML(it)}
+          <div data-line-gift class="empty:hidden">${giftLineHTML(it)}</div>
+          <span data-line-total class="self-start font-bold text-[#062A1C] text-sm leading-5 latin">${egp(it.price * it.qty)}</span>
+        </div>
+        <div data-cart-stepper role="group" aria-label="${esc(t("العدد"))}" class="mini-stepper mini-stepper--line shrink-0">
+          <button type="button" data-cart-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus>${ICON.minus}</span><span data-line-dec-trash hidden>${ICON.trash}</span></button>
+          <span data-line-qty-num class="latin">${it.qty}</span>
+          <button type="button" data-cart-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span>${ICON.plus}</span></button>
+        </div>
+      </div>`;
+  }
+
+  /* Which suggestions show. Decided when the cart opens, not on every change:
+     a card added from the rail stays where it is and turns into its stepper. */
+  function syncUpsell() {
+    const box = document.querySelector("[data-upsell]");
+    if (!box) return;
+    let shown = 0;
+    box.querySelectorAll("[data-product]").forEach((card) => {
+      card.hidden = !!Cart.find(card.dataset.id);
+      if (!card.hidden) shown++;
+    });
+    box.hidden = shown === 0;
+    const track = box.querySelector("[data-upsell-track]");
+    if (track) track.scrollLeft = 0;
+  }
+
   function cartLineHTML(it) {
-    /* On checkout/payment the order is LOCKED (Ahmed, 2026-08-02): no stepper,
+    /* On checkout the order is LOCKED (Ahmed, 2026-08-02): no stepper,
        no remove, and a COMPACT row. The shopper has already decided what they
        are buying, so the summary is a receipt to confirm, not an editor to be
        distracted by. Everywhere else — the cart page and the drawer — the full
@@ -5522,6 +5667,9 @@
       const it = Cart.find(card.dataset.id);
       stepper.hidden = !it;
       if (addBtn) addBtn.hidden = !!it;
+      // At 1 the − empties the line, so it shows the bin — same rule, same
+      // function, as the cart lines and the product page.
+      if (it) syncLineDecrement(stepper, it.qty);
       const num = stepper.querySelector("[data-card-qty]");
       if (it && num && num.textContent !== String(it.qty)) {
         // Rolls in the direction the quantity moved — see rollTo above.
@@ -5898,8 +6046,8 @@
      Sticky buy bar (product page)
 
      A re-CTA that appears once the real buy block has scrolled ABOVE the
-     viewport: fixed to the bottom on mobile, and parked under the sticky nav
-     at the top on desktop. It owns NO state — its −/＋ and CTA forward to the
+     viewport: on the bottom edge on phones, a floating card clear of it from
+     lg (Ahmed, 2026-12-22). It owns NO state — its −/＋ and CTA forward to the
      real cart-bound stepper and buy button, and its title/price/quantity
      mirror them, so there is exactly one writer of the cart (the existing
      delegated handlers).
@@ -5909,6 +6057,30 @@
      that appeared before the shopper had even reached the product would be
      noise. It shows only after the block has left past the TOP.
      --------------------------------------------------------------- */
+  /* What the top of the visible page really is: the nav is stuck over the
+     first 48px from md, so a button behind it has already gone. */
+  const topEdge = () => (window.innerWidth >= 768 ? 48 : 0);
+
+  /* Shared by the product bar and the bundle bar: shows `bar` while `wanted()`
+     says so. The floating card also bows out once the footer arrives, so it
+     never sits on the page's last lines; the phone bar stays, because the page
+     reserves room for it. html.buybar-shown is what sends the phone's bottom
+     nav away — the two never share the edge. */
+  function buyBarSwitch(bar, wanted) {
+    const footer = document.getElementById("site-footer");
+    let shown = null;
+    return () => {
+      const atFooter =
+        window.innerWidth >= 1024 && footer && footer.getBoundingClientRect().top < window.innerHeight - 24;
+      const on = !atFooter && wanted();
+      if (on === shown) return;
+      shown = on;
+      bar.classList.toggle("is-visible", on);
+      bar.setAttribute("aria-hidden", on ? "false" : "true");
+      document.documentElement.classList.toggle("buybar-shown", on);
+    };
+  }
+
   function initStickyBuyBar() {
     const bar = document.querySelector("[data-sticky-buybar]");
     if (!bar) return;
@@ -5928,6 +6100,12 @@
     const mirror = () => {
       if (barPrice && mainPrice) barPrice.textContent = mainPrice.textContent;
       if (barQty && mainQty) barQty.textContent = mainQty.textContent;
+      const line = Cart.find(host.dataset.id);
+      const dec = bar.querySelector("[data-line-dec]");
+      if (dec) dec.disabled = !line;
+      syncLineDecrement(bar, line ? line.qty : 0);
+      bar.querySelectorAll("[data-buy-idle]").forEach((el) => (el.hidden = !!line));
+      bar.querySelectorAll("[data-buy-held]").forEach((el) => (el.hidden = !line));
     };
 
     // Forward, don't duplicate: the bar drives the real controls so the cart
@@ -5960,17 +6138,7 @@
     mirror();
 
     // Visible only once the block has left past the top edge.
-    let shown = null;
-    const syncBar = () => {
-      const past = buyBlock.getBoundingClientRect().bottom < 0;
-      if (past === shown) return;
-      shown = past;
-      bar.classList.toggle("is-visible", past);
-      bar.setAttribute("aria-hidden", past ? "false" : "true");
-      // Lets styles.css drop the floating search/cart pill below the bar
-      // on desktop, where the two share the top edge (see .buybar-shown).
-      document.documentElement.classList.toggle("buybar-shown", past);
-    };
+    const syncBar = buyBarSwitch(bar, () => buyBlock.getBoundingClientRect().bottom < topEdge());
     /* On a phone the buy block starts below the fold, so a fling or a jump
        straight past it goes from "not intersecting" to "not intersecting" and
        the observer alone never reports — the bar stayed away. The passive
@@ -6104,8 +6272,8 @@
      in sync: a promo bar advertising a code the checkout rejects is worse than
      no bar. Anything else here would be inventing an offer on the client's
      behalf, which is the line this project holds elsewhere too. */
-  // Gifting is chosen on checkout but enforced on payment, so it is stored
-  // rather than held in a variable — see the gift handler.
+  // Stored rather than held in a variable, so it survives a reload — see the
+  // gift handler.
   const GIFT_KEY = "abuauf:gift";
   const isGiftOrder = () => localStorage.getItem(GIFT_KEY) === "1";
 
@@ -6158,8 +6326,8 @@
 
   /* Promo field state: the open field, or the applied chip in its place.
      Called from renderCart, so it is correct on load, after apply/remove, and
-     across cart -> checkout. A [data-promo] with no box (the read-only chip on
-     the card-payment page) only ever toggles its chip. */
+     across cart -> checkout. The drawer has no field (Ahmed, 2026-12-22), only
+     the saving in its foot. */
   function syncPromoUI() {
     const code = promoCode();
     const applied = !!PROMO_CODES[code];
@@ -6176,8 +6344,7 @@
   }
 
   /* Rules a gift order imposes, applied on ARRIVAL as well as on toggle.
-     Checkout restores the switch itself; payment.html has no switch at all and
-     only ever sees the stored flag, which is the whole reason it is stored.
+     The flag is stored, so a reload keeps the order a gift.
 
      Both blocked rows follow the same contract as the pickup row: dimmed, not
      removed, with the reason in place of the control, and the selection handed
@@ -6347,7 +6514,7 @@
         let row = host.querySelector('[data-cart-line][data-id="' + CSS.escape(String(it.id)) + '"]');
         if (!row) {
           const tmp = document.createElement("div");
-          tmp.innerHTML = cartLineHTML(it);
+          tmp.innerHTML = host.closest('[data-drawer="cart"]') ? cartLineCompactHTML(it) : cartLineHTML(it);
           row = tmp.firstElementChild;
           host.appendChild(row);
         } else {
@@ -6383,12 +6550,26 @@
 
     /* Totals + checkout gating, drawer and cart page alike. */
     document.querySelectorAll("[data-cart-subtotal]").forEach((el) => (el.textContent = egp(sub)));
-    /* The drawer does NOT show or apply the wallet (Ahmed, 2026-08-04): its
-       total is the real order cost (after promo, before wallet). The wallet is
-       spent on the cart/checkout pages, whose total keeps subtracting it. */
     document.querySelectorAll("[data-cart-total]").forEach((el) => {
-      const inDrawer = el.closest('[data-drawer="cart"]');
-      el.textContent = egp(Math.max(0, inDrawer ? afterPromo : afterPromo - walletUsed));
+      el.textContent = egp(Math.max(0, afterPromo - walletUsed));
+    });
+    /* The drawer's foot. It does NOT show or apply the wallet (Ahmed,
+       2026-08-04): its total is the real order cost, after promo, before
+       wallet. Below the minimum it shows what is IN the basket against the
+       minimum, since that is the comparison the blocked button is about. */
+    document.querySelectorAll("[data-cart-foot]").forEach((el) => (el.hidden = empty));
+    document.querySelectorAll("[data-cart-foot-total]").forEach((el) => (el.textContent = egp(belowMin ? sub : afterPromo)));
+    document.querySelectorAll("[data-cart-foot-note]").forEach((el) => {
+      const fig = (n) => ' <span class="latin" dir="ltr">' + egp(n) + "</span>";
+      el.innerHTML = belowMin
+        ? esc(t("الحد الأدنى")) + fig(MIN_ORDER)
+        : promo
+          ? esc(t("وفّرت")) + fig(promo)
+          : deliveryFee
+            ? esc(t("شامل التوصيل")) + fig(deliveryFee)
+            : esc(t("التوصيل مجاني"));
+      el.classList.toggle("text-accent-green", !belowMin && (promo > 0 || !deliveryFee));
+      el.classList.toggle("font-semibold", !belowMin && (promo > 0 || !deliveryFee));
     });
     document.querySelectorAll("[data-cart-discount-row]").forEach((el) => (el.hidden = !walletUsed));
     document.querySelectorAll("[data-cart-discount]").forEach((el) => (el.textContent = "− " + egp(walletUsed)));
@@ -6399,8 +6580,18 @@
     document.querySelectorAll("[data-cart-checkout]").forEach((el) => {
       const blocked = belowMin || empty;
       el.classList.toggle("pointer-events-none", blocked);
-      el.classList.toggle("opacity-50", blocked);
       el.setAttribute("aria-disabled", blocked ? "true" : "false");
+      if (el.hasAttribute("data-cart-cta")) {
+        /* The drawer's button says what is missing instead of fading out, so
+           it is repainted, not dimmed: 50% opacity would take the one line
+           that explains itself under the contrast floor. */
+        el.classList.toggle("is-blocked", blocked);
+        el.innerHTML = blocked
+          ? "<span>" + esc(t("أضف بـ")) + ' <span class="latin" dir="ltr">' + egp(shortfall) + "</span> " + esc(t("لإتمام الطلب")) + "</span>"
+          : esc(t("إتمام الطلب"));
+        return;
+      }
+      el.classList.toggle("opacity-50", blocked);
     });
 
     /* Delivery fee — a data hook now, not static build-time text, so free
@@ -6493,7 +6684,9 @@
       return false;
     }
     badgeHold++;
-    flyTo(sourceEl, target, null, opts).then(() => {
+    // The tab is icon + label; the product goes into the bag, not the word.
+    const pad = (target.matches("[data-tab]") && target.querySelector("[data-cart-glyph]")) || target;
+    flyTo(sourceEl, pad, null, opts).then(() => {
       if (onLand) onLand();
       badgeHold = Math.max(0, badgeHold - 1);
       if (badgeHold) return;
@@ -6546,10 +6739,8 @@
         const on = giftSwitch.checked;
         const panel = document.querySelector("[data-gift-panel]");
 
-        /* Persisted, because the rule it enforces lives on the NEXT page. The
-           gift card promises "الدفع عند الاستلام غير متاح لطلبات الهدايا", and
-           cash on delivery is chosen on payment.html — so the flag has to
-           survive the navigation or the promise is decoration. */
+        // Persisted, so a reload or a trip to sign-in keeps the order a gift.
+
         if (on) localStorage.setItem(GIFT_KEY, "1");
         else localStorage.removeItem(GIFT_KEY);
 
@@ -6793,10 +6984,11 @@
          not in the basket is what puts it there, and every press after that
          moves the same line. − at 1 removes it and the counter returns to 0.
 
-         Every + throws a ghost to the cart, exactly like the card stepper —
-         with no add button left, this flight is the only motion confirming
-         that a press reached the basket. Cart.setQty removes below 1 by
-         itself, so there is no separate branch for the trash state. */
+         Only the FIRST + throws a ghost (Ahmed, 2026-12-22): the flight says
+         "this product is in the basket now", which is true once. Every press
+         after that answers with the number and the badge alone. Cart.setQty
+         removes below 1 by itself, so there is no separate branch for the
+         trash state. */
       const boundStep = e.target.closest("[data-cart-bound] [data-step]");
       if (boundStep) {
         const delta = parseInt(boundStep.getAttribute("data-step"), 10);
@@ -6805,15 +6997,11 @@
         const line = Cart.find(product.id);
         const scope = boundStep.closest("[data-product]");
 
-        if (delta > 0) {
-          throwToCart(productFlightImg(scope), {
-            card: true,
-            quick: true,
-            tag: "+1",
-          });
-        }
         if (!line) {
-          if (delta > 0) Cart.add(product, 1);
+          if (delta > 0) {
+            throwToCart(productFlightImg(scope), { card: true, tag: "+1" });
+            Cart.add(product, 1);
+          }
           return; // at 0 a − has nothing to take away
         }
         const next = line.qty + delta;
@@ -6857,7 +7045,12 @@
            `cart:change` repaints the badge on the way past. */
         const img = cardImg(scope);
         const qty = qtyEl ? parseInt(qtyEl.textContent, 10) : 1;
-        throwToCart(img, { card: true, tag: "+" + qty });
+        /* No flight for a product already in the basket, and none from inside
+           the cart itself: the line appears in place, two finger-widths above
+           the press, and there is nowhere further for it to go. */
+        if (!Cart.find(product.id) && !add.closest('[data-drawer="cart"]')) {
+          throwToCart(img, { card: true, tag: "+" + qty });
+        }
 
         Cart.add(product, qty);
         toast("تمت الإضافة إلى السلة", "cart");
@@ -6884,21 +7077,24 @@
         });
         if (!picks.length) return;
         const img = box.querySelector("[data-bundle-item] img") || box.querySelector("img");
-        throwToCart(img, { card: true, tag: "+" + picks.length });
+        // One ghost for the set, and only if it puts something new in there.
+        if (picks.some((prod) => !Cart.find(prod.id))) {
+          throwToCart(img, { card: true, tag: "+" + picks.length });
+        }
         picks.forEach((prod) => Cart.add(prod, 1));
         toast(picks.length + " " + t("منتجات أُضيفت إلى السلة"));
         return;
       }
 
-      /* Card stepper. Every increment throws another one across the page —
-         the reward for pressing + is the same little flight, not a number
-         that quietly changes. Stepping below 1 drops the line, which puts
-         the add button back. */
+      /* Card stepper. No flight here, in either direction (Ahmed,
+         2026-12-22): the add button already flew the product in, and a second
+         ghost on every + slowed down anyone adding several. The number rolls
+         and the badge ticks at once. Stepping below 1 drops the line, which
+         puts the add button back. */
       const cardStep = e.target.closest("[data-card-step]");
       if (cardStep) {
         const product = productFrom(cardStep);
         if (!product) return;
-        const card = cardStep.closest("[data-product]");
         const delta = parseInt(cardStep.dataset.cardStep, 10);
         const it = Cart.find(product.id);
         const next = (it ? it.qty : 0) + delta;
@@ -6908,7 +7104,6 @@
           toast("تمت الإزالة من السلة", "info");
           return;
         }
-        if (delta > 0) throwToCart(cardImg(card), { card: true, quick: true, tag: "+1" });
         if (it) Cart.setQty(product.id, next);
         else Cart.add(product, 1);
 
@@ -7380,8 +7575,8 @@
                       class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>`
               }
               <div data-card-stepper hidden class="card-stepper flex w-full min-w-0 items-center rounded-full h-11">
-                <button type="button" data-card-step="-1" aria-label="إنقاص"
-                        class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4">${ICON.minus}</span></span></button>
+                <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
+                        class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus>${ICON.minus}</span><span class="w-4 h-4" data-line-dec-trash hidden>${ICON.trash}</span></span></button>
                 <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
                 <button type="button" data-card-step="1" aria-label="زيادة"
                         class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4">${ICON.plus}</span></span></button>
@@ -8276,15 +8471,6 @@
   function syncNoteUI() {
     const note = readNote();
     document.querySelectorAll("[data-note]").forEach((wrap) => {
-      // Read-only note (payment step, Ahmed 2026-08-04): a note carried over
-      // from checkout is shown but NOT editable/removable. Hide the whole block
-      // when there is no note.
-      if (wrap.hasAttribute("data-note-readonly")) {
-        wrap.hidden = !note;
-        const roText = wrap.querySelector("[data-note-text]");
-        if (note && roText) roText.textContent = note;
-        return;
-      }
       const open = wrap.querySelector("[data-note-open]");
       const edit = wrap.querySelector("[data-note-edit]");
       const view = wrap.querySelector("[data-note-view]");
@@ -9513,21 +9699,18 @@
      Checkout flow (Ahmed, 2026-12-06)
 
      One page collects everything — contact, delivery time and method,
-     address, payment method — and the CTA either PLACES the order (cash on
-     delivery, Etisalat Cash, or a wallet that covers the bill) or hands a
-     locked pending order to payment.html for the card details. Only a card
-     leaves this page.
+     address, payment method, card details — and the CTA places the order from
+     here whatever the method (Ahmed, 2026-12-22). Nothing leaves this page;
+     the separate card page and its locked pending order are gone.
 
      syncCheckoutFlow() is the ONE place that derives what the page shows from
      what is chosen, and everything that changes a choice calls it — including
      the programmatic paths (a gift order moving pickup to delivery, COD to
      card), because setting `.checked` from script fires no event.
      --------------------------------------------------------------- */
-  const ORDER_PENDING_KEY = "abuauf:pendingOrder";
-  const FLASH_KEY = "abuauf:checkoutFlash";
-  /* What the shopper typed on checkout, kept for the trip to the card page
-     and back so "تعديل" does not hand them an empty
-     form. Contact and address only — never anything about payment — and
+  /* What the shopper typed on checkout, saved when they press pay: a bank's
+     code step can take the whole tab away and bring it back, and must not hand
+     them an empty form. Contact and address only — never a card detail — and
      sessionStorage, so it dies with the tab. */
   const DRAFT_KEY = "abuauf:checkoutDraft";
   const DRAFT_FIELDS = ["full-name", "phone-country", "phone", "email", "city", "district", "area",
@@ -9590,42 +9773,10 @@
       }
     });
   }
-  // A pending order older than this is abandoned, not resumable: prices and
-  // stock move, and a card page left open overnight must not charge
-  // yesterday's figure.
-  const PENDING_TTL = 30 * 60 * 1000;
-
   const checkedVal = (scope, name) => {
     const el = scope.querySelector('input[name="' + name + '"]:checked');
     return el ? el.value : "";
   };
-
-  /* A signature of everything that sets the amount. The card page compares
-     it, with the total, against the live basket before it shows a Pay
-     button and again before it pays. */
-  function orderSig() {
-    const lines = Cart.items()
-      .map((it) => it.id + "x" + it.qty + "@" + it.price + (it.gift ? "+" + it.gift.id : ""))
-      .join(",");
-    return [lines, promoCode(), walletApplied()].join("|");
-  }
-
-  function readPending() {
-    try {
-      const o = JSON.parse(localStorage.getItem(ORDER_PENDING_KEY));
-      if (!o || typeof o !== "object") return null;
-      if (!o.createdAt || Date.now() - o.createdAt > PENDING_TTL) return null;
-      return o;
-    } catch (err) {
-      return null;
-    }
-  }
-
-  function pendingStillMatches(o) {
-    const tot = orderTotals();
-    return !!o && !tot.empty && o.sig === orderSig() &&
-      Math.abs((Number(o.total) || 0) - tot.total) < 0.005;
-  }
 
   /* A delivery choice shows only its chosen card, as a read-only tile
      (styles.css, off [data-collapsed]). It never expands: the alternative is
@@ -9704,12 +9855,66 @@
     const pay = covered ? "wallet" : checkedVal(form, "payment-method");
     const card = pay === "card";
 
+    /* The amount the shopper is looking at. Compared with a fresh reading of
+       the basket at the moment of paying (amountMoved). */
+    form.dataset.shown = String(tot.total);
+
     const label = form.querySelector("[data-cta-label]");
+    const amount = form.querySelector("[data-cta-amount]");
     if (label && !form.dataset.busy) {
-      label.textContent = card ? t("المتابعة للدفع") : t("تأكيد الطلب");
+      label.textContent = card ? t("ادفع") : t("تأكيد الطلب");
+      if (amount) amount.textContent = card ? egp(tot.total) : "";
     }
-    const note = form.querySelector("[data-cta-card-note]");
-    if (note) note.hidden = !card;
+
+    /* The card's fields and the bank's answer. The fieldset is disabled while
+       closed, so nothing in it can hold up another method. Leaving the card
+       for another method drops the answer with it. */
+    const panel = form.querySelector("[data-card-panel]");
+    if (panel) {
+      panel.toggleAttribute("data-open", card);
+      panel.querySelector("[data-card-fields]").disabled = !card;
+    }
+    if (!card) {
+      delete form.dataset.card;
+      delete form.dataset.retry;
+    }
+    paintCardResult(form);
+  }
+
+  /* What the bank said, and what the shopper can do about it.
+       funds / declined   the reason, and one button that finishes the order in
+                          cash. The page's own Pay button steps aside until a
+                          card field is touched, so there is one next step, not
+                          two (Ahmed, 2026-12-22).
+     The same message on every order. A gift order cannot be paid in cash, so
+     there the page's own Pay button simply stays. */
+  const CARD_REASON = {
+    funds: "الرصيد في البطاقة غير كافٍ",
+    declined: "رفض البنك هذه البطاقة",
+  };
+  function paintCardResult(form) {
+    const box = form.querySelector("[data-card-result]");
+    if (!box) return;
+    const kind = form.dataset.card || "";
+    const gift = isGiftOrder();
+    box.hidden = !kind;
+    box.dataset.kind = kind;
+    if (kind) {
+      box.querySelector("[data-card-reason]").textContent = t(CARD_REASON[kind]);
+      box.querySelector("[data-card-cod]").hidden = gift;
+    }
+    const cta = form.querySelector("[data-checkout-submit]");
+    if (cta) cta.hidden = !!kind && !gift && !form.dataset.retry;
+  }
+
+  /* True, with a message, if the basket, code or wallet changed under the page
+     (another tab) since the amount on the button was painted. */
+  function amountMoved(form) {
+    const shown = Number(form.dataset.shown) || 0;
+    Cart.init(); // re-reads the store and repaints
+    if (Math.abs(orderTotals().total - shown) < 0.005) return false;
+    toast(t("تغيّر طلبك. راجع الإجمالي ثم أكد الطلب."), "error");
+    return true;
   }
 
   function setBusy(btn, labelEl, text) {
@@ -9729,7 +9934,6 @@
     } catch (err) {
       /* storage full — the order still goes through */
     }
-    localStorage.removeItem(ORDER_PENDING_KEY);
     localStorage.removeItem(PROMO_KEY);
     localStorage.removeItem(WALLET_KEY);
     localStorage.removeItem(GIFT_KEY);
@@ -9743,7 +9947,7 @@
     window.location.href = pageHref("/thank-you");
   }
 
-  function buildPendingOrder(form, pay, tot) {
+  function buildOrder(form, pay, tot) {
     const v = (name) => {
       const el = form.querySelector('[name="' + name + '"]');
       return el ? String(el.value || "").trim() : "";
@@ -9773,7 +9977,6 @@
       createdAt: Date.now(),
       method: pay,
       total: tot.total,
-      sig: orderSig(),
       contact: {
         name: v("full-name"),
         // The dial code is its own field now (every phone field, 2026-12-08).
@@ -9791,13 +9994,7 @@
     form.dataset.flowReady = "true";
 
     restoreCheckoutDraft(form);
-
-    // A bounce back from the card page says why.
-    const flash = localStorage.getItem(FLASH_KEY);
-    if (flash) {
-      localStorage.removeItem(FLASH_KEY);
-      setTimeout(() => toast(flash, "error"), 300);
-    }
+    const card = initCardFields(form);
 
     /* Collapsed choices. Set here, never in the markup, so without JS every
        card shows and the defaults stand as valid answers. */
@@ -9888,31 +10085,69 @@
         openPicker("schedule");
         return;
       }
-      if (!form.reportValidity()) return;
-
       const pay = !tot.empty && tot.total <= 0 ? "wallet" : checkedVal(form, "payment-method");
       if (!pay) {
         toast(t("اختر طريقة الدفع"), "error");
         return;
       }
-      const order = buildPendingOrder(form, pay, tot);
-      localStorage.setItem(ORDER_PENDING_KEY, JSON.stringify(order));
-      saveCheckoutDraft(form);
+      /* The card's own check writes its messages under its fields, so its
+         `required` inputs are left out of the browser's bubble. */
+      const fields = form.querySelector("[data-card-fields]");
+      if (fields) fields.disabled = true;
+      const restOk = form.reportValidity();
+      if (fields) fields.disabled = pay !== "card";
+      if (!restOk) return;
+      if (pay === "card" && !card.validate()) return;
+      if (amountMoved(form)) return;
 
+      const order = buildOrder(form, pay, orderTotals());
       const btn = form.querySelector("[data-checkout-submit]");
       const label = form.querySelector("[data-cta-label]");
       form.dataset.busy = "true";
       if (pay === "card") {
-        setBusy(btn, label, t("جارٍ التحويل…"));
-        window.location.href = pageHref("/payment");
+        saveCheckoutDraft(form);
+        delete form.dataset.card;
+        delete form.dataset.retry;
+        paintCardResult(form);
+        if (fields) fields.inert = true;
+        const amount = form.querySelector("[data-cta-amount]");
+        if (amount) amount.textContent = "";
+        setBusy(btn, label, t("نتأكد من البنك…"));
+        askBank(card.digits()).then((answer) => {
+          if (fields) fields.inert = false;
+          if (answer === "ok") return placeOrder(order);
+          delete form.dataset.busy;
+          btn.disabled = false;
+          form.dataset.card = answer;
+          syncCheckoutFlow();
+          const box = form.querySelector("[data-card-result]");
+          box.scrollIntoView({ block: "center", behavior: reduceMotion() ? "auto" : "smooth" });
+          box.focus({ preventScroll: true });
+        });
         return;
       }
       setBusy(btn, label, t("جارٍ تأكيد الطلب…"));
       setTimeout(() => placeOrder(order), 500);
     });
 
-    /* Back/forward cache: a page restored after going to the card form must
-       not come back with its CTA stuck on "جارٍ التحويل…". */
+    /* The way out of a decline: the same order, paid in cash. One press places
+       it — nothing is asked again. In production the server closes the card
+       attempt before it creates this order (DESIGN-NOTES §3). */
+    form.addEventListener("click", (e) => {
+      const cod = e.target.closest("[data-card-cod]");
+      if (cod) {
+        if (form.dataset.busy || isGiftOrder()) return;
+        if (amountMoved(form)) return;
+        form.dataset.busy = "true";
+        setBusy(cod, cod.firstElementChild, t("جارٍ تأكيد الطلب…"));
+        const order = buildOrder(form, "cod", orderTotals());
+        order.afterDecline = true; // so these can be followed to delivery
+        setTimeout(() => placeOrder(order), 500);
+      }
+    });
+
+    /* Back/forward cache: a page restored after the thank-you page must not
+       come back with its CTA stuck on "جارٍ تأكيد الطلب…". */
     window.addEventListener("pageshow", () => {
       delete form.dataset.busy;
       const btn = form.querySelector("[data-checkout-submit]");
@@ -9972,15 +10207,27 @@
   }
 
   /* ---------------------------------------------------------------
-     Card payment (payment.html)
-
-     Guarded on the pending order checkout wrote. No record, an expired one,
-     a non-card one, or a basket that no longer matches it → back to checkout,
-     with the reason. The amount on the Pay button is the agreed amount.
+     Card fields (card_panel in build/pages/_payment.py)
 
      Card details are NEVER stored: the inputs have no `name`, nothing here
      writes them anywhere, and the submit handler always prevents the default.
      --------------------------------------------------------------- */
+
+  /* THE STAND-IN FOR THE BANK. There is no gateway behind this build, so the
+     answer comes off the card number, using the gateways' own published test
+     numbers. Replace this one function with the gateway's call (3-D Secure
+     included) and nothing else in the flow changes.
+       4000 0000 0000 9995   not enough balance
+       4000 0000 0000 0002   declined
+       any other valid card  paid */
+  function askBank(digits) {
+    const answer = {
+      "4000000000009995": "funds",
+      "4000000000000002": "declined",
+    }[digits];
+    return new Promise((resolve) => setTimeout(() => resolve(answer || "ok"), 1200));
+  }
+
   function luhnOk(digits) {
     let sum = 0;
     let dbl = false;
@@ -10002,51 +10249,7 @@
     return "";
   }
 
-  function initCardPayment() {
-    const form = document.querySelector("[data-card-form]");
-    if (!form || form.dataset.ready) return;
-    form.dataset.ready = "true";
-
-    const bounce = (msg) => {
-      if (msg) localStorage.setItem(FLASH_KEY, msg);
-      window.location.replace(pageHref("/checkout"));
-    };
-    const order = readPending();
-    if (!order || order.method !== "card") return bounce("");
-    if (!pendingStillMatches(order)) {
-      localStorage.removeItem(ORDER_PENDING_KEY);
-      return bounce(t("تغيّر طلبك. راجع الإجمالي ثم تابع للدفع."));
-    }
-
-    // The agreed amount, from the record — not recomputed.
-    form.querySelectorAll("[data-pay-amount]").forEach((el) => (el.textContent = egp(order.total)));
-
-    // What is being paid for, from the record.
-    const recap = form.querySelector("[data-order-recap]");
-    const list = form.querySelector("[data-order-recap-list]");
-    if (recap && list) {
-      const rows = [
-        [t("الاسم"), order.contact && order.contact.name],
-        [t("رقم الهاتف"), order.contact && order.contact.phone],
-        [order.delivery && order.delivery.method === "pickup" ? t("الاستلام من") : t("التوصيل إلى"),
-          order.delivery && order.delivery.place],
-        [t("الموعد"), order.delivery && order.delivery.when],
-      ].filter((r) => r[1]);
-      list.innerHTML = rows
-        .map((r) => `<div class="flex flex-col gap-0.5 min-w-0"><dt class="text-neutral-secondary text-xs">${esc(r[0])}</dt><dd class="font-semibold text-[#062A1C] text-sm break-words">${esc(r[1])}</dd></div>`)
-        .join("");
-      recap.hidden = rows.length === 0;
-    }
-
-    // Another tab changing the basket, code or wallet voids this page.
-    window.addEventListener("storage", (e) => {
-      if (![ORDER_PENDING_KEY, PROMO_KEY, WALLET_KEY, CART_KEY].includes(e.key)) return;
-      // The Cart store is in memory; re-read it so the check sees the other
-      // tab's basket, not this page's copy from load time.
-      if (e.key === CART_KEY) Cart.init();
-      if (!pendingStillMatches(readPending())) bounce(t("تغيّر طلبك. راجع الإجمالي ثم تابع للدفع."));
-    });
-
+  function initCardFields(form) {
     const num = form.querySelector("#card-number");
     const name = form.querySelector("#card-name");
     const exp = form.querySelector("#card-exp");
@@ -10091,7 +10294,6 @@
       const d = num ? num.value.replace(/\D/g, "") : "";
       if (!d) errs.push([num, t("أدخل رقم البطاقة")]);
       else if (!luhnOk(d) || d.length > 19) errs.push([num, t("رقم البطاقة غير صحيح")]);
-      if (name && name.value.trim().length < 2) errs.push([name, t("أدخل الاسم كما هو على البطاقة")]);
       const e = exp ? exp.value.replace(/\D/g, "") : "";
       const mm = +e.slice(0, 2);
       const yy = +e.slice(2, 4);
@@ -10104,31 +10306,32 @@
       }
       const c = cvc ? cvc.value : "";
       if (!/^\d{3,4}$/.test(c)) errs.push([cvc, t("رمز الأمان 3 أو 4 أرقام")]);
+      if (name && name.value.trim().length < 2) errs.push([name, t("أدخل الاسم كما هو على البطاقة")]);
       [num, name, exp, cvc].forEach((el) => el && setErr(el, ""));
       errs.forEach(([el, msg]) => el && setErr(el, msg));
       if (errs.length && errs[0][0]) errs[0][0].focus();
       return errs.length === 0;
     };
 
-    form.addEventListener("submit", (ev) => {
-      ev.preventDefault();
-      if (form.dataset.busy) return;
-      if (!validate()) return;
-      // Last look before charging: the amount must still be the agreed one,
-      // against the basket as stored NOW, not as it was when the page loaded.
-      Cart.init();
-      const now = readPending();
-      if (!pendingStillMatches(now)) {
-        localStorage.removeItem(ORDER_PENDING_KEY);
-        return bounce(t("تغيّر طلبك. راجع الإجمالي ثم تابع للدفع."));
-      }
-      form.dataset.busy = "true";
-      setBusy(form.querySelector("[data-card-pay]"), form.querySelector("[data-pay-label]"), t("جارٍ الدفع…"));
-      // A real build hands the card to the gateway here and waits for its
-      // answer (3-D Secure included). The card values are dropped with the
-      // page; none of them is ever written anywhere.
-      setTimeout(() => placeOrder(now), 1200);
-    });
+    /* After a decline: reaching for a field brings the Pay button back (the
+       same card may work a second time), and changing one clears the answer,
+       which was about a card that is no longer in the form. */
+    const panel = form.querySelector("[data-card-fields]");
+    if (panel) {
+      panel.addEventListener("focusin", (e) => {
+        if (!form.dataset.card || !e.target.matches("input")) return;
+        form.dataset.retry = "1";
+        paintCardResult(form);
+      });
+      panel.addEventListener("input", () => {
+        if (!form.dataset.card) return;
+        delete form.dataset.card;
+        delete form.dataset.retry;
+        paintCardResult(form);
+      });
+    }
+
+    return { validate, digits: () => (num ? num.value.replace(/\D/g, "") : "") };
   }
 
   function fillAreaSelect(form, city, area) {
@@ -10393,14 +10596,16 @@
     const cap = (k) => (cfg.maxEach ? mix[k] >= cfg.maxEach : false);
 
     const rows = [...root.querySelectorAll("[data-offer-row]")];
-    const totals = [...document.querySelectorAll("[data-offer-total]")];
-    const left = root.querySelector("[data-offer-left]");
-    const fill = root.querySelector("[data-offer-fill]");
-    const bar = root.querySelector("[data-offer-bar]");
-    const add = root.querySelector("[data-offer-add]");
-    const label = root.querySelector("[data-offer-label]");
+    const all = (sel) => [...document.querySelectorAll(sel)];
+    const totals = all("[data-offer-total]");
+    const slotSets = all("[data-offer-slots]").map((el) => [...el.children]);
+    const adds = all("[data-offer-add]");
+    const labels = all("[data-offer-label]");
+    const capNote = root.querySelector("[data-offer-cap]");
+    const clear = root.querySelector("[data-offer-clear]");
     const sticky = document.querySelector("[data-offer-sticky]");
-    const stickyAdd = sticky && sticky.querySelector("[data-offer-sticky-add]");
+    const photo = {};
+    cfg.items.forEach((it) => (photo[it.key] = it.img));
 
     function save() {
       try {
@@ -10415,25 +10620,42 @@
       const done = n === cfg.size;
       const rest = cfg.size - n;
       totals.forEach((el) => (el.textContent = n));
-      fill.style.width = (n / cfg.size) * 100 + "%";
-      bar.setAttribute("aria-valuenow", String(n));
-      left.dataset.done = String(done);
-      left.innerHTML = done
-        ? esc(t("اكتمل العرض")) + " ✓"
-        : esc(t("متبقي")) + ' <span class="latin">' + rest + "</span> " + esc(t("للاختيار"));
+      /* The slots fill in the flavours' own order, so two boxes of one flavour
+         always sit together whatever order they were pressed in. A box is only
+         rewritten when its flavour changes: the pop-in belongs to the one that
+         was just filled. */
+      const filled = cfg.items.flatMap((it) => Array(mix[it.key] || 0).fill(it.key));
+      slotSets.forEach((set) =>
+        set.forEach((box, i) => {
+          const k = filled[i] || "";
+          if ((box.dataset.k || "") === k) return;
+          box.dataset.k = k;
+          box.innerHTML = k ? `<img src="${esc(photo[k])}" alt="">` : "";
+        }),
+      );
+      let capped = false;
       rows.forEach((row) => {
         const k = row.dataset.key;
         const q = mix[k] || 0;
+        if (cap(k)) capped = true;
         row.dataset.picked = String(q > 0);
-        row.querySelector("[data-offer-qty]").textContent = q;
+        const out = row.querySelector("[data-offer-qty]");
+        if (out.textContent !== String(q)) out.textContent = q;
         row.querySelector('[data-offer-step="-1"]').disabled = q === 0;
         row.querySelector('[data-offer-step="1"]').disabled = done || cap(k);
       });
-      add.disabled = !done;
-      if (stickyAdd) stickyAdd.disabled = !done;
-      label.innerHTML = done
-        ? esc(t("أضف العرض للسلة")) + ' — <span class="latin">' + egp(cfg.price) + "</span>"
-        : esc(t("أضف")) + ' <span class="latin">' + rest + "</span> " + esc(t("للمتابعة"));
+      // A flavour at its limit has a dead +; the line that says why comes up.
+      if (capNote) capNote.classList.toggle("is-hit", capped && !done);
+      if (clear) clear.hidden = n === 0;
+      adds.forEach((el) => {
+        el.setAttribute("aria-disabled", String(!done));
+        el.classList.toggle("is-ready", done);
+      });
+      labels.forEach((el) => {
+        el.innerHTML = done
+          ? esc(t("أضف العرض")) + ' · <span class="latin" dir="ltr">' + esc(cfg.priceLabel) + "</span>"
+          : esc(t(n ? "باقي" : "اختر")) + ' <span class="latin">' + rest + "</span>";
+      });
     }
 
     root.addEventListener("click", (e) => {
@@ -10452,7 +10674,8 @@
            it, which would drop focus to <body>. Hand it to the add button —
            the next thing to do — instead. */
         if (step.disabled && document.activeElement === step) {
-          (add.disabled ? step.closest("[data-offer-row]").querySelector('[data-offer-step="-1"]') : add).focus();
+          const ready = total() === cfg.size && adds.find((el) => el.offsetParent);
+          (ready || step.closest("[data-offer-row]").querySelector('[data-offer-step="-1"]')).focus({ preventScroll: true });
         }
         return;
       }
@@ -10464,8 +10687,19 @@
         if (first) first.focus();
         return;
       }
-      if (e.target.closest("[data-offer-add]")) addToCart();
     });
+
+    /* Every copy of the button does the same thing. Short of a full bundle it
+       takes the shopper to the flavours rather than doing nothing. */
+    adds.forEach((el) =>
+      el.addEventListener("click", () => {
+        if (total() === cfg.size) return addToCart();
+        root.querySelector("[data-offer-rows]").scrollIntoView({
+          block: "center",
+          behavior: reduceMotion() ? "auto" : "smooth",
+        });
+      }),
+    );
 
     function addToCart() {
       if (total() !== cfg.size) return;
@@ -10478,6 +10712,12 @@
         offer: cfg.slug,
         mix: picked.map((it) => ({ name: it.short, qty: mix[it.key] })),
       };
+      if (Cart.find(product.id)) {
+        // The same mix again: nothing new to fly, just show the line.
+        Cart.add(product, 1);
+        openOverlay("cart");
+        return;
+      }
       throwToCart(document.querySelector("[data-gallery-main]") || root.querySelector("img"), {
         card: true,
         tag: "+1",
@@ -10487,33 +10727,19 @@
       toast(t("تمت إضافة العرض إلى السلة"), "cart");
     }
 
-    if (stickyAdd) stickyAdd.addEventListener("click", () => add.click());
-
-    /* Sticky bar: the product page's rule exactly — shown once the real CTA
-       block has scrolled up past the top edge — and the same side effect:
-       html.buybar-shown, which styles.css uses to drop the floating
-       search/cart pill below the bar. Without it the bar slid in under the
-       pill instead of pushing it down. No observer, no bar: it ships hidden. */
+    /* The bar. Phones: always up — there is no button in the page there, and
+       no bottom nav on this page. From lg: up whenever the page's own button
+       is off screen in EITHER direction, since on a short window it can start
+       below the fold. */
     const block = root.querySelector("[data-offer-cta-block]");
     if (sticky && block) {
-      let shown = null;
-      const sync = () => {
-        const past = block.getBoundingClientRect().bottom < 0;
-        if (past === shown) return;
-        shown = past;
-        sticky.classList.toggle("is-visible", past);
-        sticky.setAttribute("aria-hidden", past ? "false" : "true");
-        if (stickyAdd) stickyAdd.tabIndex = past ? 0 : -1;
-        document.documentElement.classList.toggle("buybar-shown", past);
-      };
-      /* Unlike the product page, this block STARTS below the fold, so a fling
-         or a jump straight past it goes from "not intersecting" to "not
-         intersecting" and the observer never reports. The passive scroll
-         check catches that case; the observer covers everything else. */
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(sync, { threshold: 0 }).observe(block);
-      }
+      const sync = buyBarSwitch(sticky, () => {
+        if (window.innerWidth < 1024) return true;
+        const r = block.getBoundingClientRect();
+        return r.bottom < topEdge() || r.top > window.innerHeight;
+      });
       window.addEventListener("scroll", sync, { passive: true });
+      window.addEventListener("resize", sync);
       sync();
     }
 
@@ -10535,6 +10761,9 @@
     document.body.appendChild(overlays);
 
     initDelegation();
+    initSheetDrag();
+    initKeyboardState();
+    paintTabs("");
     initLocation();
     initStickyNav();
     initMegaMenu();
@@ -10555,7 +10784,6 @@
     initCheckoutAddress();
     initCheckoutFlow();
     initSummaryToggle();
-    initCardPayment();
     initPointsRedeem();
     initReviews();
     initVouchers();
