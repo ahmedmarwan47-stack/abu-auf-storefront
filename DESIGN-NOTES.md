@@ -465,7 +465,7 @@ made **field-scoped** (`applyPromo(wrap)`, `closest("[data-promo]")`) rather
 than `document.querySelector` first-match, because two fields now coexist on
 `cart.html` — a bare first-match would read and message the wrong one. Enter
 inside the input now applies too (it was Apply-button-only before). Placeholder
-is `أدخل كود الخصم`; the input border is a **single** divider that darkens to
+is `أدخل كود الخصم`. Since 2026-12-09 the field sits behind a **chip** (`[data-promo-chip]`, `setPromoOpen()`; the open state is `data-promo-open` on the wrapper, painted by `syncPromoUI`); the focusout fold ignores the chip's own blur, which Chrome fires as the chip hides on the opening press. The input border is a **single** divider that darkens to
 the CTA ink on focus — no second ring (same "one border" treatment as the
 search field above).
 
@@ -735,7 +735,7 @@ current, exported from his Figma file `3L07ZPPtu2qPZI5j6v9d71`. The login button
 sits at the foot of the account panel, above the bar.
 
 **The promo field left the cart drawer and sheet** (Ahmed, same day). It stays
-on the cart page and at checkout, always open. A code applied there still counts
+on the cart page and at checkout, behind its chip. A code applied there still counts
 in the drawer's total, and the line under the total says how much it saved.
 
 **The free-delivery bar left the drawer but not the cart page.** The threshold
@@ -769,7 +769,7 @@ page plus a card page. Since 2026-12-22 it is one page whatever the method.
 | Address | hidden and disabled while pickup is chosen; signed-in saved addresses sit side by side as many as fit (`auto-fill, minmax(220px,1fr)`: two in the desktop column, one per row on phones), wrapping, **never a sideways scroll**, with "إضافة عنوان جديد" as a full-width dashed bar below them |
 | Payment method | on this page: card, COD, Etisalat Cash. COD is blocked **live** by the gift switch and hands the selection to card |
 | CTA | "تأكيد الطلب" places the order (COD, Etisalat, or a wallet that covers the whole bill, which hides the methods). "ادفع EGP …" for a card. No step breadcrumb (removed, Ahmed 2026-12-07) |
-| Promo code | **always open** on checkout and the cart page; not in the cart drawer (2026-12-22). No closed trigger state; the question is the field's label |
+| Promo code | **a chip** on checkout and the cart page (Ahmed 2026-12-09, to a Shopify-style "Add discount" reference, replacing the always-open field of 2026-12-06); not in the cart drawer (2026-12-22). "أضف كود خصم" with the seal glyph, outlined pill, **36px** tall (13px label, 16px glyph; shrunk from 44px on request — above the 24px floor, below the 44px goal, §7). Pressing it swaps in the field (focused); Escape, or focus leaving it with nothing typed and no message, folds it back. A typed code or an "invalid" message keeps it open. The input's label is `sr-only` "كود الخصم" |
 | Gift | compact card **in the summary** on desktop |
 | Phones | summary folds to its header (title, item count, total); the extras (gift, note, wallet, promo) and the payment summary sit at the foot of the form, above the CTA |
 
@@ -783,6 +783,9 @@ summary belong to the order.
 **Extras order:** gift, note, then wallet and promo — whatever changes the
 price sits directly above the price. Ahmed's message listed gift / note / promo
 for phones; this keeps that order and adds the wallet beside the promo.
+The **cart page summary** follows the same order (Ahmed, 2026-12-09): note,
+wallet, promo, then the totals. It has no gift switch, so that slot is simply
+absent.
 
 **The sticky summary can be taller than the window** (gift fields open on a
 768px screen). Its `top` is set negative by exactly the overflow, so it scrolls
@@ -2835,3 +2838,16 @@ xl (the site's sheet breakpoint), with the grab handle, 22px top corners and
 85dvh cap the other sheets use; from xl they stay the centred dialog. One
 markup, CSS only (`.modal-shell--sheet`); open, close, Escape and
 tap-outside are the unchanged `.modal-shell` plumbing.
+
+### Drawer delivery line — a line icon, not the 3D scooter (Ahmed, 2026-12-09)
+
+**Superseded 2026-12-22:** the line left the drawer with the conversion pass, and
+`ICON.delivery` with it. Kept as history.
+
+The cart drawer's "توصيل خلال 60 دقيقة" line now uses Hugeicons
+`delivery-truck-01` (free set, MIT, inlined as `ICON.delivery` in
+`scripts.js`, `text-cta`, 24px) instead of `spec-delivery.png`. The 3D scooter
+read as an unrecognisable blob at 24px. The truck is mirrored with
+`rtl:-scale-x-100` so it faces the reading direction in both languages. The
+scooter PNG still serves the home page's spec cards, where it is shown large.
+This is the site's first Hugeicons glyph; the rest of `ICON` is Figma exports.

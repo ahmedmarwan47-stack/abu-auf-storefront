@@ -326,6 +326,8 @@ UI = {
     "إلغاء الخصم": "Remove discount",
     "الدفع من المحفظة": "Pay from wallet",
     "هل لديك برومو كود؟": "Have a promo code?",
+    "أضف كود خصم": "Add discount code",
+    "كود الخصم": "Discount code",
     "اكتب الكود": "Enter code",
     "تطبيق": "Apply",
     "تم تطبيق الكود": "Code applied",

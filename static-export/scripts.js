@@ -586,6 +586,8 @@
     "أطلب الآن": "Order now",
     "اشتري الان": "Buy now",
     "هل لديك برومو كود؟": "Have a promo code?",
+    "أضف كود خصم": "Add discount code",
+    "كود الخصم": "Discount code",
     "توصيل خلال 60 دقيقة": "Delivered within 60 minutes",
     "داخل القاهرة الكبرى، ولباقي المحافظات حسب المنطقة": "Within Greater Cairo, and to other governorates by area",
     "أدخل كود الخصم": "Enter discount code",
@@ -6335,12 +6337,39 @@
       const box = wrap.querySelector("[data-promo-box]");
       const appliedEl = wrap.querySelector("[data-promo-applied]");
       const codeEl = wrap.querySelector("[data-promo-applied-code]");
-      // Two states only — the field is ALWAYS open when no code is applied
-      // (Ahmed, 2026-12-06), so there is no trigger to restore.
-      if (box) box.hidden = applied;
+      // Three states (Ahmed, 2026-12-09): the chip, the field it opens, and
+      // the applied chip. A wrapper with no chip is the old always-open field.
+      const chip = wrap.querySelector("[data-promo-chip]");
+      const open = !chip || wrap.dataset.promoOpen === "1";
+      if (chip) {
+        chip.hidden = applied || open;
+        chip.setAttribute("aria-expanded", String(open && !applied));
+      }
+      if (box) box.hidden = applied || !open;
       if (appliedEl) appliedEl.hidden = !applied;
       if (applied && codeEl) codeEl.textContent = code;
     });
+  }
+
+  /* Open or fold one promo field. Folding clears what it held, so the chip
+     never hides a half-typed code or a stale message. */
+  function setPromoOpen(wrap, open, focus) {
+    if (!wrap) return;
+    if (open) wrap.dataset.promoOpen = "1";
+    else delete wrap.dataset.promoOpen;
+    if (!open) {
+      const input = wrap.querySelector("[data-promo-input]");
+      const msg = wrap.querySelector("[data-promo-msg]");
+      if (input) input.value = "";
+      if (msg) {
+        msg.hidden = true;
+        msg.textContent = "";
+      }
+    }
+    syncPromoUI();
+    if (!focus) return;
+    const target = wrap.querySelector(open ? "[data-promo-input]" : "[data-promo-chip]");
+    if (target && !target.closest("[hidden]")) target.focus();
   }
 
   /* Rules a gift order imposes, applied on ARRIVAL as well as on toggle.
@@ -6832,17 +6861,50 @@
        the order), so the submit gesture is wired by hand. Scoped to the field
        that holds focus, like the Apply button. */
     document.addEventListener("keydown", (e) => {
-      if (e.key !== "Enter") return;
-      const input = e.target.closest("[data-promo-input]");
+      if (e.key !== "Enter" && e.key !== "Escape") return;
+      const input = e.target.closest && e.target.closest("[data-promo-input]");
       if (!input) return;
+      const wrap = input.closest("[data-promo]");
+      if (e.key === "Escape") {
+        // Fold back to the chip — only where there is one to fold to. Stops
+        // here so the drawer's own Escape does not close it in the same press.
+        if (!wrap.querySelector("[data-promo-chip]")) return;
+        e.preventDefault();
+        e.stopPropagation();
+        setPromoOpen(wrap, false, true);
+        return;
+      }
       e.preventDefault();
-      applyPromo(input.closest("[data-promo]"));
+      applyPromo(wrap);
+    }, true);
+
+    /* Focus leaving an opened field with nothing typed and no message folds it
+       back to the chip, so a curious tap costs nothing. A typed code or an
+       "invalid" message keeps it open — that is work the shopper would lose. */
+    document.addEventListener("focusout", (e) => {
+      const wrap = e.target.closest && e.target.closest("[data-promo]");
+      if (!wrap || !wrap.querySelector("[data-promo-chip]")) return;
+      if (wrap.dataset.promoOpen !== "1") return;
+      // Only focus leaving the FIELD folds it. The chip blurs as it hides on
+      // the opening press itself — counting that folded the field shut again.
+      if (!e.target.closest("[data-promo-box]")) return;
+      if (e.relatedTarget && wrap.contains(e.relatedTarget)) return;
+      const input = wrap.querySelector("[data-promo-input]");
+      const msg = wrap.querySelector("[data-promo-msg]");
+      if ((input && input.value.trim()) || (msg && !msg.hidden)) return;
+      setPromoOpen(wrap, false);
     });
 
     document.addEventListener("click", (e) => {
 
       /* Promo apply. Lives here rather than in the component so the cart
          page, the drawer and checkout share one implementation. */
+      const promoChip = e.target.closest("[data-promo-chip]");
+      if (promoChip) {
+        setPromoOpen(promoChip.closest("[data-promo]"), true, true);
+        return;
+      }
+
       const promoApply = e.target.closest("[data-promo-apply]");
       if (promoApply) {
         applyPromo(promoApply.closest("[data-promo]"));
@@ -6858,7 +6920,9 @@
           const box = wrap.querySelector("[data-promo-box]");
           const input = wrap.querySelector("[data-promo-input]");
           const msg = wrap.querySelector("[data-promo-msg]");
-          if (box) box.hidden = false; // back to the open field, never closed
+          // Back to the chip where there is one; a chipless field reopens.
+          delete wrap.dataset.promoOpen;
+          if (box && !wrap.querySelector("[data-promo-chip]")) box.hidden = false;
           if (input) input.value = "";
           if (msg) {
             msg.hidden = true;
