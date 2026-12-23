@@ -46,13 +46,10 @@ BUNDLES = [
         "num_id": 900001,
         # The catalogue SKU whose product page this offer page is built from:
         # its rank, points, reviews block, related list and rails are the
-        # offer's. `sources` are the fixed SKUs this builder generalises; their
-        # own pages link here.
+        # offer's.
         "base": 1571,
-        "sources": [1571, 1572, 39400, 62393],
         "name_ar": "عرض معمول - اختر 4 علب",
         "name_en": "Maamoul offer - pick any 4 boxes",
-        "tagline_ar": "اختر 4 علب معمول بالنكهات اللي تحبها — بسعر ثابت",
         # First sentence is the client's own copy for SKU 1571 (descAr); the
         # second replaces its fixed flavour list, which the builder makes untrue.
         "desc_ar": ("حلي فنجان القهوة اليومي المفضل لديك وأضف له لمسة عربية غنية بألذ "
@@ -109,8 +106,3 @@ def offer_slug(b):
     """Output filename for an offer's page — used by the cards and the page
     builder alike, so a card can never link to a page that was not built."""
     return f"offer-{b['slug']}.html"
-
-
-def offer_for_source(pid):
-    """The offer a fixed catalogue SKU belongs to, if any."""
-    return next((b for b in BUNDLES if pid in b.get("sources", [])), None)

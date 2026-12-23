@@ -125,7 +125,6 @@ UI = {
     # mix-and-match offers (build/bundles.py, offer.py, initOffer)
     "كوّن عرضك": "Build your offer",
     "اختر النكهات": "Choose flavours",
-    "مسح الكل": "Clear all",
     "تم اختيارها": "selected",
     "للاختيار": "left to pick",
     "أضف": "Add",
@@ -136,7 +135,6 @@ UI = {
     "أضف العرض للسلة": "Add offer to cart",
     "أضف للسلة": "Add to cart",
     "تمت إضافة العرض إلى السلة": "Offer added to cart",
-    "السعر ثابت مهما اختلف توزيع النكهات.": "The price stays the same whatever the mix.",
     "تقدّم اختيار العرض": "Offer progress",
     "من": "of",
     "علبة": "box", "علب": "boxes",

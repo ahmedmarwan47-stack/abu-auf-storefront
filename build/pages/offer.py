@@ -35,9 +35,9 @@ def _row(b, it):
 
     Two shapes off the card's OWN width, not the screen's (a container query
     in styles.css, .offer-cell): narrow, the stepper sits under the name; from
-    250px, all three share one line. So a card is right on a phone, in the
-    desktop column at any width, and as the odd last card that spans both
-    columns."""
+    250px, all three share one line. So a card is right on a phone and in
+    the desktop column at any width. Every card is the same size: an odd last
+    one does not stretch across the row (Mark, 2026-12-23)."""
     name = e(it["short"])
     return f"""
                 <li data-offer-row data-key="{e(it['key'])}" data-picked="false" class="offer-row">
@@ -86,8 +86,19 @@ def pack_html(b):
             f'{e(pack_line(b)[0])}</span>')
 
 
+def price_html(b):
+    """The offer's ONE price, which never moves with the mix. Same yellow
+    marker band, same place under the name, as every product page."""
+    old = (f'<span class="text-neutral-secondary text-xl line-through latin">EGP {money(b["compare_at"])}</span>'
+           if b.get("compare_at") else "")
+    return f"""<div class="flex flex-wrap items-center gap-3 min-h-7">
+                {old}
+                <span style="line-height:.6" class="bg-accent-yellow px-3 rounded font-bold text-[#062A1C] text-2xl latin">EGP {money(b["price"])}</span>
+              </div>"""
+
+
 def builder_html(b):
-    """Stands in for the product page's size chips + price + buy block."""
+    """Stands in for the product page's size chips + buy block."""
     size = b["size"]
     config = {
         "slug": b["slug"],
@@ -102,10 +113,6 @@ def builder_html(b):
     }
     # `</` can never appear inside the JSON, so it cannot close the script tag.
     config_json = json.dumps(config, ensure_ascii=False).replace("</", "<\\/")
-    old_price = (
-        f'<span class="text-neutral-secondary text-xl line-through latin">EGP {money(b["compare_at"])}</span>'
-        if b.get("compare_at") else ""
-    )
     cap_note = (
         f'<p data-offer-cap class="offer-cap">حد أقصى <span class="latin">{b["max_each"]}</span> من كل نكهة.</p>'
         if b.get("max_each") else ""
@@ -114,22 +121,15 @@ def builder_html(b):
     return f"""
             <div data-offer class="flex flex-col gap-4">
               <script type="application/json" data-offer-config>{config_json}</script>
-              <!-- Same yellow marker-band price as every product page. It is
-                   the offer's ONE price and never moves with the mix. -->
-              <div class="flex flex-wrap items-center gap-3">
-                {old_price}
-                <span style="line-height:.6" class="bg-accent-yellow px-3 rounded font-bold text-[#062A1C] text-2xl latin">EGP {money(b["price"])}</span>
-              </div>
-
-              <!-- Count and "clear" on one line, the cap under it, then the
-                   cards. One text node per word, so the exact-match dictionary
-                   translates each and the English reads "0 of 4 selected". -->
-              <div class="flex flex-col">
-                <div class="flex justify-between items-center gap-3 min-h-11">
-                  <h2 class="sr-only">اختر النكهات</h2>
-                  <p class="font-semibold text-[#062A1C] text-base leading-6"><span data-offer-total class="latin">0</span> <span>من</span> <span class="latin">{size}</span> <span>تم اختيارها</span></p>
-                  <button type="button" data-offer-clear hidden
-                          class="min-h-11 font-semibold text-cta text-sm underline underline-offset-4 shrink-0">مسح الكل</button>
+              <!-- One line: what this is, how far along, and the cap at the
+                   other end (Ahmed's Figma, 2026-12-23). No "clear all": every
+                   card has its own minus. One text node per word, so the
+                   exact-match dictionary translates each. -->
+              <div class="flex flex-wrap justify-between items-center gap-x-3 gap-y-1">
+                <div class="flex items-center gap-2 font-semibold text-[#062A1C] text-base leading-6">
+                  <h2>كوّن عرضك</h2>
+                  <span aria-hidden="true" class="bg-neutral-divider w-px h-4"></span>
+                  <p><span data-offer-total class="latin">0</span> <span>من</span> <span class="latin">{size}</span> <span>تم اختيارها</span></p>
                 </div>
                 {cap_note}
               </div>
@@ -138,13 +138,13 @@ def builder_html(b):
               </ul>
 
               <!-- At lg the button is here, under the flavours, and the
-                   floating bar repeats it once this one is off screen. On
-                   phones there is only the bar, which never leaves. -->
-              <div data-offer-cta-block class="hidden lg:flex items-center gap-4">
-                {_slots(b)}
-                {_cta(b, "flex-1")}
+                   floating bar repeats it once this one is off screen. It fills
+                   the column up to 400px and no further. On phones there is
+                   only the bar, which never leaves. The slots live in the bar
+                   alone. -->
+              <div data-offer-cta-block class="hidden lg:flex justify-center">
+                {_cta(b, "w-full max-w-[400px]")}
               </div>
-              <p class="text-neutral-secondary text-sm leading-5 lg:text-center">السعر ثابت مهما اختلف توزيع النكهات.</p>
             </div>"""
 
 

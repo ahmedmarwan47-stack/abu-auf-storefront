@@ -1880,11 +1880,11 @@
       (i) => `<li><a href="${pageHref(i.url)}" class="tab-row tab-row--quiet"><span class="flex-1 min-w-0">${esc(t(i.title))}</span></a></li>`,
     ).join("");
     return `
-    <section data-drawer="menu" class="tab-panel" aria-label="${esc(t("المنتجات"))}">
+    <section data-drawer="menu" class="nav-panel" aria-label="${esc(t("المنتجات"))}">
       ${head("المنتجات")}
       <ul class="flex-1 px-4 py-2 min-h-0 overflow-y-auto">${cats}</ul>
     </section>
-    <section data-drawer="account" class="tab-panel" aria-label="${esc(t("حسابي"))}">
+    <section data-drawer="account" class="nav-panel" aria-label="${esc(t("حسابي"))}">
       ${head("حسابي")}
       <div class="flex-1 px-4 py-4 min-h-0 overflow-y-auto">
         <ul data-authed-only hidden class="mb-6">${mine}</ul>
@@ -2446,7 +2446,7 @@
   let returnFocus = null;
 
   function holdPage(key, el, opener) {
-    const panel = el.classList.contains("tab-panel");
+    const panel = el.classList.contains("nav-panel");
     if (key !== "cart" && !panel) return;
     document.documentElement.classList.toggle("tab-open", panel);
     paintTabs(panel ? key : "");
@@ -2498,11 +2498,11 @@
     const backdrop = document.querySelector("[data-backdrop]");
     if (!el) return;
     // One panel at a time: a tab pressed over an open panel replaces it.
-    if (openEl && openEl !== el && openEl.classList.contains("tab-panel")) openEl.classList.remove("is-open");
+    if (openEl && openEl !== el && openEl.classList.contains("nav-panel")) openEl.classList.remove("is-open");
     openEl = el;
     el.classList.remove("is-anchored");
     el.classList.add("is-open");
-    const panel = el.classList.contains("tab-panel");
+    const panel = el.classList.contains("nav-panel");
     if (backdrop) backdrop.classList.toggle("is-open", !panel);
     document.body.classList.add("no-scroll");
     holdPage(key, el, opener);
@@ -2527,7 +2527,7 @@
 
   function closeOverlay() {
     document
-      .querySelectorAll(".side-drawer.is-open, .tab-panel.is-open, .modal-shell.is-open, .bottom-sheet.is-open")
+      .querySelectorAll(".side-drawer.is-open, .nav-panel.is-open, .modal-shell.is-open, .bottom-sheet.is-open")
       .forEach((el) => el.classList.remove("is-open"));
     document.querySelectorAll("[data-video-player]").forEach((v) => v.pause());
     // The header field's dropdown is the search panel in another mode; a
@@ -10666,7 +10666,6 @@
     const adds = all("[data-offer-add]");
     const labels = all("[data-offer-label]");
     const capNote = root.querySelector("[data-offer-cap]");
-    const clear = root.querySelector("[data-offer-clear]");
     const sticky = document.querySelector("[data-offer-sticky]");
     const photo = {};
     cfg.items.forEach((it) => (photo[it.key] = it.img));
@@ -10710,7 +10709,6 @@
       });
       // A flavour at its limit has a dead +; the line that says why comes up.
       if (capNote) capNote.classList.toggle("is-hit", capped && !done);
-      if (clear) clear.hidden = n === 0;
       adds.forEach((el) => {
         el.setAttribute("aria-disabled", String(!done));
         el.classList.toggle("is-ready", done);
@@ -10741,15 +10739,6 @@
           const ready = total() === cfg.size && adds.find((el) => el.offsetParent);
           (ready || step.closest("[data-offer-row]").querySelector('[data-offer-step="-1"]')).focus({ preventScroll: true });
         }
-        return;
-      }
-      if (e.target.closest("[data-offer-clear]")) {
-        mix = {};
-        save();
-        paint();
-        const first = root.querySelector('[data-offer-step="1"]');
-        if (first) first.focus();
-        return;
       }
     });
 

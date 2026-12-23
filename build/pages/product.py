@@ -360,29 +360,27 @@ def _render(p, offer=None):
     # stepper, buy now) or, for an offer, the builder. Everything else on the
     # page is shared, so an offer can never lose a section a product has.
     if offer:
-        from offer import builder_html, pack_html, sticky_html as offer_sticky
+        from offer import builder_html, pack_html, price_html as offer_price, sticky_html as offer_sticky
         purchase_html = builder_html(offer)
+        price_html = offer_price(offer)
         offer_pack = pack_html(offer)
         sticky_html = offer_sticky(offer)
         # Not a [data-product] host: the cart, favourites and sticky-buy-bar
         # handlers must not treat the offer as the base SKU.
         host_attrs = f' data-offer-page="{e(offer["slug"])}"'
     else:
+        # The yellow is a marker BAND shorter than the digits, not a tall pill
+        # around them (Ahmed, 2026-08-02): the inline line-height pulls the
+        # highlight in from the glyph tops/bottoms. The size chips repoint
+        # data-unit-price at the chosen SKU's real price; quantity never
+        # multiplies this — it is the UNIT price.
+        price_html = f"""<div class="flex flex-wrap items-center gap-3 min-h-7">
+                {old_price}
+                <span data-price-display data-unit-price="{p.get('sale') or p.get('price') or 0}"
+                      style="line-height:.6"
+                      class="bg-accent-yellow px-3 rounded font-bold text-[#062A1C] text-2xl latin">EGP {money(p['price'])}</span>
+              </div>"""
         purchase_html = f"""            {size_chips(p)}
-
-            <!-- The yellow is a marker BAND shorter than the digits, not a tall
-                 pill around them (Ahmed, 2026-08-02): the inline line-height
-                 pulls the highlight in from the glyph tops/bottoms, so the price
-                 size is untouched and only the rectangle shrinks. The size chips
-                 repoint data-unit-price at the chosen SKU's real price; quantity
-                 no longer multiplies this — it is the UNIT price, and the running
-                 order total lives in the cart drawer and summary. -->
-            <div class="flex flex-wrap items-center gap-3">
-              {old_price}
-              <span data-price-display data-unit-price="{p.get('sale') or p.get('price') or 0}"
-                    style="line-height:.6"
-                    class="bg-accent-yellow px-3 rounded font-bold text-[#062A1C] text-2xl latin">EGP {money(p['price'])}</span>
-            </div>
 
             <!-- Free gift with every pack, the shopper's pick — renders nothing
                  unless catalog.GIFT_OFFERS names this product. Above the buy
@@ -457,17 +455,6 @@ def _render(p, offer=None):
         _price = p.get("sale") or p.get("price") or 0
         host_attrs = (f'\n               data-product data-record-view{sizes_attr} data-id="{_pid}" data-name="{e(name)}"'
                       f'\n               data-price="{_price}" data-image="{e(p["image"])}"')
-    # The fixed SKUs an offer generalises point at it — the same four boxes,
-    # any flavours.
-    from bundles import offer_for_source, offer_slug
-    src_offer = None if offer else offer_for_source(p.get("id"))
-    offer_link = (f"""
-            <a href="{offer_slug(src_offer)}" class="tile-lift flex items-center gap-3 bg-interaction-base px-4 py-3 rounded-xl">
-              <span class="bg-accent-yellow px-2.5 py-1 rounded-full font-bold text-[#062A1C] text-xs shrink-0">كوّن عرضك</span>
-              <span class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm">{e(src_offer["tagline_ar"])}</span>
-              <span class="w-4 h-4 text-cta shrink-0 rtl:scale-flip">{ICON['arrow']}</span>
-            </a>""" if src_offer else "")
-
     body = f"""{page_header("", [("الرئيسية", "index.html"),
                                  (p.get("categoryAr") or "المنتجات", "shop-category.html"),
                                  (name, None)])}
@@ -505,25 +492,35 @@ def _render(p, offer=None):
                as a product card. -->
           <!-- The white card is desktop-only (Ahmed, 2026-08-02): on mobile the
                info column drops its container so the content sits inline with
-               the page grid, like the gallery beside it. lg+ keeps the card. -->
-          <div class="flex flex-col gap-5 lg:bg-white lg:shadow-custom4 lg:p-6 xl:p-8 lg:rounded-[20px] min-w-0"{host_attrs}>
+               the page grid, like the gallery beside it. lg+ keeps the card,
+               in a light grey (Ahmed's Figma, 2026-12-23). -->
+          <div class="flex flex-col gap-4 lg:bg-[#F7F7F7] lg:shadow-custom4 lg:p-6 xl:p-8 lg:rounded-[20px] min-w-0"{host_attrs}>
             <div class="flex flex-col gap-3">
               {best_seller_badge(p)}
               <h1 class="font-bold text-[#062A1C] text-2xl xl:text-4xl leading-tight">{e(name)}</h1>
+              <!-- Price straight under the name, before the pack size (Ahmed's
+                   Figma, 2026-12-23); it used to follow the description. -->
+              {price_html}
               <!-- Pack size immediately under the title (Ahmed, 2026-09-13):
                    "80 جم", "12 قطعة". Read off the client's own name, the only
                    place the figure exists — see catalog.pack_label(). Renders
                    nothing for a gift box or a multi-item offer, which have no
                    single pack size to state. -->
 {offer_pack if offer else pack_tag(p)}
-              <!-- Points callout sits with the rating + social-proof line, right
-                   beside the red "best seller" proof text (Ahmed, 2026-08-04) —
-                   not up by the yellow best-seller badge. Wraps on a narrow
-                   column instead of colliding. -->
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-                {rating(REVIEW_SCORE, REVIEW_COUNT, sync=True)}
-                {sold_proof(p)}
-                {points_callout(p)}
+              <!-- One row: rating, red proof line, points. When the column is
+                   too narrow the points pill is what wraps, and it wraps ABOVE
+                   the rating (Ahmed's Figma, 2026-12-23) — wrap-reverse does
+                   that without a line of its own on a wide screen. The clip and
+                   the -9px/9px pair hide the hairline of whichever item starts
+                   a line, so a divider never stands beside nothing. -->
+              <div class="overflow-x-clip">
+                <div class="flex flex-wrap-reverse items-center gap-x-3 gap-y-2 -ms-[9px]">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <div class="ps-[9px]">{rating(REVIEW_SCORE, REVIEW_COUNT, sync=True)}</div>
+                    {sold_proof(p)}
+                  </div>
+                  {points_callout(p)}
+                </div>
               </div>
             </div>
             {desc_html}
@@ -548,7 +545,6 @@ def _render(p, offer=None):
               </span>
               <button type="button" data-open="location" class="-my-3 py-3 font-semibold text-cta text-sm underline shrink-0">تغيير المنطقة</button>
             </div>
-{offer_link}
 
             <!-- Divider between the CTA and the product specs below it. It is a
                  plain flex child, so it sits inside the card's own p-6/xl:p-8
@@ -572,12 +568,13 @@ def _render(p, offer=None):
         </div>
       </section>
 
-      <!-- ============================= REVIEWS =============================
-           Sits directly under the product block and above the recipes: it
-           answers "should I buy this", which is the question still open at
-           that point in the page, whereas the recipes answer "what do I do
-           with it" — a question you only have once you have decided. -->
-{reviews_section(REVIEW_SCORE, REVIEW_COUNT, REVIEWS)}
+      <!-- =========================== MORE FROM US =========================== -->
+      <section data-reveal class="py-12 xl:py-16">
+        <div class="mx-auto px-4 max-w-[1536px]">
+          {section_heading("تسوق اكتر من أبو عوف", "عرض المزيد", "shop.html")}
+          {carousel("".join(product_card(x) for x in more))}
+        </div>
+      </section>
 
       <!-- ============================= RECIPES ============================= -->
       <section data-reveal class="bg-interaction-base py-12">
@@ -588,13 +585,10 @@ def _render(p, offer=None):
         </div>
       </section>
 
-      <!-- =========================== MORE FROM US =========================== -->
-      <section data-reveal class="py-12 xl:py-16">
-        <div class="mx-auto px-4 max-w-[1536px]">
-          {section_heading("تسوق اكتر من أبو عوف", "عرض المزيد", "shop.html")}
-          {carousel("".join(product_card(x) for x in more))}
-        </div>
-      </section>
+      <!-- ============================= REVIEWS =============================
+           After the rail and the recipes (Ahmed's Figma, 2026-12-23: shop
+           more, recipes, reviews, recently viewed); it used to come first. -->
+{reviews_section(REVIEW_SCORE, REVIEW_COUNT, REVIEWS)}
 
       <!-- ===================== PREVIOUSLY SEEN PRODUCTS =====================
            Per-shopper history, not catalogue data — there is nothing to render

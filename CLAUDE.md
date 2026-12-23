@@ -115,15 +115,24 @@ the layout, or the offer silently loses whatever the product page gains next.
 `[data-product]` host. `initOffer()` repaints server-rendered rows (never
 innerHTML), keeps the draft under `abuauf:offer:<slug>`, and adds ONE cart line
 `offer:<slug>:<mix>` carrying `mix`/`offer`, printed by `offerMixHTML()`. Real
-photos only — DESIGN-NOTES §1. The builder (Ahmed, 2026-12-22): count and
-مسح الكل on one line, then **two flavour cards per row at every width** — short
+photos only — DESIGN-NOTES §1. The builder (Ahmed, 2026-12-22, his
+Figma of 2026-12-23): one line with كوّن عرضك, the count and the per-flavour cap
+(there is no "clear all"), then **two flavour cards per row at every width** — short
 name, photo, stepper, laid out from the card's OWN width by a container query,
-an odd last card spanning both — then the slots and the CTA. **The slots are the
+every card the same size, an odd last one included (Mark, 2026-12-23) (light grey on phones, white on the grey panel at `lg`, no
+outline until picked) — then the CTA, 400px at most. **The slots live in the bar
+only and are the
 progress bar**: one box per unit, filled with the picked flavour's photo; above
 `MAX_SLOTS` (6) they become a count. Short of a full bundle the CTA is
 `aria-disabled`, not `disabled`, and scrolls to the flavours. The bar is always
 up on phones (there is no in-page CTA and no bottom nav on this page) and, from
 `lg`, whenever the in-page CTA is off screen.
+
+**Product page order** (Ahmed's Figma, 2026-12-23; offers included) — name,
+price, pack size, then ONE row of rating + proof line + points. That row is
+`flex-wrap-reverse`, so the points pill wraps ABOVE the rating when the column is
+narrow and never gets a line of its own on a wide one. The details panel is
+`#F7F7F7` at `lg`. Below it: shop-more rail, recipes, reviews, recently viewed.
 
 **Free gift with every pack** — `GIFT_OFFERS` in `build/catalog.py` maps a
 product id to the ids its gift can be chosen from; `gift_picker()` renders the
@@ -155,7 +164,8 @@ vs `min-width` note in `DESIGN-NOTES.md` §8 before touching those numbers.
 
 **Phone navigation (below `md`)** — `bottomNavHTML()`: الرئيسية, المنتجات,
 السلة, حسابي. There is no hamburger and no masthead cart on phones; the header is
-logo + search. المنتجات and حسابي open `.tab-panel`s that sit ABOVE the bar.
+logo + search. المنتجات and حسابي open `.nav-panel`s that sit ABOVE the bar (never
+`.tab-panel`, which is the home and branches tabs: sharing it once hid them all).
 Its icons are Hugeicons Pro, rounded (Ahmed's Figma): `TAB_ICON` holds the
 stroke drawing (at rest) and the solid one (current tab) of each; CSS shows one.
 The login button is a fixed foot of the account panel, never its first row.

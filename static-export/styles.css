@@ -950,7 +950,7 @@ select {
   --tabbar: 56px;
 }
 .bottom-nav,
-.tab-panel {
+.nav-panel {
   display: none;
 }
 @media (max-width: 767.98px) {
@@ -1032,7 +1032,7 @@ select {
     font-weight: 700;
   }
 
-  .tab-panel {
+  .nav-panel {
     position: fixed;
     top: 0;
     bottom: calc(var(--tabbar) + env(safe-area-inset-bottom));
@@ -1046,7 +1046,7 @@ select {
     transform: translateY(12px);
     transition: opacity 0.18s var(--ease-out), transform 0.24s var(--ease-out), visibility 0s 0.24s;
   }
-  .tab-panel.is-open {
+  .nav-panel.is-open {
     opacity: 1;
     visibility: visible;
     transform: none;
@@ -1071,7 +1071,7 @@ select {
     border-bottom: 0;
   }
   /* The language button's own inset would step it out of the list's edge. */
-  .tab-panel [data-open="locale"] {
+  .nav-panel [data-open="locale"] {
     margin-inline-start: -16px;
   }
   .tab-row--quiet {
@@ -1111,8 +1111,8 @@ select {
 }
 @media (prefers-reduced-motion: reduce) {
   .bottom-nav,
-  .tab-panel,
-  .tab-panel.is-open {
+  .nav-panel,
+  .nav-panel.is-open {
     transition: none;
   }
 }
@@ -3826,23 +3826,29 @@ input:checked + .radio-card-accent {
    bundle_card() in components.py, initOffer() in scripts.js.
    =================================================================== */
 
-/* Two flavours to a row at every width (Ahmed, 2026-12-22), and an odd last
-   one takes the whole row. The card lays itself out from its OWN width: see
-   _row() in offer.py. */
+/* Two flavours to a row at every width (Ahmed, 2026-12-22), every card the
+   same size: an odd last one keeps its half and leaves the other empty (Mark,
+   2026-12-23). The card lays itself out from its OWN width: see _row() in
+   offer.py. */
 .offer-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 8px;
 }
 .offer-row {
   container-type: inline-size;
-  border: 1px solid #d9d9d9;
+  /* No outline until it is picked (Ahmed, 2026-12-23): on phones the card is
+     the light grey of the desktop panel, at lg it is white on that panel. */
+  border: 1px solid transparent;
   border-radius: 16px;
-  background: #fff;
-  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+  background: #f7f7f7;
+  transition: border-color 0.2s var(--ease-out);
 }
-.offer-row:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
+@media (min-width: 1024px) {
+  .offer-row {
+    background: #fff;
+  }
 }
 .offer-cell {
   display: grid;
@@ -3885,7 +3891,7 @@ input:checked + .radio-card-accent {
     height: 36px;
   }
 }
-/* Room for one line: the desktop column, and the odd card on a phone. */
+/* Room for one line: the desktop column. */
 @container (min-width: 250px) {
   .offer-cell {
     grid-template-columns: 56px minmax(0, 1fr) 104px;
@@ -3905,12 +3911,11 @@ input:checked + .radio-card-accent {
 }
 
 /* A flavour card with units in the mix is SELECTED, and selected is painted
-   the way CLAUDE.md rule 8 requires — the card's outline takes the ink colour
-   and weight, the name goes bold — never a background wash, which is what
+   the way CLAUDE.md rule 8 requires — the card gains an ink outline and
+   the name goes bold — never a background wash, which is what
    hover uses elsewhere. The card itself has no hover state: its buttons do. */
 .offer-row[data-picked="true"] {
   border-color: #163300;
-  box-shadow: inset 0 0 0 1px #163300;
 }
 .offer-row[data-picked="true"] [data-offer-name] {
   font-weight: 700;

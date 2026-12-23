@@ -45,8 +45,8 @@ for the builder (`offer.py`), so it carries every section product-1571 does —
 rating, social proof, points, specs, delivery strip, accordion, FAQ, related
 list, reviews, recipes, rails, recently viewed, sticky bar (Ahmed: "follow the
 same content as product-1571, don't cut off content"). Cards via
-`bundle_card()` lead the shop grid and the home "العروض" rail; SKUs 1571 /
-1572 / 39400 / 62393 link to the builder under their buy button.
+`bundle_card()` lead the shop grid and the home "العروض" rail. Product pages do
+**not** link to the builder: that link was removed on request (Ahmed, 2026-12-23).
 
 **The one offer is the maamoul offer, and everything about it is real data:**
 4 boxes, EGP 250, regular EGP 325, the five flavours — all from those four
