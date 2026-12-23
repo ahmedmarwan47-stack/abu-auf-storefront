@@ -9439,7 +9439,8 @@
     rows.forEach((row) => {
       const marks = row.querySelector("[data-rating-marks]");
       if (marks) {
-        marks.innerHTML = ratingMarksHTML(score);
+        // The product header shows one star; only the number moves there.
+        if (marks.dataset.ratingMarks !== "one") marks.innerHTML = ratingMarksHTML(score);
         marks.setAttribute("aria-label", text + " " + t("من 5"));
       }
       const scoreEl = row.querySelector("[data-rating-score]");

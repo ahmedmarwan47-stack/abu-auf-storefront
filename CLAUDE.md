@@ -129,7 +129,7 @@ up on phones (there is no in-page CTA and no bottom nav on this page) and, from
 `lg`, whenever the in-page CTA is off screen.
 
 **Product page order** (Ahmed's Figma, 2026-12-23; offers included) — name,
-price, pack size, then ONE row of rating + proof line + points. That row is
+price, pack size, then ONE row of rating (one star, `rating(one=True)`) + proof line + points. That row is
 `flex-wrap-reverse`, so the points pill wraps ABOVE the rating when the column is
 narrow and never gets a line of its own on a wide one. The details panel is
 `#F7F7F7` at `lg`. Below it: shop-more rail, recipes, reviews, recently viewed.

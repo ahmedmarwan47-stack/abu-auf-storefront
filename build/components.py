@@ -394,7 +394,7 @@ def product_grid(products, cols="grid-cols-2 md:grid-cols-3 xl:grid-cols-4", att
     return f'<div data-product-grid{extra} class="gap-4 xl:gap-6 grid {cols}">{lead}{cards}\n          </div>'
 
 
-def rating(score="4.8", count=None, size="sm", sync=False, show_score=True):
+def rating(score="4.8", count=None, size="sm", sync=False, show_score=True, one=False):
     """
     Five marks that actually show the score. 4.8 draws four full and the fifth
     filled 80% of the way across — a row of five identical full marks beside
@@ -410,6 +410,10 @@ def rating(score="4.8", count=None, size="sm", sync=False, show_score=True):
     brand heart; on the product page a row of hearts read as favourites, not
     reviews — the same glyph the card's save button uses, one gesture away.
     The heart stays for favourites only.
+
+    `one` draws a single full star beside the number (Ahmed, 2026-12-23): the
+    product header, where the row has to leave room for the points pill. The
+    number carries the score there, so the star is only the sign for it.
     """
     try:
         value = float(score)
@@ -431,6 +435,8 @@ def rating(score="4.8", count=None, size="sm", sync=False, show_score=True):
                 f'<span class="rating-mark">{ICON["star"]}'
                 f'<span class="rating-mark__fill" style="--rating-fill:{pct}%">{ICON["star"]}</span>'
                 f'</span>')
+    if one:
+        marks = [f'<span class="rating-mark is-full">{ICON["star"]}</span>']
     # `size` only widens the marks and the text; the fill maths above is
     # identical, so a large row and a small one can never disagree about 4.8.
     lg = size == "lg"
@@ -454,7 +460,7 @@ def rating(score="4.8", count=None, size="sm", sync=False, show_score=True):
     hook = (f' data-rating-sync data-rating-base-score="{e(score)}" '
             f'data-rating-base-count="{count or 0}"' if sync else "")
     return (f'<div class="flex items-center gap-1.5"{hook}>'
-            f'<span class="{mark_cls} flex items-center" role="img" data-rating-marks '
+            f'<span class="{mark_cls} flex items-center" role="img" data-rating-marks{"=one" if one else ""} '
             f'aria-label="{e(score)} من 5">{"".join(marks)}</span>'
             f'{score_html}{tail}</div>')
 

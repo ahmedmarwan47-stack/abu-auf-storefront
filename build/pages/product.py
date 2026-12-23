@@ -518,7 +518,7 @@ def _render(p, offer=None):
               <div class="overflow-x-clip">
                 <div class="flex flex-wrap-reverse items-center gap-x-3 gap-y-2 -ms-[9px]">
                   <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <div class="ps-[9px]">{rating(REVIEW_SCORE, REVIEW_COUNT, sync=True)}</div>
+                    <div class="ps-[9px]">{rating(REVIEW_SCORE, REVIEW_COUNT, sync=True, one=True)}</div>
                     {sold_proof(p)}
                   </div>
                   {points_callout(p)}
