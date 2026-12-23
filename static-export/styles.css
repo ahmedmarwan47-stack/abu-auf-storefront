@@ -911,9 +911,6 @@ select {
   display: flex;
   justify-content: flex-end;
 }
-.mini-card__ctl .mini-stepper {
-  width: 100%;
-}
 .mini-card__price {
   padding-inline: 4px;
   border-radius: 4px;
@@ -957,13 +954,19 @@ select {
   body:has(.bottom-nav) {
     padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom));
   }
+  /* The raised cart stands over the page's last 25px: the footer's black band
+     runs on under it so its credit line stays readable. */
+  body:has(.bottom-nav) #site-footer {
+    padding-bottom: 24px;
+    background: #000;
+  }
   .bottom-nav {
     position: fixed;
     inset-inline: 0;
     bottom: 0;
     z-index: 85;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     padding-bottom: env(safe-area-inset-bottom);
     background: #fff;
     box-shadow: 0 -1px 0 #e3e5e0, 0 -6px 16px -8px rgba(6, 42, 28, 0.18);
@@ -1015,6 +1018,44 @@ select {
   .bottom-nav__tab:active {
     background: #edefeb;
   }
+  /* The cart: a yellow disc (Ahmed, 2026-12-23) standing 21px clear of the bar, ringed in the bar's
+     own white so it reads as part of it. Always the solid glyph, never the
+     "current page" bar: it opens a sheet, it is not a place. */
+  .bottom-nav__tab--cart {
+    justify-content: flex-end;
+    padding-bottom: 7px;
+    color: #163300;
+    font-weight: 700;
+  }
+  .bottom-nav__tab--cart .bottom-nav__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border: 4px solid #fff;
+    border-radius: 9999px;
+    background: #edc843;
+    color: #163300;
+    box-shadow: 0 -4px 12px -4px rgba(6, 42, 28, 0.28);
+    transition: background-color 0.16s var(--ease-out);
+  }
+  .bottom-nav__tab--cart .bottom-nav__icon > svg {
+    width: 24px;
+    height: 24px;
+  }
+  .bottom-nav__tab--cart.bottom-nav__tab [data-set="solid"] {
+    display: block;
+  }
+  .bottom-nav__tab--cart [data-set="line"] {
+    display: none;
+  }
+  .bottom-nav__tab--cart:active {
+    background: none;
+  }
+  .bottom-nav__tab--cart:active .bottom-nav__icon {
+    background: #dcb62f;
+  }
   .bottom-nav__badge {
     position: absolute;
     top: -4px;
@@ -1030,6 +1071,17 @@ select {
     font-size: 12px;
     line-height: 16px;
     font-weight: 700;
+  }
+
+  /* Dark on the yellow disc, or the count would be yellow on yellow. */
+  .bottom-nav__tab--cart .bottom-nav__badge {
+    top: -4px;
+    inset-inline-end: -4px;
+    min-width: 22px;
+    height: 22px;
+    border: 2px solid #fff;
+    background: #163300;
+    color: #fff;
   }
 
   .nav-panel {
@@ -1074,16 +1126,7 @@ select {
   .nav-panel [data-open="locale"] {
     margin-inline-start: -16px;
   }
-  .tab-row--quiet {
-    min-height: 44px;
-    border-bottom: 0;
-    color: #5f5f5f;
-    font-size: 14px;
-    line-height: 20px;
-    font-weight: 500;
-  }
-  .tab-row__pic,
-  .tab-row__icon {
+  .tab-row__pic {
     display: grid;
     place-items: center;
     flex: none;
@@ -1097,16 +1140,6 @@ select {
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-  .tab-row__icon {
-    width: 40px;
-    height: 40px;
-    background: none;
-  }
-  .tab-row__icon img {
-    width: 32px;
-    height: 32px;
-    object-fit: contain;
   }
 }
 @media (prefers-reduced-motion: reduce) {

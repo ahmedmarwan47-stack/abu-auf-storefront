@@ -120,7 +120,7 @@ Figma of 2026-12-23): one line with كوّن عرضك, the count and the per-fla
 (there is no "clear all"), then **two flavour cards per row at every width** — short
 name, photo, stepper, laid out from the card's OWN width by a container query,
 every card the same size, an odd last one included (Mark, 2026-12-23) (light grey on phones, white on the grey panel at `lg`, no
-outline until picked) — then the CTA, 400px at most. **The slots live in the bar
+outline until picked) — then the CTA, full width. **The slots live in the bar
 only and are the
 progress bar**: one box per unit, filled with the picked flavour's photo; above
 `MAX_SLOTS` (6) they become a count. Short of a full bundle the CTA is
@@ -163,12 +163,14 @@ wrap identically and the card never changes height on the swap; read the `basis`
 vs `min-width` note in `DESIGN-NOTES.md` §8 before touching those numbers.
 
 **Phone navigation (below `md`)** — `bottomNavHTML()`: الرئيسية, المنتجات,
-السلة, حسابي. There is no hamburger and no masthead cart on phones; the header is
-logo + search. المنتجات and حسابي open `.nav-panel`s that sit ABOVE the bar (never
+السلة, حسابي, المزيد (Ahmed, 2026-12-23). السلة is the middle one, on a raised
+yellow disc with a dark badge. حسابي is a plain `[data-account-link]`: the
+dashboard signed in, the sign-in page signed out. There is no hamburger and no masthead cart on phones; the header is
+logo + search. المنتجات and المزيد open `.nav-panel`s that sit ABOVE the bar (never
 `.tab-panel`, which is the home and branches tabs: sharing it once hid them all).
 Its icons are Hugeicons Pro, rounded (Ahmed's Figma): `TAB_ICON` holds the
 stroke drawing (at rest) and the solid one (current tab) of each; CSS shows one.
-The login button is a fixed foot of the account panel, never its first row.
+المزيد holds the support links, the language and sign-out, nothing from the account.
 **One thing owns the bottom edge at a time:** the nav is not rendered at checkout
 or on an offer page, and steps aside for the buy bar (`html.buybar-shown`) and
 the keyboard (`html.kb-open`). The cart and the panels push one history entry so
@@ -182,12 +184,15 @@ from `md`, docked to the bottom on phones by CSS alone. Lines are
 rule, suggestions, then a foot with the total and one button that never scrolls
 away; under the minimum the button itself says what is missing. No promo field,
 no free-delivery bar, no "مواصلة التسوق" (Ahmed, 2026-12-22; the bar is still on
-the cart page). Suggestions are chosen when the cart opens (`syncUpsell()`), so a
-card added from there stays put and becomes its stepper.
+the cart page). A suggestion that is in the basket is never
+in the suggestions row too (Ahmed, 2026-12-23): `syncUpsell()` runs on every
+`cart:change`, and the cart line is the only place its quantity changes. Do not
+put a stepper back on `.mini-card`.
 
 **Buy bar** — `.sticky-buybar`, shared by the product and offer pages, always
 from the BOTTOM: on the edge below `lg`, a floating card (880px at most, 24px up)
-from `lg`. Placement is all in `styles.css`; `buyBarSwitch()` owns when it shows.
+from `lg`. No counter on phones, so the name gets the room, on two lines if it
+needs them. Placement is all in `styles.css`; `buyBarSwitch()` owns when it shows.
 
 **Motion** — `flyTo(source, target, ghostHTML?, opts?)` arcs a fixed-position
 clone to a destination and resolves on landing; `pulse(el)` is the landing beat.

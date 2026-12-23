@@ -137,13 +137,13 @@ def builder_html(b):
               <ul data-offer-rows class="offer-grid">{rows}
               </ul>
 
-              <!-- At lg the button is here, under the flavours, and the
-                   floating bar repeats it once this one is off screen. It fills
-                   the column up to 400px and no further. On phones there is
+              <!-- At lg the button is here, under the flavours, the full width
+                   of the column (Ahmed, 2026-12-23), and the floating bar
+                   repeats it once this one is off screen. On phones there is
                    only the bar, which never leaves. The slots live in the bar
                    alone. -->
-              <div data-offer-cta-block class="hidden lg:flex justify-center">
-                {_cta(b, "w-full max-w-[400px]")}
+              <div data-offer-cta-block class="hidden lg:block">
+                {_cta(b, "w-full")}
               </div>
             </div>"""
 

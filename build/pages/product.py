@@ -426,15 +426,17 @@ def _render(p, offer=None):
           <img src="{e(p['image'])}" alt=""
                class="hidden sm:block bg-interaction-base p-1 rounded-xl w-12 h-12 object-contain shrink-0" />
           <div class="flex flex-col flex-1 min-w-0">
-            <p class="font-bold text-[#062A1C] text-sm lg:text-base leading-5 lg:leading-6 truncate">{e(name)}</p>
+            <p class="font-bold text-[#062A1C] text-sm lg:text-base leading-5 lg:leading-6 line-clamp-2 md:line-clamp-1">{e(name)}</p>
             <span data-sticky-price class="font-bold text-primary text-sm lg:text-base leading-5 lg:leading-6 latin">EGP {money(p['price'])}</span>
           </div>
-          <!-- Quantity mirror — buttons forward to the real cart-bound stepper.
+          <!-- Not on phones (Ahmed, 2026-12-23): the name gets the room, and the
+               quantity is changed on the page or in the cart.
+               Quantity mirror — buttons forward to the real cart-bound stepper.
                dir="ltr" so the + always sits on the RIGHT (Ahmed, 2026-07-29):
                in the page's RTL flow the − would otherwise take the right slot.
                The digit is latin already, so forcing LTR here changes nothing
                but the button order. -->
-          <div dir="ltr" class="inline-flex items-center gap-1 bg-white p-1 border border-neutral-divider rounded-full shrink-0">
+          <div dir="ltr" class="hidden md:inline-flex items-center gap-1 bg-white p-1 border border-neutral-divider rounded-full shrink-0">
             <button type="button" data-sticky-step="-1" aria-label="إنقاص"
                     class="place-items-center grid hover:bg-interaction-base disabled:opacity-40 rounded-full size-9 text-[#062A1C] transition-colors"
                     data-line-dec><span class="w-4 h-4" data-line-dec-minus>{ICON['minus']}</span><span class="w-4 h-4" data-line-dec-trash hidden>{ICON['trash']}</span></button>

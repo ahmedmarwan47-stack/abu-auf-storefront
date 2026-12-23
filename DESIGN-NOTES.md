@@ -721,7 +721,7 @@ in that brief; this section records what the prototype does and why.
 
 | Change | Now | Replaces |
 |---|---|---|
-| Phone navigation | four tabs on the bottom edge; المنتجات and حسابي open panels above it | hamburger drawer, masthead cart |
+| Phone navigation | five tabs on the bottom edge, the cart raised in the middle; المنتجات and المزيد open panels above it | hamburger drawer, masthead cart |
 | Phone cart | bottom sheet, up to 88dvh; Back, drag, X or a tap outside close it | side drawer |
 | Cart contents (all widths) | 77–81px lines, one rule, compact suggestion cards, total + one button | 128px lines, free-delivery bar, promo field, "مواصلة التسوق", delivery note |
 | Bundle | two flavours per row at every width, slots as the progress bar, a bar that is always up on phones | one card per row, progress bar, CTA at the foot |
