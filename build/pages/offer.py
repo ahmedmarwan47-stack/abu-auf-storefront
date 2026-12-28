@@ -33,42 +33,22 @@ def _row(b, it):
     is in the page title and "12 قطعة لكل علبة" is the line under it, so on the
     card they only pushed the button down the page.
 
-    Two shapes off the card's OWN width, not the screen's (a container query
-    in styles.css, .offer-cell): narrow, the stepper sits under the name; from
-    250px, all three share one line. So a card is right on a phone and in
-    the desktop column at any width. Every card is the same size: an odd last
-    one does not stretch across the row (Mark, 2026-12-23)."""
+    A cell of a grid inside one white panel with light dividers: photo, name
+    and counter stacked and centred (Mark, 2026-12-28), .offer-grid /
+    .offer-cell in styles.css."""
     name = e(it["short"])
     return f"""
                 <li data-offer-row data-key="{e(it['key'])}" data-picked="false" class="offer-row">
                   <div class="offer-cell">
                     <img src="{e(it['img'])}" alt="" loading="lazy" />
                     <span data-offer-name class="offer-name">{name}</span>
-                    <div data-offer-stepper role="group" aria-label="{e(it['ar'])}" class="mini-stepper">
+                    <div data-offer-stepper role="group" aria-label="{e(it['ar'])}" class="mini-stepper mini-stepper--sm mini-stepper--embed">
                       <button type="button" data-offer-step="-1" disabled aria-label="إنقاص {e(it['ar'])}" class="mini-step"><span>{ICON['minus']}</span></button>
                       <output data-offer-qty aria-live="polite" class="latin">0</output>
                       <button type="button" data-offer-step="1" aria-label="زيادة {e(it['ar'])}" class="mini-step mini-step--plus"><span>{ICON['plus']}</span></button>
                     </div>
                   </div>
                 </li>"""
-
-
-# Above this many the slots would wrap or shrink past recognition, so the bar
-# counts instead: "2 من 12".
-MAX_SLOTS = 6
-
-
-def _slots(b):
-    """One box per unit in the bundle, filled with the picked flavour's photo
-    as the shopper goes (initOffer). It is the progress bar: it says how many,
-    how many left AND which, in the same space. Decorative to a screen reader,
-    which gets the count from [data-offer-total] instead."""
-    if b["size"] > MAX_SLOTS:
-        return (f'<span class="font-bold text-[#062A1C] text-base whitespace-nowrap shrink-0">'
-                f'<span data-offer-total class="latin">0</span> <span>من</span> '
-                f'<span class="latin">{b["size"]}</span></span>')
-    return ('<span data-offer-slots class="offer-slots" aria-hidden="true">'
-            + '<i></i>' * b["size"] + '</span>')
 
 
 def _cta(b, cls=""):
@@ -117,21 +97,34 @@ def builder_html(b):
         f'<p data-offer-cap class="offer-cap">حد أقصى <span class="latin">{b["max_each"]}</span> من كل نكهة.</p>'
         if b.get("max_each") else ""
     )
+    cap_sep = (
+        '\n                  <span aria-hidden="true" class="bg-neutral-divider w-px h-4"></span>\n                  '
+        if cap_note else ""
+    )
+    # A progress ring that fills as the mix grows and turns into a check when
+    # it is complete (Mark, 2026-12-28); initOffer() sets the arc.
+    dots = (
+        '<span class="offer-ring" aria-hidden="true">'
+        '<svg viewBox="0 0 24 24" fill="none">'
+        '<circle class="offer-ring__track" cx="12" cy="12" r="10" pathLength="100"/>'
+        '<circle data-offer-ring class="offer-ring__arc" cx="12" cy="12" r="10" pathLength="100"/>'
+        '<path class="offer-ring__check" d="m7.5 12.5 3 3 6-6.5" pathLength="100"/>'
+        "</svg></span>"
+    )
     rows = "".join(_row(b, it) for it in b["items"])
     return f"""
             <div data-offer class="flex flex-col gap-4">
               <script type="application/json" data-offer-config>{config_json}</script>
-              <!-- One line: what this is, how far along, and the cap at the
-                   other end (Ahmed's Figma, 2026-12-23). No "clear all": every
-                   card has its own minus. One text node per word, so the
-                   exact-match dictionary translates each. -->
-              <div class="flex flex-wrap justify-between items-center gap-x-3 gap-y-1">
-                <div class="flex items-center gap-2 font-semibold text-[#062A1C] text-base leading-6">
-                  <h2>كوّن عرضك</h2>
-                  <span aria-hidden="true" class="bg-neutral-divider w-px h-4"></span>
-                  <p><span data-offer-total class="latin">0</span> <span>من</span> <span class="latin">{size}</span> <span>تم اختيارها</span></p>
+              <!-- One line (Mark, 2026-12-28): the title and the per-flavour cap
+                   on the start side, the running count on the end side as a
+                   pill whose ring fills as boxes are picked and becomes a check. No "clear all":
+                   every card has its own minus. One text node per word, so
+                   the exact-match dictionary translates each. -->
+              <div class="flex justify-between items-center gap-3">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+                  <h2 class="font-semibold text-[#062A1C] text-base leading-6">كوّن عرضك</h2>{cap_sep}{cap_note}
                 </div>
-                {cap_note}
+                <p data-offer-count class="offer-count">{dots}<span class="offer-count__text"><span data-offer-total class="latin offer-count__num">0</span> <span>من</span> <span class="latin">{size}</span></span></p>
               </div>
 
               <ul data-offer-rows class="offer-grid">{rows}
@@ -140,8 +133,7 @@ def builder_html(b):
               <!-- At lg the button is here, under the flavours, the full width
                    of the column (Ahmed, 2026-12-23), and the floating bar
                    repeats it once this one is off screen. On phones there is
-                   only the bar, which never leaves. The slots live in the bar
-                   alone. -->
+                   only the bar, which never leaves. -->
               <div data-offer-cta-block class="hidden lg:block">
                 {_cta(b, "w-full")}
               </div>
@@ -149,7 +141,8 @@ def builder_html(b):
 
 
 def sticky_html(b):
-    """The bundle's bar: the slots and the button, on the bottom edge. Always
+    """The bundle's bar: the button, on the bottom edge (the box-slot preview
+    was removed, Mark 2026-12-24 — the button's own "باقي n" says what is left). Always
     on screen on phones, where it stands in for the bottom nav; at lg the same
     floating card as the product page's, up whenever the button in the page is
     not (Ahmed, 2026-12-22). It is painted by initOffer from the same draft as
@@ -161,7 +154,6 @@ def sticky_html(b):
             <p class="font-bold text-[#062A1C] text-base leading-6 truncate">{e(b["name_ar"])}</p>
             <span class="font-bold text-primary text-base leading-6 latin">EGP {money(b["price"])}</span>
           </div>
-          {_slots(b)}
           {_cta(b, "flex-1 lg:flex-none")}
         </div>
       </div>"""

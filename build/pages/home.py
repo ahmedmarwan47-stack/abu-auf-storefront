@@ -31,9 +31,9 @@ SLUG = "index.html"
 # (desktop_img, mobile_img, alt, href).
 HERO = [
     ("hero-coffee.webp", "hero-coffee-mob.webp", "قهوة طازجة تُطحن لك", "shop-category.html"),
-    ("hero-pistachio.webp", "hero-pistachio-mob.webp", "فستق أمريكي محمص ومملح", "shop.html#nuts-crackers"),
-    ("hero-dates.webp", "hero-dates-mob.webp", "تمور صحراوية فاخرة وطبيعية", "shop.html#dates-dried-fruits"),
-    ("hero-nuts-mix.webp", "hero-nuts-mix-mob.webp", "مكسرات مشكلة فاخرة وطبيعية", "shop.html#nuts-crackers"),
+    ("hero-pistachio.webp", "hero-pistachio-mob.webp", "فستق أمريكي محمص ومملح", "shop-nuts-crackers.html"),
+    ("hero-dates.webp", "hero-dates-mob.webp", "تمور صحراوية فاخرة وطبيعية", "shop-dates-dried-fruits.html"),
+    ("hero-nuts-mix.webp", "hero-nuts-mix-mob.webp", "مكسرات مشكلة فاخرة وطبيعية", "shop-nuts-crackers.html"),
 ]
 
 # The film slide (Mark, 2026-11-01): a 12s 720x1280 popcorn clip, muted and
@@ -132,7 +132,7 @@ GIFT_INTRO = "من علب التمور وصواني المكسرات وبوكس�
 # gift, which reads for both the range and the delivery line.
 GIFT_FEATURES = [
     ("spec-shield.png", "تغليف فخم جاهز للإهداء"),
-    ("spec-leaf.png", "تشكيلة مختارة بعناية"),
+    ("leaf.svg", "تشكيلة مختارة بعناية"),
     ("spec-delivery.png", "توصيل لكل محافظات مصر"),
 ]
 
@@ -304,7 +304,7 @@ def build():
                   <p class="font-semibold text-[#062A1C] text-sm xl:text-base">{e(t)}</p>
                 </li>''' for ic, t in GIFT_FEATURES)}
               </ul>
-              {button("تسوق الهدايا", "shop-category.html", "primary", "lg", "mt-3 self-start")}
+              {button("تسوق الهدايا", "shop-gifting-seasonal.html", "primary", "lg", "mt-3 self-start")}
             </div>
             <!-- At xl the photo column is a fixed 570px wide track and the
                  wrapper stretches to the row height (= copy height, since the

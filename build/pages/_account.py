@@ -152,7 +152,7 @@ def _nav_badge(href):
     green ink clears AA on it. The favourites count is live (scripts.js keeps
     every [data-favs-count] in step); wallet and points are the demo figures."""
     pill = ('inline-flex items-center justify-center shrink-0 bg-[#E9F3E6] '
-            'rounded-full px-2 min-w-[26px] h-6 font-bold text-[#163300] text-xs latin')
+            'rounded-full px-2 min-w-[26px] h-6 font-bold text-[#185039] text-xs latin')
     if href == "my-account-favorites.html":
         return f'<span class="{pill}" data-favs-count>0</span>'
     if href == "my-account-wallet.html":

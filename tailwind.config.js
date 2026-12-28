@@ -85,7 +85,7 @@ module.exports = {
         primary: {
           DEFAULT: "#185039",
           light: "#EDEFEB",
-          hover: "#163300",
+          hover: "#14432f",
           50: "#f1f6f3",
           100: "#dceae3",
           200: "#b9d5c7",
@@ -94,11 +94,13 @@ module.exports = {
           500: "#347a5d",
           600: "#185039",
           700: "#14432f",
-          800: "#163300",
+          800: "#14432f",
           900: "#0d2419",
         },
-        // Interaction/Primary CTA — buttons. Hover resolves LIGHTER, per Figma.
-        cta: { DEFAULT: "#163300", hover: "#185039", light: "#EDEFEB" },
+        // Interaction/Primary CTA — buttons. ONE primary green site-wide (Mark,
+        // 2026-12-28): the CTA is the brand #185039, no longer the olive
+        // #163300 of the Figma; hover goes one step DARKER (primary-700).
+        cta: { DEFAULT: "#185039", hover: "#14432f", light: "#EDEFEB" },
         // Accent/Secondary Yellow — utility bar, badges, highlights
         accent: {
           DEFAULT: "#EDC843",
@@ -133,8 +135,8 @@ module.exports = {
 
         /* ---- Shared system tokens (identical in both design systems) ---- */
         interaction: {
-          primary: "#163300",
-          hover: "#185039",
+          primary: "#185039",
+          hover: "#14432f",
           tertiary: "#EDEFEB",
           "tertiary-hover": "#D5DAD1",
           base: "#EDEFEB",
@@ -184,7 +186,7 @@ module.exports = {
           600: "#346853",
           700: "#2c5444",
           800: "#185039",
-          900: "#163300",
+          900: "#14432f",
         },
 
         /* ---- Egypt flag (locale switcher) ------------------------------ */
@@ -213,7 +215,7 @@ module.exports = {
         /* ---- Semantic / legacy aliases --------------------------------- */
         success: "#346853",
         border: { light: "#D6D7D9" },
-        primaryDark: "#163300",
+        primaryDark: "#14432f",
         primaryExtraDark: "#0d2419",
         primaryColor: "#185039",
         primaryLight: "#E8DFD0",

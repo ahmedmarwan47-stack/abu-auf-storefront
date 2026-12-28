@@ -54,7 +54,7 @@ def build():
 {phone_field("رقم الموبايل", "phone")}
 {field("البريد الالكتروني", "email", "email", required_when="email")}
               <label class="flex items-start gap-2 cursor-pointer">
-                <input type="checkbox" required class="mt-1 accent-[#163300] w-4 h-4" />
+                <input type="checkbox" required class="mt-1 accent-[#185039] w-4 h-4" />
                 <span class="text-neutral-secondary text-sm leading-6">
                   أوافق على <a href="terms-conditions.html" class="font-semibold text-cta underline">الشروط والأحكام</a>
                 </span>

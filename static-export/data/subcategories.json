@@ -1,0 +1,148 @@
+{
+ "offers-promotions": [],
+ "nuts-crackers": [
+  [
+   "flavored-nuts",
+   "مكسرات بالنكهات"
+  ],
+  [
+   "mix-nuts",
+   "مكسرات مشكلة"
+  ],
+  [
+   "packed-nuts",
+   "مكسرات معبأه"
+  ],
+  [
+   "raw-nuts",
+   "المكسرات النيئة"
+  ],
+  [
+   "roasted-salted-nuts",
+   "مكسرات محمصه بالملح"
+  ],
+  [
+   "seeds-crackers",
+   "حبوب ومقرمشات"
+  ],
+  [
+   "steamed-nuts",
+   "مكسرات بالبخار"
+  ]
+ ],
+ "coffee-beverage": [
+  [
+   "turkish-coffee-packed",
+   "قهوة تركي معبأة"
+  ],
+  [
+   "brazilian-coffee-packed",
+   "قهوة برازيلي معبأة"
+  ],
+  [
+   "fresh-grounded-coffee",
+   "قهوة مطحونة فريش"
+  ],
+  [
+   "instant-coffee",
+   "قهوة سريعة التحضير"
+  ],
+  [
+   "espresso",
+   "إسبريسو"
+  ],
+  [
+   "flavored-coffee",
+   "قهوة بالنكهات"
+  ],
+  [
+   "french-coffee",
+   "قهوة فرنسية"
+  ],
+  [
+   "hot-drinks",
+   "مشروبات ساخنه"
+  ],
+  [
+   "green-coffee",
+   "قهوة خضراء"
+  ],
+  [
+   "arabic-coffee",
+   "قهوة عربي"
+  ],
+  [
+   "juices",
+   "عصائر"
+  ]
+ ],
+ "dates-dried-fruits": [
+  [
+   "dates-datesdried-fruits",
+   "تمور"
+  ],
+  [
+   "dried-fruits",
+   "فواكه مجففة"
+  ]
+ ],
+ "healthy-snacks": [
+  [
+   "healthy-bars",
+   "بارز صحية"
+  ],
+  [
+   "baked-crackers",
+   "سناكس مخبوزة وبسكويت"
+  ],
+  [
+   "chocolate-coated-dates",
+   "الحلويات"
+  ],
+  [
+   "protein-healthy-bars",
+   "بروتين سناكس"
+  ]
+ ],
+ "kitchen-baking": [
+  [
+   "butter-spreads",
+   "زبدة سبريد"
+  ],
+  [
+   "granola",
+   "جرانولا"
+  ],
+  [
+   "healthy-grains-cooking-materials",
+   "حبوب صحية"
+  ],
+  [
+   "himalayan-salt",
+   "ملح الهيمالايا"
+  ],
+  [
+   "honey",
+   "عسل"
+  ],
+  [
+   "keto-requirements",
+   "كيتو"
+  ],
+  [
+   "spices-kitchen-baking",
+   "توابل"
+  ],
+  [
+   "sugar",
+   "بديل للسكر"
+  ]
+ ],
+ "spices-kitchen-baking": [],
+ "gifting-seasonal": [
+  [
+   "gifts-basket",
+   "سلة هدايا"
+  ]
+ ]
+}

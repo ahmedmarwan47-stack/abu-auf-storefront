@@ -436,14 +436,14 @@ def _render(p, offer=None):
                in the page's RTL flow the − would otherwise take the right slot.
                The digit is latin already, so forcing LTR here changes nothing
                but the button order. -->
-          <div dir="ltr" class="hidden md:inline-flex items-center gap-1 bg-white p-1 border border-neutral-divider rounded-full shrink-0">
-            <button type="button" data-sticky-step="-1" aria-label="إنقاص"
-                    class="place-items-center grid hover:bg-interaction-base disabled:opacity-40 rounded-full size-9 text-[#062A1C] transition-colors"
-                    data-line-dec><span class="w-4 h-4" data-line-dec-minus>{ICON['minus']}</span><span class="w-4 h-4" data-line-dec-trash hidden>{ICON['trash']}</span></button>
-            <span data-sticky-qty class="min-w-[2ch] font-bold text-[#062A1C] text-sm text-center latin">1</span>
-            <button type="button" data-sticky-step="1" aria-label="زيادة"
-                    class="place-items-center grid bg-cta hover:bg-cta-hover rounded-full size-9 text-white transition-colors"><span class="w-4 h-4">{ICON['plus']}</span></button>
-          </div>
+          <!-- The wrapper owns the breakpoint: .mini-stepper sets its own display,
+               which would beat the hidden utility on the same element. -->
+          <div class="hidden md:block shrink-0"><div dir="ltr" role="group" aria-label="العدد" class="mini-stepper">
+            <button type="button" data-sticky-step="-1" aria-label="إنقاص" class="mini-step"
+                    data-line-dec><span data-line-dec-minus>{ICON['minus']}</span><span data-line-dec-trash hidden>{ICON['trash']}</span></button>
+            <span data-sticky-qty class="latin">1</span>
+            <button type="button" data-sticky-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span>{ICON['plus']}</span></button>
+          </div></div>
           <!-- Forwards to the real buy CTA, which adds one and opens the cart
                (Ahmed, 2026-07-29). Once the product is in the basket the same
                press only opens it, so the label says so. Two spans on

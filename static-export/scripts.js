@@ -88,7 +88,7 @@
       url: "/shop/dates-dried-fruits",
       image: "images/abuauf/categories/Dates.webp",
       children: [
-        { name: "تمور", url: "/shop/dates" },
+        { name: "تمور", url: "/shop/dates-datesdried-fruits" },
         { name: "فواكه مجففة", url: "/shop/dried-fruits" },
       ],
     },
@@ -98,7 +98,7 @@
       image: "images/abuauf/categories/Healthy_Snaks2.webp",
       children: [
         { name: "ألواح صحية", url: "/shop/healthy-bars" },
-        { name: "سناكس بروتين", url: "/shop/protein-snacks" },
+        { name: "سناكس بروتين", url: "/shop/protein-healthy-bars" },
         { name: "حبوب صحية", url: "/shop/healthy-grains" },
       ],
     },
@@ -184,8 +184,19 @@
   /* ---------------------------------------------------------------
      Route → static-file mapping
      --------------------------------------------------------------- */
-  /* The one category page that was actually built, by slug. */
-  const CATEGORY_PAGE = { "coffee-beverage": "shop-category.html" };
+  /* Every nav category has its own page now (shop_category.build_many,
+     Mark 2026-12-28): its own title and only its own sub-category chips.
+     Coffee keeps the page it always had. */
+  const CATEGORY_PAGE = {
+    "coffee-beverage": "shop-category.html",
+    "offers-promotions": "shop-offers-promotions.html",
+    "nuts-crackers": "shop-nuts-crackers.html",
+    "dates-dried-fruits": "shop-dates-dried-fruits.html",
+    "healthy-snacks": "shop-healthy-snacks.html",
+    "kitchen-baking": "shop-kitchen-baking.html",
+    "spices-kitchen-baking": "shop-spices-kitchen-baking.html",
+    "gifting-seasonal": "shop-gifting-seasonal.html",
+  };
 
   /* Sub-category slug → parent category slug, taken from the nav itself so the
      two cannot drift apart. */
@@ -375,11 +386,11 @@
       '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     phone:
       '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    // Stroked to match minus/plus, which it swaps places with on a cart line
-    // at quantity 1 — a filled glyph there would read as a different control
-    // arriving rather than the same one changing meaning.
+    // Solid, by request (2026-12-24): the stroked can read thin and busy at
+    // 14-20px. Slots are cut out with evenodd so it stays one currentColor
+    // path. Must stay identical to ICON['trash'] in build/components.py.
     trash:
-      '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8V5h-1.6V3.9a.3.3 0 0 0-.3-.3h-2.2a.3.3 0 0 0-.3.3V5H9ZM4 6.25C4 5.56 4.56 5 5.25 5h13.5c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25H5.25C4.56 7.5 4 6.94 4 6.25ZM6 9h12l-.8 10.2A2 2 0 0 1 15.2 21H8.8a2 2 0 0 1-2-1.8L6 9ZM10 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75ZM14 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75Z"/></svg>',
     // The same two paths as the product page's heart (fav_btn in
     // components.py): outline at rest, solid once saved.
     heart:
@@ -500,6 +511,9 @@
     "تم الخصم من رصيدك": "Deducted from your balance",
     // locale popup + addresses
     "الدولة واللغة": "Country & language",
+    "تغيير الدولة": "Change country",
+    "اختر الدولة": "Choose country",
+    "تم تغيير الدولة": "Country changed",
     "الدولة و العملة": "Country & currency",
     "تطبيق": "Apply",
     "اضف عنوان": "Add address",
@@ -886,26 +900,35 @@
     return COUNTRIES.find((c) => c.code === code) || COUNTRIES[0];
   }
 
-  /* The masthead pill. It used to own a dropdown of languages; both the
-     country and the language now live in the locale POPUP (see overlaysHTML),
-     because Ahmed wants to change the two together and apply once — the
-     dropdown applied each row the moment it was clicked. */
-  function countryButton() {
+  /* Each country is its own store on its own site (Mark, 2026-12-28): the
+     phone's More sheet offers the OTHER country as a link there. The URLs are
+     the client's to give — DESIGN-NOTES §1. Until one is set, the row falls
+     back to switching the country here, as the locale popup did. */
+  const COUNTRY_SITES = { EG: "", AE: "" };
+  function countryRowHTML() {
     const c = currentCountry();
-    // Rendered FROM state, never hardcoded: repaintForLang rebuilds this
-    // markup after applyLang has already run, so a literal here would
-    // overwrite the freshly-applied label with a stale one.
-    const label = currentLang() === "ar" ? c.short + " (العربية)" : c.en + " (English)";
-    // No trailing chevron: despite its name, icon-globe.svg IS a
-    // chevron-down (a misnamed Figma export), and a down-chevron promises a
-    // dropdown. This opens a popup now, so the pill ends at its label
-    // (Ahmed, 2026-07-22).
     return `
-      <button type="button" data-open="locale" class="flex items-center gap-1.5 min-h-11 px-4 py-0.5 rounded-full hover:bg-black/5 transition-colors shrink-0">
-        <img src="${c.flag}" alt="" data-country-flag class="rounded-full w-4 h-4 object-cover" />
-        <span class="font-semibold text-[#163300] text-base leading-[26px] whitespace-nowrap" data-lang-label>${esc(label)}</span>
+      <button type="button" data-open="locale" class="flex items-center gap-2 min-h-11 font-semibold text-[#185039] text-sm">
+        <img src="${c.flag}" alt="" class="rounded-full w-5 h-5 object-cover" />
+        <span>${esc(currentLang() === "ar" ? c.short : c.en)}</span>
+        <span aria-hidden="true" class="bg-neutral-divider w-px h-4"></span>
+        <span class="font-medium text-neutral-secondary">${esc(t("تغيير الدولة"))}</span>
       </button>`;
   }
+
+  /* The desktop utility bar's country control: the flag and the country's
+     name, going to the other country's store (same target and fallback as
+     countryRowHTML). */
+  function countryLinkHTML() {
+    const c = currentCountry();
+    return `
+      <button type="button" data-open="locale" aria-label="${esc(t("تغيير الدولة"))}" class="flex items-center gap-1.5 hover:bg-black/5 px-3 rounded-full min-h-8 font-semibold text-[#5F5035] text-[13px] transition-colors">
+        <img src="${c.flag}" alt="" class="rounded-full w-4 h-4 object-cover" />
+        <span>${esc(currentLang() === "ar" ? c.short : c.en)}</span>
+      </button>`;
+  }
+
+
 
   /* ---------------------------------------------------------------
      Flash-sale countdown (desktop utility bar)
@@ -981,11 +1004,11 @@
     const parts = flashSaleParts(ms);
     const units = FLASH_UNITS[currentLang()] || FLASH_UNITS.ar;
     const num = compact
-      ? "font-bold text-[#163300] text-[11px] tabular-nums latin"
-      : "font-bold text-[#163300] text-[13px] tabular-nums latin";
+      ? "font-bold text-[#185039] text-[11px] tabular-nums latin"
+      : "font-bold text-[#185039] text-[11px] tabular-nums latin";
     const lbl = compact
       ? "sr-only"
-      : "font-semibold text-[#6B6255] text-xs 2xl:sr-only";
+      : "font-semibold text-[#6B6255] text-[10px] 2xl:sr-only";
     /* One unit = a bold two-digit number plus a muted label. The number is
        .latin (Inter) and tabular-nums, so the strip cannot jitter as the
        seconds tick and the text beside it cannot shuffle. The label ink is
@@ -1007,17 +1030,17 @@
           </span>`;
     // The colon is decoration between two labelled numbers, so it is hidden
     // from assistive tech rather than read out as punctuation every tick.
-    const sep = `<span class="font-bold text-[#6B6255] ${compact ? "text-[11px]" : "text-[13px]"} latin" aria-hidden="true">:</span>`;
+    const sep = `<span class="font-bold text-[#6B6255] text-[11px] latin" aria-hidden="true">:</span>`;
     return `
         <div data-flash-sale class="${o.cls || "hidden lg:flex items-center gap-2 shrink-0"}">
-          <img src="images/abuauf/icons/flash-sale-3d.png" alt="" class="shrink-0 ${compact ? "w-4 h-4" : "w-[22px] h-[22px]"} object-contain flash-bolt" />
+          <img src="images/abuauf/icons/flash-sale-3d.png" alt="" class="shrink-0 w-4 h-4 object-contain flash-bolt" />
           <!-- On mobile the words go sr-only and the bolt carries the meaning:
                measured at 320 the visible pair (words + clock + code) needs
                343px of a 296px line, and there is no phone width where all
                three fit. The clock still says a sale is running, the code
                still says what the offer is, and a screen reader still hears
                "عرض خاطف" - only the sighted duplicate of the icon is dropped. -->
-          <span class="${compact ? "sr-only" : "font-bold text-[#163300] text-[13px] leading-[140%] whitespace-nowrap"}">${esc(t("عرض خاطف"))}</span>
+          <span class="${compact ? "sr-only" : "font-bold text-[#185039] text-[11px] leading-[140%] whitespace-nowrap"}">${esc(t("عرض خاطف"))}</span>
           <!-- role=timer with NO aria-live: the value is meaningful, but a
                live region here would announce a new time every second and make
                the rest of the page unusable with a screen reader. -->
@@ -1186,7 +1209,7 @@
           <span class="flex flex-col flex-1 gap-1.5 min-w-0 ps-3">
             <span class="block font-bold text-[#062A1C] text-xl leading-tight">${name}</span>
             <span class="text-neutral-secondary text-[13px] leading-snug">اكتشف تشكيلة ${name} كاملة من أبو عوف.</span>
-            <span class="inline-flex items-center gap-1.5 mt-1 font-semibold text-[#163300] text-sm">
+            <span class="inline-flex items-center gap-1.5 mt-1 font-semibold text-[#185039] text-sm">
               تسوّق الكل
               <span class="w-4 h-4 rtl:scale-flip">${ICON.arrowRight}</span>
             </span>
@@ -1315,9 +1338,11 @@
     const checkout = isCheckout();
 
     /* --- support (utility) menu --- */
+    // The last two only from 1840px (measured, both languages): below it five fit, and a sixth would show
+    // half-clipped by the nav's overflow.
     const support = SUPPORT_MENU.map(
-      (i) =>
-        `<a href="${pageHref(i.url)}" class="font-semibold text-[#5F5035] hover:text-cta text-[13px] leading-[140%] transition-colors">${esc(t(i.title))}</a>`,
+      (i, n) =>
+        `<a href="${pageHref(i.url)}" class="${n >= 5 ? "hidden min-[1840px]:inline " : ""}font-semibold text-[#5F5035] hover:text-cta text-xs leading-[140%] whitespace-nowrap transition-colors">${esc(t(i.title))}</a>`,
     ).join("");
 
     /* --- desktop primary nav --- */
@@ -1329,15 +1354,32 @@
           checkout
             ? ""
             : `<div class="relative z-50 bg-beige h-[33px]">
-                 <div class="flex justify-between items-center gap-4 mx-auto px-4 max-w-[1536px] h-full">
-                   <div class="flex items-center gap-6 min-w-0">
-                     ${countryButton()}
-                     <nav class="hidden 2xl:flex items-center gap-4 min-w-0 overflow-hidden">${support}</nav>
+                 <!-- Three zones (Mark, 2026-12-28): quick links at the
+                      start, small; the offer (clock + code) in the centre;
+                      language and country at the end. The side columns are
+                      equal 1fr so the offer sits on the true centre. Links
+                      appear only where they fit (xl) and clip, never wrap,
+                      inside a 33px band. -->
+                 <div class="items-center gap-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] mx-auto px-4 max-w-[1536px] h-full">
+                   <nav class="hidden xl:flex items-center gap-3 min-w-0 overflow-hidden">${support}</nav>
+                   <div class="flex items-center gap-2 col-start-2">
+                     ${flashSaleHTML()}
+                     <span aria-hidden="true" class="hidden lg:block bg-[#5F5035]/25 w-px h-3 shrink-0"></span>
+                     <p class="hidden lg:block shrink-0 font-semibold text-[#5F5035] text-[11px] whitespace-nowrap">
+                       خصم 10% بكود <span class="latin">DISCOUNT10</span>
+                     </p>
                    </div>
-                   ${flashSaleHTML()}
-                   <p class="hidden lg:block shrink-0 font-bold text-[#5F5035] text-base leading-[22px] whitespace-nowrap">
-                     خصم 10% بكود <span class="latin">DISCOUNT10</span>
-                   </p>
+                   <!-- Language and country apart (Mark, 2026-12-28), as on
+                        phones: the language is a one-tap button naming the
+                        OTHER language; the country, a link to the other
+                        country's store (countryLinkHTML). -->
+                   <div class="flex justify-end items-center gap-1 col-start-3">
+                     ${countryLinkHTML()}
+                     <span aria-hidden="true" class="bg-[#5F5035]/25 w-px h-4"></span>
+                     <button type="button" data-lang-toggle lang="${currentLang() === "ar" ? "en" : "ar"}" data-i18n-skip class="flex items-center gap-1.5 hover:bg-black/5 px-3 rounded-full min-h-8 font-semibold text-[#185039] text-[13px] transition-colors">
+                       <span class="w-4 h-4 shrink-0">${ICON.globe}</span>${currentLang() === "ar" ? '<span class="latin">English</span>' : "العربية"}
+                     </button>
+                   </div>
                  </div>
                </div>`
         }
@@ -1451,7 +1493,7 @@
                   <span class="w-7 h-7" data-cart-glyph>${ICON.cart}</span>
                   <!-- Yellow chip, ringed in the masthead's own green; the ring
                        is dropped once parked (styles.css). Dark ink keeps AA. -->
-                  <span class="-top-2 -end-2 absolute place-items-center grid bg-accent-yellow ring-2 ring-primary px-1.5 rounded-full min-w-[22px] h-[22px] font-bold text-[#163300] text-xs latin" data-cart-count>2</span>
+                  <span class="-top-2 -end-2 absolute place-items-center grid bg-accent-yellow ring-2 ring-primary px-1.5 rounded-full min-w-[22px] h-[22px] font-bold text-[#185039] text-xs latin" data-cart-count>2</span>
                 </button>
               </div>
             </div>`
@@ -1508,14 +1550,23 @@
                        desktop bar uses. justify-center with a hairline rule
                        between them, so the two read as two facts rather than
                        one run-on line. -->
-                 <div class="bg-beige px-3 py-1.5">
-                   <div class="flex flex-wrap justify-center items-center gap-x-2 gap-y-0.5 min-w-0">
+                 <!-- Sale at the start, the language at the end (Mark,
+                      2026-12-28). The button names the OTHER language in its
+                      own script ("English" / "العربية"), because that is the
+                      word a shopper who cannot read this one looks for, and
+                      switches in one tap. No flag: a flag is a country, and
+                      the country lives in the More sheet. -->
+                 <div class="flex justify-between items-center gap-1.5 bg-beige ps-3 pe-1 py-0.5">
+                   <div class="flex flex-wrap items-center gap-x-1.5 min-[360px]:gap-x-2 gap-y-0.5 min-w-0">
                      ${flashSaleHTML({ compact: true, cls: "flex items-center gap-1.5 shrink-0" })}
-                     <span aria-hidden="true" class="bg-[#5F5035]/25 w-px h-3 shrink-0"></span>
+                     <span aria-hidden="true" class="max-[359px]:hidden bg-[#5F5035]/25 w-px h-3 shrink-0"></span>
                      <p class="font-semibold text-[#5F5035] text-[11px] whitespace-nowrap">
                        خصم 10% بكود <span class="latin">DISCOUNT10</span>
                      </p>
                    </div>
+                   <button type="button" data-lang-toggle lang="${currentLang() === "ar" ? "en" : "ar"}" data-i18n-skip class="flex items-center gap-1 hover:bg-black/5 px-1 min-[360px]:px-2 rounded-full min-h-7 font-semibold text-[#185039] text-[11px] shrink-0">
+                     <span class="max-[359px]:hidden w-3.5 h-3.5 shrink-0">${ICON.globe}</span>${currentLang() === "ar" ? '<span class="latin">English</span>' : "العربية"}
+                   </button>
                  </div>`
         }
         <!-- Logo and search, nothing else (Ahmed, 2026-12-22): the hamburger
@@ -1872,12 +1923,16 @@
       ${head("المنتجات")}
       <ul class="flex-1 px-4 pt-2 pb-8 min-h-0 overflow-y-auto">${cats}</ul>
     </section>
-    <section data-drawer="more" class="nav-panel" aria-label="${esc(t("المزيد"))}">
+    <section data-drawer="more" class="nav-panel nav-panel--sheet" aria-label="${esc(t("المزيد"))}">
+      <!-- More is a short bottom sheet, not a full screen (Mark, 2026-12-28):
+           the page stays in view, dimmed, and tapping it closes the sheet. -->
+      <div data-close class="nav-sheet-scrim" aria-hidden="true"></div>
+      <span class="nav-sheet-grab" aria-hidden="true"></span>
       ${head("المزيد")}
-      <div class="flex-1 px-4 pt-2 pb-8 min-h-0 overflow-y-auto">
+      <div class="flex-1 px-4 pt-2 pb-4 min-h-0 overflow-y-auto">
         <ul>${more}</ul>
         <div class="flex justify-between items-center gap-3 mt-2 pt-4 border-neutral-divider border-t min-h-11">
-          ${countryButton()}
+          ${countryRowHTML()}
           <button type="button" data-logout data-authed-only hidden class="flex items-center gap-2 min-h-11 font-semibold text-accent-error text-sm">
             <span class="w-[18px] h-[18px]">${ICON.logout}</span>${esc(t("تسجيل الخروج"))}</button>
         </div>
@@ -2104,12 +2159,16 @@
       <!-- Drag affordance: meaningless once this is a centred dialog. -->
       <div class="xl:hidden bg-neutral-200 mx-auto mb-4 rounded-full w-10 h-1"></div>
       <div class="flex justify-between items-center mb-4">
-        <h2 id="locale-sheet-title" class="font-bold text-[#062A1C] text-lg">${esc(t("الدولة واللغة"))}</h2>
+        <h2 id="locale-sheet-title" class="font-bold text-[#062A1C] text-lg">${esc(t("اختر الدولة"))}</h2>
         <button type="button" data-close class="place-items-center grid hover:bg-interaction-base rounded-full w-9 h-9 -me-1.5 text-[#062A1C]" aria-label="إغلاق"><span class="w-5 h-5">${ICON.close}</span></button>
       </div>
       <div class="flex flex-col gap-5">
+        <!-- Countries only (Mark, 2026-12-28): the language is the one-tap
+             button in the top bar. Each country is its own store, so nothing
+             changes on a pick: the button wakes up only once the OTHER
+             country is chosen, and pressing it is the change. -->
         <fieldset class="flex flex-col gap-2">
-          <legend class="mb-2 font-bold text-[#062A1C] text-sm">${esc(t("الدولة و العملة"))}</legend>
+          <legend class="sr-only">${esc(t("الدولة و العملة"))}</legend>
           ${COUNTRIES.map(
             (c) => `
           <label class="cursor-pointer">
@@ -2122,21 +2181,7 @@
           </label>`,
           ).join("")}
         </fieldset>
-        <fieldset class="flex flex-col gap-2">
-          <legend class="mb-2 font-bold text-[#062A1C] text-sm">${esc(t("اللغة"))}</legend>
-          ${LANGS.map(
-            (l) => `
-          <label class="cursor-pointer">
-            <input type="radio" name="locale-lang" value="${l.code}" class="peer sr-only"${l.code === currentLang() ? " checked" : ""} />
-            <span class="flex items-center gap-3 px-4 py-2.5 border-2 border-neutral-divider peer-checked:border-cta rounded-xl min-h-11 transition-colors">
-              <span class="w-5 h-5 text-neutral-secondary shrink-0" aria-hidden="true">${ICON.globe}</span>
-              <span class="flex-1 min-w-0 text-[#062A1C] text-sm">${l.label}</span>
-              <span class="radio-dot shrink-0" aria-hidden="true"></span>
-            </span>
-          </label>`,
-          ).join("")}
-        </fieldset>
-        <button type="button" data-locale-apply class="bg-cta hover:bg-cta-hover py-3 rounded-full w-full font-semibold text-white text-sm transition-colors">${esc(t("تطبيق"))}</button>
+        <button type="button" data-locale-apply disabled class="bg-cta enabled:hover:bg-cta-hover disabled:bg-interaction-disabled py-3 rounded-full w-full font-semibold text-white text-sm transition-colors disabled:cursor-not-allowed">${esc(t("تغيير الدولة"))}</button>
       </div>
     </div>
 
@@ -2167,7 +2212,7 @@
                    class="mt-1 px-3 border border-neutral-divider focus:border-cta rounded-lg outline-none w-full h-12 text-[#062A1C] text-sm transition-colors" />
           </label>
           <label class="flex items-center gap-2 py-1 cursor-pointer">
-            <input type="checkbox" name="main" class="accent-[#163300] size-4" />
+            <input type="checkbox" name="main" class="accent-[#185039] size-4" />
             <span class="text-[#062A1C] text-sm">${esc(t("اجعله العنوان الرئيسي"))}</span>
           </label>
           <button type="submit" class="bg-cta hover:bg-cta-hover mt-1 py-3 rounded-full font-semibold text-white text-sm transition-colors">${esc(t("حفظ العنوان"))}</button>
@@ -4106,20 +4151,9 @@
           let v = parseInt(qtyEl.textContent, 10) || 1;
           const next = Math.max(1, v + delta);
           const changed = next !== v;
-          qtyEl.textContent = next;
-          /* The number slides in from the direction you pressed, so which way
-             it moved is legible without reading the digit. At the floor of 1
-             nothing changed, so nothing animates — the press is a no-op and
-             animating it would imply otherwise. */
-          if (changed && !reduceMotion() && qtyEl.animate) {
-            qtyEl.animate(
-              [
-                { transform: "translateY(" + (delta > 0 ? 8 : -8) + "px)", opacity: 0 },
-                { transform: "translateY(0)", opacity: 1 },
-              ],
-              { duration: 200, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
-            );
-          }
+          /* Rolls the way you pressed (rollTo). At the floor of 1 nothing
+             changed, so nothing animates. */
+          if (changed) rollTo(qtyEl, next, delta);
         });
       });
     });
@@ -5081,28 +5115,48 @@
     if (initLangSwitcher._bound) return;
     initLangSwitcher._bound = true;
     document.addEventListener("click", (e) => {
-      const apply = e.target.closest("[data-locale-apply]");
-      if (!apply) return;
-      const modal = apply.closest('[data-sheet="locale"]');
-      const country = modal.querySelector('input[name="locale-country"]:checked');
-      const lang = modal.querySelector('input[name="locale-lang"]:checked');
-      const langChanged = lang && lang.value !== currentLang();
-      const countryChanged = country && country.value !== currentCountry().code;
-      if (country) {
-        try {
-          localStorage.setItem(COUNTRY_KEY, country.value);
-        } catch (err) {
-          /* ignore */
+      // One tap, no popup: the top-bar button names the other language.
+      if (e.target.closest("[data-lang-toggle]")) {
+        applyLang(currentLang() === "ar" ? "en" : "ar");
+        repaintForLang();
+        return;
+      }
+      // Opening the sheet starts from where the shopper is: the current
+      // country picked, the button asleep. A pick left unapplied last time
+      // must not reopen as if it were chosen.
+      if (e.target.closest('[data-open="locale"]')) {
+        const sheet = document.querySelector('[data-sheet="locale"]');
+        if (sheet) {
+          sheet.querySelectorAll('input[name="locale-country"]').forEach((r) => (r.checked = r.value === currentCountry().code));
+          sheet.querySelector("[data-locale-apply]").disabled = true;
         }
+        return;
+      }
+      const apply = e.target.closest("[data-locale-apply]");
+      if (!apply || apply.disabled) return;
+      const country = apply.closest('[data-sheet="locale"]').querySelector('input[name="locale-country"]:checked');
+      if (!country || country.value === currentCountry().code) return;
+      // Each country is its own store: go there. Until the client gives the
+      // address (COUNTRY_SITES, DESIGN-NOTES §1), switch the country here.
+      const url = COUNTRY_SITES[country.value];
+      if (url) {
+        location.href = url;
+        return;
+      }
+      try {
+        localStorage.setItem(COUNTRY_KEY, country.value);
+      } catch (err) {
+        /* ignore */
       }
       closeOverlay();
-      if (!langChanged && !countryChanged) return;
-      // One repaint covers both: applyLang re-reads the country for the
-      // masthead label, and repaintForLang rebuilds the chrome (including
-      // this modal, whose checked states are written at render time).
-      applyLang(lang ? lang.value : currentLang());
+      applyLang(currentLang());
       repaintForLang();
-      toast("تم تطبيق التفضيلات");
+      toast("تم تغيير الدولة");
+    });
+    document.addEventListener("change", (e) => {
+      if (!e.target.matches || !e.target.matches('[data-sheet="locale"] input[name="locale-country"]')) return;
+      const btn = e.target.closest('[data-sheet="locale"]').querySelector("[data-locale-apply]");
+      if (btn) btn.disabled = e.target.value === currentCountry().code;
     });
   }
 
@@ -5145,16 +5199,27 @@
    */
   function rollTo(el, value, dir) {
     const next = String(value);
-    if (el.textContent === next) return;
+    const prev = el.textContent;
+    if (prev === next) return;
     el.textContent = next;
-    if (reduceMotion() || !el.animate) return;
-    el.animate(
-      [
-        { transform: "translateY(" + (dir < 0 ? "-0.55em" : "0.55em") + ")", opacity: 0 },
-        { transform: "translateY(0)", opacity: 1 },
-      ],
-      { duration: 240, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
-    );
+    if (reduceMotion()) return;
+    if (dir === undefined) dir = (parseFloat(next) || 0) >= (parseFloat(prev) || 0) ? 1 : -1;
+    /* Odometer (Mark, 2026-12-28): the old number rolls out one way while the
+       new one rolls in behind it, both drawn by ::before/::after in
+       styles.css ([data-roll]) off two attributes. The element's own text is
+       written FIRST and stays the single truth — every reader that parses
+       textContent keeps working mid-animation; the real glyphs are only
+       painted transparent while the pseudo pair plays. */
+    // Drop any roll still playing BEFORE reading the ink: mid-roll the text
+    // is painted transparent, and reading it then made the next roll invisible.
+    el.removeAttribute("data-roll");
+    el.style.setProperty("--roll-ink", getComputedStyle(el).color);
+    el.dataset.rollFrom = prev;
+    el.dataset.rollTo = next;
+    void el.offsetWidth; // restart on rapid presses
+    el.setAttribute("data-roll", dir < 0 ? "down" : "up");
+    clearTimeout(el._rollT);
+    el._rollT = setTimeout(() => el.removeAttribute("data-roll"), 340);
   }
 
   function syncCartBadges() {
@@ -5222,7 +5287,7 @@
     const wrap = document.createElement("div");
     wrap.style.cssText =
       "position:fixed;left:0;top:0;width:0;height:0;z-index:120;pointer-events:none";
-    const colors = ["#163300", "#185039", "#346853", "#EDC843", "#ffffff"];
+    const colors = ["#185039", "#185039", "#346853", "#EDC843", "#ffffff"];
     for (let i = 0; i < 12; i++) {
       const dot = document.createElement("span");
       const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.4;
@@ -5507,9 +5572,9 @@
           <p class="font-semibold text-[#062A1C] text-sm leading-5 line-clamp-2">${esc(it.name)}</p>
           ${offerMixHTML(it)}
           <div data-line-gift class="empty:hidden">${giftLineHTML(it)}</div>
-          <span data-line-total class="self-start font-bold text-[#062A1C] text-sm leading-5 latin">${egp(it.price * it.qty)}</span>
+          <span data-line-total class="self-start font-bold text-primary text-sm leading-5 latin">${egp(it.price * it.qty)}</span>
         </div>
-        <div data-cart-stepper role="group" aria-label="${esc(t("العدد"))}" class="mini-stepper mini-stepper--line shrink-0">
+        <div data-cart-stepper role="group" aria-label="${esc(t("العدد"))}" class="mini-stepper shrink-0">
           <button type="button" data-cart-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus>${ICON.minus}</span><span data-line-dec-trash hidden>${ICON.trash}</span></button>
           <span data-line-qty-num class="latin">${it.qty}</span>
           <button type="button" data-cart-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span>${ICON.plus}</span></button>
@@ -5581,9 +5646,12 @@
           <p class="font-semibold text-[#062A1C] text-sm line-clamp-1">${esc(it.name)}</p>
           ${offerMixHTML(it)}
           <div data-line-gift class="empty:hidden">${giftLineHTML(it)}</div>
-          <p class="text-neutral-secondary text-xs">${esc(t("العدد"))}: <span class="latin" data-line-qty>${it.qty}</span></p>
+          <!-- "4 × EGP 220.00" (Mark, 2026-12-24): quantity and unit price, so
+               the line total beside it explains itself. The run is dir=ltr or
+               the multiplication reads backwards in the RTL row. -->
+          <p class="text-neutral-secondary text-xs"><span dir="ltr" class="latin"><span data-line-qty>${it.qty}</span> × ${egp(it.price)}</span></p>
         </div>
-        <span data-line-total class="font-bold text-[#062A1C] text-sm latin shrink-0">${egp(it.price * it.qty)}</span>
+        <span data-line-total class="font-bold text-primary text-sm latin shrink-0">${egp(it.price * it.qty)}</span>
       </div>`;
     }
     return `
@@ -5628,7 +5696,7 @@
                  handling is delegated off [data-cart-step] on the buttons, so
                  this attribute deliberately does not match [data-stepper],
                  which initStepper would bind a second, conflicting handler to. -->
-            <div data-cart-stepper class="inline-flex items-center gap-1 sm:gap-3 p-1 border border-neutral-divider rounded-full">
+            <div data-cart-stepper role="group" aria-label="${esc(t("العدد"))}" class="mini-stepper">
               <!-- At quantity 1 the − becomes a trash can and removing is what
                    it does (Ahmed, 2026-07-26). The behaviour was already this:
                    the handler removes the line when the step would take it
@@ -5646,12 +5714,9 @@
                    being rewritten: the rows are keyed-reconciled and keep their
                    DOM nodes, so swapping markup under a live row would discard
                    whatever the icon was doing mid-transition. -->
-              <button type="button" data-cart-step="-1" class="place-items-center grid shrink-0 w-8 h-8 text-[#062A1C]" aria-label="إنقاص" data-line-dec>
-                <span class="w-3.5 h-3.5" data-line-dec-minus>${ICON.minus}</span>
-                <span class="w-3.5 h-3.5 text-neutral-secondary" data-line-dec-trash hidden>${ICON.trash}</span>
-              </button>
-              <span class="w-4 text-sm text-center latin" data-line-qty-num>${it.qty}</span>
-              <button type="button" data-cart-step="1" class="place-items-center grid shrink-0 bg-cta hover:bg-cta-hover rounded-full w-8 h-8 text-white transition-colors" aria-label="زيادة"><span class="w-3.5 h-3.5">${ICON.plus}</span></button>
+              <button type="button" data-cart-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus>${ICON.minus}</span><span data-line-dec-trash hidden>${ICON.trash}</span></button>
+              <span class="latin" data-line-qty-num>${it.qty}</span>
+              <button type="button" data-cart-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span>${ICON.plus}</span></button>
           </div>
         </div>
       </div>`;
@@ -6117,7 +6182,7 @@
     // that might have moved either number.
     const mirror = () => {
       if (barPrice && mainPrice) barPrice.textContent = mainPrice.textContent;
-      if (barQty && mainQty) barQty.textContent = mainQty.textContent;
+      if (barQty && mainQty) rollTo(barQty, mainQty.textContent);
       const line = Cart.find(host.dataset.id);
       const dec = bar.querySelector("[data-line-dec]");
       if (dec) dec.disabled = !line;
@@ -7638,15 +7703,15 @@
       <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0"
                data-product data-id="${id}" data-name="${name}" data-price="${Number(p.price) || 0}" data-image="${esc(p.image || "")}"${sizes >= 2 ? ` data-sizes="${sizes}"` : ""}${p.hasGift ? " data-has-gift" : ""}>
         <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
-          <a href="product-${id}.html" class="product-card__media block relative bg-interaction-base p-4">
-            <img src="${esc(p.image || "")}" alt="${name}" class="mx-auto w-full h-[180px] xl:h-[200px] object-contain" loading="lazy" />
+          <a href="product-${id}.html" class="product-card__media product-ratio block relative bg-white p-4">
+            <img src="${esc(p.image || "")}" alt="${name}" class="mx-auto w-full h-full object-contain" loading="lazy" />
           </a>
           <div class="flex flex-col flex-1 gap-1.5 p-4">
-            <h3 class="font-semibold text-[#062A1C] text-base leading-6 line-clamp-2">
+            <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
               <a href="product-${id}.html" data-product-title class="hover:text-primary transition-colors">${name}</a>
             </h3>
-            <div class="flex flex-wrap items-center gap-2 mt-auto pt-2">
-              <span class="bg-accent-yellow px-2 py-0.5 rounded font-bold text-[#062A1C] text-sm latin">${egp(Number(p.price) || 0)}</span>
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+              <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">${egp(Number(p.price) || 0)}</span>
             </div>
             <div class="pt-2">
               ${
@@ -7655,12 +7720,10 @@
                   : `<button type="button" data-add-to-cart
                       class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>`
               }
-              <div data-card-stepper hidden class="card-stepper flex w-full min-w-0 items-center rounded-full h-11">
-                <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
-                        class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus>${ICON.minus}</span><span class="w-4 h-4" data-line-dec-trash hidden>${ICON.trash}</span></span></button>
-                <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
-                <button type="button" data-card-step="1" aria-label="زيادة"
-                        class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4">${ICON.plus}</span></span></button>
+              <div data-card-stepper hidden role="group" aria-label="العدد" class="mini-stepper mini-stepper--card">
+                <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus>${ICON.minus}</span><span data-line-dec-trash hidden>${ICON.trash}</span></button>
+                <span data-card-qty class="latin">1</span>
+                <button type="button" data-card-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span>${ICON.plus}</span></button>
               </div>
             </div>
           </div>
@@ -8909,7 +8972,7 @@
       + '<img src="images/abuauf/icons/discount-tag-3d.png" alt="" class="w-11 h-11 object-contain shrink-0 opacity-60 grayscale" />'
       + '<div class="flex flex-col flex-1 min-w-0"><span class="font-bold text-neutral-secondary text-sm">' + esc(label) + '</span>'
       + '<span class="text-neutral-secondary text-xs">' + esc(t("تم الاستخدام")) + ' ' + esc(dateStr) + '</span></div>'
-      + '<span class="inline-flex items-center bg-[#E9F3E6] px-2.5 py-1 rounded-full font-semibold text-[#163300] text-xs shrink-0">' + esc(t("مستخدمة")) + '</span></div>';
+      + '<span class="inline-flex items-center bg-[#E9F3E6] px-2.5 py-1 rounded-full font-semibold text-[#185039] text-xs shrink-0">' + esc(t("مستخدمة")) + '</span></div>';
   }
   function renderVoucherHistory() {
     const host = document.querySelector("[data-vouchers-history-dynamic]");
@@ -10680,13 +10743,10 @@
     const rows = [...root.querySelectorAll("[data-offer-row]")];
     const all = (sel) => [...document.querySelectorAll(sel)];
     const totals = all("[data-offer-total]");
-    const slotSets = all("[data-offer-slots]").map((el) => [...el.children]);
     const adds = all("[data-offer-add]");
     const labels = all("[data-offer-label]");
     const capNote = root.querySelector("[data-offer-cap]");
     const sticky = document.querySelector("[data-offer-sticky]");
-    const photo = {};
-    cfg.items.forEach((it) => (photo[it.key] = it.img));
 
     function save() {
       try {
@@ -10700,28 +10760,22 @@
       const n = total();
       const done = n === cfg.size;
       const rest = cfg.size - n;
-      totals.forEach((el) => (el.textContent = n));
-      /* The slots fill in the flavours' own order, so two boxes of one flavour
-         always sit together whatever order they were pressed in. A box is only
-         rewritten when its flavour changes: the pop-in belongs to the one that
-         was just filled. */
-      const filled = cfg.items.flatMap((it) => Array(mix[it.key] || 0).fill(it.key));
-      slotSets.forEach((set) =>
-        set.forEach((box, i) => {
-          const k = filled[i] || "";
-          if ((box.dataset.k || "") === k) return;
-          box.dataset.k = k;
-          box.innerHTML = k ? `<img src="${esc(photo[k])}" alt="">` : "";
-        }),
-      );
+      totals.forEach((el) => rollTo(el, n));
+      root.querySelectorAll("[data-offer-ring]").forEach((arc) => {
+        arc.style.strokeDashoffset = String(100 - (100 * n) / cfg.size);
+      });
+      const count = root.querySelector("[data-offer-count]");
+      if (count) count.classList.toggle("is-done", done);
       let capped = false;
       rows.forEach((row) => {
         const k = row.dataset.key;
         const q = mix[k] || 0;
         if (cap(k)) capped = true;
         row.dataset.picked = String(q > 0);
+        // At its per-flavour limit the box gets a check badge (styles.css).
+        row.dataset.full = String(cap(k));
         const out = row.querySelector("[data-offer-qty]");
-        if (out.textContent !== String(q)) out.textContent = q;
+        rollTo(out, q);
         row.querySelector('[data-offer-step="-1"]').disabled = q === 0;
         row.querySelector('[data-offer-step="1"]').disabled = done || cap(k);
       });
@@ -10820,6 +10874,37 @@
   /* ---------------------------------------------------------------
      Boot
      --------------------------------------------------------------- */
+  /* Image placeholder (Mark, 2026-12-28): while a photo is still loading,
+     its box shows the brand leaf, gently pulsing, instead of an empty plate.
+     Icons, flags, payment marks and the logo are skipped: they are tiny and
+     local, and a leaf flashing behind them would read as a glitch. Images
+     added later (drawer lines, search results, rails) are caught by the
+     observer. The class comes off on load OR error, so a broken file never
+     pulses forever. */
+  const IMG_SKIP = /\/(icons|payments|brand|flags?)\//;
+  function waitImg(img) {
+    if (img.complete || img.classList.contains("img-wait")) return;
+    const src = img.getAttribute("src") || "";
+    if (!src || IMG_SKIP.test(src) || /\.svg($|\?)/.test(src)) return;
+    img.classList.add("img-wait");
+    const done = () => img.classList.remove("img-wait");
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+  }
+  function initImgWait() {
+    document.querySelectorAll("img").forEach(waitImg);
+    if (!("MutationObserver" in window)) return;
+    new MutationObserver((list) => {
+      for (const m of list) {
+        for (const n of m.addedNodes) {
+          if (n.nodeType !== 1) continue;
+          if (n.tagName === "IMG") waitImg(n);
+          else n.querySelectorAll && n.querySelectorAll("img").forEach(waitImg);
+        }
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
   function boot() {
     const header = document.getElementById("site-header");
     const footer = document.getElementById("site-footer");
@@ -10875,6 +10960,8 @@
     initOffer();
     // Free-gift picker; a no-op on every page without [data-gift-offer].
     initGiftOffer();
+    // Last, so it also catches every image the chrome and rails just added.
+    initImgWait();
   }
 
   if (document.readyState === "loading") {

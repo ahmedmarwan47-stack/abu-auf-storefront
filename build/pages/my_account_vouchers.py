@@ -47,7 +47,7 @@ def build():
                     <span class="font-bold text-neutral-secondary text-sm">{label}</span>
                     <span class="text-neutral-secondary text-xs">{sub}</span>
                   </div>
-                  <span class="inline-flex items-center shrink-0 px-2.5 py-1 rounded-full font-semibold text-xs {'bg-[#E9F3E6] text-[#163300]' if used else 'bg-[#F6E9E7] text-accent-error'}">{pill}</span>
+                  <span class="inline-flex items-center shrink-0 px-2.5 py-1 rounded-full font-semibold text-xs {'bg-[#E9F3E6] text-[#185039]' if used else 'bg-[#F6E9E7] text-accent-error'}">{pill}</span>
                 </div>""" for label, sub, pill, used in OLD_VOUCHERS)
 
     content = f"""
