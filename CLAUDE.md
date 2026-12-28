@@ -516,7 +516,7 @@ These have each cost real time. Read them.
 
 ```bash
 npm install                               # once; Tailwind CLI (v3) for the CSS build
-python3 build/build.py                    # 36 page(s) + 99 fanned-out, no missing assets,
+python3 build/build.py                    # 36 page(s) + 106 fanned-out, no missing assets,
                                           # and rebuilds static-export/tailwind.css
 node --check static-export/scripts.js
 grep -ril 'koueider\|kouider' static-export/   # must return nothing
@@ -613,6 +613,16 @@ Scrapers: `build/scrape_assets.py`, `build/fetch_arabic_names.py`,
 `build/fetch_popularity.py`, `build/fetch_sizes.py`,
 `build/fetch_descriptions.py`, `build/fetch_branches.py`, `build/fetch_recipes.py` (the client's 17
 recipes → `data/recipes.json`; `recipe.html` renders one — DESIGN-NOTES §1).
+
+**Category pages** (Mark, 2026-12-28): every nav category opens its own
+`shop-<slug>.html` (coffee keeps `shop-category.html`), built by
+`shop_category.build_many()`: titled with the category's name, its chips are
+that category's OWN sub-categories, never the list of all categories (that is
+the nav bar again). Labels and order are the live site's, in
+`data/subcategories.json` (`build/fetch_subcategory_labels.py`); a chip with
+none of our products is dropped, and fewer than two means no chip row.
+`CATEGORY_PAGE` in `scripts.js` routes `/shop/<slug>` to them, and a
+mega-menu child lands as `#<sub-slug>` with its chip applied.
 
 `descAr`/`descHtmlAr` are the client's own Arabic `short_description` and
 benefits `description` HTML, pulled by `fetch_descriptions.py` from the

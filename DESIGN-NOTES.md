@@ -656,11 +656,12 @@ On phones, the More sheet's last row is the shopper's country ("مصر | تغي�
 الدولة"), and Egypt and the UAE are meant to be **separate stores on separate
 sites**, so the row should link to the other one. `COUNTRY_SITES` in
 `scripts.js` holds those URLs and is **empty**: the abuauf.com home page has
-no link to a UAE store, and none was invented. Until it is filled, the row
-falls back to switching the stored country on this site, as the locale popup
-did, which changes the label but not the build-time EGP prices. Fill in
-`COUNTRY_SITES.AE` (and `.EG` for the UAE build) and the row becomes a plain
-link.
+no link to a UAE store, and none was invented. The country control (the
+desktop bar's flag, the More sheet's row) opens a popup of the two countries;
+nothing happens on a pick, and its one button, "تغيير الدولة", stays disabled
+until the OTHER country is chosen (Mark, 2026-12-28). Pressing it goes to
+`COUNTRY_SITES[code]`; while that is empty it switches the stored country on
+this site instead, which changes the label but not the build-time EGP prices.
 
 The language is no longer in that row: the phone's beige bar carries a
 one-tap button naming the OTHER language in its own script ("English" /

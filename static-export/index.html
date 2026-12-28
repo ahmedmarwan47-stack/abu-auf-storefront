@@ -25,7 +25,7 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=c41a31f3d9" />
+    <link rel="stylesheet" href="tailwind.css?v=2f95454aaf" />
     <link rel="stylesheet" href="styles.css?v=6b21568c8b" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
@@ -41,7 +41,7 @@
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
     <script defer src="i18n-en.js?v=6b90d9d70f"></script>
-    <script defer src="scripts.js?v=be9bdbb5be"></script>
+    <script defer src="scripts.js?v=19bd37ae99"></script>
   </head>
   <body data-page="home" data-path="/" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -100,7 +100,7 @@
                 </div>
               </div>
 <div class="carousel-slide w-full">
-                <a href="shop.html#nuts-crackers" class="block relative rounded-[20px] md:rounded-none w-full overflow-hidden">
+                <a href="shop-nuts-crackers.html" class="block relative rounded-[20px] md:rounded-none w-full overflow-hidden">
                   <picture>
                     <source media="(min-width: 768px)" srcset="images/abuauf/site/hero-pistachio.webp" />
                     <img src="images/abuauf/site/hero-pistachio-mob.webp" alt="فستق أمريكي محمص ومملح"
@@ -109,7 +109,7 @@
                 </a>
               </div>
               <div class="carousel-slide w-full">
-                <a href="shop.html#dates-dried-fruits" class="block relative rounded-[20px] md:rounded-none w-full overflow-hidden">
+                <a href="shop-dates-dried-fruits.html" class="block relative rounded-[20px] md:rounded-none w-full overflow-hidden">
                   <picture>
                     <source media="(min-width: 768px)" srcset="images/abuauf/site/hero-dates.webp" />
                     <img src="images/abuauf/site/hero-dates-mob.webp" alt="تمور صحراوية فاخرة وطبيعية"
@@ -118,7 +118,7 @@
                 </a>
               </div>
               <div class="carousel-slide w-full">
-                <a href="shop.html#nuts-crackers" class="block relative rounded-[20px] md:rounded-none w-full overflow-hidden">
+                <a href="shop-nuts-crackers.html" class="block relative rounded-[20px] md:rounded-none w-full overflow-hidden">
                   <picture>
                     <source media="(min-width: 768px)" srcset="images/abuauf/site/hero-nuts-mix.webp" />
                     <img src="images/abuauf/site/hero-nuts-mix-mob.webp" alt="مكسرات مشكلة فاخرة وطبيعية"
@@ -160,7 +160,7 @@
                on sm+; on mobile the fluid tile fills its 1fr track, so it is a
                no-op there. -->
           <div class="justify-center justify-items-center gap-x-4 sm:gap-x-16 gap-y-8 sm:gap-y-12 grid grid-cols-2 sm:grid-cols-[repeat(2,auto)] lg:grid-cols-[repeat(3,auto)]">
-        <a href="shop-category.html" class="group flex flex-col items-center gap-3 sm:gap-4 w-full sm:w-[220px] xl:w-[250px] text-center">
+        <a href="shop-dates-dried-fruits.html" class="group flex flex-col items-center gap-3 sm:gap-4 w-full sm:w-[220px] xl:w-[250px] text-center">
           <span class="tile-lift relative bg-beige rounded-[20px] w-full aspect-square overflow-hidden group-hover:scale-[1.03]">
             <img src="images/abuauf/categories/Dates.webp" alt="التمور والفواكه المجففة" class="w-full h-full object-cover" loading="lazy" />
           </span>
@@ -169,7 +169,7 @@
             <span class="font-medium text-neutral-secondary text-sm sm:text-base xl:text-xl">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
           </span>
         </a>
-        <a href="shop-category.html" class="group flex flex-col items-center gap-3 sm:gap-4 w-full sm:w-[220px] xl:w-[250px] text-center">
+        <a href="shop-nuts-crackers.html" class="group flex flex-col items-center gap-3 sm:gap-4 w-full sm:w-[220px] xl:w-[250px] text-center">
           <span class="tile-lift relative bg-beige rounded-[20px] w-full aspect-square overflow-hidden group-hover:scale-[1.03]">
             <img src="images/abuauf/categories/Nuts.webp" alt="المكسرات" class="w-full h-full object-cover" loading="lazy" />
           </span>
@@ -187,7 +187,7 @@
             <span class="font-medium text-neutral-secondary text-sm sm:text-base xl:text-xl">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
           </span>
         </a>
-        <a href="shop-category.html" class="group flex flex-col items-center gap-3 sm:gap-4 w-full sm:w-[220px] xl:w-[250px] text-center">
+        <a href="shop-spices-kitchen-baking.html" class="group flex flex-col items-center gap-3 sm:gap-4 w-full sm:w-[220px] xl:w-[250px] text-center">
           <span class="tile-lift relative bg-beige rounded-[20px] w-full aspect-square overflow-hidden group-hover:scale-[1.03]">
             <img src="images/abuauf/categories/Spices-Category-1.webp" alt="البهارات والزيوت" class="w-full h-full object-cover" loading="lazy" />
           </span>
@@ -196,7 +196,7 @@
             <span class="font-medium text-neutral-secondary text-sm sm:text-base xl:text-xl">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
           </span>
         </a>
-        <a href="shop-category.html" class="group flex flex-col items-center gap-3 sm:gap-4 w-full sm:w-[220px] xl:w-[250px] text-center">
+        <a href="shop-healthy-snacks.html" class="group flex flex-col items-center gap-3 sm:gap-4 w-full sm:w-[220px] xl:w-[250px] text-center">
           <span class="tile-lift relative bg-beige rounded-[20px] w-full aspect-square overflow-hidden group-hover:scale-[1.03]">
             <img src="images/abuauf/categories/Healthy_Snaks2.webp" alt="الوجبات صحية" class="w-full h-full object-cover" loading="lazy" />
           </span>
@@ -205,7 +205,7 @@
             <span class="font-medium text-neutral-secondary text-sm sm:text-base xl:text-xl">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
           </span>
         </a>
-        <a href="shop-category.html" class="group flex flex-col items-center gap-3 sm:gap-4 w-full sm:w-[220px] xl:w-[250px] text-center">
+        <a href="shop-gifting-seasonal.html" class="group flex flex-col items-center gap-3 sm:gap-4 w-full sm:w-[220px] xl:w-[250px] text-center">
           <span class="tile-lift relative bg-beige rounded-[20px] w-full aspect-square overflow-hidden group-hover:scale-[1.03]">
             <img src="images/abuauf/categories/gifts.webp" alt="الهدايا" class="w-full h-full object-cover" loading="lazy" />
           </span>
@@ -2296,7 +2296,7 @@
                   <p class="font-semibold text-[#062A1C] text-sm xl:text-base">توصيل لكل محافظات مصر</p>
                 </li>
               </ul>
-              <a href="shop-category.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto px-8 py-4 text-base xl:text-lg bg-cta hover:bg-cta-hover text-white mt-3 self-start">تسوق الهدايا</a>
+              <a href="shop-gifting-seasonal.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto px-8 py-4 text-base xl:text-lg bg-cta hover:bg-cta-hover text-white mt-3 self-start">تسوق الهدايا</a>
             </div>
             <!-- At xl the photo column is a fixed 570px wide track and the
                  wrapper stretches to the row height (= copy height, since the

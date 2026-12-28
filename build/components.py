@@ -2193,7 +2193,7 @@ def bundle_card(b, slide=True):
           </article>"""
 
 
-def category_tile(cat, label=None, href="shop-category.html"):
+def category_tile(cat, label=None, href=None):
     """
     Square (rounded) category tile — Figma Section 563:31568, switched from a
     circle to a rounded square at Ahmed's request (2026-08-02); the radius is
@@ -2202,6 +2202,11 @@ def category_tile(cat, label=None, href="shop-category.html"):
     not transparent cutouts, so they fill the square rather than float inside it.
     """
     name = label or cat["ar"]
+    # Each category's own page (shop_category.build_many); coffee keeps
+    # shop-category.html. Every tile used to open the coffee page.
+    if href is None:
+        href = ("shop-category.html" if cat["slug"] == "coffee-beverage"
+                else f"shop-{cat['slug']}.html")
     return f"""
         <a href="{href}" class="group flex flex-col items-center gap-3 sm:gap-4 w-full sm:w-[220px] xl:w-[250px] text-center">
           <span class="tile-lift relative bg-beige rounded-[20px] w-full aspect-square overflow-hidden group-hover:scale-[1.03]">

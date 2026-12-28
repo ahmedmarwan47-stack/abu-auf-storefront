@@ -87,3 +87,80 @@ def build():
         active_chip=CATEGORY_AR,
         cat_of=_subcat,
     )
+
+
+# --------------------------------------------------------------------------
+# Every other category gets its own page (Mark, 2026-12-28). The nav used to
+# land on shop.html#<slug>: titled "كل المنتجات" with a chip for EVERY
+# category, which repeats the nav bar. Now each nav category opens
+# shop-<slug>.html: its own name as the title, and chips for its OWN
+# sub-categories only, in the live site's order and labels
+# (data/subcategories.json, written by fetch_subcategory_labels.py). A
+# sub-category none of our products is in is dropped; a category with none
+# shows no chip row. Coffee keeps its page above (same list, verified equal).
+# --------------------------------------------------------------------------
+import json
+import os
+
+from bundles import BUNDLES
+from catalog import PRODUCTS, nav_categories
+from components import bundle_card
+
+_SUBS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), "static-export", "data", "subcategories.json")
+
+
+def _subs():
+    with open(_SUBS_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def page_for(slug):
+    """The listing page a category slug opens (coffee keeps its own)."""
+    return SLUG if slug == "coffee-beverage" else f"shop-{slug}.html"
+
+
+def build_many():
+    subs = _subs()
+    for c in nav_categories():
+        slug = c["slug"]
+        if slug == "coffee-beverage":
+            continue
+        own = [s for s, _ in subs.get(slug, [])]
+        # Real membership: the product's own category, or one of this
+        # category's sub-categories in its subCats.
+        products = [p for p in PRODUCTS
+                    if p.get("categorySlug") == slug
+                    or any(s in own for s in p.get("subCats", []))]
+
+        def sub_of(p, own=own, slug=slug):
+            for s in own:
+                if s in p.get("subCats", []):
+                    return s
+            return slug
+
+        counts = {}
+        for p in products:
+            counts[sub_of(p)] = counts.get(sub_of(p), 0) + 1
+        href = page_for(slug)
+        live = [(ar, href, s) for s, ar in subs.get(slug, []) if counts.get(s, 0)]
+        # A single sub-category filters nothing: show the row only with two.
+        chips = [(c["ar"], href, "all")] + live if len(live) >= 2 else []
+
+        lead = None
+        if slug == "offers-promotions":
+            lead = ("".join(bundle_card(b, slide=False) for b in BUNDLES), len(BUNDLES))
+
+        yield href, listing(
+            title_text=f"{c['ar']} | أبو عوف",
+            description=f"تسوق {c['ar']} من أبو عوف بأفضل الأسعار وتوصيل لكل مصر.",
+            heading=c["ar"],
+            trail=[("الرئيسية", "index.html"), ("المنتجات", "shop.html"), (c["ar"], None)],
+            chips=chips,
+            products=products,
+            page_id="shop-category",
+            path=f"/shop/{slug}",
+            active_chip=c["ar"] if chips else None,
+            cat_of=sub_of,
+            lead=lead,
+        )

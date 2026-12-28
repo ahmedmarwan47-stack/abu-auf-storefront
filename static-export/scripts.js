@@ -88,7 +88,7 @@
       url: "/shop/dates-dried-fruits",
       image: "images/abuauf/categories/Dates.webp",
       children: [
-        { name: "تمور", url: "/shop/dates" },
+        { name: "تمور", url: "/shop/dates-datesdried-fruits" },
         { name: "فواكه مجففة", url: "/shop/dried-fruits" },
       ],
     },
@@ -98,7 +98,7 @@
       image: "images/abuauf/categories/Healthy_Snaks2.webp",
       children: [
         { name: "ألواح صحية", url: "/shop/healthy-bars" },
-        { name: "سناكس بروتين", url: "/shop/protein-snacks" },
+        { name: "سناكس بروتين", url: "/shop/protein-healthy-bars" },
         { name: "حبوب صحية", url: "/shop/healthy-grains" },
       ],
     },
@@ -184,8 +184,19 @@
   /* ---------------------------------------------------------------
      Route → static-file mapping
      --------------------------------------------------------------- */
-  /* The one category page that was actually built, by slug. */
-  const CATEGORY_PAGE = { "coffee-beverage": "shop-category.html" };
+  /* Every nav category has its own page now (shop_category.build_many,
+     Mark 2026-12-28): its own title and only its own sub-category chips.
+     Coffee keeps the page it always had. */
+  const CATEGORY_PAGE = {
+    "coffee-beverage": "shop-category.html",
+    "offers-promotions": "shop-offers-promotions.html",
+    "nuts-crackers": "shop-nuts-crackers.html",
+    "dates-dried-fruits": "shop-dates-dried-fruits.html",
+    "healthy-snacks": "shop-healthy-snacks.html",
+    "kitchen-baking": "shop-kitchen-baking.html",
+    "spices-kitchen-baking": "shop-spices-kitchen-baking.html",
+    "gifting-seasonal": "shop-gifting-seasonal.html",
+  };
 
   /* Sub-category slug → parent category slug, taken from the nav itself so the
      two cannot drift apart. */
@@ -501,6 +512,8 @@
     // locale popup + addresses
     "الدولة واللغة": "Country & language",
     "تغيير الدولة": "Change country",
+    "اختر الدولة": "Choose country",
+    "تم تغيير الدولة": "Country changed",
     "الدولة و العملة": "Country & currency",
     "تطبيق": "Apply",
     "اضف عنوان": "Add address",
@@ -894,38 +907,28 @@
   const COUNTRY_SITES = { EG: "", AE: "" };
   function countryRowHTML() {
     const c = currentCountry();
-    const o = COUNTRIES.find((x) => x.code !== c.code);
-    const url = COUNTRY_SITES[o.code];
-    const attrs = url ? `href="${url}" rel="noopener"` : `href="#" data-country-switch="${o.code}"`;
     return `
-      <a ${attrs} class="flex items-center gap-2 min-h-11 font-semibold text-[#185039] text-sm">
+      <button type="button" data-open="locale" class="flex items-center gap-2 min-h-11 font-semibold text-[#185039] text-sm">
         <img src="${c.flag}" alt="" class="rounded-full w-5 h-5 object-cover" />
         <span>${esc(currentLang() === "ar" ? c.short : c.en)}</span>
         <span aria-hidden="true" class="bg-neutral-divider w-px h-4"></span>
         <span class="font-medium text-neutral-secondary">${esc(t("تغيير الدولة"))}</span>
-      </a>`;
-  }
-
-  /* The masthead pill. It used to own a dropdown of languages; both the
-     country and the language now live in the locale POPUP (see overlaysHTML),
-     because Ahmed wants to change the two together and apply once — the
-     dropdown applied each row the moment it was clicked. */
-  function countryButton() {
-    const c = currentCountry();
-    // Rendered FROM state, never hardcoded: repaintForLang rebuilds this
-    // markup after applyLang has already run, so a literal here would
-    // overwrite the freshly-applied label with a stale one.
-    const label = currentLang() === "ar" ? c.short + " (العربية)" : c.en + " (English)";
-    // No trailing chevron: despite its name, icon-globe.svg IS a
-    // chevron-down (a misnamed Figma export), and a down-chevron promises a
-    // dropdown. This opens a popup now, so the pill ends at its label
-    // (Ahmed, 2026-07-22).
-    return `
-      <button type="button" data-open="locale" class="flex items-center gap-1.5 min-h-11 px-4 py-0.5 rounded-full hover:bg-black/5 transition-colors shrink-0">
-        <img src="${c.flag}" alt="" data-country-flag class="rounded-full w-4 h-4 object-cover" />
-        <span class="font-semibold text-[#185039] text-base leading-[26px] whitespace-nowrap" data-lang-label>${esc(label)}</span>
       </button>`;
   }
+
+  /* The desktop utility bar's country control: the flag and the country's
+     name, going to the other country's store (same target and fallback as
+     countryRowHTML). */
+  function countryLinkHTML() {
+    const c = currentCountry();
+    return `
+      <button type="button" data-open="locale" aria-label="${esc(t("تغيير الدولة"))}" class="flex items-center gap-1.5 hover:bg-black/5 px-3 rounded-full min-h-8 font-semibold text-[#5F5035] text-[13px] transition-colors">
+        <img src="${c.flag}" alt="" class="rounded-full w-4 h-4 object-cover" />
+        <span>${esc(currentLang() === "ar" ? c.short : c.en)}</span>
+      </button>`;
+  }
+
+
 
   /* ---------------------------------------------------------------
      Flash-sale countdown (desktop utility bar)
@@ -1002,10 +1005,10 @@
     const units = FLASH_UNITS[currentLang()] || FLASH_UNITS.ar;
     const num = compact
       ? "font-bold text-[#185039] text-[11px] tabular-nums latin"
-      : "font-bold text-[#185039] text-[13px] tabular-nums latin";
+      : "font-bold text-[#185039] text-[11px] tabular-nums latin";
     const lbl = compact
       ? "sr-only"
-      : "font-semibold text-[#6B6255] text-xs 2xl:sr-only";
+      : "font-semibold text-[#6B6255] text-[10px] 2xl:sr-only";
     /* One unit = a bold two-digit number plus a muted label. The number is
        .latin (Inter) and tabular-nums, so the strip cannot jitter as the
        seconds tick and the text beside it cannot shuffle. The label ink is
@@ -1027,17 +1030,17 @@
           </span>`;
     // The colon is decoration between two labelled numbers, so it is hidden
     // from assistive tech rather than read out as punctuation every tick.
-    const sep = `<span class="font-bold text-[#6B6255] ${compact ? "text-[11px]" : "text-[13px]"} latin" aria-hidden="true">:</span>`;
+    const sep = `<span class="font-bold text-[#6B6255] text-[11px] latin" aria-hidden="true">:</span>`;
     return `
         <div data-flash-sale class="${o.cls || "hidden lg:flex items-center gap-2 shrink-0"}">
-          <img src="images/abuauf/icons/flash-sale-3d.png" alt="" class="shrink-0 ${compact ? "w-4 h-4" : "w-[22px] h-[22px]"} object-contain flash-bolt" />
+          <img src="images/abuauf/icons/flash-sale-3d.png" alt="" class="shrink-0 w-4 h-4 object-contain flash-bolt" />
           <!-- On mobile the words go sr-only and the bolt carries the meaning:
                measured at 320 the visible pair (words + clock + code) needs
                343px of a 296px line, and there is no phone width where all
                three fit. The clock still says a sale is running, the code
                still says what the offer is, and a screen reader still hears
                "عرض خاطف" - only the sighted duplicate of the icon is dropped. -->
-          <span class="${compact ? "sr-only" : "font-bold text-[#185039] text-[13px] leading-[140%] whitespace-nowrap"}">${esc(t("عرض خاطف"))}</span>
+          <span class="${compact ? "sr-only" : "font-bold text-[#185039] text-[11px] leading-[140%] whitespace-nowrap"}">${esc(t("عرض خاطف"))}</span>
           <!-- role=timer with NO aria-live: the value is meaningful, but a
                live region here would announce a new time every second and make
                the rest of the page unusable with a screen reader. -->
@@ -1335,9 +1338,11 @@
     const checkout = isCheckout();
 
     /* --- support (utility) menu --- */
+    // The last two only from 1840px (measured, both languages): below it five fit, and a sixth would show
+    // half-clipped by the nav's overflow.
     const support = SUPPORT_MENU.map(
-      (i) =>
-        `<a href="${pageHref(i.url)}" class="font-semibold text-[#5F5035] hover:text-cta text-[13px] leading-[140%] transition-colors">${esc(t(i.title))}</a>`,
+      (i, n) =>
+        `<a href="${pageHref(i.url)}" class="${n >= 5 ? "hidden min-[1840px]:inline " : ""}font-semibold text-[#5F5035] hover:text-cta text-xs leading-[140%] whitespace-nowrap transition-colors">${esc(t(i.title))}</a>`,
     ).join("");
 
     /* --- desktop primary nav --- */
@@ -1349,15 +1354,32 @@
           checkout
             ? ""
             : `<div class="relative z-50 bg-beige h-[33px]">
-                 <div class="flex justify-between items-center gap-4 mx-auto px-4 max-w-[1536px] h-full">
-                   <div class="flex items-center gap-6 min-w-0">
-                     ${countryButton()}
-                     <nav class="hidden 2xl:flex items-center gap-4 min-w-0 overflow-hidden">${support}</nav>
+                 <!-- Three zones (Mark, 2026-12-28): quick links at the
+                      start, small; the offer (clock + code) in the centre;
+                      language and country at the end. The side columns are
+                      equal 1fr so the offer sits on the true centre. Links
+                      appear only where they fit (xl) and clip, never wrap,
+                      inside a 33px band. -->
+                 <div class="items-center gap-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] mx-auto px-4 max-w-[1536px] h-full">
+                   <nav class="hidden xl:flex items-center gap-3 min-w-0 overflow-hidden">${support}</nav>
+                   <div class="flex items-center gap-2 col-start-2">
+                     ${flashSaleHTML()}
+                     <span aria-hidden="true" class="hidden lg:block bg-[#5F5035]/25 w-px h-3 shrink-0"></span>
+                     <p class="hidden lg:block shrink-0 font-semibold text-[#5F5035] text-[11px] whitespace-nowrap">
+                       خصم 10% بكود <span class="latin">DISCOUNT10</span>
+                     </p>
                    </div>
-                   ${flashSaleHTML()}
-                   <p class="hidden lg:block shrink-0 font-bold text-[#5F5035] text-base leading-[22px] whitespace-nowrap">
-                     خصم 10% بكود <span class="latin">DISCOUNT10</span>
-                   </p>
+                   <!-- Language and country apart (Mark, 2026-12-28), as on
+                        phones: the language is a one-tap button naming the
+                        OTHER language; the country, a link to the other
+                        country's store (countryLinkHTML). -->
+                   <div class="flex justify-end items-center gap-1 col-start-3">
+                     ${countryLinkHTML()}
+                     <span aria-hidden="true" class="bg-[#5F5035]/25 w-px h-4"></span>
+                     <button type="button" data-lang-toggle lang="${currentLang() === "ar" ? "en" : "ar"}" data-i18n-skip class="flex items-center gap-1.5 hover:bg-black/5 px-3 rounded-full min-h-8 font-semibold text-[#185039] text-[13px] transition-colors">
+                       <span class="w-4 h-4 shrink-0">${ICON.globe}</span>${currentLang() === "ar" ? '<span class="latin">English</span>' : "العربية"}
+                     </button>
+                   </div>
                  </div>
                </div>`
         }
@@ -2137,12 +2159,16 @@
       <!-- Drag affordance: meaningless once this is a centred dialog. -->
       <div class="xl:hidden bg-neutral-200 mx-auto mb-4 rounded-full w-10 h-1"></div>
       <div class="flex justify-between items-center mb-4">
-        <h2 id="locale-sheet-title" class="font-bold text-[#062A1C] text-lg">${esc(t("الدولة واللغة"))}</h2>
+        <h2 id="locale-sheet-title" class="font-bold text-[#062A1C] text-lg">${esc(t("اختر الدولة"))}</h2>
         <button type="button" data-close class="place-items-center grid hover:bg-interaction-base rounded-full w-9 h-9 -me-1.5 text-[#062A1C]" aria-label="إغلاق"><span class="w-5 h-5">${ICON.close}</span></button>
       </div>
       <div class="flex flex-col gap-5">
+        <!-- Countries only (Mark, 2026-12-28): the language is the one-tap
+             button in the top bar. Each country is its own store, so nothing
+             changes on a pick: the button wakes up only once the OTHER
+             country is chosen, and pressing it is the change. -->
         <fieldset class="flex flex-col gap-2">
-          <legend class="mb-2 font-bold text-[#062A1C] text-sm">${esc(t("الدولة و العملة"))}</legend>
+          <legend class="sr-only">${esc(t("الدولة و العملة"))}</legend>
           ${COUNTRIES.map(
             (c) => `
           <label class="cursor-pointer">
@@ -2155,21 +2181,7 @@
           </label>`,
           ).join("")}
         </fieldset>
-        <fieldset class="flex flex-col gap-2">
-          <legend class="mb-2 font-bold text-[#062A1C] text-sm">${esc(t("اللغة"))}</legend>
-          ${LANGS.map(
-            (l) => `
-          <label class="cursor-pointer">
-            <input type="radio" name="locale-lang" value="${l.code}" class="peer sr-only"${l.code === currentLang() ? " checked" : ""} />
-            <span class="flex items-center gap-3 px-4 py-2.5 border-2 border-neutral-divider peer-checked:border-cta rounded-xl min-h-11 transition-colors">
-              <span class="w-5 h-5 text-neutral-secondary shrink-0" aria-hidden="true">${ICON.globe}</span>
-              <span class="flex-1 min-w-0 text-[#062A1C] text-sm">${l.label}</span>
-              <span class="radio-dot shrink-0" aria-hidden="true"></span>
-            </span>
-          </label>`,
-          ).join("")}
-        </fieldset>
-        <button type="button" data-locale-apply class="bg-cta hover:bg-cta-hover py-3 rounded-full w-full font-semibold text-white text-sm transition-colors">${esc(t("تطبيق"))}</button>
+        <button type="button" data-locale-apply disabled class="bg-cta enabled:hover:bg-cta-hover disabled:bg-interaction-disabled py-3 rounded-full w-full font-semibold text-white text-sm transition-colors disabled:cursor-not-allowed">${esc(t("تغيير الدولة"))}</button>
       </div>
     </div>
 
@@ -5109,42 +5121,42 @@
         repaintForLang();
         return;
       }
-      const sw = e.target.closest("[data-country-switch]");
-      if (sw) {
-        e.preventDefault();
-        try {
-          localStorage.setItem(COUNTRY_KEY, sw.dataset.countrySwitch);
-        } catch (err) {
-          /* ignore */
+      // Opening the sheet starts from where the shopper is: the current
+      // country picked, the button asleep. A pick left unapplied last time
+      // must not reopen as if it were chosen.
+      if (e.target.closest('[data-open="locale"]')) {
+        const sheet = document.querySelector('[data-sheet="locale"]');
+        if (sheet) {
+          sheet.querySelectorAll('input[name="locale-country"]').forEach((r) => (r.checked = r.value === currentCountry().code));
+          sheet.querySelector("[data-locale-apply]").disabled = true;
         }
-        closeOverlay();
-        applyLang(currentLang());
-        repaintForLang();
-        toast("تم تطبيق التفضيلات");
         return;
       }
       const apply = e.target.closest("[data-locale-apply]");
-      if (!apply) return;
-      const modal = apply.closest('[data-sheet="locale"]');
-      const country = modal.querySelector('input[name="locale-country"]:checked');
-      const lang = modal.querySelector('input[name="locale-lang"]:checked');
-      const langChanged = lang && lang.value !== currentLang();
-      const countryChanged = country && country.value !== currentCountry().code;
-      if (country) {
-        try {
-          localStorage.setItem(COUNTRY_KEY, country.value);
-        } catch (err) {
-          /* ignore */
-        }
+      if (!apply || apply.disabled) return;
+      const country = apply.closest('[data-sheet="locale"]').querySelector('input[name="locale-country"]:checked');
+      if (!country || country.value === currentCountry().code) return;
+      // Each country is its own store: go there. Until the client gives the
+      // address (COUNTRY_SITES, DESIGN-NOTES §1), switch the country here.
+      const url = COUNTRY_SITES[country.value];
+      if (url) {
+        location.href = url;
+        return;
+      }
+      try {
+        localStorage.setItem(COUNTRY_KEY, country.value);
+      } catch (err) {
+        /* ignore */
       }
       closeOverlay();
-      if (!langChanged && !countryChanged) return;
-      // One repaint covers both: applyLang re-reads the country for the
-      // masthead label, and repaintForLang rebuilds the chrome (including
-      // this modal, whose checked states are written at render time).
-      applyLang(lang ? lang.value : currentLang());
+      applyLang(currentLang());
       repaintForLang();
-      toast("تم تطبيق التفضيلات");
+      toast("تم تغيير الدولة");
+    });
+    document.addEventListener("change", (e) => {
+      if (!e.target.matches || !e.target.matches('[data-sheet="locale"] input[name="locale-country"]')) return;
+      const btn = e.target.closest('[data-sheet="locale"]').querySelector("[data-locale-apply]");
+      if (btn) btn.disabled = e.target.value === currentCountry().code;
     });
   }
 
