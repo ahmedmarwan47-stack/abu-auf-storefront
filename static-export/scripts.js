@@ -3302,11 +3302,11 @@
           return;
         }
         const vw = document.documentElement.clientWidth;
-        const w = Math.min(Math.max(r.width, 480), vw - 32);
+        // Exactly the field's own width and edges (Ahmed, 2026-12-28).
+        const rtl = document.documentElement.getAttribute("dir") !== "ltr";
         modal.style.setProperty("--sa-top", Math.round(r.bottom + 8) + "px");
-        modal.style.setProperty("--sa-width", Math.round(w) + "px");
-        // RTL: the panel's inline-start (right) edge lines up with the field's.
-        modal.style.setProperty("--sa-start", Math.max(16, Math.round(vw - r.right)) + "px");
+        modal.style.setProperty("--sa-width", Math.round(r.width) + "px");
+        modal.style.setProperty("--sa-start", Math.round(rtl ? vw - r.right : r.left) + "px");
       };
       const openAnchored = () => {
         if (isAnchored() && modal.classList.contains("is-open")) return;
