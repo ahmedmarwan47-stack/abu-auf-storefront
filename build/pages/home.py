@@ -132,7 +132,7 @@ GIFT_INTRO = "من علب التمور وصواني المكسرات وبوكس�
 # gift, which reads for both the range and the delivery line.
 GIFT_FEATURES = [
     ("spec-shield.png", "تغليف فخم جاهز للإهداء"),
-    ("spec-leaf.png", "تشكيلة مختارة بعناية"),
+    ("leaf.svg", "تشكيلة مختارة بعناية"),
     ("spec-delivery.png", "توصيل لكل محافظات مصر"),
 ]
 

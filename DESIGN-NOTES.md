@@ -650,6 +650,23 @@ What is NOT the client's, or not right in their data:
 - Not in `DEMO_DEAD_PAGES`: the nav's "وصفاتنا" link (`/recipes`) now opens
   this page rather than falling through to the home page.
 
+### The other country's website (Mark, 2026-12-28)
+
+On phones, the More sheet's last row is the shopper's country ("مصر | تغيير
+الدولة"), and Egypt and the UAE are meant to be **separate stores on separate
+sites**, so the row should link to the other one. `COUNTRY_SITES` in
+`scripts.js` holds those URLs and is **empty**: the abuauf.com home page has
+no link to a UAE store, and none was invented. Until it is filled, the row
+falls back to switching the stored country on this site, as the locale popup
+did, which changes the label but not the build-time EGP prices. Fill in
+`COUNTRY_SITES.AE` (and `.EG` for the UAE build) and the row becomes a plain
+link.
+
+The language is no longer in that row: the phone's beige bar carries a
+one-tap button naming the OTHER language in its own script ("English" /
+"العربية"), with no popup and no flag. The desktop masthead pill and its
+popup are unchanged.
+
 ## 2. Placeholder copy needing sign-off
 
 Everything below is written in-house in Abu Auf's voice. It is plausible and
@@ -2064,6 +2081,20 @@ translation pass before launch.
 ---
 
 ---
+
+### One primary green (Mark, 2026-12-28)
+
+The Figma has two greens doing the same job: **Primary/Green `#185039`**
+(masthead, brand surfaces) and **Interaction/Primary CTA `#163300`** (buttons,
+steppers, checks, the phone location pill). Side by side — the location pill
+directly under the masthead — they read as a mismatch, so on request every
+`#163300` now paints `#185039`, and the CTA hover, which used to go LIGHTER to
+`#185039`, now goes one step DARKER to `#14432f` (`primary-700`). Tokens:
+`cta`, `interaction.primary`, `primary.hover`/`800` in `tailwind.config.js`;
+literals in `styles.css`, `scripts.js` and `build/`. White on `#185039` is
+~9.9:1, so contrast only improved. Text ink `#062A1C` is unchanged — it is a
+near-black, not the primary. **Needs the client's sign-off** as a change to
+their design system.
 
 ## 4. Where the live site beat the Figma
 

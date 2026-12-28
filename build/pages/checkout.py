@@ -269,7 +269,7 @@ def build():
               </div>
               <!-- When the wallet covers the whole bill there is nothing left
                    to pay with anything, so the options give way to this. -->
-              <p data-payment-covered hidden class="flex items-center gap-3 bg-[#E9F3E6] px-4 py-3 rounded-xl font-semibold text-[#163300] text-sm">
+              <p data-payment-covered hidden class="flex items-center gap-3 bg-[#E9F3E6] px-4 py-3 rounded-xl font-semibold text-[#185039] text-sm">
                 <img src="images/abuauf/icons/wallet-3d.png" alt="" class="w-9 h-9 object-contain shrink-0" />
                 سيتم دفع قيمة الطلب بالكامل من رصيد محفظتك
               </p>

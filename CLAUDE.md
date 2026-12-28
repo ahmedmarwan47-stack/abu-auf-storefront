@@ -117,10 +117,10 @@ innerHTML), keeps the draft under `abuauf:offer:<slug>`, and adds ONE cart line
 `offer:<slug>:<mix>` carrying `mix`/`offer`, printed by `offerMixHTML()`. Real
 photos only — DESIGN-NOTES §1. The builder (Ahmed, 2026-12-22, his
 Figma of 2026-12-23): one line with كوّن عرضك, the count and the per-flavour cap
-(there is no "clear all"), then **two flavour cards per row at every width** — short
-name, photo, stepper, laid out from the card's OWN width by a container query,
-every card the same size, an odd last one included (Mark, 2026-12-23) (light grey on phones, white on the grey panel at `lg`, no
-outline until picked) — then the CTA, full width. **The slots live in the bar
+(there is no "clear all"), then **same-size outlined white flavour boxes, no
+panel around them** (2 a row under 360px, 3 above; a short last row is CENTRED, so
+flex-wrap, not grid; photo, short name, stepper stacked; picked = ink outline
++ bold name, Mark 2026-12-28) — then the CTA, full width. **The slots live in the bar
 only and are the
 progress bar**: one box per unit, filled with the picked flavour's photo; above
 `MAX_SLOTS` (6) they become a count. Short of a full bundle the CTA is
@@ -207,6 +207,10 @@ the eye has found the object. The pick-up is a CSS transition on an inner
 which does not fire in a background tab. The destination is clamped into the viewport, so a
 click that lands before `[data-sticky-actions]` has stuck does not throw the
 item off the top of the screen.
+**Every quantity goes through `rollTo(el, value, dir?)`** — an odometer: the
+old number rolls out and the new one in, up or down, drawn by `[data-roll]`
+pseudo-elements while the element's own text (written first) stays the truth
+for anything that parses it. A new counter must use it, not set `textContent`.
 `badgeHold` freezes the *displayed* cart count while a ghost is in flight so
 the number lands with the item — the store mutates immediately, only the paint
 waits, so the two can never desync. Everything checks `reduceMotion()` first.

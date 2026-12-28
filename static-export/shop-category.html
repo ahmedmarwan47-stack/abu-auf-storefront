@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>القهوة | أبو عوف</title>
     <meta name="description" content="تسوق قهوة أبو عوف: تركي، برازيلي، إسبريسو وقهوة مطحونة طازة بأفضل الأسعار وتوصيل لكل مصر." />
-    <meta name="theme-color" content="#163300" />
+    <meta name="theme-color" content="#185039" />
     <meta name="robots" content="noindex, nofollow" />
     <meta property="og:title" content="القهوة | أبو عوف" />
     <meta property="og:description" content="تسوق قهوة أبو عوف: تركي، برازيلي، إسبريسو وقهوة مطحونة طازة بأفضل الأسعار وتوصيل لكل مصر." />
@@ -25,8 +25,8 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=740b610897" />
-    <link rel="stylesheet" href="styles.css?v=7c1c6435ca" />
+    <link rel="stylesheet" href="tailwind.css?v=c41a31f3d9" />
+    <link rel="stylesheet" href="styles.css?v=6b21568c8b" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
          64x64. It replaced the glossy 3D spec-leaf.png, which was our pick.
@@ -41,7 +41,7 @@
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
     <script defer src="i18n-en.js?v=6b90d9d70f"></script>
-    <script defer src="scripts.js?v=413ce2b6e1"></script>
+    <script defer src="scripts.js?v=be9bdbb5be"></script>
   </head>
   <body data-page="shop-category" data-path="/shop/coffee-beverage" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -152,8 +152,8 @@
           <div data-product-grid class="gap-4 xl:gap-6 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
           <article class="product-card w-full" data-product data-cat="fresh-grounded-coffee" data-price="91.0" data-id="1358" data-name="بن أبو عوف ساده فاتح - 100 جم" data-name-en="Light roasted plain Abu Auf Coffee – 100 gm" data-image="images/abuauf/products/2000466000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
-              <a href="product-1358.html" class="product-card__media block relative bg-interaction-base aspect-square p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#163300] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">91</span> نقطة</span></span>
+              <a href="product-1358.html" class="product-card__media product-ratio block relative bg-white p-4">
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">91</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -162,21 +162,18 @@
                      class="mx-auto w-full h-full object-contain" loading="lazy" />
               </a>
               <div class="flex flex-col flex-1 gap-2 p-4">
-                <!-- Name and price share one row now (Ahmed, 2026-08-02): the
-                     price sits on the inline-start (the left in RTL) of the
-                     name, so the text block is a row shorter and the media area
-                     above is free to grow (its image is taller to match). -->
-                <div class="flex items-start gap-2">
-                  <h3 class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
-                    <a href="product-1358.html" data-product-title class="hover:text-primary transition-colors">بن أبو عوف ساده فاتح - 100 جم</a>
-                  </h3>
-                  <div class="flex flex-col items-end gap-0.5 shrink-0">
-                    
-                    <!-- Same marker-band price as the product page (Ahmed): the
-                         inline line-height pulls the yellow in shorter than the
-                         digits instead of a tall pill around them. -->
-                    <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-sm latin">EGP 91</span>
-                  </div>
+                <!-- Name, then the price under it (Mark, 2026-12-28; it sat
+                     beside the name since Ahmed, 2026-08-02). The name always
+                     reserves two lines, so prices line up across a row. -->
+                <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
+                  <a href="product-1358.html" data-product-title class="hover:text-primary transition-colors">بن أبو عوف ساده فاتح - 100 جم</a>
+                </h3>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <!-- Same marker-band price as the product page (Ahmed): the
+                       inline line-height pulls the yellow in shorter than the
+                       digits instead of a tall pill around them. -->
+                  <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 91</span>
+                  
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -200,21 +197,10 @@
                        brand's light surface with the CTA green as the ink, so
                        an item already in the cart reads as settled rather than
                        shouting as loudly as the button that put it there. -->
-                  <div data-card-stepper hidden
-                       class="card-stepper flex w-full min-w-0 items-center rounded-full h-11">
-                    <!-- The visible circle is the inner .stepper-face, NOT the
-                         button. The face is 36px, inset 4px like the product
-                         page's padded counter, while the button stays the
-                         full 44px of the control's height — the padding is
-                         painted, the tap target is not reduced. Shrinking the
-                         button itself would regress the audited 44px floor,
-                         and growing the control would resize the card on the
-                         add-button swap. -->
-                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
-                    <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
-                    <button type="button" data-card-step="1" aria-label="زيادة"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                  <div data-card-stepper hidden role="group" aria-label="العدد" class="mini-stepper mini-stepper--card">
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8V5h-1.6V3.9a.3.3 0 0 0-.3-.3h-2.2a.3.3 0 0 0-.3.3V5H9ZM4 6.25C4 5.56 4.56 5 5.25 5h13.5c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25H5.25C4.56 7.5 4 6.94 4 6.25ZM6 9h12l-.8 10.2A2 2 0 0 1 15.2 21H8.8a2 2 0 0 1-2-1.8L6 9ZM10 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75ZM14 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75Z"/></svg></span></button>
+                    <span data-card-qty class="latin">1</span>
+                    <button type="button" data-card-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
                   </div>
                 </div>
               </div>
@@ -222,8 +208,8 @@
           </article>
           <article class="product-card w-full" data-product data-cat="fresh-grounded-coffee" data-sizes="3" data-price="82.5" data-id="8560" data-name="قهوة بن برازيلى سادة فاتح - 100 جم" data-name-en="Light roasted plain Brazilian Coffee – 100 gm" data-image="images/abuauf/products/2000463000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
-              <a href="product-8560.html" class="product-card__media block relative bg-interaction-base aspect-square p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#163300] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">82</span> نقطة</span></span>
+              <a href="product-8560.html" class="product-card__media product-ratio block relative bg-white p-4">
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">82</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -232,21 +218,18 @@
                      class="mx-auto w-full h-full object-contain" loading="lazy" />
               </a>
               <div class="flex flex-col flex-1 gap-2 p-4">
-                <!-- Name and price share one row now (Ahmed, 2026-08-02): the
-                     price sits on the inline-start (the left in RTL) of the
-                     name, so the text block is a row shorter and the media area
-                     above is free to grow (its image is taller to match). -->
-                <div class="flex items-start gap-2">
-                  <h3 class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
-                    <a href="product-8560.html" data-product-title class="hover:text-primary transition-colors">قهوة بن برازيلى سادة فاتح - 100 جم</a>
-                  </h3>
-                  <div class="flex flex-col items-end gap-0.5 shrink-0">
-                    
-                    <!-- Same marker-band price as the product page (Ahmed): the
-                         inline line-height pulls the yellow in shorter than the
-                         digits instead of a tall pill around them. -->
-                    <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-sm latin">EGP 82.5</span>
-                  </div>
+                <!-- Name, then the price under it (Mark, 2026-12-28; it sat
+                     beside the name since Ahmed, 2026-08-02). The name always
+                     reserves two lines, so prices line up across a row. -->
+                <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
+                  <a href="product-8560.html" data-product-title class="hover:text-primary transition-colors">قهوة بن برازيلى سادة فاتح - 100 جم</a>
+                </h3>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <!-- Same marker-band price as the product page (Ahmed): the
+                       inline line-height pulls the yellow in shorter than the
+                       digits instead of a tall pill around them. -->
+                  <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 82.5</span>
+                  
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -270,21 +253,10 @@
                        brand's light surface with the CTA green as the ink, so
                        an item already in the cart reads as settled rather than
                        shouting as loudly as the button that put it there. -->
-                  <div data-card-stepper hidden
-                       class="card-stepper flex w-full min-w-0 items-center rounded-full h-11">
-                    <!-- The visible circle is the inner .stepper-face, NOT the
-                         button. The face is 36px, inset 4px like the product
-                         page's padded counter, while the button stays the
-                         full 44px of the control's height — the padding is
-                         painted, the tap target is not reduced. Shrinking the
-                         button itself would regress the audited 44px floor,
-                         and growing the control would resize the card on the
-                         add-button swap. -->
-                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
-                    <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
-                    <button type="button" data-card-step="1" aria-label="زيادة"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                  <div data-card-stepper hidden role="group" aria-label="العدد" class="mini-stepper mini-stepper--card">
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8V5h-1.6V3.9a.3.3 0 0 0-.3-.3h-2.2a.3.3 0 0 0-.3.3V5H9ZM4 6.25C4 5.56 4.56 5 5.25 5h13.5c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25H5.25C4.56 7.5 4 6.94 4 6.25ZM6 9h12l-.8 10.2A2 2 0 0 1 15.2 21H8.8a2 2 0 0 1-2-1.8L6 9ZM10 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75ZM14 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75Z"/></svg></span></button>
+                    <span data-card-qty class="latin">1</span>
+                    <button type="button" data-card-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
                   </div>
                 </div>
               </div>
@@ -292,8 +264,8 @@
           </article>
           <article class="product-card w-full" data-product data-cat="fresh-grounded-coffee" data-sizes="2" data-price="82.5" data-id="8561" data-name="قهوة بن برازيلى سادة وسط - 100 جم" data-name-en="Medium roasted plain Brazilian Coffee – 100 gm" data-image="images/abuauf/products/2000464000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
-              <a href="product-8561.html" class="product-card__media block relative bg-interaction-base aspect-square p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#163300] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">82</span> نقطة</span></span>
+              <a href="product-8561.html" class="product-card__media product-ratio block relative bg-white p-4">
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">82</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -302,21 +274,18 @@
                      class="mx-auto w-full h-full object-contain" loading="lazy" />
               </a>
               <div class="flex flex-col flex-1 gap-2 p-4">
-                <!-- Name and price share one row now (Ahmed, 2026-08-02): the
-                     price sits on the inline-start (the left in RTL) of the
-                     name, so the text block is a row shorter and the media area
-                     above is free to grow (its image is taller to match). -->
-                <div class="flex items-start gap-2">
-                  <h3 class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
-                    <a href="product-8561.html" data-product-title class="hover:text-primary transition-colors">قهوة بن برازيلى سادة وسط - 100 جم</a>
-                  </h3>
-                  <div class="flex flex-col items-end gap-0.5 shrink-0">
-                    
-                    <!-- Same marker-band price as the product page (Ahmed): the
-                         inline line-height pulls the yellow in shorter than the
-                         digits instead of a tall pill around them. -->
-                    <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-sm latin">EGP 82.5</span>
-                  </div>
+                <!-- Name, then the price under it (Mark, 2026-12-28; it sat
+                     beside the name since Ahmed, 2026-08-02). The name always
+                     reserves two lines, so prices line up across a row. -->
+                <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
+                  <a href="product-8561.html" data-product-title class="hover:text-primary transition-colors">قهوة بن برازيلى سادة وسط - 100 جم</a>
+                </h3>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <!-- Same marker-band price as the product page (Ahmed): the
+                       inline line-height pulls the yellow in shorter than the
+                       digits instead of a tall pill around them. -->
+                  <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 82.5</span>
+                  
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -340,21 +309,10 @@
                        brand's light surface with the CTA green as the ink, so
                        an item already in the cart reads as settled rather than
                        shouting as loudly as the button that put it there. -->
-                  <div data-card-stepper hidden
-                       class="card-stepper flex w-full min-w-0 items-center rounded-full h-11">
-                    <!-- The visible circle is the inner .stepper-face, NOT the
-                         button. The face is 36px, inset 4px like the product
-                         page's padded counter, while the button stays the
-                         full 44px of the control's height — the padding is
-                         painted, the tap target is not reduced. Shrinking the
-                         button itself would regress the audited 44px floor,
-                         and growing the control would resize the card on the
-                         add-button swap. -->
-                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
-                    <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
-                    <button type="button" data-card-step="1" aria-label="زيادة"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                  <div data-card-stepper hidden role="group" aria-label="العدد" class="mini-stepper mini-stepper--card">
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8V5h-1.6V3.9a.3.3 0 0 0-.3-.3h-2.2a.3.3 0 0 0-.3.3V5H9ZM4 6.25C4 5.56 4.56 5 5.25 5h13.5c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25H5.25C4.56 7.5 4 6.94 4 6.25ZM6 9h12l-.8 10.2A2 2 0 0 1 15.2 21H8.8a2 2 0 0 1-2-1.8L6 9ZM10 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75ZM14 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75Z"/></svg></span></button>
+                    <span data-card-qty class="latin">1</span>
+                    <button type="button" data-card-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
                   </div>
                 </div>
               </div>
@@ -362,8 +320,8 @@
           </article>
           <article class="product-card w-full" data-product data-cat="fresh-grounded-coffee" data-price="91.0" data-id="1359" data-name="بن أبو عوف ساده وسط - 100 جم" data-name-en="Medium roasted plain Abu Auf Coffee – 100 gm" data-image="images/abuauf/products/2000467000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
-              <a href="product-1359.html" class="product-card__media block relative bg-interaction-base aspect-square p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#163300] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">91</span> نقطة</span></span>
+              <a href="product-1359.html" class="product-card__media product-ratio block relative bg-white p-4">
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">91</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -372,21 +330,18 @@
                      class="mx-auto w-full h-full object-contain" loading="lazy" />
               </a>
               <div class="flex flex-col flex-1 gap-2 p-4">
-                <!-- Name and price share one row now (Ahmed, 2026-08-02): the
-                     price sits on the inline-start (the left in RTL) of the
-                     name, so the text block is a row shorter and the media area
-                     above is free to grow (its image is taller to match). -->
-                <div class="flex items-start gap-2">
-                  <h3 class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
-                    <a href="product-1359.html" data-product-title class="hover:text-primary transition-colors">بن أبو عوف ساده وسط - 100 جم</a>
-                  </h3>
-                  <div class="flex flex-col items-end gap-0.5 shrink-0">
-                    
-                    <!-- Same marker-band price as the product page (Ahmed): the
-                         inline line-height pulls the yellow in shorter than the
-                         digits instead of a tall pill around them. -->
-                    <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-sm latin">EGP 91</span>
-                  </div>
+                <!-- Name, then the price under it (Mark, 2026-12-28; it sat
+                     beside the name since Ahmed, 2026-08-02). The name always
+                     reserves two lines, so prices line up across a row. -->
+                <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
+                  <a href="product-1359.html" data-product-title class="hover:text-primary transition-colors">بن أبو عوف ساده وسط - 100 جم</a>
+                </h3>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <!-- Same marker-band price as the product page (Ahmed): the
+                       inline line-height pulls the yellow in shorter than the
+                       digits instead of a tall pill around them. -->
+                  <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 91</span>
+                  
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -410,21 +365,10 @@
                        brand's light surface with the CTA green as the ink, so
                        an item already in the cart reads as settled rather than
                        shouting as loudly as the button that put it there. -->
-                  <div data-card-stepper hidden
-                       class="card-stepper flex w-full min-w-0 items-center rounded-full h-11">
-                    <!-- The visible circle is the inner .stepper-face, NOT the
-                         button. The face is 36px, inset 4px like the product
-                         page's padded counter, while the button stays the
-                         full 44px of the control's height — the padding is
-                         painted, the tap target is not reduced. Shrinking the
-                         button itself would regress the audited 44px floor,
-                         and growing the control would resize the card on the
-                         add-button swap. -->
-                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
-                    <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
-                    <button type="button" data-card-step="1" aria-label="زيادة"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                  <div data-card-stepper hidden role="group" aria-label="العدد" class="mini-stepper mini-stepper--card">
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8V5h-1.6V3.9a.3.3 0 0 0-.3-.3h-2.2a.3.3 0 0 0-.3.3V5H9ZM4 6.25C4 5.56 4.56 5 5.25 5h13.5c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25H5.25C4.56 7.5 4 6.94 4 6.25ZM6 9h12l-.8 10.2A2 2 0 0 1 15.2 21H8.8a2 2 0 0 1-2-1.8L6 9ZM10 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75ZM14 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75Z"/></svg></span></button>
+                    <span data-card-qty class="latin">1</span>
+                    <button type="button" data-card-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
                   </div>
                 </div>
               </div>
@@ -432,8 +376,8 @@
           </article>
           <article class="product-card w-full" data-product data-cat="fresh-grounded-coffee" data-price="110.0" data-id="1361" data-name="بن ابوعوف محوج فاتح - 100 جم" data-name-en="Light Roasted Blended Abu Auf Coffee – 100 gm" data-image="images/abuauf/products/2000505000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
-              <a href="product-1361.html" class="product-card__media block relative bg-interaction-base aspect-square p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#163300] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">110</span> نقطة</span></span>
+              <a href="product-1361.html" class="product-card__media product-ratio block relative bg-white p-4">
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">110</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -442,21 +386,18 @@
                      class="mx-auto w-full h-full object-contain" loading="lazy" />
               </a>
               <div class="flex flex-col flex-1 gap-2 p-4">
-                <!-- Name and price share one row now (Ahmed, 2026-08-02): the
-                     price sits on the inline-start (the left in RTL) of the
-                     name, so the text block is a row shorter and the media area
-                     above is free to grow (its image is taller to match). -->
-                <div class="flex items-start gap-2">
-                  <h3 class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
-                    <a href="product-1361.html" data-product-title class="hover:text-primary transition-colors">بن ابوعوف محوج فاتح - 100 جم</a>
-                  </h3>
-                  <div class="flex flex-col items-end gap-0.5 shrink-0">
-                    
-                    <!-- Same marker-band price as the product page (Ahmed): the
-                         inline line-height pulls the yellow in shorter than the
-                         digits instead of a tall pill around them. -->
-                    <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-sm latin">EGP 110</span>
-                  </div>
+                <!-- Name, then the price under it (Mark, 2026-12-28; it sat
+                     beside the name since Ahmed, 2026-08-02). The name always
+                     reserves two lines, so prices line up across a row. -->
+                <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
+                  <a href="product-1361.html" data-product-title class="hover:text-primary transition-colors">بن ابوعوف محوج فاتح - 100 جم</a>
+                </h3>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <!-- Same marker-band price as the product page (Ahmed): the
+                       inline line-height pulls the yellow in shorter than the
+                       digits instead of a tall pill around them. -->
+                  <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 110</span>
+                  
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -480,21 +421,10 @@
                        brand's light surface with the CTA green as the ink, so
                        an item already in the cart reads as settled rather than
                        shouting as loudly as the button that put it there. -->
-                  <div data-card-stepper hidden
-                       class="card-stepper flex w-full min-w-0 items-center rounded-full h-11">
-                    <!-- The visible circle is the inner .stepper-face, NOT the
-                         button. The face is 36px, inset 4px like the product
-                         page's padded counter, while the button stays the
-                         full 44px of the control's height — the padding is
-                         painted, the tap target is not reduced. Shrinking the
-                         button itself would regress the audited 44px floor,
-                         and growing the control would resize the card on the
-                         add-button swap. -->
-                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
-                    <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
-                    <button type="button" data-card-step="1" aria-label="زيادة"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                  <div data-card-stepper hidden role="group" aria-label="العدد" class="mini-stepper mini-stepper--card">
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8V5h-1.6V3.9a.3.3 0 0 0-.3-.3h-2.2a.3.3 0 0 0-.3.3V5H9ZM4 6.25C4 5.56 4.56 5 5.25 5h13.5c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25H5.25C4.56 7.5 4 6.94 4 6.25ZM6 9h12l-.8 10.2A2 2 0 0 1 15.2 21H8.8a2 2 0 0 1-2-1.8L6 9ZM10 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75ZM14 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75Z"/></svg></span></button>
+                    <span data-card-qty class="latin">1</span>
+                    <button type="button" data-card-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
                   </div>
                 </div>
               </div>
@@ -502,8 +432,8 @@
           </article>
           <article class="product-card w-full" data-product data-cat="fresh-grounded-coffee" data-price="110.0" data-id="1362" data-name="بن ابوعوف محوج وسط - 100 جم" data-name-en="Medium roasted blended Abu Auf Coffee – 100 gm" data-image="images/abuauf/products/2000506000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
-              <a href="product-1362.html" class="product-card__media block relative bg-interaction-base aspect-square p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#163300] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">110</span> نقطة</span></span>
+              <a href="product-1362.html" class="product-card__media product-ratio block relative bg-white p-4">
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">110</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -512,21 +442,18 @@
                      class="mx-auto w-full h-full object-contain" loading="lazy" />
               </a>
               <div class="flex flex-col flex-1 gap-2 p-4">
-                <!-- Name and price share one row now (Ahmed, 2026-08-02): the
-                     price sits on the inline-start (the left in RTL) of the
-                     name, so the text block is a row shorter and the media area
-                     above is free to grow (its image is taller to match). -->
-                <div class="flex items-start gap-2">
-                  <h3 class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
-                    <a href="product-1362.html" data-product-title class="hover:text-primary transition-colors">بن ابوعوف محوج وسط - 100 جم</a>
-                  </h3>
-                  <div class="flex flex-col items-end gap-0.5 shrink-0">
-                    
-                    <!-- Same marker-band price as the product page (Ahmed): the
-                         inline line-height pulls the yellow in shorter than the
-                         digits instead of a tall pill around them. -->
-                    <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-sm latin">EGP 110</span>
-                  </div>
+                <!-- Name, then the price under it (Mark, 2026-12-28; it sat
+                     beside the name since Ahmed, 2026-08-02). The name always
+                     reserves two lines, so prices line up across a row. -->
+                <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
+                  <a href="product-1362.html" data-product-title class="hover:text-primary transition-colors">بن ابوعوف محوج وسط - 100 جم</a>
+                </h3>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <!-- Same marker-band price as the product page (Ahmed): the
+                       inline line-height pulls the yellow in shorter than the
+                       digits instead of a tall pill around them. -->
+                  <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 110</span>
+                  
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -550,21 +477,10 @@
                        brand's light surface with the CTA green as the ink, so
                        an item already in the cart reads as settled rather than
                        shouting as loudly as the button that put it there. -->
-                  <div data-card-stepper hidden
-                       class="card-stepper flex w-full min-w-0 items-center rounded-full h-11">
-                    <!-- The visible circle is the inner .stepper-face, NOT the
-                         button. The face is 36px, inset 4px like the product
-                         page's padded counter, while the button stays the
-                         full 44px of the control's height — the padding is
-                         painted, the tap target is not reduced. Shrinking the
-                         button itself would regress the audited 44px floor,
-                         and growing the control would resize the card on the
-                         add-button swap. -->
-                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
-                    <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
-                    <button type="button" data-card-step="1" aria-label="زيادة"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                  <div data-card-stepper hidden role="group" aria-label="العدد" class="mini-stepper mini-stepper--card">
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8V5h-1.6V3.9a.3.3 0 0 0-.3-.3h-2.2a.3.3 0 0 0-.3.3V5H9ZM4 6.25C4 5.56 4.56 5 5.25 5h13.5c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25H5.25C4.56 7.5 4 6.94 4 6.25ZM6 9h12l-.8 10.2A2 2 0 0 1 15.2 21H8.8a2 2 0 0 1-2-1.8L6 9ZM10 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75ZM14 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75Z"/></svg></span></button>
+                    <span data-card-qty class="latin">1</span>
+                    <button type="button" data-card-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
                   </div>
                 </div>
               </div>
@@ -572,8 +488,8 @@
           </article>
           <article class="product-card w-full" data-product data-cat="instant-coffee" data-price="200.0" data-id="7482" data-name="قهوة سريعة التحضير جولد - 85 جرام" data-name-en="Instant Coffee Gold – 85 gm" data-image="images/abuauf/products/6223004760198.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
-              <a href="product-7482.html" class="product-card__media block relative bg-interaction-base aspect-square p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#163300] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">200</span> نقطة</span></span>
+              <a href="product-7482.html" class="product-card__media product-ratio block relative bg-white p-4">
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">200</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -582,21 +498,18 @@
                      class="mx-auto w-full h-full object-contain" loading="lazy" />
               </a>
               <div class="flex flex-col flex-1 gap-2 p-4">
-                <!-- Name and price share one row now (Ahmed, 2026-08-02): the
-                     price sits on the inline-start (the left in RTL) of the
-                     name, so the text block is a row shorter and the media area
-                     above is free to grow (its image is taller to match). -->
-                <div class="flex items-start gap-2">
-                  <h3 class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
-                    <a href="product-7482.html" data-product-title class="hover:text-primary transition-colors">قهوة سريعة التحضير جولد - 85 جرام</a>
-                  </h3>
-                  <div class="flex flex-col items-end gap-0.5 shrink-0">
-                    
-                    <!-- Same marker-band price as the product page (Ahmed): the
-                         inline line-height pulls the yellow in shorter than the
-                         digits instead of a tall pill around them. -->
-                    <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-sm latin">EGP 200</span>
-                  </div>
+                <!-- Name, then the price under it (Mark, 2026-12-28; it sat
+                     beside the name since Ahmed, 2026-08-02). The name always
+                     reserves two lines, so prices line up across a row. -->
+                <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
+                  <a href="product-7482.html" data-product-title class="hover:text-primary transition-colors">قهوة سريعة التحضير جولد - 85 جرام</a>
+                </h3>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <!-- Same marker-band price as the product page (Ahmed): the
+                       inline line-height pulls the yellow in shorter than the
+                       digits instead of a tall pill around them. -->
+                  <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 200</span>
+                  
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -620,21 +533,10 @@
                        brand's light surface with the CTA green as the ink, so
                        an item already in the cart reads as settled rather than
                        shouting as loudly as the button that put it there. -->
-                  <div data-card-stepper hidden
-                       class="card-stepper flex w-full min-w-0 items-center rounded-full h-11">
-                    <!-- The visible circle is the inner .stepper-face, NOT the
-                         button. The face is 36px, inset 4px like the product
-                         page's padded counter, while the button stays the
-                         full 44px of the control's height — the padding is
-                         painted, the tap target is not reduced. Shrinking the
-                         button itself would regress the audited 44px floor,
-                         and growing the control would resize the card on the
-                         add-button swap. -->
-                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
-                    <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
-                    <button type="button" data-card-step="1" aria-label="زيادة"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                  <div data-card-stepper hidden role="group" aria-label="العدد" class="mini-stepper mini-stepper--card">
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8V5h-1.6V3.9a.3.3 0 0 0-.3-.3h-2.2a.3.3 0 0 0-.3.3V5H9ZM4 6.25C4 5.56 4.56 5 5.25 5h13.5c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25H5.25C4.56 7.5 4 6.94 4 6.25ZM6 9h12l-.8 10.2A2 2 0 0 1 15.2 21H8.8a2 2 0 0 1-2-1.8L6 9ZM10 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75ZM14 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75Z"/></svg></span></button>
+                    <span data-card-qty class="latin">1</span>
+                    <button type="button" data-card-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
                   </div>
                 </div>
               </div>
@@ -642,8 +544,8 @@
           </article>
           <article class="product-card w-full" data-product data-cat="instant-coffee" data-price="160.0" data-id="7481" data-name="قهوة سريعة التحضير كلاسيك(برطمان) - 100 جرام" data-name-en="Instant Coffee Classic (Jar) – 100 gm" data-image="images/abuauf/products/6223004760181.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
-              <a href="product-7481.html" class="product-card__media block relative bg-interaction-base aspect-square p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#163300] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">160</span> نقطة</span></span>
+              <a href="product-7481.html" class="product-card__media product-ratio block relative bg-white p-4">
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">160</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -652,21 +554,18 @@
                      class="mx-auto w-full h-full object-contain" loading="lazy" />
               </a>
               <div class="flex flex-col flex-1 gap-2 p-4">
-                <!-- Name and price share one row now (Ahmed, 2026-08-02): the
-                     price sits on the inline-start (the left in RTL) of the
-                     name, so the text block is a row shorter and the media area
-                     above is free to grow (its image is taller to match). -->
-                <div class="flex items-start gap-2">
-                  <h3 class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
-                    <a href="product-7481.html" data-product-title class="hover:text-primary transition-colors">قهوة سريعة التحضير كلاسيك(برطمان) - 100 جرام</a>
-                  </h3>
-                  <div class="flex flex-col items-end gap-0.5 shrink-0">
-                    
-                    <!-- Same marker-band price as the product page (Ahmed): the
-                         inline line-height pulls the yellow in shorter than the
-                         digits instead of a tall pill around them. -->
-                    <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-sm latin">EGP 160</span>
-                  </div>
+                <!-- Name, then the price under it (Mark, 2026-12-28; it sat
+                     beside the name since Ahmed, 2026-08-02). The name always
+                     reserves two lines, so prices line up across a row. -->
+                <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
+                  <a href="product-7481.html" data-product-title class="hover:text-primary transition-colors">قهوة سريعة التحضير كلاسيك(برطمان) - 100 جرام</a>
+                </h3>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <!-- Same marker-band price as the product page (Ahmed): the
+                       inline line-height pulls the yellow in shorter than the
+                       digits instead of a tall pill around them. -->
+                  <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 160</span>
+                  
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -690,21 +589,10 @@
                        brand's light surface with the CTA green as the ink, so
                        an item already in the cart reads as settled rather than
                        shouting as loudly as the button that put it there. -->
-                  <div data-card-stepper hidden
-                       class="card-stepper flex w-full min-w-0 items-center rounded-full h-11">
-                    <!-- The visible circle is the inner .stepper-face, NOT the
-                         button. The face is 36px, inset 4px like the product
-                         page's padded counter, while the button stays the
-                         full 44px of the control's height — the padding is
-                         painted, the tap target is not reduced. Shrinking the
-                         button itself would regress the audited 44px floor,
-                         and growing the control would resize the card on the
-                         add-button swap. -->
-                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
-                    <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
-                    <button type="button" data-card-step="1" aria-label="زيادة"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                  <div data-card-stepper hidden role="group" aria-label="العدد" class="mini-stepper mini-stepper--card">
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8V5h-1.6V3.9a.3.3 0 0 0-.3-.3h-2.2a.3.3 0 0 0-.3.3V5H9ZM4 6.25C4 5.56 4.56 5 5.25 5h13.5c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25H5.25C4.56 7.5 4 6.94 4 6.25ZM6 9h12l-.8 10.2A2 2 0 0 1 15.2 21H8.8a2 2 0 0 1-2-1.8L6 9ZM10 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75ZM14 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75Z"/></svg></span></button>
+                    <span data-card-qty class="latin">1</span>
+                    <button type="button" data-card-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
                   </div>
                 </div>
               </div>
@@ -712,8 +600,8 @@
           </article>
           <article class="product-card w-full" data-product data-cat="arabic-coffee" data-price="155.0" data-id="10509" data-name="قهوة عربى - 100 جم" data-name-en="Arabic Coffee -100 gm" data-image="images/abuauf/products/6223011434167-6.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
-              <a href="product-10509.html" class="product-card__media block relative bg-interaction-base aspect-square p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#163300] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">155</span> نقطة</span></span>
+              <a href="product-10509.html" class="product-card__media product-ratio block relative bg-white p-4">
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">155</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -722,21 +610,18 @@
                      class="mx-auto w-full h-full object-contain" loading="lazy" />
               </a>
               <div class="flex flex-col flex-1 gap-2 p-4">
-                <!-- Name and price share one row now (Ahmed, 2026-08-02): the
-                     price sits on the inline-start (the left in RTL) of the
-                     name, so the text block is a row shorter and the media area
-                     above is free to grow (its image is taller to match). -->
-                <div class="flex items-start gap-2">
-                  <h3 class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
-                    <a href="product-10509.html" data-product-title class="hover:text-primary transition-colors">قهوة عربى - 100 جم</a>
-                  </h3>
-                  <div class="flex flex-col items-end gap-0.5 shrink-0">
-                    
-                    <!-- Same marker-band price as the product page (Ahmed): the
-                         inline line-height pulls the yellow in shorter than the
-                         digits instead of a tall pill around them. -->
-                    <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-sm latin">EGP 155</span>
-                  </div>
+                <!-- Name, then the price under it (Mark, 2026-12-28; it sat
+                     beside the name since Ahmed, 2026-08-02). The name always
+                     reserves two lines, so prices line up across a row. -->
+                <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
+                  <a href="product-10509.html" data-product-title class="hover:text-primary transition-colors">قهوة عربى - 100 جم</a>
+                </h3>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <!-- Same marker-band price as the product page (Ahmed): the
+                       inline line-height pulls the yellow in shorter than the
+                       digits instead of a tall pill around them. -->
+                  <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 155</span>
+                  
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -760,21 +645,10 @@
                        brand's light surface with the CTA green as the ink, so
                        an item already in the cart reads as settled rather than
                        shouting as loudly as the button that put it there. -->
-                  <div data-card-stepper hidden
-                       class="card-stepper flex w-full min-w-0 items-center rounded-full h-11">
-                    <!-- The visible circle is the inner .stepper-face, NOT the
-                         button. The face is 36px, inset 4px like the product
-                         page's padded counter, while the button stays the
-                         full 44px of the control's height — the padding is
-                         painted, the tap target is not reduced. Shrinking the
-                         button itself would regress the audited 44px floor,
-                         and growing the control would resize the card on the
-                         add-button swap. -->
-                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
-                    <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
-                    <button type="button" data-card-step="1" aria-label="زيادة"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                  <div data-card-stepper hidden role="group" aria-label="العدد" class="mini-stepper mini-stepper--card">
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8V5h-1.6V3.9a.3.3 0 0 0-.3-.3h-2.2a.3.3 0 0 0-.3.3V5H9ZM4 6.25C4 5.56 4.56 5 5.25 5h13.5c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25H5.25C4.56 7.5 4 6.94 4 6.25ZM6 9h12l-.8 10.2A2 2 0 0 1 15.2 21H8.8a2 2 0 0 1-2-1.8L6 9ZM10 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75ZM14 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75Z"/></svg></span></button>
+                    <span data-card-qty class="latin">1</span>
+                    <button type="button" data-card-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
                   </div>
                 </div>
               </div>
@@ -782,8 +656,8 @@
           </article>
           <article class="product-card w-full" data-product data-cat="turkish-coffee-packed" data-price="308.0" data-id="10502" data-name="بن أبو عوف تركي ساده فاتح 200 جم" data-name-en="Light Roasted Plain Turkish Coffee 200 gm" data-image="images/abuauf/products/6223004765353-2-1.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
-              <a href="product-10502.html" class="product-card__media block relative bg-interaction-base aspect-square p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#163300] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">308</span> نقطة</span></span>
+              <a href="product-10502.html" class="product-card__media product-ratio block relative bg-white p-4">
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">308</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -792,21 +666,18 @@
                      class="mx-auto w-full h-full object-contain" loading="lazy" />
               </a>
               <div class="flex flex-col flex-1 gap-2 p-4">
-                <!-- Name and price share one row now (Ahmed, 2026-08-02): the
-                     price sits on the inline-start (the left in RTL) of the
-                     name, so the text block is a row shorter and the media area
-                     above is free to grow (its image is taller to match). -->
-                <div class="flex items-start gap-2">
-                  <h3 class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
-                    <a href="product-10502.html" data-product-title class="hover:text-primary transition-colors">بن أبو عوف تركي ساده فاتح 200 جم</a>
-                  </h3>
-                  <div class="flex flex-col items-end gap-0.5 shrink-0">
-                    
-                    <!-- Same marker-band price as the product page (Ahmed): the
-                         inline line-height pulls the yellow in shorter than the
-                         digits instead of a tall pill around them. -->
-                    <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-sm latin">EGP 308</span>
-                  </div>
+                <!-- Name, then the price under it (Mark, 2026-12-28; it sat
+                     beside the name since Ahmed, 2026-08-02). The name always
+                     reserves two lines, so prices line up across a row. -->
+                <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
+                  <a href="product-10502.html" data-product-title class="hover:text-primary transition-colors">بن أبو عوف تركي ساده فاتح 200 جم</a>
+                </h3>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <!-- Same marker-band price as the product page (Ahmed): the
+                       inline line-height pulls the yellow in shorter than the
+                       digits instead of a tall pill around them. -->
+                  <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 308</span>
+                  
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -830,21 +701,10 @@
                        brand's light surface with the CTA green as the ink, so
                        an item already in the cart reads as settled rather than
                        shouting as loudly as the button that put it there. -->
-                  <div data-card-stepper hidden
-                       class="card-stepper flex w-full min-w-0 items-center rounded-full h-11">
-                    <!-- The visible circle is the inner .stepper-face, NOT the
-                         button. The face is 36px, inset 4px like the product
-                         page's padded counter, while the button stays the
-                         full 44px of the control's height — the padding is
-                         painted, the tap target is not reduced. Shrinking the
-                         button itself would regress the audited 44px floor,
-                         and growing the control would resize the card on the
-                         add-button swap. -->
-                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
-                    <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
-                    <button type="button" data-card-step="1" aria-label="زيادة"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                  <div data-card-stepper hidden role="group" aria-label="العدد" class="mini-stepper mini-stepper--card">
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8V5h-1.6V3.9a.3.3 0 0 0-.3-.3h-2.2a.3.3 0 0 0-.3.3V5H9ZM4 6.25C4 5.56 4.56 5 5.25 5h13.5c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25H5.25C4.56 7.5 4 6.94 4 6.25ZM6 9h12l-.8 10.2A2 2 0 0 1 15.2 21H8.8a2 2 0 0 1-2-1.8L6 9ZM10 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75ZM14 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75Z"/></svg></span></button>
+                    <span data-card-qty class="latin">1</span>
+                    <button type="button" data-card-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
                   </div>
                 </div>
               </div>
@@ -852,8 +712,8 @@
           </article>
           <article class="product-card w-full" data-product data-cat="fresh-grounded-coffee" data-sizes="3" data-price="99.0" data-id="8558" data-name="بن برازيلى فاتح محوج - 100 جم" data-name-en="Light roasted blended Brazilian Coffee – 100 gm" data-image="images/abuauf/products/2000502000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
-              <a href="product-8558.html" class="product-card__media block relative bg-interaction-base aspect-square p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#163300] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">99</span> نقطة</span></span>
+              <a href="product-8558.html" class="product-card__media product-ratio block relative bg-white p-4">
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">99</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -862,21 +722,18 @@
                      class="mx-auto w-full h-full object-contain" loading="lazy" />
               </a>
               <div class="flex flex-col flex-1 gap-2 p-4">
-                <!-- Name and price share one row now (Ahmed, 2026-08-02): the
-                     price sits on the inline-start (the left in RTL) of the
-                     name, so the text block is a row shorter and the media area
-                     above is free to grow (its image is taller to match). -->
-                <div class="flex items-start gap-2">
-                  <h3 class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
-                    <a href="product-8558.html" data-product-title class="hover:text-primary transition-colors">بن برازيلى فاتح محوج - 100 جم</a>
-                  </h3>
-                  <div class="flex flex-col items-end gap-0.5 shrink-0">
-                    
-                    <!-- Same marker-band price as the product page (Ahmed): the
-                         inline line-height pulls the yellow in shorter than the
-                         digits instead of a tall pill around them. -->
-                    <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-sm latin">EGP 99</span>
-                  </div>
+                <!-- Name, then the price under it (Mark, 2026-12-28; it sat
+                     beside the name since Ahmed, 2026-08-02). The name always
+                     reserves two lines, so prices line up across a row. -->
+                <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
+                  <a href="product-8558.html" data-product-title class="hover:text-primary transition-colors">بن برازيلى فاتح محوج - 100 جم</a>
+                </h3>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <!-- Same marker-band price as the product page (Ahmed): the
+                       inline line-height pulls the yellow in shorter than the
+                       digits instead of a tall pill around them. -->
+                  <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 99</span>
+                  
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -900,21 +757,10 @@
                        brand's light surface with the CTA green as the ink, so
                        an item already in the cart reads as settled rather than
                        shouting as loudly as the button that put it there. -->
-                  <div data-card-stepper hidden
-                       class="card-stepper flex w-full min-w-0 items-center rounded-full h-11">
-                    <!-- The visible circle is the inner .stepper-face, NOT the
-                         button. The face is 36px, inset 4px like the product
-                         page's padded counter, while the button stays the
-                         full 44px of the control's height — the padding is
-                         painted, the tap target is not reduced. Shrinking the
-                         button itself would regress the audited 44px floor,
-                         and growing the control would resize the card on the
-                         add-button swap. -->
-                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
-                    <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
-                    <button type="button" data-card-step="1" aria-label="زيادة"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                  <div data-card-stepper hidden role="group" aria-label="العدد" class="mini-stepper mini-stepper--card">
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8V5h-1.6V3.9a.3.3 0 0 0-.3-.3h-2.2a.3.3 0 0 0-.3.3V5H9ZM4 6.25C4 5.56 4.56 5 5.25 5h13.5c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25H5.25C4.56 7.5 4 6.94 4 6.25ZM6 9h12l-.8 10.2A2 2 0 0 1 15.2 21H8.8a2 2 0 0 1-2-1.8L6 9ZM10 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75ZM14 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75Z"/></svg></span></button>
+                    <span data-card-qty class="latin">1</span>
+                    <button type="button" data-card-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
                   </div>
                 </div>
               </div>
@@ -922,8 +768,8 @@
           </article>
           <article class="product-card w-full" data-product data-cat="fresh-grounded-coffee" data-sizes="4" data-price="99.0" data-id="6264" data-name="بن برازيلي محوج وسط - 100 جم" data-name-en="Medium Roasted blended Brazilian Coffee – 100gm" data-image="images/abuauf/products/2000503000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
-              <a href="product-6264.html" class="product-card__media block relative bg-interaction-base aspect-square p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#163300] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">99</span> نقطة</span></span>
+              <a href="product-6264.html" class="product-card__media product-ratio block relative bg-white p-4">
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" /><span><span class="latin">99</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -932,21 +778,18 @@
                      class="mx-auto w-full h-full object-contain" loading="lazy" />
               </a>
               <div class="flex flex-col flex-1 gap-2 p-4">
-                <!-- Name and price share one row now (Ahmed, 2026-08-02): the
-                     price sits on the inline-start (the left in RTL) of the
-                     name, so the text block is a row shorter and the media area
-                     above is free to grow (its image is taller to match). -->
-                <div class="flex items-start gap-2">
-                  <h3 class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
-                    <a href="product-6264.html" data-product-title class="hover:text-primary transition-colors">بن برازيلي محوج وسط - 100 جم</a>
-                  </h3>
-                  <div class="flex flex-col items-end gap-0.5 shrink-0">
-                    
-                    <!-- Same marker-band price as the product page (Ahmed): the
-                         inline line-height pulls the yellow in shorter than the
-                         digits instead of a tall pill around them. -->
-                    <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-sm latin">EGP 99</span>
-                  </div>
+                <!-- Name, then the price under it (Mark, 2026-12-28; it sat
+                     beside the name since Ahmed, 2026-08-02). The name always
+                     reserves two lines, so prices line up across a row. -->
+                <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
+                  <a href="product-6264.html" data-product-title class="hover:text-primary transition-colors">بن برازيلي محوج وسط - 100 جم</a>
+                </h3>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <!-- Same marker-band price as the product page (Ahmed): the
+                       inline line-height pulls the yellow in shorter than the
+                       digits instead of a tall pill around them. -->
+                  <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 99</span>
+                  
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -970,21 +813,10 @@
                        brand's light surface with the CTA green as the ink, so
                        an item already in the cart reads as settled rather than
                        shouting as loudly as the button that put it there. -->
-                  <div data-card-stepper hidden
-                       class="card-stepper flex w-full min-w-0 items-center rounded-full h-11">
-                    <!-- The visible circle is the inner .stepper-face, NOT the
-                         button. The face is 36px, inset 4px like the product
-                         page's padded counter, while the button stays the
-                         full 44px of the control's height — the padding is
-                         painted, the tap target is not reduced. Shrinking the
-                         button itself would regress the audited 44px floor,
-                         and growing the control would resize the card on the
-                         add-button swap. -->
-                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="w-4 h-4" data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>
-                    <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
-                    <button type="button" data-card-step="1" aria-label="زيادة"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button>
+                  <div data-card-stepper hidden role="group" aria-label="العدد" class="mini-stepper mini-stepper--card">
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span data-line-dec-trash hidden><svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8V5h-1.6V3.9a.3.3 0 0 0-.3-.3h-2.2a.3.3 0 0 0-.3.3V5H9ZM4 6.25C4 5.56 4.56 5 5.25 5h13.5c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25H5.25C4.56 7.5 4 6.94 4 6.25ZM6 9h12l-.8 10.2A2 2 0 0 1 15.2 21H8.8a2 2 0 0 1-2-1.8L6 9ZM10 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75ZM14 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75Z"/></svg></span></button>
+                    <span data-card-qty class="latin">1</span>
+                    <button type="button" data-card-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button>
                   </div>
                 </div>
               </div>

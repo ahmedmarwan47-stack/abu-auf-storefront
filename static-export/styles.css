@@ -17,6 +17,11 @@
 
 /* Font variables referenced by the Tailwind fontFamily tokens. */
 :root {
+  /* One product-image ratio site-wide (Mark, 2026-12-28): a little
+     landscape, 4:3, instead of the 1:1 that read too big. Every product
+     image box — cards, offer cards, rail cards, cart suggestions, the
+     product/offer page gallery — takes its shape from .product-ratio. */
+  --product-ratio: 4 / 3;
   --font-arabic: "Baloo Bhaijaan 2", system-ui, sans-serif;
   --font-latin: "Inter", system-ui, sans-serif;
   /* Back-compat aliases for markup not yet rebuilt. */
@@ -574,7 +579,7 @@ select {
 }
 .carousel-dot.is-active {
   width: 28px;
-  background-color: #163300;
+  background-color: #185039;
 }
 @media (prefers-reduced-motion: reduce) {
   .carousel-dot {
@@ -783,68 +788,163 @@ select {
   color: #454b45;
 }
 
-/* --- Compact stepper + card ----------------------------------------------
-   One 32px stepper for every tight place: the cart lines, the cards in the
-   cart, the bundle's flavours. − is bare, + carries the CTA fill, + sits on
-   the right in both languages (the ltr rule for [data-*-stepper] below). The
-   visible circle is 32px; ::after carries the press area to 44. */
+/* --- The quantity stepper: ONE look, everywhere ---------------------------
+   Mark, 2026-12-24: "unify this counter style in all the counters", and its
+   SIZE may scale with the placement. The reference is the cart page line: a
+   white pill with a 1px divider border and padding, a BARE − (grey trash at
+   quantity 1), a plain digit, and a solid CTA-green + circle. Every counter on
+   the site wears these classes — cart drawer, cart page, product page and its
+   sticky bar, product cards, the bundle builder.
+
+   The look lives in the rules; the SIZE lives in five custom properties, so a
+   placement scales the whole control by setting variables, never by
+   restyling it:
+     --step   circle diameter        --pad  inner padding
+     --gap    space between parts    --glyph  icon size
+     --num    digit font size
+   Modifiers:
+     (default)              32px circles, 42px tall — cart lines, sticky bar
+     .mini-stepper--sm      28px circles, 36px tall — tight grids (bundle)
+     .mini-stepper--lg      44px circles, 54px tall — beside the product
+                            page's 54px buy button
+     .mini-stepper--embed   no pill: a flat strip across the foot of its card,
+                            divided off by a hairline (bundle flavours)
+     .mini-stepper--card    compact, on the start side (right in Arabic), 44px
+                            tall — the card's swap-in for the add button
+                            (Mark, 2026-12-28; was full width), locked to the
+                            button's height so the card never resizes on the
+                            swap (DESIGN-NOTES §8)
+   Whatever the circle, ::after carries the press area to 44px, so the
+   audited tap floor never shrinks with the paint. + sits on the right in both
+   languages (the ltr rule for [data-*-stepper] below). */
 .mini-stepper {
+  --step: 32px;
+  --pad: 4px;
+  --gap: 4px;
+  --glyph: 14px;
+  --num: 14px;
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--gap);
   direction: ltr;
-  height: 34px;
-  border: 1px solid #d5dad1;
+  padding: var(--pad);
+  border: 1px solid #d9d9d9;
   border-radius: 9999px;
   background: #fff;
+  color: #062a1c;
 }
-.mini-stepper--line {
-  width: 100px;
+@media (min-width: 640px) {
+  .mini-stepper {
+    --gap: 12px;
+  }
 }
 .mini-stepper > span,
 .mini-stepper > output {
   min-width: 16px;
   color: #062a1c;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 700;
+  font-size: var(--num);
+  line-height: 1.4;
+  font-weight: 400;
   text-align: center;
+  flex: none;
 }
 .mini-step {
   position: relative;
   display: grid;
   place-items: center;
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: var(--step);
+  height: var(--step);
   border-radius: 9999px;
-  color: #163300;
-  transition: background-color 0.16s var(--ease-out), opacity 0.16s var(--ease-out);
+  color: #062a1c;
+  transition: background-color 0.16s var(--ease-out), opacity 0.16s var(--ease-out),
+    transform 0.16s var(--ease-out);
 }
+/* Grows the press area to 44px around any circle size (0 at 44 itself). */
 .mini-step::after {
   content: "";
   position: absolute;
-  inset: -6px;
+  inset: min(0px, calc((var(--step) - 44px) / 2));
 }
 .mini-step > span {
-  width: 16px;
-  height: 16px;
+  width: var(--glyph);
+  height: var(--glyph);
+}
+/* The trash that replaces − at quantity 1 is grey, not error red (Ahmed,
+   2026-07-26): removing a line is ordinary, reversible editing. 6.39:1. */
+.mini-step [data-line-dec-trash] {
+  color: #5f5f5f;
 }
 .mini-step--plus {
-  background: #163300;
+  background: #185039;
   color: #fff;
 }
 .mini-step:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
+.mini-step:not(:disabled):active {
+  transform: scale(0.9);
+}
 @media (hover: hover) {
   .mini-step:not(.mini-step--plus):not(:disabled):hover {
-    background: rgba(22, 51, 0, 0.08);
+    background: rgba(24, 80, 57, 0.08);
   }
   .mini-step--plus:not(:disabled):hover {
-    background: #185039;
+    background: #14432f;
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mini-step {
+    transition: none;
+  }
+  .mini-step:not(:disabled):active {
+    transform: none;
+  }
+}
+
+/* Sizes. Two classes (0,2,0) so they beat the sm: gap bump above. */
+.mini-stepper.mini-stepper--sm {
+  --step: 28px;
+  --pad: 3px;
+  --gap: 4px;
+  --glyph: 12px;
+  --num: 13px;
+}
+.mini-stepper.mini-stepper--lg {
+  --step: 44px;
+  --glyph: 18px;
+  --num: 16px;
+}
+.mini-stepper--lg > span {
+  min-width: 2.5ch;
+}
+/* Built into its card instead of sitting on it (Mark, 2026-12-28): no
+   outline or pill, a hairline above, − and + pushed to the corners and the
+   number between. The host card positions it (see .offer-cell). */
+.mini-stepper.mini-stepper--embed {
+  --gap: 0px;
+  display: flex;
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #eef0ec;
+  border-radius: 0;
+  background: transparent;
+  padding: 6px 8px;
+}
+.mini-stepper--embed > output,
+.mini-stepper--embed > span {
+  flex: 1 1 auto;
+  font-weight: 600;
+}
+.mini-stepper.mini-stepper--card {
+  --step: 34px;
+  height: 44px;
+  width: min(136px, 100%);
+}
+.mini-stepper--card > span {
+  min-width: 2ch;
 }
 
 .upsell-track {
@@ -875,12 +975,13 @@ select {
 .mini-card__media {
   position: relative;
   align-self: stretch;
-  height: 84px;
   margin-bottom: 20px;
 }
 .mini-card__media img {
+  display: block;
   width: 100%;
-  height: 76px;
+  height: auto;
+  aspect-ratio: var(--product-ratio);
   object-fit: contain;
 }
 .mini-card__fav {
@@ -892,7 +993,7 @@ select {
   place-items: center;
   width: 28px;
   height: 28px;
-  color: #163300;
+  color: #185039;
 }
 .mini-card__fav > svg {
   width: 18px;
@@ -999,7 +1100,7 @@ select {
   /* Selected: ink, weight, a filled glyph and a 3px bar on the top edge. Never
      a background wash, which is what a press looks like (CLAUDE.md rule 8). */
   .bottom-nav__tab.is-active {
-    color: #163300;
+    color: #185039;
     font-weight: 700;
   }
   .bottom-nav__tab.is-active::before {
@@ -1009,7 +1110,7 @@ select {
     width: 32px;
     height: 3px;
     border-radius: 0 0 4px 4px;
-    background: #163300;
+    background: #185039;
   }
   .bottom-nav__tab:not(.is-active) [data-set="solid"],
   .bottom-nav__tab.is-active [data-set="line"] {
@@ -1024,7 +1125,7 @@ select {
   .bottom-nav__tab--cart {
     justify-content: flex-end;
     padding-bottom: 7px;
-    color: #163300;
+    color: #185039;
     font-weight: 700;
   }
   .bottom-nav__tab--cart .bottom-nav__icon {
@@ -1036,7 +1137,7 @@ select {
     border: 4px solid #fff;
     border-radius: 9999px;
     background: #edc843;
-    color: #163300;
+    color: #185039;
     box-shadow: 0 -4px 12px -4px rgba(6, 42, 28, 0.28);
     transition: background-color 0.16s var(--ease-out);
   }
@@ -1067,7 +1168,7 @@ select {
     padding-inline: 4px;
     border-radius: 9999px;
     background: #edc843;
-    color: #163300;
+    color: #185039;
     font-size: 12px;
     line-height: 16px;
     font-weight: 700;
@@ -1080,7 +1181,7 @@ select {
     min-width: 22px;
     height: 22px;
     border: 2px solid #fff;
-    background: #163300;
+    background: #185039;
     color: #fff;
   }
 
@@ -1103,6 +1204,46 @@ select {
     visibility: visible;
     transform: none;
     transition: opacity 0.18s var(--ease-out), transform 0.24s var(--ease-out);
+  }
+  /* المزيد as a bottom sheet (Mark, 2026-12-28): content height, capped,
+     rising from behind the tab bar, with the page dimmed above it. The scrim
+     is the sheet's own child, so a tap on the dimmed page is a [data-close]
+     tap. It covers only what is ABOVE the sheet (never the sheet, never the
+     tab bar, which stays live). No negative z-index: that painted it out of
+     sight. */
+  .nav-panel.nav-panel--sheet {
+    top: auto;
+    max-height: min(75dvh, 560px);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
+    opacity: 1;
+    transform: translateY(calc(100% + var(--tabbar)));
+    transition: transform 0.3s var(--ease-out), visibility 0s 0.3s;
+  }
+  .nav-panel.nav-panel--sheet.is-open {
+    transform: none;
+    transition: transform 0.32s var(--ease-out);
+  }
+  .nav-sheet-scrim {
+    position: absolute;
+    inset-inline: 0;
+    top: -100vh;
+    bottom: 100%;
+    background: rgba(6, 42, 28, 0.45);
+    opacity: 0;
+    transition: opacity 0.25s var(--ease-out);
+  }
+  .nav-panel--sheet.is-open .nav-sheet-scrim {
+    opacity: 1;
+  }
+  .nav-sheet-grab {
+    align-self: center;
+    flex: none;
+    width: 40px;
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 9999px;
+    background: #d9d9d9;
   }
   html.tab-open [data-sticky-actions] {
     visibility: hidden;
@@ -1145,7 +1286,10 @@ select {
 @media (prefers-reduced-motion: reduce) {
   .bottom-nav,
   .nav-panel,
-  .nav-panel.is-open {
+  .nav-panel.is-open,
+  .nav-panel.nav-panel--sheet,
+  .nav-panel.nav-panel--sheet.is-open,
+  .nav-sheet-scrim {
     transition: none;
   }
 }
@@ -1403,10 +1547,10 @@ body.no-scroll {
   inset-block: 0;
   inset-inline-start: 0;
   width: 4px;
-  background: #163300;
+  background: #185039;
 }
 .search-opt.is-active .search-opt__name {
-  color: #163300;
+  color: #185039;
 }
 
 /* Scope chips: selected is filled ink with white text, hover on an unselected
@@ -1419,7 +1563,7 @@ body.no-scroll {
   background-color: #d5dad1;
 }
 .search-scope[aria-pressed="true"] {
-  background-color: #163300;
+  background-color: #185039;
   color: #ffffff;
   font-weight: 700;
 }
@@ -1611,7 +1755,7 @@ fieldset {
     display: none;
   }
   .tabs-chips .tab-btn.is-active {
-    background-color: #163300;
+    background-color: #185039;
     color: #fff;
   }
 }
@@ -1698,11 +1842,11 @@ fieldset {
 /* Wallet CREDIT — money landing in the wallet. Brand green, the "good money"
    colour the wallet card and discount chips already use. */
 .toast--wallet {
-  border-color: #163300;
+  border-color: #185039;
 }
 .toast--wallet .toast__icon {
-  color: #163300;
-  background: rgba(22, 51, 0, 0.12);
+  color: #185039;
+  background: rgba(24, 80, 57, 0.12);
 }
 /* Wallet SPEND — the balance applied against a bill. Accent gold, this site's
    price/amount colour, so a spend reads as an amount moving, not a win. */
@@ -1722,11 +1866,11 @@ fieldset {
   background: rgba(107, 114, 128, 0.14);
 }
 .toast--cart {
-  border-color: #163300;
+  border-color: #185039;
 }
 .toast--cart .toast__icon {
-  color: #163300;
-  background: rgba(22, 51, 0, 0.12);
+  color: #185039;
+  background: rgba(24, 80, 57, 0.12);
 }
 
 /* --------------------------------------------------------------------------
@@ -1855,7 +1999,7 @@ fieldset {
 }
 .mega-cat:hover,
 .mega-cat[data-active="true"] {
-  color: #163300;
+  color: #185039;
 }
 .mega-cat__thumb {
   transition: box-shadow 0.2s var(--ease-out);
@@ -1980,8 +2124,8 @@ fieldset {
   background: rgba(255, 255, 255, 0.12);
 }
 .mega-toggle[aria-expanded="true"] {
-  background: #163300;
-  border-color: #163300;
+  background: #185039;
+  border-color: #185039;
 }
 
 /* --- Search + cart, elevated and along for the ride ----------------------
@@ -2139,8 +2283,15 @@ fieldset {
 .product-card__frame {
   transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
 }
+.product-ratio {
+  aspect-ratio: var(--product-ratio);
+}
+/* Products sit on WHITE in their cards too (Mark, 2026-12-28), matching the
+   product page; a hairline under the photo keeps it from running into the
+   name and price on the same white card. */
 .product-card__media {
   overflow: hidden;
+  border-bottom: 1px solid #eef0ec;
 }
 .product-card__media img {
   transition: transform 0.35s var(--ease-out);
@@ -2550,12 +2701,12 @@ input[type="tel"] {
   width: 10px;
   height: 10px;
   border-radius: 9999px;
-  background: #163300;
+  background: #185039;
   transform: scale(0);
   transition: transform 0.18s var(--ease-out);
 }
 input:checked + span .radio-dot {
-  border-color: #163300;
+  border-color: #185039;
 }
 input:checked + span .radio-dot::after {
   transform: scale(1);
@@ -2586,7 +2737,7 @@ input:checked + .radio-card-accent {
 
    The card is #E9F3E6 (see wallet_toggle). The off-state track is the brand
    ink at 22% on that tint, which reads as a recess rather than a second
-   colour; the on-state is solid #163300, the same "active" ink the rest of the
+   colour; the on-state is solid #185039, the same "active" ink the rest of the
    site uses, and NOT a green — next to a green card and a green balance, a
    green switch would stop reading as state and start reading as decoration. */
 /* Minimised to a single row (Ahmed, 2026-08-04): title + balance on one line.
@@ -2609,7 +2760,7 @@ input:checked + .radio-card-accent {
   width: 46px;
   height: 26px;
   border-radius: 9999px;
-  background: rgba(22, 51, 0, 0.22);
+  background: rgba(24, 80, 57, 0.22);
   transition: background 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .switch__knob {
@@ -2633,7 +2784,7 @@ input:checked + .radio-card-accent {
    meant to prevent. */
 [data-switch]:checked ~ .switch,
 [data-switch]:checked ~ * .switch {
-  background: #163300;
+  background: #185039;
 }
 /* The knob is positioned with `inset-inline-start`, so it starts on the
    correct edge in both directions; only the travel needs mirroring. */
@@ -2650,7 +2801,7 @@ input:checked + .radio-card-accent {
    keyboard for anyone who cannot see where focus is. */
 [data-switch]:focus-visible ~ .switch,
 [data-switch]:focus-visible ~ * .switch {
-  outline: 2px solid #163300;
+  outline: 2px solid #185039;
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2726,7 +2877,7 @@ input:checked + .radio-card-accent {
   max-width: 14ch;
 }
 .opt-meta.is-prompt {
-  color: #163300;
+  color: #185039;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -2748,11 +2899,11 @@ input:checked + .radio-card-accent {
    with it when that decision lands. */
 .store-option:hover,
 .sched-chip:hover {
-  border-color: #163300;
+  border-color: #185039;
 }
 .store-option.is-active,
 .sched-chip.is-active {
-  border-color: #163300;
+  border-color: #185039;
   background: #e9f3e6;
 }
 .sched-chip {
@@ -2765,7 +2916,7 @@ input:checked + .radio-card-accent {
    shopper loses the target they were aiming at. `pointer-events: none` on top
    of `disabled` so a press cannot sneak through the icon child. */
 .sched-arrow:hover:not(.is-disabled) {
-  border-color: #163300;
+  border-color: #185039;
   background: #e9f3e6;
 }
 .sched-arrow.is-disabled {
@@ -2783,25 +2934,6 @@ input:checked + .radio-card-accent {
   .radio-dot::after {
     transition: none;
   }
-}
-
-/* --- Card quantity stepper ----------------------------------------------
-   Replaces the add button once the product is in the cart. Sized to the add
-   button it stands in for (h-11), so the card does not resize on the swap.
-
-   Restyled to the product page's counter language (Ahmed, 2026-07-22): white
-   surface, quiet −, and the + carrying the CTA fill — the "more" affordance
-   is the loud one, everything else settles. One deliberate difference from
-   the product-page counter: NO padding between container and buttons. The
-   control is locked to h-11 so the card never resizes on the swap, and inner
-   padding could only come out of the buttons' 44px tap height, which is an
-   audited floor. Colour lives here rather than in the markup because it is
-   one decision about one component, and the Play CDN makes opacity-modified
-   arbitrary colours unreliable. */
-.card-stepper {
-  background: #ffffff;
-  border: 1px solid #d5dad1;
-  color: #163300;
 }
 
 /* --- Quantity steppers always read − … + , left to right ------------------
@@ -2835,35 +2967,6 @@ input:checked + .radio-card-accent {
 [data-offer-stepper] {
   direction: ltr;
 }
-/* All paint goes on the inner .stepper-face, never the button: the face is
-   the 36px circle that shows the 4px inset the other counters get from real
-   container padding, while the button behind it keeps the full 44px hit
-   area. Painting the button would draw the fill edge-to-edge and the inset
-   would vanish. */
-.card-stepper .stepper-face {
-  transition: background-color 0.16s var(--ease-out);
-}
-.card-stepper button:hover .stepper-face {
-  background: rgba(22, 51, 0, 0.08);
-}
-.card-stepper [data-card-step="1"] .stepper-face {
-  background: #163300;
-  color: #ffffff;
-}
-.card-stepper [data-card-step="1"]:hover .stepper-face {
-  background: #185039;
-}
-.card-stepper [data-card-qty] {
-  color: #062a1c;
-  transform-origin: center;
-}
-.card-stepper button {
-  transition: transform 0.16s var(--ease-out);
-}
-.card-stepper button:active {
-  transform: scale(0.9);
-}
-
 /* --- Primary nav underline ----------------------------------------------
    Two states that must not look alike.
 
@@ -3090,6 +3193,14 @@ input:checked + .radio-card-accent {
    it hugs the same edge the old ring did without touching layout. The
    unselected thumbs also sit at reduced opacity, so the chosen one reads as
    lit rather than merely ringed. */
+/* Product photos sit on WHITE on the product and offer pages (Mark,
+   2026-12-28), not the #EDEFEB card plate; a hairline drawn inside the box
+   (inset shadow, so no size change) keeps the white plate from dissolving
+   into the white page. */
+.gallery-plate,
+.gallery-thumb {
+  box-shadow: inset 0 0 0 1px #e6e8e3;
+}
 .gallery-thumb {
   outline: 2px solid transparent;
   outline-offset: -2px;
@@ -3102,7 +3213,7 @@ input:checked + .radio-card-accent {
   opacity: 1;
 }
 .gallery-thumb[aria-pressed="true"] {
-  outline-color: #163300;
+  outline-color: #185039;
   opacity: 1;
 }
 .gallery-thumb:active {
@@ -3219,7 +3330,7 @@ input:checked + .radio-card-accent {
   top: -100px;
   padding: 12px 20px;
   border-radius: 0 0 12px 12px;
-  background-color: #163300;
+  background-color: #185039;
   color: #fff;
   font-weight: 600;
   font-size: 14px;
@@ -3245,7 +3356,7 @@ input:checked + .radio-card-accent {
    `outline-none` needs the same treatment or it is invisible to a keyboard —
    unless the control keeps a permanent visible border of its own and opts out
    deliberately, as the footer newsletter field does (see its note below). */
-/* The ring is the brand's own ink (#163300), not the #4aa948 it used to be —
+/* The ring is the brand's own ink (#185039), not the #4aa948 it used to be —
    a bright mid-green that appears NOWHERE in the Abu Auf palette (not in
    tailwind.config.js, not in ABUAUF-BRAND-STYLES.md) and was left over from
    the OrderBase template. Ahmed: too bright, make it darker.
@@ -3254,8 +3365,8 @@ input:checked + .radio-card-accent {
    Focus indicators need 3:1 against what they sit on (WCAG 2.2, 1.4.11), and
    this ring lands on wildly different surfaces:
 
-       on white          #163300 alone   15.9:1   fine
-       on brand green    #163300 alone    1.63:1  INVISIBLE
+       on white          #185039 alone   15.9:1   fine
+       on brand green    #185039 alone    1.63:1  INVISIBLE
        on the yellow cart button          8.6:1   fine
 
    So a flat dark ring would have traded a garish ring for an unusable one on
@@ -3278,7 +3389,7 @@ input:checked + .radio-card-accent {
    property out keeps a pill a pill and a 12px field a 12px field, focused or
    not, without hand-listing every radius in use across the site. */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid #163300;
+  outline: 2px solid #185039;
   outline-offset: 2px;
   box-shadow: 0 0 0 2px #ffffff;
 }
@@ -3305,7 +3416,7 @@ input:checked + .radio-card-accent {
    darken their OWN resting border on focus instead of ALSO drawing the global
    ring above — with both active a field showed two borders: its own (turned
    cta-green) plus the ring's 2px-offset outline and white halo sitting just
-   outside it. The colour change alone (#D9D9D9 -> #163300) already satisfies
+   outside it. The colour change alone (#D9D9D9 -> #185039) already satisfies
    1.4.11 non-text contrast, so the ring is redundant here and reads as a
    second border. Matched on the shared `focus:border-cta` utility rather than
    a new class, so every field using that utility is covered without touching
@@ -3331,7 +3442,7 @@ input:checked + .radio-card-accent {
    pseudo-class carries the weight, `:where()` zeroes its own contents — so
    they TIE and the global rule, emitted later, wins. On a real focus-visible
    focus (a click or Tab, NOT a programmatic .focus()) the input therefore drew
-   the #163300 outline + white halo INSIDE the field's border. `outline-none`
+   the #185039 outline + white halo INSIDE the field's border. `outline-none`
    silently lost that tie; this rule wins it back at (0,1,1) and kills the
    box-shadow too, the same move [class*="focus:border-cta"] and the search
    field make. The field keeps its permanent `border-2`, so it is never
@@ -3414,12 +3525,6 @@ input:checked + .radio-card-accent {
   }
   /* flyTo() bails out entirely here, so the ghost rules never come into
      play — these are the ones that can still be seen. */
-  .card-stepper button {
-    transition: none;
-  }
-  .card-stepper button:active {
-    transform: none;
-  }
   .tab-btn::after {
     transition: none;
   }
@@ -3519,15 +3624,15 @@ input:checked + .radio-card-accent {
 }
 @keyframes walletCardGlow {
   0% {
-    box-shadow: 0 0 0 0 rgba(22, 51, 0, 0), 0px 4px 24px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 0 0 0 rgba(24, 80, 57, 0), 0px 4px 24px rgba(0, 0, 0, 0.08);
     transform: translateY(0);
   }
   22% {
-    box-shadow: 0 0 0 4px rgba(52, 104, 83, 0.45), 0px 12px 34px rgba(22, 51, 0, 0.22);
+    box-shadow: 0 0 0 4px rgba(52, 104, 83, 0.45), 0px 12px 34px rgba(24, 80, 57, 0.22);
     transform: translateY(-4px);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(22, 51, 0, 0), 0px 4px 24px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 0 0 0 rgba(24, 80, 57, 0), 0px 4px 24px rgba(0, 0, 0, 0.08);
     transform: translateY(0);
   }
 }
@@ -3540,14 +3645,14 @@ input:checked + .radio-card-accent {
   z-index: 130;
   pointer-events: none;
   transform: translate(-50%, 0);
-  background: #163300;
+  background: #185039;
   color: #fff;
   font-weight: 800;
   font-size: 15px;
   line-height: 1;
   padding: 7px 12px;
   border-radius: 9999px;
-  box-shadow: 0px 6px 16px rgba(22, 51, 0, 0.35);
+  box-shadow: 0px 6px 16px rgba(24, 80, 57, 0.35);
   white-space: nowrap;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3564,15 +3669,15 @@ input:checked + .radio-card-accent {
 }
 .tier-card[data-current] {
   background: #edefeb;
-  border-color: #163300;
-  box-shadow: inset 0 0 0 1px #163300;
+  border-color: #185039;
+  box-shadow: inset 0 0 0 1px #185039;
   color: #062a1c;
 }
 .tier-card__dot {
   background: #cfd3cb;
 }
 .tier-card[data-current] .tier-card__dot {
-  background: #163300;
+  background: #185039;
 }
 
 /* ===============================================================
@@ -3611,10 +3716,10 @@ input:checked + .radio-card-accent {
   z-index: 0;
 }
 .track-step__conn.is-filled {
-  background: #163300;
+  background: #185039;
 }
 .track-step__conn.is-active {
-  background: linear-gradient(90deg, #163300 0%, #163300 38%, #4c9a2a 50%, #163300 62%, #163300 100%);
+  background: linear-gradient(90deg, #185039 0%, #185039 38%, #4c9a2a 50%, #185039 62%, #185039 100%);
   background-size: 250% 100%;
   animation: trackFlow 1.4s linear infinite;
 }
@@ -3651,7 +3756,7 @@ input:checked + .radio-card-accent {
   position: absolute;
   inset: -6px;
   border-radius: 9999px;
-  background: conic-gradient(from 0deg, rgba(22, 51, 0, 0) 0deg 200deg, #4c9a2a 320deg, #163300 360deg);
+  background: conic-gradient(from 0deg, rgba(24, 80, 57, 0) 0deg 200deg, #4c9a2a 320deg, #185039 360deg);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
           mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
   animation: trackSpin 0.9s linear infinite;
@@ -3671,7 +3776,7 @@ input:checked + .radio-card-accent {
   height: 16px;
   padding: 3px;
   border-radius: 9999px;
-  background: #163300;
+  background: #185039;
   color: #fff;
   box-shadow: 0 0 0 2px #fff;
 }
@@ -3786,7 +3891,7 @@ input:checked + .radio-card-accent {
   cursor: pointer;
 }
 .note-filled:hover {
-  border-color: #163300;
+  border-color: #185039;
   background: #fafcf9;
 }
 
@@ -3803,7 +3908,7 @@ input:checked + .radio-card-accent {
 .otp-box:focus,
 .otp-box.is-filled {
   background: #fff;
-  border-color: #163300;
+  border-color: #185039;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3815,7 +3920,7 @@ input:checked + .radio-card-accent {
   }
   .track-step.is-now .track-step__art {
     transform: none;
-    box-shadow: inset 0 0 0 2px #163300;
+    box-shadow: inset 0 0 0 2px #185039;
   }
 }
 
@@ -3859,149 +3964,237 @@ input:checked + .radio-card-accent {
    bundle_card() in components.py, initOffer() in scripts.js.
    =================================================================== */
 
-/* Two flavours to a row at every width (Ahmed, 2026-12-22), every card the
-   same size: an odd last one keeps its half and leaves the other empty (Mark,
-   2026-12-23). The card lays itself out from its OWN width: see _row() in
-   offer.py. */
+/* Flavours as same-size outlined white boxes, straight on the page — no
+   panel around them (Mark, 2026-12-28): two to a row below 360px, three from
+   there up. A short last row is CENTRED, never stretched — Mark's pick for
+   the odd five-flavour offer — so flex-wrap, not grid, with a basis that
+   keeps every box the same width. */
 .offer-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: 8px;
+  --cols: 2;
+  --gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
 }
-.offer-row {
-  container-type: inline-size;
-  /* No outline until it is picked (Ahmed, 2026-12-23): on phones the card is
-     the light grey of the desktop panel, at lg it is white on that panel. */
-  border: 1px solid transparent;
-  border-radius: 16px;
-  background: #f7f7f7;
-  transition: border-color 0.2s var(--ease-out);
-}
-@media (min-width: 1024px) {
-  .offer-row {
-    background: #fff;
+@media (min-width: 360px) {
+  .offer-grid {
+    --cols: 3;
   }
 }
+/* All on one line whenever they fit (Mark, 2026-12-28): ~110px a box, so an
+   offer of four needs 440px, five 550, six 660. Queried on the list's own
+   width, so the desktop side column and a full-width tablet each decide for
+   themselves. Seven or more always wrap. */
+.offer-grid {
+  container: offer-grid / inline-size;
+}
+@container offer-grid (min-width: 440px) {
+  .offer-grid:has(> .offer-row:nth-child(4):last-child) > .offer-row { --cols: 4; }
+}
+@container offer-grid (min-width: 550px) {
+  .offer-grid:has(> .offer-row:nth-child(5):last-child) > .offer-row { --cols: 5; }
+  /* ~104px a box: keep the phone sizes, or "شيكولاتة بيضاء" clips at 1280+. */
+  .offer-grid:has(> .offer-row:nth-child(5):last-child) .offer-name { font-size: 13px; line-height: 18px; }
+  .offer-grid:has(> .offer-row:nth-child(5):last-child) .offer-cell > img { width: 44px; height: 44px; }
+}
+@container offer-grid (min-width: 660px) {
+  .offer-grid:has(> .offer-row:nth-child(6):last-child) > .offer-row { --cols: 6; }
+  /* ~104px a box: keep the phone sizes, or "شيكولاتة بيضاء" clips at 1280+. */
+  .offer-grid:has(> .offer-row:nth-child(6):last-child) .offer-name { font-size: 13px; line-height: 18px; }
+  .offer-grid:has(> .offer-row:nth-child(6):last-child) .offer-cell > img { width: 44px; height: 44px; }
+}
+.offer-row {
+  position: relative;
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e6e8e3;
+  border-radius: 12px;
+  transition: border-color 0.2s var(--ease-out);
+}
 .offer-cell {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 4px 8px;
-  padding: 8px;
+  gap: 6px;
+  padding: 12px 8px;
+  text-align: center;
+}
+/* The counter strip runs edge to edge along the foot of the box. */
+.offer-cell {
+  padding-bottom: 0;
+}
+.offer-cell > .mini-stepper--embed {
+  align-self: stretch;
+  width: auto;
+  margin-inline: -8px;
+  margin-top: 2px;
+  border-end-start-radius: 11px;
+  border-end-end-radius: 11px;
 }
 .offer-cell > img {
-  grid-row: span 2;
-  width: 48px;
-  height: 48px;
-  padding: 2px;
-  border-radius: 12px;
-  background: #edefeb;
+  width: 44px;
+  height: 44px;
   object-fit: contain;
 }
 .offer-name {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: #062a1c;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 600;
-}
-.offer-cell .mini-stepper {
-  width: 100%;
-}
-/* 320px phones: the name takes the card's width, photo and stepper under it. */
-@container (max-width: 148px) {
-  .offer-cell {
-    grid-template-columns: 36px minmax(0, 1fr);
-    gap: 4px 6px;
-  }
-  .offer-name {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-  .offer-cell > img {
-    grid-row: 2;
-    width: 36px;
-    height: 36px;
-  }
-}
-/* Room for one line: the desktop column. */
-@container (min-width: 250px) {
-  .offer-cell {
-    grid-template-columns: 56px minmax(0, 1fr) 104px;
-    gap: 12px;
-  }
-  .offer-cell > img {
-    grid-row: auto;
-    width: 56px;
-    height: 56px;
-  }
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
 }
 @media (min-width: 1280px) {
+  .offer-cell > img {
+    width: 52px;
+    height: 52px;
+  }
   .offer-name {
-    font-size: 16px;
-    line-height: 24px;
+    font-size: 15px;
+    line-height: 22px;
   }
 }
 
-/* A flavour card with units in the mix is SELECTED, and selected is painted
-   the way CLAUDE.md rule 8 requires — the card gains an ink outline and
-   the name goes bold — never a background wash, which is what
-   hover uses elsewhere. The card itself has no hover state: its buttons do. */
+/* A flavour with units in the mix is SELECTED, painted per CLAUDE.md rule 8:
+   an ink outline and the name in bold, never a background wash (that is
+   what hover uses elsewhere). The box has no hover state: its buttons do. */
 .offer-row[data-picked="true"] {
-  border-color: #163300;
+  border-color: #185039;
+}
+/* A flavour at its per-flavour limit (maxEach, e.g. "حد أقصى 2") gets a check
+   badge inside its top corner — top LEFT in Arabic, the inline end, 18px,
+   no ring (Mark, 2026-12-28) — that springs in with an overshoot when the limit is reached
+   and simply goes when it is not. data-full is set by initOffer's paint(). */
+.offer-row::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #185039
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m6 12.5 4 4 8-9' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 12px 12px no-repeat;
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+.offer-row[data-full="true"]::after {
+  opacity: 1;
+  transform: scale(1);
+  animation: offerCheckIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes offerCheckIn {
+  0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+  55% { transform: scale(1.25) rotate(6deg); opacity: 1; }
+  75% { transform: scale(0.92) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .offer-row[data-full="true"]::after {
+    animation: none;
+  }
 }
 .offer-row[data-picked="true"] [data-offer-name] {
   font-weight: 700;
 }
 .offer-cap {
   color: #5f5f5f;
+  font-size: 13px;
+  line-height: 20px;
+}
+/* The running count (Mark, 2026-12-28): a pill on the end side of the
+   builder's header, a progress ring that fills as boxes are picked and
+   turns into a check when the offer is complete, then the number. Full, it turns into the CTA green. */
+.offer-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 4px 12px 4px 10px;
+  border-radius: 9999px;
+  background: #edefeb;
+  color: #062a1c;
   font-size: 14px;
   line-height: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+}
+/* The loader: a ring that fills clockwise as units are picked, then, full,
+   becomes a solid disc with a check drawn into it. */
+.offer-ring {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.offer-ring svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.offer-ring__track {
+  stroke: #c9d0c4;
+  stroke-width: 2.5;
+}
+.offer-ring__arc {
+  stroke: #185039;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transform: rotate(-90deg);
+  transform-origin: 12px 12px;
+  transition: stroke-dashoffset 0.45s var(--ease-out), fill 0.25s var(--ease-out) 0.3s,
+    stroke 0.25s var(--ease-out);
+}
+.offer-ring__check {
+  stroke: #185039;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0.2s var(--ease-out);
+}
+.offer-count.is-done .offer-ring__track {
+  stroke: transparent;
+}
+.offer-count.is-done .offer-ring__arc {
+  stroke: #fff;
+  fill: #fff;
+}
+.offer-count.is-done .offer-ring__check {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.35s var(--ease-out) 0.5s;
+}
+.offer-count__num {
+  display: inline-block;
+  font-weight: 700;
+}
+.offer-count.is-done {
+  background: #185039;
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .offer-count,
+  .offer-ring__arc,
+  .offer-ring__check,
+  .offer-count.is-done .offer-ring__check {
+    transition: none;
+  }
 }
 .offer-cap.is-hit {
   color: #062a1c;
   font-weight: 700;
 }
 
-.offer-slots {
-  display: flex;
-  gap: 4px;
-  flex: none;
-}
-.offer-slots > i {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 1px dashed #8a938a;
-  border-radius: 8px;
-}
-.offer-slots > i:not(:empty) {
-  border: 1px solid #163300;
-  background: #edefeb;
-}
-.offer-slots img {
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
-  animation: slotIn 0.24s var(--ease-out);
-}
-@keyframes slotIn {
-  from {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-}
-@media (min-width: 1024px) {
-  .offer-slots > i {
-    width: 44px;
-    height: 44px;
-  }
-  .offer-slots img {
-    width: 36px;
-    height: 36px;
-  }
-}
 /* Waiting, the button is a grey plate with dark ink; ready, it is the CTA. */
 .offer-cta {
   display: flex;
@@ -4019,12 +4212,12 @@ input:checked + .radio-card-accent {
   transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
 }
 .offer-cta.is-ready {
-  background: #163300;
+  background: #185039;
   color: #fff;
 }
 @media (hover: hover) {
   .offer-cta.is-ready:hover {
-    background: #185039;
+    background: #14432f;
   }
 }
 @media (min-width: 1024px) {
@@ -4037,21 +4230,13 @@ input:checked + .radio-card-accent {
     min-width: 240px;
   }
 }
-/* The offer's photo is trimmed on phones so the flavours start higher. */
-@media (max-width: 767.98px) {
-  body[data-page="offer"] .gallery-plate {
-    max-width: none;
-    aspect-ratio: auto;
-    height: 200px;
-  }
-}
+/* No phone-only trim on the offer's photo (Mark, 2026-12-24): it keeps the
+   product page's square plate at every width, so the image never changes
+   ratio between mobile and desktop. */
 @media (prefers-reduced-motion: reduce) {
   .offer-row,
   .offer-cta {
     transition: none;
-  }
-  .offer-slots img {
-    animation: none;
   }
 }
 
@@ -4068,14 +4253,14 @@ input:checked + .radio-card-accent {
   background-color: #f6f7f4;
 }
 .gift-option input:checked + .gift-option__face {
-  border-color: #163300;
-  box-shadow: inset 0 0 0 1px #163300;
+  border-color: #185039;
+  box-shadow: inset 0 0 0 1px #185039;
 }
 .gift-option input:checked + .gift-option__face .gift-option__name {
   font-weight: 700;
 }
 .gift-option input:focus-visible + .gift-option__face {
-  outline: 2px solid #163300;
+  outline: 2px solid #185039;
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -4141,7 +4326,7 @@ input:checked + .radio-card-accent {
   transition: border-color 0.18s var(--ease-out);
 }
 .card-option:has(input[type="radio"]:checked) {
-  border-color: #163300;
+  border-color: #185039;
 }
 /* Attribute + :checked on purpose: it has to outrank peer-checked:border-cta. */
 .card-option input[type="radio"][name] + span,
@@ -4151,7 +4336,7 @@ input:checked + .radio-card-accent {
   background: transparent;
 }
 .card-option:has(input[type="radio"]:focus-visible) {
-  outline: 2px solid #163300;
+  outline: 2px solid #185039;
   outline-offset: 2px;
 }
 .card-panel {
@@ -4410,7 +4595,7 @@ select.dd-native {
 .dd-trigger:disabled { cursor: not-allowed; opacity: 0.5; }
 /* Same call as the text fields: the field's own border carries focus. */
 .dd-trigger:focus-visible { outline: none; }
-.dd-trigger[aria-expanded="true"]:not(.dd-trigger--country) { border-color: #163300; }
+.dd-trigger[aria-expanded="true"]:not(.dd-trigger--country) { border-color: #185039; }
 /* The dial code inside the phone box: flag + code only, chevron tucked in. */
 .dd-trigger--country { gap: 6px; }
 .dd-trigger--country::after { width: 16px; height: 16px; }
@@ -4432,7 +4617,7 @@ select.dd-native {
   min-height: 44px;
 }
 .dd-sheet-search:focus-within {
-  border-color: #163300;
+  border-color: #185039;
 }
 .dd-scrim {
   animation: dd-scrim-in 0.2s ease;
@@ -4498,8 +4683,63 @@ select.dd-native {
   text-overflow: ellipsis;
 }
 .dd-combo__input::placeholder { color: #5f5f5f; opacity: 1; }
-.dd-combo:focus-within { border-color: #163300; }
+.dd-combo:focus-within { border-color: #185039; }
 .dd-combo:has(.dd-combo__input[aria-expanded="true"])::after { transform: rotate(180deg); }
 .dd-combo.is-disabled { opacity: 0.5; cursor: not-allowed; }
 .dd-combo.is-disabled .dd-combo__input { cursor: not-allowed; }
 .dd-combo.is-invalid { border-color: #a8200d; }
+
+/* Image placeholder (initImgWait in scripts.js, Mark, 2026-12-28): the brand
+   leaf, centred in a still-loading photo's own box, over whatever plate colour
+   the box already has (only background-image is set, never the shorthand). */
+img.img-wait {
+  background-image: url("images/abuauf/icons/leaf.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: min(36%, 56px) auto;
+  animation: imgWaitPulse 1.4s ease-in-out infinite;
+}
+@keyframes imgWaitPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  img.img-wait {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* Counting roll (rollTo in scripts.js, Mark, 2026-12-28) — every quantity on
+   the site: card, cart line, drawer, product page, buy bar, offer flavours,
+   offer total, cart badge. Up: the old number leaves upward and the new one
+   rises from below; down is the mirror. The real text stays in place but
+   transparent so the box never changes size mid-roll; the clip is vertical
+   only, so a wider new number is never cropped. */
+[data-roll] {
+  position: relative;
+  color: transparent !important;
+  clip-path: inset(0 -1em);
+}
+[data-roll]::before,
+[data-roll]::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--roll-ink);
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-fill-mode: both;
+}
+[data-roll]::before { content: attr(data-roll-from); }
+[data-roll]::after { content: attr(data-roll-to); }
+[data-roll="up"]::before { animation-name: rollOutUp; }
+[data-roll="up"]::after { animation-name: rollInUp; }
+[data-roll="down"]::before { animation-name: rollOutDown; }
+[data-roll="down"]::after { animation-name: rollInDown; }
+@keyframes rollOutUp { to { transform: translateY(-100%); opacity: 0; } }
+@keyframes rollInUp { from { transform: translateY(100%); opacity: 0; } }
+@keyframes rollOutDown { to { transform: translateY(100%); opacity: 0; } }
+@keyframes rollInDown { from { transform: translateY(-100%); opacity: 0; } }

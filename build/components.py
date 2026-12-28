@@ -90,11 +90,9 @@ ICON = {
               'stroke-linecap="round" stroke-linejoin="round"/>'
               '<path d="M4.6 10a8 8 0 1 1-.4 5" stroke="currentColor" stroke-width="1.7" '
               'stroke-linecap="round"/></svg>',
-    "leaf": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
-            '<path d="M20 4c0 9-5.2 13-11 13a5.6 5.6 0 0 1-5-2.6C6.5 7.6 12.3 4.6 20 4Z" '
-            'stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
-            '<path d="M4 20c1.6-4.6 4.6-7.7 9-9.6" stroke="currentColor" stroke-width="1.6" '
-            'stroke-linecap="round"/></svg>',
+    # The brand leaf (Mark, 2026-12-28): one gradient leaf everywhere a leaf
+    # appears, served as a file so its gradient id never collides on a page.
+    "leaf": '<img src="images/abuauf/icons/leaf.svg" alt="" class="w-full h-full object-contain" />',
     "bolt": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
             '<path d="M13.2 2.5 5 13.4h5.6L9.8 21.5 18 10.6h-5.6l.8-8.1Z" stroke="currentColor" '
             'stroke-width="1.6" stroke-linejoin="round"/></svg>',
@@ -140,10 +138,7 @@ ICON = {
     # Must stay identical to ICON.trash in scripts.js — the product page draws
     # this one at build time and the cart rows draw that one at runtime, and
     # they are the same control in the shopper's eyes.
-    "trash": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
-             '<path d="M4 7h16M10 4h4M9 7v11m6-11v11M6 7l.8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7" '
-             'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
-             'stroke-linejoin="round"/></svg>',
+    "trash": ('<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8V5h-1.6V3.9a.3.3 0 0 0-.3-.3h-2.2a.3.3 0 0 0-.3.3V5H9ZM4 6.25C4 5.56 4.56 5 5.25 5h13.5c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25H5.25C4.56 7.5 4 6.94 4 6.25ZM6 9h12l-.8 10.2A2 2 0 0 1 15.2 21H8.8a2 2 0 0 1-2-1.8L6 9ZM10 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75ZM14 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75Z"/></svg>'),
     # Same artwork as the account sidebar's wallet glyph in pages/_account.py,
     # so the toggle on the cart and the page it refers to draw the same mark.
     "wallet": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
@@ -616,16 +611,16 @@ def qty_stepper(cart_bound=False):
     # and reversible in a tap. neutral.secondary is the project's grey and
     # measures 6.39:1 on white, so it stays AA.
     dec_inner = (
-        f"""<span class="w-5 h-5" data-line-dec-minus>{ICON['minus']}</span>"""
-        f"""<span class="w-5 h-5 text-neutral-secondary" data-line-dec-trash hidden>{ICON['trash']}</span>"""
-        if cart_bound else f"""<span class="w-5 h-5">{ICON['minus']}</span>"""
+        f"""<span data-line-dec-minus>{ICON['minus']}</span>"""
+        f"""<span data-line-dec-trash hidden>{ICON['trash']}</span>"""
+        if cart_bound else f"""<span>{ICON['minus']}</span>"""
     )
     dec_attr = " data-line-dec" if cart_bound else ""
     return f"""
-              <div data-stepper{bound} class="inline-flex items-center gap-1 bg-white p-1 border border-neutral-divider rounded-full">
-                <button type="button" data-step="-1"{dec_attr} class="place-items-center grid border border-neutral-divider hover:bg-interaction-base rounded-full size-11 text-[#062A1C] transition-colors" aria-label="إنقاص">{dec_inner}</button>
-                <span data-qty class="min-w-[2.5ch] font-bold text-[#062A1C] text-base text-center latin">1</span>
-                <button type="button" data-step="1" class="place-items-center grid bg-cta hover:bg-cta-hover rounded-full size-11 text-white transition-colors" aria-label="زيادة"><span class="w-5 h-5">{ICON['plus']}</span></button>
+              <div data-stepper{bound} role="group" aria-label="العدد" class="mini-stepper mini-stepper--lg">
+                <button type="button" data-step="-1"{dec_attr} class="mini-step" aria-label="إنقاص">{dec_inner}</button>
+                <span data-qty class="latin">1</span>
+                <button type="button" data-step="1" class="mini-step mini-step--plus" aria-label="زيادة"><span>{ICON['plus']}</span></button>
               </div>"""
 
 
@@ -700,11 +695,14 @@ def product_gallery(images, alt, p=None):
     if len(images) == 1:
         strip = ""
     else:
+        # 56px on phones (Mark, 2026-12-24: "make this smaller"), where the
+        # strip runs under the plate and 80px tiles crowded it; 80px from md,
+        # where they stack in their own column beside it.
         thumb_html = "".join(f"""
                 <button type="button" data-gallery-thumb aria-pressed="{'true' if i == 0 else 'false'}"
                         aria-label="عرض الصورة {i + 1} من {len(images)}"
                         data-fill="{'cover' if _is_photo(t) else 'contain'}"
-                        class="gallery-thumb bg-interaction-base rounded-xl w-20 h-20 shrink-0 overflow-hidden{'' if _is_photo(t) else ' p-2'}">
+                        class="gallery-thumb bg-white rounded-lg md:rounded-xl size-14 md:size-20 shrink-0 overflow-hidden{'' if _is_photo(t) else ' p-1.5 md:p-2'}">
                   <img src="{e(t)}" alt=""
                        class="w-full h-full {'object-cover' if _is_photo(t) else 'object-contain'}" loading="lazy" />
                 </button>""" for i, t in enumerate(images))
@@ -746,12 +744,14 @@ def product_gallery(images, alt, p=None):
                  fill modes then swap the padding without the outer box moving
                  a pixel — otherwise switching to a photograph would shrink the
                  column by the padding it just dropped, and the whole page
-                 would jump on every thumbnail click. Square at the reference
-                 site's heights (Ahmed, 2026-11-04): 348px, 520px from xl. Where
-                 the column is narrower than that it shrinks and stays square. -->
+                 would jump on every thumbnail click. 4:3 landscape, the site-wide
+                 product ratio (Mark, 2026-12-28; was square, Ahmed 2026-11-04),
+                 348px wide, 520px from xl. Narrower columns shrink at 4:3.
+                 Phones take the full column width (Mark, 2026-12-24); the
+                 348px cap starts at md. -->
             <div data-gallery-plate data-fill="{'cover' if '/gallery/' in main_img else 'contain'}"
-                 class="gallery-plate relative shrink-0 bg-interaction-base rounded-[20px] overflow-hidden
-                        mx-auto md:mx-0 w-full max-w-[348px] xl:max-w-[520px] aspect-square">
+                 class="gallery-plate relative shrink-0 bg-white rounded-[20px] overflow-hidden
+                        mx-auto md:mx-0 w-full md:max-w-[348px] xl:max-w-[520px] product-ratio">
               <img data-gallery-main src="{e(main_img)}" alt="{e(alt)}"
                    class="mx-auto w-full h-full" />
               {fav_btn}
@@ -896,7 +896,7 @@ def card_points_chip(p):
     # Number only (Ahmed, 2026-10-04): the card says "N نقطة"; the full
     # "buy and earn" sentence lives on the product page (points_callout).
     return ('<span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 '
-            'bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#163300] text-xs whitespace-nowrap">'
+            'bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap">'
             '<img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" />'
             f'<span><span class="latin">{pts}</span> نقطة</span></span>')
 
@@ -936,7 +936,7 @@ def points_callout(p):
     return ('<span class="inline-flex items-center gap-2">'
             '<span aria-hidden="true" class="bg-neutral-divider w-px h-4"></span>'
             '<span class="inline-flex items-center gap-1 bg-[#E9F3E6] px-2.5 py-0.5 '
-            'rounded-full font-bold text-[#163300] text-xs">'
+            'rounded-full font-bold text-[#185039] text-xs">'
             '<img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" />'
             f'<span>اشتري واحصل على <span class="latin">{pts}</span> نقطة</span></span></span>')
 
@@ -1066,7 +1066,7 @@ _BENEFIT_ICONS = ("leaf", "bolt", "shield")
 # pre-rendered PNGs that carry their own transparency and soft shadow. Used only
 # by trust_row_3d; the flat ICON glyphs above still drive the default row.
 _BENEFIT_ICONS_3D = {
-    "leaf": "images/abuauf/icons/spec-leaf.png",
+    "leaf": "images/abuauf/icons/leaf.svg",
     "bolt": "images/abuauf/icons/spec-bolt.png",
     "shield": "images/abuauf/icons/spec-shield.png",
 }
@@ -1153,13 +1153,12 @@ def specs_block(tagline, desc, points):
     product — brand-level reassurance only, still OUR unsigned Arabic pending
     client sign-off (flagged in DESIGN-NOTES, same footing as the hero copy).
     """
-    # The 3D leaf PNG marks each statement (Ahmed, 2026-08-02) — the same
-    # pre-rendered asset the old 3D spec row used. The tagline no longer carries
-    # its own icon; the copy leads.
-    leaf3d = "images/abuauf/icons/spec-leaf.png"
+    # The brand leaf marks each statement (Mark, 2026-12-28, replacing the 3D
+    # PNG of Ahmed, 2026-08-02). The tagline carries no icon; the copy leads.
+    leaf3d = "images/abuauf/icons/leaf.svg"
     bullets = "".join(f"""
                 <li class="flex items-start gap-2.5">
-                  <img src="{leaf3d}" alt="" class="mt-0.5 w-7 h-7 object-contain shrink-0" loading="lazy" />
+                  <img src="{leaf3d}" alt="" class="mt-1 w-6 h-6 object-contain shrink-0" />
                   <span class="text-[#062A1C] text-sm leading-6">{e(point)}</span>
                 </li>""" for point in points)
     return f"""
@@ -1322,7 +1321,7 @@ def email_readonly(email="", verified=False, attrs=""):
     Google record). Both pill tints are OPAQUE (#E9F3E6 / #F6E9E7), never an
     alpha wash: an alpha tint reads ~1:1 to the contrast sweep."""
     pill = (
-        '<span class="inline-flex items-center shrink-0 bg-[#E9F3E6] px-2 py-0.5 rounded-full font-semibold text-[#163300] text-[11px]">مؤكد</span>'
+        '<span class="inline-flex items-center shrink-0 bg-[#E9F3E6] px-2 py-0.5 rounded-full font-semibold text-[#185039] text-[11px]">مؤكد</span>'
         if verified else
         '<span class="inline-flex items-center shrink-0 bg-[#F6E9E7] px-2 py-0.5 rounded-full font-semibold text-accent-error text-[11px]">غير مؤكد</span>'
     )
@@ -1668,11 +1667,11 @@ def checkout_summary(lines_html, subtotal, total, delivery_fee):
                 </div>
                 <div class="flex justify-between items-center" data-cart-discount-row hidden>
                   <span class="text-neutral-secondary">خصم المحفظة</span>
-                  <span class="inline-flex items-center h-[13px] -me-2 bg-[#E9F3E6] px-2 rounded font-bold text-[#163300] text-sm latin" data-cart-discount></span>
+                  <span class="inline-flex items-center h-[13px] -me-2 bg-[#E9F3E6] px-2 rounded font-bold text-[#185039] text-sm latin" data-cart-discount></span>
                 </div>
                 <div class="flex justify-between items-center" data-cart-promo-row hidden>
                   <span class="text-neutral-secondary">خصم كود الخصم</span>
-                  <span class="inline-flex items-center h-[13px] -me-2 bg-[#E9F3E6] px-2 rounded font-bold text-[#163300] text-sm latin" data-cart-promo-discount></span>
+                  <span class="inline-flex items-center h-[13px] -me-2 bg-[#E9F3E6] px-2 rounded font-bold text-[#185039] text-sm latin" data-cart-promo-discount></span>
                 </div>
               </div>
               <div class="flex justify-between items-center pt-3 border-neutral-divider border-t">
@@ -1731,7 +1730,7 @@ def promo_field(uid="field"):
                      the input box and this on every change, so it is right on
                      load, after apply, and across cart -> checkout. -->
                 <div data-promo-applied hidden class="flex justify-between items-center gap-2 bg-[#E9F3E6] px-3 py-2 rounded-xl">
-                  <span class="flex items-center gap-2 min-w-0 text-[#163300] text-sm">
+                  <span class="flex items-center gap-2 min-w-0 text-[#185039] text-sm">
                     <img src="images/abuauf/icons/discount-tag-3d.png" alt="" class="w-auto h-8 shrink-0" />
                     <span class="truncate">تم تطبيق <span class="font-bold latin" data-promo-applied-code></span></span>
                   </span>
@@ -1914,10 +1913,10 @@ def cart_line(p, qty=1, weight="250 جم"):
                   <span class="text-neutral-secondary text-xs">{e(weight)}</span>
                   <button type="button" class="mt-1 text-accent-error text-xs underline self-start">حذف</button>
                 </div>
-                <div data-stepper class="inline-flex items-center gap-1 p-1 border border-neutral-divider rounded-full shrink-0">
-                  <button type="button" data-step="-1" class="place-items-center grid size-9 text-[#062A1C] transition-colors hover:bg-interaction-base rounded-full" aria-label="إنقاص"><span class="w-4 h-4">{ICON['minus']}</span></button>
-                  <span data-qty class="min-w-[2ch] font-semibold text-[#062A1C] text-sm text-center latin">{qty}</span>
-                  <button type="button" data-step="1" class="place-items-center grid size-9 bg-cta hover:bg-cta-hover text-white transition-colors rounded-full" aria-label="زيادة"><span class="w-4 h-4">{ICON['plus']}</span></button>
+                <div data-stepper role="group" aria-label="العدد" class="mini-stepper shrink-0">
+                  <button type="button" data-step="-1" class="mini-step" aria-label="إنقاص"><span>{ICON['minus']}</span></button>
+                  <span data-qty class="latin">{qty}</span>
+                  <button type="button" data-step="1" class="mini-step mini-step--plus" aria-label="زيادة"><span>{ICON['plus']}</span></button>
                 </div>
                 <span class="bg-accent-yellow px-2 py-0.5 rounded font-bold text-[#062A1C] text-sm latin shrink-0">EGP {money(p['price'])}</span>
               </article>"""
@@ -2016,7 +2015,7 @@ def bundle_item(p, checked=True):
                        data-id="{e(p.get('id', 0))}" data-name="{e(_title(p))}"
                        data-price="{e(p['price'])}" data-image="{e(p['image'])}"
                        class="flex items-center gap-3 py-2 cursor-pointer">
-                  <input type="checkbox" data-bundle-check{' checked' if checked else ''} class="accent-[#163300] shrink-0 rounded w-5 h-5" />
+                  <input type="checkbox" data-bundle-check{' checked' if checked else ''} class="accent-[#185039] shrink-0 rounded w-5 h-5" />
                   <img src="{e(p['image'])}" alt="" class="bg-interaction-base shrink-0 p-1 rounded-lg w-12 h-12 object-contain" loading="lazy" />
                   <span class="flex-1 min-w-0 text-[#062A1C] text-sm leading-5 line-clamp-2">{e(_title(p))}</span>
                   <span class="bg-accent-yellow px-2 py-0.5 rounded font-bold text-[#062A1C] text-xs latin shrink-0">EGP {money(p['price'])}</span>
@@ -2087,7 +2086,7 @@ def product_card(p, slide=True, cat=None):
     return f"""
           <article class="product-card {wrapper}" {keys}>
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
-              <a href="product-{p.get('id', 0)}.html" class="product-card__media block relative bg-interaction-base aspect-square p-4">
+              <a href="product-{p.get('id', 0)}.html" class="product-card__media product-ratio block relative bg-white p-4">
                 {card_points_chip(p)}
                 {card_gift_badge() if has_gift else ""}
                 <!-- data-product-img: the flight to the cart throws THIS, not
@@ -2097,21 +2096,18 @@ def product_card(p, slide=True, cat=None):
                      class="mx-auto w-full h-full object-contain" loading="lazy" />
               </a>
               <div class="flex flex-col flex-1 gap-2 p-4">
-                <!-- Name and price share one row now (Ahmed, 2026-08-02): the
-                     price sits on the inline-start (the left in RTL) of the
-                     name, so the text block is a row shorter and the media area
-                     above is free to grow (its image is taller to match). -->
-                <div class="flex items-start gap-2">
-                  <h3 class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
-                    <a href="product-{p.get('id', 0)}.html" data-product-title class="hover:text-primary transition-colors">{e(title(p))}</a>
-                  </h3>
-                  <div class="flex flex-col items-end gap-0.5 shrink-0">
-                    {old}
-                    <!-- Same marker-band price as the product page (Ahmed): the
-                         inline line-height pulls the yellow in shorter than the
-                         digits instead of a tall pill around them. -->
-                    <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-sm latin">EGP {money(p['price'])}</span>
-                  </div>
+                <!-- Name, then the price under it (Mark, 2026-12-28; it sat
+                     beside the name since Ahmed, 2026-08-02). The name always
+                     reserves two lines, so prices line up across a row. -->
+                <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
+                  <a href="product-{p.get('id', 0)}.html" data-product-title class="hover:text-primary transition-colors">{e(title(p))}</a>
+                </h3>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <!-- Same marker-band price as the product page (Ahmed): the
+                       inline line-height pulls the yellow in shorter than the
+                       digits instead of a tall pill around them. -->
+                  <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP {money(p['price'])}</span>
+                  {old}
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -2134,21 +2130,10 @@ def product_card(p, slide=True, cat=None):
                        brand's light surface with the CTA green as the ink, so
                        an item already in the cart reads as settled rather than
                        shouting as loudly as the button that put it there. -->
-                  <div data-card-stepper hidden
-                       class="card-stepper flex w-full min-w-0 items-center rounded-full h-11">
-                    <!-- The visible circle is the inner .stepper-face, NOT the
-                         button. The face is 36px, inset 4px like the product
-                         page's padded counter, while the button stays the
-                         full 44px of the control's height — the padding is
-                         painted, the tap target is not reduced. Shrinking the
-                         button itself would regress the audited 44px floor,
-                         and growing the control would resize the card on the
-                         add-button swap. -->
-                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4" data-line-dec-minus>{ICON['minus']}</span><span class="w-4 h-4" data-line-dec-trash hidden>{ICON['trash']}</span></span></button>
-                    <span data-card-qty class="flex-1 font-bold text-base text-center latin">1</span>
-                    <button type="button" data-card-step="1" aria-label="زيادة"
-                            class="place-items-center grid rounded-full size-11 min-w-9"><span class="stepper-face place-items-center grid rounded-full size-9"><span class="w-4 h-4">{ICON['plus']}</span></span></button>
+                  <div data-card-stepper hidden role="group" aria-label="العدد" class="mini-stepper mini-stepper--card">
+                    <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus>{ICON['minus']}</span><span data-line-dec-trash hidden>{ICON['trash']}</span></button>
+                    <span data-card-qty class="latin">1</span>
+                    <button type="button" data-card-step="1" aria-label="زيادة" class="mini-step mini-step--plus"><span>{ICON['plus']}</span></button>
                   </div>
                 </div>
               </div>
@@ -2183,7 +2168,7 @@ def bundle_card(b, slide=True):
                    data-price="{b['price']}" data-id="{b['num_id']}" data-name="{e(b['name_ar'])}"
                    data-name-en="{e(b['name_en'])}">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
-              <a href="{href}" class="product-card__media block relative bg-interaction-base aspect-square p-4">
+              <a href="{href}" class="product-card__media product-ratio block relative bg-white p-4">
                 <!-- The count is the offer: "pick 5" is what makes this card
                      different from its neighbours, so it rides on the plate
                      where the points chip sits on a product card. -->
@@ -2192,14 +2177,12 @@ def bundle_card(b, slide=True):
                      class="mx-auto w-full h-full object-contain" loading="lazy" />
               </a>
               <div class="flex flex-col flex-1 gap-2 p-4">
-                <div class="flex items-start gap-2">
-                  <h3 class="flex-1 min-w-0 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
-                    <a href="{href}" class="hover:text-primary transition-colors">{e(b['name_ar'])}</a>
-                  </h3>
-                  <div class="flex flex-col items-end gap-0.5 shrink-0">
-                    {old}
-                    <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-sm latin">EGP {money(b['price'])}</span>
-                  </div>
+                <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
+                  <a href="{href}" class="hover:text-primary transition-colors">{e(b['name_ar'])}</a>
+                </h3>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP {money(b['price'])}</span>
+                  {old}
                 </div>
                 <div class="mt-auto pt-1">
                   <a href="{href}" data-offer-build
@@ -2495,7 +2478,7 @@ def _social_meta(title_text, description, path):
     """og:/twitter: block. Egypt shares storefront links on WhatsApp far more
     than anywhere else, and a link with no card is a bare grey URL."""
     tags = [
-        '<meta name="theme-color" content="#163300" />',
+        '<meta name="theme-color" content="#185039" />',
     ]
     if not ALLOW_INDEXING:
         tags.append('<meta name="robots" content="noindex, nofollow" />')
