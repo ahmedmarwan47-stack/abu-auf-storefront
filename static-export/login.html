@@ -25,11 +25,11 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=2f95454aaf" />
-    <link rel="stylesheet" href="styles.css?v=6b21568c8b" />
+    <link rel="stylesheet" href="tailwind.css?v=ac873c8e2b" />
+    <link rel="stylesheet" href="styles.css?v=e17d3c2947" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
-         64x64. It replaced the glossy 3D spec-leaf.png, which was our pick.
+         64x64.
          favicon.ico also sits at the site root, where browsers look for it
          unasked. -->
     <link rel="icon" href="favicon.ico" sizes="any" />
@@ -40,8 +40,8 @@
          always defined window.ABUAUF_I18N by the time scripts.js boots and
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
-    <script defer src="i18n-en.js?v=6b90d9d70f"></script>
-    <script defer src="scripts.js?v=19bd37ae99"></script>
+    <script defer src="i18n-en.js?v=2c145d40a8"></script>
+    <script defer src="scripts.js?v=fbee4ea540"></script>
   </head>
   <body data-page="login" data-path="/login" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -76,9 +76,9 @@
               <h2 class="font-bold text-[#062A1C] text-2xl xl:text-3xl text-center">إنشاء حساب جديد</h2>
               <div class="flex flex-1 flex-col justify-center gap-6">
                 <div class="flex justify-center items-center gap-3">
-                  <span class="place-items-center grid bg-white rounded-full text-cta size-11"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
-                  <span class="place-items-center grid bg-white rounded-full text-cta size-11"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6ZM3 6h18M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  <span class="place-items-center grid bg-white rounded-full text-cta size-11"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m2 7 10 6 10-6" stroke="currentColor" stroke-width="1.7"/></svg></span>
+                  <span class="place-items-center grid bg-white rounded-full text-cta size-11"><svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M8.99932 22L8.74868 18.4911C8.61394 16.6046 10.108 15 11.9993 15C13.8906 15 15.3847 16.6046 15.25 18.4911L14.9993 22" stroke-width="1.5" stroke="currentColor"/><path d="M7.02099 4.6L5.58114 5.64106C3.65403 7.03443 2.69047 7.73112 2.25617 8.74938C1.82186 9.76763 1.99837 10.9162 2.35139 13.2135L2.65243 15.1724C3.15287 18.4289 3.40309 20.0572 4.571 21.0286C5.73891 22 7.44633 22 10.8612 22H13.1388C16.5537 22 18.2611 22 19.429 21.0286C20.5969 20.0572 20.8471 18.4289 21.3476 15.1724L21.6486 13.2135C22.0016 10.9162 22.1781 9.76763 21.7438 8.74938C21.3095 7.73112 20.346 7.03443 18.4189 5.64106L16.979 4.6C14.5817 2.86667 13.3831 2 12 2C10.6169 2 9.41829 2.86667 7.02099 4.6Z" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor"/></svg></span>
+                  <span class="place-items-center grid bg-white rounded-full text-cta size-11"><svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M3.42688 12.2985L3.06164 14.4413C2.4643 17.946 2.16562 19.6983 3.08533 20.8491C4.00504 22 5.70406 22 9.1021 22H14.8979C18.2959 22 19.995 22 20.9147 20.8491C21.8344 19.6983 21.5357 17.946 20.9384 14.4413L20.5731 12.2985C20.1414 9.76583 19.9256 8.49951 19.0709 7.74975C18.2161 7 16.9883 7 14.5327 7H9.46734C7.01171 7 5.78389 7 4.92914 7.74975C4.0744 8.49951 3.85856 9.76583 3.42688 12.2985Z" stroke-width="1.5" stroke="currentColor"/><path d="M7.5 9L7.71501 5.98983C7.87559 3.74176 9.7462 2 12 2C14.2538 2 16.1244 3.74176 16.285 5.98983L16.5 9" stroke-width="1.5" stroke-linecap="round" stroke="currentColor"/></svg></span>
+                  <span class="place-items-center grid bg-white rounded-full text-cta size-11"><svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M2 6L8.91302 9.91697C11.4616 11.361 12.5384 11.361 15.087 9.91697L22 6" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor"/><path d="M9.09882 3.53656C11.0393 3.48781 12.9607 3.48781 14.9012 3.53657C18.0497 3.61568 19.6239 3.65523 20.7551 4.79066C21.8862 5.92609 21.9189 7.45886 21.9842 10.5244C22.0053 11.5101 22.0053 12.4899 21.9842 13.4756C21.9189 16.5412 21.8862 18.0739 20.7551 19.2094C19.6239 20.3448 18.0497 20.3843 14.9012 20.4634C12.9607 20.5122 11.0393 20.5122 9.09883 20.4634C5.95033 20.3843 4.37608 20.3448 3.24496 19.2094C2.11383 18.0739 2.08114 16.5412 2.01577 13.4756C1.99475 12.4899 1.99474 11.5101 2.01576 10.5244C2.08114 7.45885 2.11382 5.92608 3.24495 4.79065C4.37608 3.65521 5.95033 3.61566 9.09882 3.53656Z" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor"/></svg></span>
                 </div>
                 <p class="text-neutral-800 text-base text-center leading-8">
                   عند إنشاء حساب، هتكسب نقاط خصم في محفظتك ويمكنك الدفع بشكل أسرع
@@ -91,11 +91,11 @@
               <a href="register.html" class="bg-transparent hover:bg-white py-4 border-2 border-cta rounded-full font-semibold text-cta text-base text-center transition-colors">إنشاء حساب</a>
               <div class="flex flex-1 flex-col justify-center gap-4 pt-6 border-neutral-divider border-t">
                 <p class="flex items-start gap-3 text-neutral-secondary text-sm leading-6">
-                  <span class="mt-0.5 text-cta shrink-0"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m2 7 10 6 10-6" stroke="currentColor" stroke-width="1.7"/></svg></span>
+                  <span class="mt-0.5 text-cta shrink-0"><svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M2 6L8.91302 9.91697C11.4616 11.361 12.5384 11.361 15.087 9.91697L22 6" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor"/><path d="M9.09882 3.53656C11.0393 3.48781 12.9607 3.48781 14.9012 3.53657C18.0497 3.61568 19.6239 3.65523 20.7551 4.79066C21.8862 5.92609 21.9189 7.45886 21.9842 10.5244C22.0053 11.5101 22.0053 12.4899 21.9842 13.4756C21.9189 16.5412 21.8862 18.0739 20.7551 19.2094C19.6239 20.3448 18.0497 20.3843 14.9012 20.4634C12.9607 20.5122 11.0393 20.5122 9.09883 20.4634C5.95033 20.3843 4.37608 20.3448 3.24496 19.2094C2.11383 18.0739 2.08114 16.5412 2.01577 13.4756C1.99475 12.4899 1.99474 11.5101 2.01576 10.5244C2.08114 7.45885 2.11382 5.92608 3.24495 4.79065C4.37608 3.65521 5.95033 3.61566 9.09882 3.53656Z" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor"/></svg></span>
                   في حالة عمل طلب من قبل كضيف (بدون حساب)، الرجاء عمل حساب الآن بنفس الإيميل المستخدم في الطلب لمتابعة حالة الشحن.
                 </p>
                 <p class="flex items-start gap-3 text-neutral-secondary text-sm leading-6">
-                  <span class="mt-0.5 text-cta shrink-0"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6ZM3 6h18M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span class="mt-0.5 text-cta shrink-0"><svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M3.42688 12.2985L3.06164 14.4413C2.4643 17.946 2.16562 19.6983 3.08533 20.8491C4.00504 22 5.70406 22 9.1021 22H14.8979C18.2959 22 19.995 22 20.9147 20.8491C21.8344 19.6983 21.5357 17.946 20.9384 14.4413L20.5731 12.2985C20.1414 9.76583 19.9256 8.49951 19.0709 7.74975C18.2161 7 16.9883 7 14.5327 7H9.46734C7.01171 7 5.78389 7 4.92914 7.74975C4.0744 8.49951 3.85856 9.76583 3.42688 12.2985Z" stroke-width="1.5" stroke="currentColor"/><path d="M7.5 9L7.71501 5.98983C7.87559 3.74176 9.7462 2 12 2C14.2538 2 16.1244 3.74176 16.285 5.98983L16.5 9" stroke-width="1.5" stroke-linecap="round" stroke="currentColor"/></svg></span>
                   الدخول بقى برقم موبايلك ورمز تحقق سريع — من غير كلمة مرور. لو عندك حساب قديم، سجّل الدخول بنفس رقم موبايلك المسجّل.
                 </p>
               </div>

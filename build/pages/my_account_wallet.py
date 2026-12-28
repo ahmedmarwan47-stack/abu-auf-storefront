@@ -3,6 +3,7 @@ balance banner with an "Explore Vouchers" link, and a transaction history with a
 running-balance column. The live balance ([data-wallet-amount]) reflects
 redeemed points AND activated vouchers (scripts.js syncWalletBalance). The
 history rows are demo/placeholder — no live endpoint (DESIGN-NOTES §1)."""
+from icons import hi
 from _account import CUSTOMER, account_page, account_title, card
 
 SLUG = "my-account-wallet.html"
@@ -16,10 +17,8 @@ TXNS = [
     ("+80", "استرداد طلب #30918", "05 يونيو 2026", 1130),
 ]
 
-_UP = ('<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 19V5M6 11l6-6 6 6" '
-       'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-_DOWN = ('<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M6 13l6 6 6-6" '
-         'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+_UP = hi("arrow-up-02-round")
+_DOWN = hi("arrow-down-02-round")
 
 
 def build():
@@ -42,7 +41,7 @@ def build():
                     </td>
                     <td class="py-4 px-3 text-neutral-secondary text-sm whitespace-nowrap">{date}</td>
                     <td class="py-4 px-3 text-[#062A1C] text-sm">{reason}</td>
-                    <td class="py-4 ps-3 font-semibold text-[#062A1C] text-sm text-end latin whitespace-nowrap">{bal:,} EGP</td>
+                    <td class="py-4 ps-3 font-semibold text-[#062A1C] text-sm text-end latin whitespace-nowrap"><span class="sm:hidden font-normal text-neutral-secondary">الرصيد</span> <span dir="ltr">{bal:,} EGP</span></td>
                   </tr>"""
 
     content = f"""
@@ -53,7 +52,7 @@ def build():
                  voucher or points top up the balance (scripts.js). -->
             <div data-wallet-card class="flex flex-wrap justify-between items-center gap-4 bg-white shadow-custom4 p-6 xl:p-7 rounded-[20px]">
               <div class="flex items-center gap-4 min-w-0">
-                <img src="images/abuauf/icons/wallet-3d.png" alt="" class="w-16 h-16 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/wallet.svg" alt="" class="w-16 h-16 object-contain shrink-0" />
                 <div class="flex flex-col min-w-0">
                   <span class="text-neutral-secondary text-sm">رصيد محفظتي</span>
                   <span class="font-bold text-cta text-4xl latin" data-wallet-amount>EGP {CUSTOMER['wallet']}</span>
@@ -62,7 +61,7 @@ def build():
               <a href="my-account-vouchers.html" class="btn-elevate bg-cta hover:bg-cta-hover px-6 py-3 rounded-full font-semibold text-white text-sm text-center transition-colors">استكشف القسائم</a>
             </div>
 
-            {card("سجل المعاملات", f'''<div class="overflow-x-auto"><table class="w-full min-w-[460px] text-start">
+            {card("سجل المعاملات", f'''<div class="sm:overflow-x-auto"><table class="w-full sm:min-w-[460px] text-start stack-table stack-table--ledger">
               <thead>
                 <tr class="border-neutral-divider border-b text-neutral-secondary text-xs">
                   <th class="py-2 pe-3 font-semibold text-start">المبلغ</th>

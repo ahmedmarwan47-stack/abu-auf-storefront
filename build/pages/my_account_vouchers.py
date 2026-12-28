@@ -7,14 +7,14 @@ voucher into the AVAILABLE list with its value and expiry, persisted under
 abuauf:vouchersAdded. Only ACTIVATING a voucher (the + → confirm) moves its
 value into the wallet, under abuauf:vouchersWallet, and syncWalletBalance then
 plays the credit animation. Demo/placeholder (no live endpoint, DESIGN-NOTES §1)."""
+from icons import hi
 from _account import (
     CUSTOMER, VOUCHERS, account_page, account_title,
 )
 
 SLUG = "my-account-vouchers.html"
 
-_PLUS = ('<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" '
-         'stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')
+_PLUS = hi("plus-sign")
 
 # Old vouchers (used / expired) — demo history placeholder, like the wallet
 # history. (label, status line, pill text, is_used). Activated vouchers are
@@ -28,7 +28,7 @@ OLD_VOUCHERS = [
 def build():
     rows = "".join(f"""
                 <div data-voucher data-voucher-id="{i}" class="flex items-center gap-3 bg-white shadow-custom4 p-4 rounded-2xl">
-                  <img src="images/abuauf/icons/discount-tag-3d.png" alt="" class="w-11 h-11 object-contain shrink-0" />
+                  <img src="images/abuauf/icons/custom/discount.svg" alt="" class="w-11 h-11 object-contain shrink-0" />
                   <div class="flex flex-col flex-1 min-w-0">
                     <span class="font-bold text-cta text-sm">{label}</span>
                     <span class="text-neutral-secondary text-xs">{validity}</span>
@@ -42,7 +42,7 @@ def build():
 
     old_rows = "".join(f"""
                 <div class="flex items-center gap-3 bg-white/70 p-4 border border-neutral-divider rounded-2xl">
-                  <img src="images/abuauf/icons/discount-tag-3d.png" alt="" class="w-11 h-11 object-contain shrink-0 opacity-60 grayscale" />
+                  <img src="images/abuauf/icons/custom/discount.svg" alt="" class="w-11 h-11 object-contain shrink-0 opacity-60 grayscale" />
                   <div class="flex flex-col flex-1 min-w-0">
                     <span class="font-bold text-neutral-secondary text-sm">{label}</span>
                     <span class="text-neutral-secondary text-xs">{sub}</span>
@@ -61,7 +61,7 @@ def build():
             <!-- Wallet banner: activating any voucher lands its value here.
                  data-wallet-card is glowed by the credit animation (scripts.js). -->
             <div data-wallet-card class="flex flex-wrap items-center gap-4 bg-white shadow-custom4 p-6 rounded-[20px]">
-              <img src="images/abuauf/icons/wallet-3d.png" alt="" class="w-14 h-14 object-contain shrink-0" />
+              <img src="images/abuauf/icons/custom/wallet.svg" alt="" class="w-14 h-14 object-contain shrink-0" />
               <div class="flex flex-col">
                 <span class="text-neutral-secondary text-sm">رصيد المحفظة</span>
                 <span class="font-bold text-cta text-2xl latin" data-wallet-amount>EGP {CUSTOMER['wallet']}</span>

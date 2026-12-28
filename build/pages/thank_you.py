@@ -1,6 +1,7 @@
 """Order confirmation — Figma 'Thanks' (268:11025)."""
 from _account import order_tracker
 from catalog import e, in_category, money, rail_products
+from icons import hi
 from components import carousel, page, product_card, section_heading
 
 SLUG = "thank-you.html"
@@ -35,9 +36,7 @@ DELIVERY = [
     ("رقم العقار و الشارع", "شارع 5 عقار رقم 4"),
 ]
 
-CHECK = ('<svg viewBox="0 0 24 24" fill="none" class="w-4 h-4">'
-         '<path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.5" '
-         'stroke-linecap="round" stroke-linejoin="round"/></svg>')
+CHECK = hi("tick-02", "w-4 h-4")
 
 
 def _rows(pairs):

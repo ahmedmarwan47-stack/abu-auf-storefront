@@ -1,4 +1,5 @@
 """Account overview — Figma 'Account > Overview' (312:13041)."""
+from icons import hi
 from _account import (
     CUSTOMER, ORDERS, _icon, account_page, account_title, card, order_drawer,
     order_tracking_card, reorder_card,
@@ -22,7 +23,7 @@ def _stat(icon, label, value_html, href):
                   <span class="text-neutral-secondary text-xs">{label}</span>
                   <span class="font-bold text-[#062A1C] text-xl">{value_html}</span>
                 </div>
-                <span class="text-neutral-secondary group-hover:text-cta shrink-0 transition-colors">{_icon('chev', 'w-4 h-4')}</span>
+                <span class="text-neutral-secondary group-hover:text-cta shrink-0 transition-colors">{_icon('chev', 'w-4 h-4 ltr:-scale-x-100')}</span>
               </a>"""
 
 
@@ -42,7 +43,7 @@ def build():
                  signed-in user whose email is explicitly unverified. -->
             <div data-email-unverified hidden class="flex flex-wrap items-center gap-3 bg-[#FFF7E6] px-5 py-4 border border-[#EAD9A0] rounded-xl">
               <span class="place-items-center grid bg-white rounded-full text-[#8a6d1a] size-9 shrink-0">
-                <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m2 7 10 6 10-6" stroke="currentColor" stroke-width="1.7"/></svg>
+                {hi("mail-01", "w-5 h-5")}
               </span>
               <span class="flex-1 min-w-0 text-sm leading-6">
                 <span class="font-semibold text-[#062A1C]">أكّد بريدك الإلكتروني</span>
@@ -52,7 +53,7 @@ def build():
             </div>
 
             <div class="flex items-center gap-3 bg-interaction-base px-5 py-4 rounded-xl">
-              <span class="place-items-center grid bg-primary rounded-full text-white size-7 text-sm">✓</span>
+              <span class="place-items-center grid bg-primary rounded-full text-white size-7"><span class="w-4 h-4">{hi("tick-02")}</span></span>
               <span class="font-semibold text-[#062A1C] text-sm">شكرا لتسجيلك حساب معنا !</span>
             </div>
 
@@ -77,9 +78,9 @@ def build():
                  not the wallet alone. The wallet value keeps data-wallet-amount
                  so syncWalletBalance updates it with redeemed points. -->
             <div class="gap-4 grid grid-cols-1 sm:grid-cols-3">
-              {_stat("images/abuauf/icons/points-3d.png", "نقاط الولاء", f'<span class="latin" data-points-balance>{CUSTOMER["points"]:,}</span> <span class="font-medium text-neutral-secondary text-xs">نقطة</span>', "my-account-point.html")}
-              {_stat("images/abuauf/icons/wallet-3d.png", "رصيد المحفظة", f'<span class="latin" data-wallet-amount>EGP {CUSTOMER["wallet"]}</span>', "my-account-wallet.html")}
-              {_stat("images/abuauf/icons/orders-3d.png", "إجمالي الطلبات", f'<span class="latin">{len(ORDERS)}</span> <span class="font-medium text-neutral-secondary text-xs">طلب</span>', "my-account-orders.html")}
+              {_stat("images/abuauf/icons/custom/points.svg", "نقاط الولاء", f'<span class="latin" data-points-balance>{CUSTOMER["points"]:,}</span> <span class="font-medium text-neutral-secondary text-xs">نقطة</span>', "my-account-point.html")}
+              {_stat("images/abuauf/icons/custom/wallet.svg", "رصيد المحفظة", f'<span class="latin" data-wallet-amount>EGP {CUSTOMER["wallet"]}</span>', "my-account-wallet.html")}
+              {_stat("images/abuauf/icons/custom/orders.svg", "إجمالي الطلبات", f'<span class="latin">{len(ORDERS)}</span> <span class="font-medium text-neutral-secondary text-xs">طلب</span>', "my-account-orders.html")}
             </div>
 
             {card("شارك الموقع مع الأصحاب والعائلة", '''

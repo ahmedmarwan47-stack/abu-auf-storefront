@@ -332,74 +332,38 @@
      it. `menu` was worse — hardcoded `width="31" height="30"` and
      `stroke="white"`, so it ignored both.
      --------------------------------------------------------------- */
+  /* icons:start, written by build/icons.py; edit it there */
   const ICON = {
-    account:
-      '<svg viewBox="0 0 29 29" fill="none" class="w-full h-full"><path d="M4.47 22.96C7.43 21.29 10.85 20.33 14.5 20.33s7.07.96 10.03 2.63M18.88 11.58a4.38 4.38 0 1 1-8.75 0 4.38 4.38 0 0 1 8.75 0ZM27.63 14.5A13.13 13.13 0 1 1 1.38 14.5a13.13 13.13 0 0 1 26.25 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    search:
-      '<svg viewBox="0 0 29 29" fill="none" class="w-full h-full"><path d="M27.63 27.63 18.88 18.88M21.79 11.58a10.21 10.21 0 1 1-20.42 0 10.21 10.21 0 0 1 20.42 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    location:
-      '<svg viewBox="0 0 22 20" fill="none" class="w-full h-full"><path d="M16.75 11.75c-3 0-4 2-4 2h-3l-.14-.22c-.86-1.35-1.29-2.03-1.87-2.52-.51-.43-1.11-.76-1.75-.96-.72-.23-1.53-.23-3.13-.23H.75M16.75 11.75c3 0 4 2 4 2M16.75 11.75 15.23 3.38c-.17-.94-.26-1.4-.5-1.75a2 2 0 0 0-.84-.71c-.39-.17-.86-.17-1.81-.17h-.33M3.75 6.75h2M.75 3.75h4M15.75 5.75h1.42a1.5 1.5 0 0 0 .58-2.9c-.2-.09-.42-.1-.58-.1H15.25M6.75 15.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM18.75 16.75a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    /* An actual globe. The asset named icon-globe.svg is a chevron-down (a
-       misnamed Figma export) — using it as a globe put a dropdown arrow
-       beside every language row in the locale popup. */
-    globe:
-      '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.4 3.8 5.6 3.8 9S14.5 18.6 12 21c-2.5-2.4-3.8-5.6-3.8-9S9.5 5.4 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
-    /* Stepper glyphs — same SVGs as components.py's ICON. Text −/+ sit on a
-       baseline and centre visibly low in their buttons; a viewBox-centred
-       path cannot drift. */
-    plus: '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
-    minus: '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
-    // Same glyph as ICON["gift"] in components.py — the free-gift row on a
-    // cart line (giftLineHTML).
-    gift: '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M20 12v9H4v-9M22 7H2v5h20V7ZM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    // Rounded warning triangle (Ahmed's alert-01.svg) — the below-minimum
-    // notice. currentColor so it inherits the error ink from its wrapper.
-    alert:
-      '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M5.32171 9.68293C7.73539 5.41199 8.94222 3.27651 10.5983 2.72681C11.5093 2.4244 12.4907 2.4244 13.4017 2.72681C15.0578 3.27651 16.2646 5.41199 18.6783 9.68293C21.092 13.9539 22.2988 16.0893 21.9368 17.8293C21.7376 18.7866 21.2469 19.6549 20.535 20.3097C19.241 21.5 16.8274 21.5 12 21.5C7.17265 21.5 4.75897 21.5 3.46496 20.3097C2.75308 19.6549 2.26239 18.7866 2.06322 17.8293C1.70119 16.0893 2.90803 13.9539 5.32171 9.68293Z" stroke="currentColor" stroke-width="1.5"/><path d="M12.2422 17V13C12.2422 12.5286 12.2422 12.2929 12.0957 12.1464C11.9493 12 11.7136 12 11.2422 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.992 9H12.001" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    close:
-      '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    chevronDown:
-      '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    /* The SAME star path as ICON["star"] in build/components.py. It has to be:
-       a review card rendered here sits in a grid beside cards rendered there,
-       and two stars drawn from two different paths would be visible as a
-       mismatch in the same row. */
-    star:
-      '<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.44 6.19 20.5 7.3 14.03 2.6 9.45l6.5-.95L12 2.6Z"/></svg>',
-    /* Door with an arrow leaving it. Drawn without a writing-direction bias:
-       the arrow points along the +x axis and the door frame sits behind it, so
-       it reads the same in RTL and LTR and needs no scale-flip. */
-    logout:
-      '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M15.5 8.5 19 12l-3.5 3.5M19 12H9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    /* Shopping bag: solid body, stroked handle. Replaces the old basket,
-       which was a Figma export carrying preserveAspectRatio="none" and a
-       hardcoded fill, so it neither inherited colour nor scaled honestly.
-       Solid reads better than an outline at 28px on the yellow disc. */
-    cart:
-      '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">' +
-      '<path d="M8.75 9.25V6.9a3.25 3.25 0 0 1 6.5 0v2.35" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>' +
-      '<path d="M4.94 8.4h14.12c.63 0 1.12.54 1.06 1.17l-.88 9.09a3 3 0 0 1-2.99 2.71H7.75a3 3 0 0 1-2.99-2.71l-.88-9.09A1.07 1.07 0 0 1 4.94 8.4Z" fill="currentColor"/>' +
-      "</svg>",
-    arrowRight:
-      '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    arrowLeft:
-      '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    phone:
-      '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    // Solid, by request (2026-12-24): the stroked can read thin and busy at
-    // 14-20px. Slots are cut out with evenodd so it stays one currentColor
-    // path. Must stay identical to ICON['trash'] in build/components.py.
-    trash:
-      '<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8V5h-1.6V3.9a.3.3 0 0 0-.3-.3h-2.2a.3.3 0 0 0-.3.3V5H9ZM4 6.25C4 5.56 4.56 5 5.25 5h13.5c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25H5.25C4.56 7.5 4 6.94 4 6.25ZM6 9h12l-.8 10.2A2 2 0 0 1 15.2 21H8.8a2 2 0 0 1-2-1.8L6 9ZM10 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75ZM14 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75Z"/></svg>',
-    // The same two paths as the product page's heart (fav_btn in
-    // components.py): outline at rest, solid once saved.
-    heart:
-      '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 20.5s-7.5-4.6-7.5-9.6a4.4 4.4 0 0 1 7.5-3.1 4.4 4.4 0 0 1 7.5 3.1c0 5-7.5 9.6-7.5 9.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
-    heartFull:
-      '<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 20.5s-7.5-4.6-7.5-9.6a4.4 4.4 0 0 1 7.5-3.1 4.4 4.4 0 0 1 7.5 3.1c0 5-7.5 9.6-7.5 9.6Z"/></svg>',
-    clock:
-      '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    account: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M6.57757 15.4816C9.89519 13.5061 14.1048 13.5061 17.4224 15.4816C18.8372 16.324 22.5466 18.0441 20.2873 20.1966C19.1837 21.248 17.9545 22 16.4091 22H7.59087C6.04549 22 4.81631 21.248 3.71266 20.1966C1.45336 18.0441 5.1628 16.324 6.57757 15.4816Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M16.5 6.5C16.5 8.98528 14.4853 11 12 11C9.51472 11 7.5 8.98528 7.5 6.5C7.5 4.01472 9.51472 2 12 2C14.4853 2 16.5 4.01472 16.5 6.5Z\" stroke-width=\"1.5\" stroke=\"currentColor\"/></svg>",
+    search: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M17.5 17.5L22 22\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M20 11C20 6.02944 15.9706 2 11 2C6.02944 2 2 6.02944 2 11C2 15.9706 6.02944 20 11 20C15.9706 20 20 15.9706 20 11Z\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    location: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M13.6177 21.367C13.1841 21.773 12.6044 22 12.0011 22C11.3978 22 10.8182 21.773 10.3845 21.367C6.41302 17.626 1.09076 13.4469 3.68627 7.37966C5.08963 4.09916 8.45834 2 12.0011 2C15.5439 2 18.9126 4.09916 20.316 7.37966C22.9082 13.4393 17.599 17.6389 13.6177 21.367Z\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M15.5 11C15.5 12.933 13.933 14.5 12 14.5C10.067 14.5 8.5 12.933 8.5 11C8.5 9.067 10.067 7.5 12 7.5C13.933 7.5 15.5 9.067 15.5 11Z\" stroke-width=\"1.5\" stroke=\"currentColor\"/></svg>",
+    globe: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" stroke-width=\"1.5\" stroke=\"currentColor\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4\" ry=\"10\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M2 12H22\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    grid: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M6 22C4.45956 22 3.68934 22 3.12353 21.6533C2.80693 21.4593 2.54074 21.1931 2.34673 20.8765C2 20.3107 2 19.5404 2 18C2 16.4596 2 15.6893 2.34673 15.1235C2.54074 14.8069 2.80693 14.5407 3.12353 14.3467C3.68934 14 4.45956 14 6 14C7.54044 14 8.31066 14 8.87647 14.3467C9.19307 14.5407 9.45926 14.8069 9.65327 15.1235C10 15.6893 10 16.4596 10 18C10 19.5404 10 20.3107 9.65327 20.8765C9.45926 21.1931 9.19307 21.4593 8.87647 21.6533C8.31066 22 7.54044 22 6 22Z\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M18 22C16.4596 22 15.6893 22 15.1235 21.6533C14.8069 21.4593 14.5407 21.1931 14.3467 20.8765C14 20.3107 14 19.5404 14 18C14 16.4596 14 15.6893 14.3467 15.1235C14.5407 14.8069 14.8069 14.5407 15.1235 14.3467C15.6893 14 16.4596 14 18 14C19.5404 14 20.3107 14 20.8765 14.3467C21.1931 14.5407 21.4593 14.8069 21.6533 15.1235C22 15.6893 22 16.4596 22 18C22 19.5404 22 20.3107 21.6533 20.8765C21.4593 21.1931 21.1931 21.4593 20.8765 21.6533C20.3107 22 19.5404 22 18 22Z\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M6 10C4.45956 10 3.68934 10 3.12353 9.65327C2.80693 9.45926 2.54074 9.19307 2.34673 8.87647C2 8.31066 2 7.54044 2 6C2 4.45956 2 3.68934 2.34673 3.12353C2.54074 2.80693 2.80693 2.54074 3.12353 2.34673C3.68934 2 4.45956 2 6 2C7.54044 2 8.31066 2 8.87647 2.34673C9.19307 2.54074 9.45926 2.80693 9.65327 3.12353C10 3.68934 10 4.45956 10 6C10 7.54044 10 8.31066 9.65327 8.87647C9.45926 9.19307 9.19307 9.45926 8.87647 9.65327C8.31066 10 7.54044 10 6 10Z\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M18 10C16.4596 10 15.6893 10 15.1235 9.65327C14.8069 9.45926 14.5407 9.19307 14.3467 8.87647C14 8.31066 14 7.54044 14 6C14 4.45956 14 3.68934 14.3467 3.12353C14.5407 2.80693 14.8069 2.54074 15.1235 2.34673C15.6893 2 16.4596 2 18 2C19.5404 2 20.3107 2 20.8765 2.34673C21.1931 2.54074 21.4593 2.80693 21.6533 3.12353C22 3.68934 22 4.45956 22 6C22 7.54044 22 8.31066 21.6533 8.87647C21.4593 9.19307 21.1931 9.45926 20.8765 9.65327C20.3107 10 19.5404 10 18 10Z\" stroke-width=\"1.5\" stroke=\"currentColor\"/></svg>",
+    mail: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M2 6L8.91302 9.91697C11.4616 11.361 12.5384 11.361 15.087 9.91697L22 6\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M9.09882 3.53656C11.0393 3.48781 12.9607 3.48781 14.9012 3.53657C18.0497 3.61568 19.6239 3.65523 20.7551 4.79066C21.8862 5.92609 21.9189 7.45886 21.9842 10.5244C22.0053 11.5101 22.0053 12.4899 21.9842 13.4756C21.9189 16.5412 21.8862 18.0739 20.7551 19.2094C19.6239 20.3448 18.0497 20.3843 14.9012 20.4634C12.9607 20.5122 11.0393 20.5122 9.09883 20.4634C5.95033 20.3843 4.37608 20.3448 3.24496 19.2094C2.11383 18.0739 2.08114 16.5412 2.01577 13.4756C1.99475 12.4899 1.99474 11.5101 2.01576 10.5244C2.08114 7.45885 2.11382 5.92608 3.24495 4.79065C4.37608 3.65521 5.95033 3.61566 9.09882 3.53656Z\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    plus: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M12 4V20M20 12H4\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    minus: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M20 12L4 12\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    gift: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M4 11V15C4 18.2998 4 19.9497 5.02513 20.9749C6.05025 22 7.70017 22 11 22H13C16.2998 22 17.9497 22 18.9749 20.9749C20 19.9497 20 18.2998 20 15V11\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M5.5 11H18.5C19.4346 11 19.9019 11 20.25 10.8392C20.478 10.7339 20.6674 10.5824 20.799 10.4C21 10.1215 21 9.74769 21 9C21 8.25231 21 7.87846 20.799 7.6C20.6674 7.41758 20.478 7.26609 20.25 7.16077C19.9019 7 19.4346 7 18.5 7H5.5C4.56538 7 4.09808 7 3.75 7.16077C3.52197 7.26609 3.33261 7.41758 3.20096 7.6C3 7.87846 3 8.25231 3 9C3 9.74769 3 10.1215 3.20096 10.4C3.33261 10.5824 3.52197 10.7339 3.75 10.8392C4.09808 11 4.56538 11 5.5 11Z\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M12 7V5.85714C12 3.7269 10.2731 2 8.14286 2H7.78571C6.79949 2 6 2.79949 6 3.78571C6 5.56091 7.43908 7 9.21429 7H12Z\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M12 7V5.85714C12 3.7269 13.7269 2 15.8571 2H16.2143C17.2005 2 18 2.79949 18 3.78571C18 5.56091 16.5609 7 14.7857 7H12Z\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M12 11L12 22\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    alert: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M12 21.5C7.17265 21.5 4.75897 21.5 3.46496 20.3097C2.75308 19.6549 2.26239 18.7866 2.06322 17.8293C1.70119 16.0893 2.90803 13.9539 5.32171 9.68293C7.73539 5.41199 8.94222 3.27651 10.5983 2.72681C11.5093 2.4244 12.4907 2.4244 13.4017 2.72681C15.0578 3.27651 16.2646 5.41199 18.6783 9.68293C21.092 13.9539 22.2988 16.0893 21.9368 17.8293C21.7376 18.7866 21.2469 19.6549 20.535 20.3097C19.241 21.5 16.8274 21.5 12 21.5Z\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M12.2422 17V13C12.2422 12.5286 12.2422 12.2929 12.0957 12.1464C11.9493 12 11.7136 12 11.2422 12\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M11.992 9H12.001\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    error: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M11.992 15H12.001\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M12 12L12 8\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    info: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M12.2422 17V12C12.2422 11.5286 12.2422 11.2929 12.0957 11.1464C11.9493 11 11.7136 11 11.2422 11\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M11.992 8H12.001\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    close: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M19 5L5 19M5 5L19 19\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    check: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M5 14L8.5 17.5L19 6.5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    chevronDown: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    star: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M11.9961 1.25C13.0454 1.25 13.8719 2.04253 14.3995 3.11191L16.1616 6.66516C16.215 6.77513 16.3417 6.92998 16.5321 7.07164C16.7223 7.21315 16.9086 7.29121 17.0311 7.3118L20.2207 7.84613C21.3729 8.03973 22.3386 8.60449 22.6521 9.5879C22.9653 10.5705 22.5064 11.5916 21.6778 12.4216L21.677 12.4225L19.1991 14.9209C19.1009 15.0199 18.9909 15.2064 18.9219 15.4494C18.8534 15.6908 18.8473 15.9107 18.8784 16.0527L18.8788 16.0547L19.5877 19.1454C19.8818 20.4317 19.7843 21.7073 18.8771 22.3742C17.9667 23.0433 16.7227 22.7467 15.5925 22.0736L12.6026 20.289C12.477 20.214 12.2614 20.1532 12.0011 20.1532C11.7427 20.1532 11.5226 20.2132 11.3888 20.291L11.3869 20.2921L8.40288 22.0732C7.27405 22.7487 6.03154 23.04 5.12111 22.3702C4.21449 21.7032 4.11214 20.43 4.40711 19.1447L5.1159 16.0547L5.11633 16.0527C5.14741 15.9107 5.14133 15.6908 5.0728 15.4494C5.0038 15.2064 4.89379 15.0199 4.79558 14.9209L2.31585 12.4206C1.49265 11.5906 1.03521 10.5704 1.34595 9.58925C1.65759 8.60525 2.62143 8.0398 3.77433 7.84606L6.96132 7.31219L6.96233 7.31202C7.07917 7.29175 7.2627 7.21456 7.45248 7.07268C7.64261 6.93054 7.76959 6.77535 7.82312 6.66516L7.82582 6.65967L9.58562 3.11097L9.58632 3.10957C10.119 2.04108 10.948 1.25 11.9961 1.25Z\" fill=\"currentColor\"/></svg>",
+    logout: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M15 17.625C14.9264 19.4769 13.3831 21.0494 11.3156 20.9988C10.8346 20.987 10.2401 20.8194 9.05112 20.484C6.18961 19.6768 3.70555 18.3203 3.10956 15.2815C3 14.723 3 14.0944 3 12.8373L3 11.1627C3 9.90561 3 9.27705 3.10956 8.71846C3.70555 5.67965 6.18961 4.32316 9.05112 3.51603C10.2401 3.18064 10.8346 3.01295 11.3156 3.00119C13.3831 2.95061 14.9264 4.52307 15 6.37501\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke=\"currentColor\"/><path d=\"M21 12H10M21 12C21 11.2998 19.0057 9.99153 18.5 9.5M21 12C21 12.7002 19.0057 14.0085 18.5 14.5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    cart: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M8 16H15.2632C19.7508 16 20.4333 13.1808 21.261 9.06908C21.4998 7.88311 21.6192 7.29013 21.3321 6.89507C21.045 6.5 20.4947 6.5 19.3941 6.5H6\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke=\"currentColor\"/><path d=\"M8 16L5.37873 3.51493C5.15615 2.62459 4.35618 2 3.43845 2H2.5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke=\"currentColor\"/><path d=\"M8.88 16H8.46857C7.10522 16 6 17.1513 6 18.5714C6 18.8081 6.1842 19 6.41143 19H17.5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><circle cx=\"10.5\" cy=\"20.5\" r=\"1.5\" stroke-width=\"1.5\" stroke=\"currentColor\"/><circle cx=\"17.5\" cy=\"20.5\" r=\"1.5\" stroke-width=\"1.5\" stroke=\"currentColor\"/></svg>",
+    arrowRight: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    arrowLeft: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    up: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M12 4L12 20\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M17 8.99996C17 8.99996 13.3176 4.00001 12 4C10.6824 3.99999 7 9 7 9\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    down: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M12 19.9999L12 3.99988\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M17 15C17 15 13.3176 20 12 20C10.6824 20 7 15 7 15\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    phone: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M3.77762 11.9424C2.8296 10.2893 2.37185 8.93948 2.09584 7.57121C1.68762 5.54758 2.62181 3.57081 4.16938 2.30947C4.82345 1.77638 5.57323 1.95852 5.96 2.6524L6.83318 4.21891C7.52529 5.46057 7.87134 6.08139 7.8027 6.73959C7.73407 7.39779 7.26737 7.93386 6.33397 9.00601L3.77762 11.9424ZM3.77762 11.9424C5.69651 15.2883 8.70784 18.3013 12.0576 20.2224M12.0576 20.2224C13.7107 21.1704 15.0605 21.6282 16.4288 21.9042C18.4524 22.3124 20.4292 21.3782 21.6905 19.8306C22.2236 19.1766 22.0415 18.4268 21.3476 18.04L19.7811 17.1668C18.5394 16.4747 17.9186 16.1287 17.2604 16.1973C16.6022 16.2659 16.0661 16.7326 14.994 17.666L12.0576 20.2224Z\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    trash: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M19.5825 15.6564C19.5058 16.9096 19.4449 17.9041 19.3202 18.6984C19.1922 19.5131 18.9874 20.1915 18.5777 20.7849C18.2029 21.3278 17.7204 21.786 17.1608 22.1303C16.5491 22.5067 15.8661 22.6713 15.0531 22.75L8.92739 22.7499C8.1135 22.671 7.42972 22.5061 6.8176 22.129C6.25763 21.7841 5.77494 21.3251 5.40028 20.7813C4.99073 20.1869 4.78656 19.5075 4.65957 18.6917C4.53574 17.8962 4.47623 16.9003 4.40122 15.6453L3.75 4.75H20.25L19.5825 15.6564ZM9.5 17.9609C9.08579 17.9609 8.75 17.6252 8.75 17.2109L8.75 11.2109C8.75 10.7967 9.08579 10.4609 9.5 10.4609C9.91421 10.4609 10.25 10.7967 10.25 11.2109L10.25 17.2109C10.25 17.6252 9.91421 17.9609 9.5 17.9609ZM15.25 11.2109C15.25 10.7967 14.9142 10.4609 14.5 10.4609C14.0858 10.4609 13.75 10.7967 13.75 11.2109V17.2109C13.75 17.6252 14.0858 17.9609 14.5 17.9609C14.9142 17.9609 15.25 17.6252 15.25 17.2109V11.2109Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"currentColor\"/><path d=\"M13.3473 1.28277C13.9124 1.33331 14.4435 1.50576 14.8996 1.84591C15.2369 2.09748 15.4712 2.40542 15.6714 2.73893C15.8569 3.04798 16.0437 3.4333 16.2555 3.8704L16.6823 4.7507H21C21.5523 4.7507 22 5.19842 22 5.7507C22 6.30299 21.5523 6.7507 21 6.7507C14.9998 6.7507 9.00019 6.7507 3 6.7507C2.44772 6.7507 2 6.30299 2 5.7507C2 5.19842 2.44772 4.7507 3 4.7507H7.40976L7.76556 3.97016C7.97212 3.51696 8.15403 3.11782 8.33676 2.79754C8.53387 2.45207 8.76721 2.13237 9.10861 1.87046C9.57032 1.51626 10.1121 1.33669 10.6899 1.28409C11.1249 1.24449 11.5634 1.24994 12 1.25064C12.5108 1.25146 12.97 1.24902 13.3473 1.28277ZM9.60776 4.7507H14.4597C14.233 4.28331 14.088 3.98707 13.9566 3.7682C13.7643 3.44787 13.5339 3.30745 13.1691 3.27482C12.9098 3.25163 12.5719 3.2507 12.0345 3.2507C11.4837 3.2507 11.137 3.25166 10.8712 3.27585C10.4971 3.30991 10.2639 3.45568 10.0739 3.78866C9.94941 4.00687 9.81387 4.29897 9.60776 4.7507Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"currentColor\"/></svg>",
+    heart: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M13.0344 4.06801C14.4404 3.01211 16.7809 2.34923 19.4626 3.99415C22.9819 6.15294 23.7783 13.2749 15.6605 19.2834C14.1143 20.4278 13.3412 21 12 21C10.6588 21 9.88572 20.4278 8.33953 19.2834C0.221721 13.2749 1.01807 6.15294 4.53744 3.99415C7.21909 2.34923 9.55962 3.01211 10.9656 4.06801C11.5422 4.50096 11.8304 4.71743 12 4.71743C12.1696 4.71743 12.4578 4.50096 13.0344 4.06801Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke=\"currentColor\"/></svg>",
+    heartFull: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M4.1449 3.35515C7.12587 1.52662 9.8001 2.25537 11.4156 3.46861C11.6814 3.6682 11.8638 3.8048 11.9996 3.89704C12.1354 3.8048 12.3178 3.6682 12.5836 3.46861C14.1991 2.25537 16.8734 1.52662 19.8543 3.35515C21.9156 4.61952 23.0754 7.2606 22.6684 10.2951C22.2595 13.3443 20.2859 16.7929 16.1063 19.8865C14.6549 20.9614 13.5897 21.7503 11.9996 21.7503C10.4095 21.7503 9.34433 20.9614 7.89294 19.8865C3.71334 16.7929 1.73976 13.3443 1.33081 10.2951C0.923824 7.2606 2.08365 4.61952 4.1449 3.35515Z\" fill=\"currentColor\"/></svg>",
+    clock: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M12 8V12L14 14\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
+    wallet: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M16 14C16 14.8284 16.6716 15.5 17.5 15.5C18.3284 15.5 19 14.8284 19 14C19 13.1716 18.3284 12.5 17.5 12.5C16.6716 12.5 16 13.1716 16 14Z\" stroke-width=\"1.5\" stroke=\"currentColor\"/><path d=\"M10 7H16C18.8284 7 20.2426 7 21.1213 7.87868C22 8.75736 22 10.1716 22 13V15C22 17.8284 22 19.2426 21.1213 20.1213C20.2426 21 18.8284 21 16 21H10C6.22876 21 4.34315 21 3.17157 19.8284C2 18.6569 2 16.7712 2 13V11C2 7.22876 2 5.34315 3.17157 4.17157C4.34315 3 6.22876 3 10 3H14C14.93 3 15.395 3 15.7765 3.10222C16.8117 3.37962 17.6204 4.18827 17.8978 5.22354C18 5.60504 18 6.07003 18 7\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke=\"currentColor\"/></svg>",
   };
+  /* icons:end */
 
   const isCheckout = () => document.body.getAttribute("data-page") === "checkout";
   const currentPath = () => document.body.getAttribute("data-path") || "/";
@@ -1033,7 +997,7 @@
     const sep = `<span class="font-bold text-[#6B6255] text-[11px] latin" aria-hidden="true">:</span>`;
     return `
         <div data-flash-sale class="${o.cls || "hidden lg:flex items-center gap-2 shrink-0"}">
-          <img src="images/abuauf/icons/flash-sale-3d.png" alt="" class="shrink-0 w-4 h-4 object-contain flash-bolt" />
+          <img src="images/abuauf/icons/custom/flash-small.svg" alt="" class="shrink-0 w-4 h-4 object-contain flash-bolt" />
           <!-- On mobile the words go sr-only and the bolt carries the meaning:
                measured at 320 the visible pair (words + clock + code) needs
                343px of a 296px line, and there is no phone width where all
@@ -1334,6 +1298,21 @@
       </form>`;
   }
 
+  /* The name of the OTHER language, inside every [data-lang-toggle].
+     applyLang() repaints it, because the header is first drawn before the
+     stored language is known. */
+  function langNameHTML() {
+    return currentLang() === "ar"
+      ? '<span data-lang-name class="latin">English</span>'
+      : '<span data-lang-name>العربية</span>';
+  }
+
+  /* Checkout has no utility bar, so the language is an underlined link at the
+     end of the masthead, clear of the centred logo (Ahmed, 2026-12-28). */
+  function checkoutLangHTML() {
+    return `<button type="button" data-lang-toggle lang="${currentLang() === "ar" ? "en" : "ar"}" data-i18n-skip class="top-1/2 end-4 absolute flex items-center min-h-11 font-semibold text-white hover:text-white/80 text-sm underline underline-offset-4 -translate-y-1/2 transition-colors">${langNameHTML()}</button>`;
+  }
+
   function headerHTML() {
     const checkout = isCheckout();
 
@@ -1377,7 +1356,7 @@
                      ${countryLinkHTML()}
                      <span aria-hidden="true" class="bg-[#5F5035]/25 w-px h-4"></span>
                      <button type="button" data-lang-toggle lang="${currentLang() === "ar" ? "en" : "ar"}" data-i18n-skip class="flex items-center gap-1.5 hover:bg-black/5 px-3 rounded-full min-h-8 font-semibold text-[#185039] text-[13px] transition-colors">
-                       <span class="w-4 h-4 shrink-0">${ICON.globe}</span>${currentLang() === "ar" ? '<span class="latin">English</span>' : "العربية"}
+                       <span class="w-4 h-4 shrink-0">${ICON.globe}</span>${langNameHTML()}
                      </button>
                    </div>
                  </div>
@@ -1390,10 +1369,11 @@
              on every page. On the live site the logo's outer edge lands
              exactly on the content container edge. -->
         <div class="relative z-40 bg-primary" data-masthead>
-          <div class="flex ${checkout ? "justify-center" : "justify-between"} items-center gap-8 mx-auto px-4 border-[#0F6140] border-b h-[79px] max-w-[1536px]">
+          <div class="relative flex ${checkout ? "justify-center" : "justify-between"} items-center gap-8 mx-auto px-4 h-[79px] ${checkout ? "max-w-[1100px]" : "border-[#0F6140] border-b max-w-[1536px]"}">
             <!-- Checkout centres the logo (Ahmed, 2026-08-04): the account/
                  search/cart group is dropped on checkout, so justify-center puts
                  the bare logo dead-centre instead of parked at the RTL start. -->
+            ${checkout ? checkoutLangHTML() : ""}
             <!-- RTL start (right edge): logo, products, delivery -->
             <div class="flex items-center gap-6 min-w-0">
               <!-- The client's own asset (abuauf.com/images/logo_white.webp,
@@ -1415,7 +1395,7 @@
                           sat permanently filled, which read as a stuck hover;
                           Ahmed reported it. -->
                      <button type="button" data-megamenu-toggle aria-expanded="false" aria-controls="mega-panel" class="mega-toggle hidden lg:flex items-center gap-3 shrink-0 px-4 py-2 rounded-full h-12">
-                       <img src="images/abuauf/icons/icon-grid.svg" alt="" class="w-6 h-6" />
+                       <span class="w-6 h-6 text-white shrink-0" aria-hidden="true">${ICON.grid}</span>
                        <span class="font-medium text-white text-[18px] leading-6 whitespace-nowrap">${esc(t("المنتجات"))}</span>
                        <span class="w-[18px] h-[18px] text-white shrink-0 chevron" data-megamenu-caret>${ICON.chevronDown}</span>
                      </button>
@@ -1469,13 +1449,13 @@
                        role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="search-listbox"
                        placeholder="ابحث عن قهوة، مكسرات، تمور…"
                        class="flex-1 bg-transparent outline-none min-w-0 h-full text-[#062A1C] text-sm leading-5 header-search-input" />
-                <span class="place-items-center grid bg-cta rounded-full size-10 shrink-0" aria-hidden="true"><img src="images/abuauf/icons/icon-search.svg" alt="" class="w-5 h-5" /></span>
+                <span class="place-items-center grid bg-cta rounded-full size-10 shrink-0" aria-hidden="true"><span class="w-5 h-5 text-white" aria-hidden="true">${ICON.search}</span></span>
               </div>
               <a href="login.html" data-account-link class="hidden lg:flex items-center gap-3 hover:text-white/80 py-2 h-12 transition-colors">
                 <!-- Also the landing pad for the favourites flight, hence
                      data-fav-target on the icon rather than the whole link. -->
                 <span class="relative shrink-0" data-fav-target>
-                  <img src="images/abuauf/icons/icon-user.svg" alt="" class="w-6 h-6" />
+                  <span class="block w-6 h-6 text-white" aria-hidden="true">${ICON.account}</span>
                 </span>
                 <span class="font-normal text-white text-[13px] leading-5" data-account-label>${esc(t("الحساب"))}</span>
                 <!-- No chevron (Ahmed, 2026-08-04): the link goes straight to the
@@ -1487,10 +1467,10 @@
                    spaced before and after it sticks. -->
               <div data-sticky-actions class="flex items-center gap-3">
                 <button type="button" data-open="search" data-search-icon aria-label="بحث" class="btn-elevate place-items-center grid bg-cta hover:bg-primary-900 rounded-full size-12">
-                  <img src="images/abuauf/icons/icon-search.svg" alt="" class="w-5 h-5" />
+                  <span class="w-5 h-5 text-white" aria-hidden="true">${ICON.search}</span>
                 </button>
                 <button type="button" data-open="cart" aria-label="السلة" class="btn-elevate relative place-items-center grid bg-cta hover:bg-primary-900 rounded-full text-white size-12">
-                  <span class="w-7 h-7" data-cart-glyph>${ICON.cart}</span>
+                  <span class="w-6 h-6" data-cart-glyph>${ICON.cart}</span>
                   <!-- Yellow chip, ringed in the masthead's own green; the ring
                        is dropped once parked (styles.css). Dark ink keeps AA. -->
                   <span class="-top-2 -end-2 absolute place-items-center grid bg-accent-yellow ring-2 ring-primary px-1.5 rounded-full min-w-[22px] h-[22px] font-bold text-[#185039] text-xs latin" data-cart-count>2</span>
@@ -1565,20 +1545,16 @@
                      </p>
                    </div>
                    <button type="button" data-lang-toggle lang="${currentLang() === "ar" ? "en" : "ar"}" data-i18n-skip class="flex items-center gap-1 hover:bg-black/5 px-1 min-[360px]:px-2 rounded-full min-h-7 font-semibold text-[#185039] text-[11px] shrink-0">
-                     <span class="max-[359px]:hidden w-3.5 h-3.5 shrink-0">${ICON.globe}</span>${currentLang() === "ar" ? '<span class="latin">English</span>' : "العربية"}
+                     <span class="max-[359px]:hidden w-3.5 h-3.5 shrink-0">${ICON.globe}</span>${langNameHTML()}
                    </button>
                  </div>`
         }
         <!-- Logo and search, nothing else (Ahmed, 2026-12-22): the hamburger
              and the cart moved into the bottom nav (bottomNavHTML), so the
              logo takes the start edge and search the end. Checkout keeps its
-             bare centred logo. -->
+             centred logo, with the language link at the end. -->
         <div class="relative flex items-center ${checkout ? "justify-center" : "justify-between"} gap-2 bg-primary px-4 py-2 text-white">
-          ${
-            checkout
-              ? ""
-              : ""
-          }
+          ${checkout ? checkoutLangHTML() : ""}
           <a href="index.html" class="block shrink-0"><img src="images/abuauf/brand/logo-abuauf-white.webp" alt="أبو عوف" class="w-[120px] h-[31px] object-contain" /></a>
           ${
             checkout
@@ -1590,7 +1566,7 @@
                        cart is always on screen in the bottom nav. -->
                  <div data-sticky-actions class="flex justify-end items-center min-w-0">
                    <button type="button" data-open="search" class="place-items-center grid shrink-0 size-11" aria-label="بحث">
-                     <img src="images/abuauf/icons/icon-search.svg" alt="" class="w-5 h-5" />
+                     <span class="w-5 h-5 text-white" aria-hidden="true">${ICON.search}</span>
                    </button>
                  </div>`
           }
@@ -1685,7 +1661,7 @@
         <div class="accordion-item border-white/10 border-b">
           <button type="button" class="accordion-trigger flex justify-between items-center gap-4 py-4 w-full text-start">
             <span class="font-bold text-white text-base leading-[22px]">${esc(t(col.name))}</span>
-            <span class="accordion-chevron text-white shrink-0"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="accordion-chevron text-white shrink-0 w-5 h-5">${ICON.chevronDown}</span>
           </button>
           <div class="accordion-panel">
             <ul class="flex flex-col gap-2 pb-4">
@@ -1726,7 +1702,7 @@
               <p class="font-semibold text-primary text-sm xl:text-xl leading-relaxed">كن أول من يعرف كل ما هو جديد في ابو عوف</p>
             </div>
             <form data-newsletter class="flex flex-row-reverse items-center gap-2 bg-transparent py-2 xl:py-[9px] pe-5 ps-2.5 border-2 border-neutral-outline rounded-2xl w-full">
-              <span class="text-neutral-secondary shrink-0" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" class="w-6 h-6"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="m3 7 8.4 5.6a1 1 0 0 0 1.2 0L21 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <span class="text-neutral-secondary shrink-0 w-6 h-6" aria-hidden="true">${ICON.mail}</span>
               <input type="email" required aria-label="البريد الالكتروني"
                      placeholder="أدخل عنوان البريد الالكتروني"
                      class="flex-1 bg-transparent outline-none min-w-0 font-normal text-[#062A1C] placeholder:text-onBeigeMuted text-sm xl:text-base" />
@@ -1821,6 +1797,7 @@
   /* Hugeicons Pro, rounded: the stroke set at rest, the solid set for the tab
      you are on (Ahmed's Figma, 2026-12-22). Exported as they are, two real
      drawings each: never fake the solid one by filling the outline. */
+  const ICON_CART_PATHS = ICON.cart.replace(/^<svg[^>]*>|<\/svg>$/g, "");
   const TAB_ICON = {
     // home-03
     home: {
@@ -1832,10 +1809,11 @@
       line: '<path d="M6 22C4.45956 22 3.68934 22 3.12353 21.6533C2.80693 21.4593 2.54074 21.1931 2.34673 20.8765C2 20.3107 2 19.5404 2 18C2 16.4596 2 15.6893 2.34673 15.1235C2.54074 14.8069 2.80693 14.5407 3.12353 14.3467C3.68934 14 4.45956 14 6 14C7.54044 14 8.31066 14 8.87647 14.3467C9.19307 14.5407 9.45926 14.8069 9.65327 15.1235C10 15.6893 10 16.4596 10 18C10 19.5404 10 20.3107 9.65327 20.8765C9.45926 21.1931 9.19307 21.4593 8.87647 21.6533C8.31066 22 7.54044 22 6 22Z" stroke-width="1.5" stroke="currentColor"/><path d="M18 22C16.4596 22 15.6893 22 15.1235 21.6533C14.8069 21.4593 14.5407 21.1931 14.3467 20.8765C14 20.3107 14 19.5404 14 18C14 16.4596 14 15.6893 14.3467 15.1235C14.5407 14.8069 14.8069 14.5407 15.1235 14.3467C15.6893 14 16.4596 14 18 14C19.5404 14 20.3107 14 20.8765 14.3467C21.1931 14.5407 21.4593 14.8069 21.6533 15.1235C22 15.6893 22 16.4596 22 18C22 19.5404 22 20.3107 21.6533 20.8765C21.4593 21.1931 21.1931 21.4593 20.8765 21.6533C20.3107 22 19.5404 22 18 22Z" stroke-width="1.5" stroke="currentColor"/><path d="M6 10C4.45956 10 3.68934 10 3.12353 9.65327C2.80693 9.45926 2.54074 9.19307 2.34673 8.87647C2 8.31066 2 7.54044 2 6C2 4.45956 2 3.68934 2.34673 3.12353C2.54074 2.80693 2.80693 2.54074 3.12353 2.34673C3.68934 2 4.45956 2 6 2C7.54044 2 8.31066 2 8.87647 2.34673C9.19307 2.54074 9.45926 2.80693 9.65327 3.12353C10 3.68934 10 4.45956 10 6C10 7.54044 10 8.31066 9.65327 8.87647C9.45926 9.19307 9.19307 9.45926 8.87647 9.65327C8.31066 10 7.54044 10 6 10Z" stroke-width="1.5" stroke="currentColor"/><path d="M18 10C16.4596 10 15.6893 10 15.1235 9.65327C14.8069 9.45926 14.5407 9.19307 14.3467 8.87647C14 8.31066 14 7.54044 14 6C14 4.45956 14 3.68934 14.3467 3.12353C14.5407 2.80693 14.8069 2.54074 15.1235 2.34673C15.6893 2 16.4596 2 18 2C19.5404 2 20.3107 2 20.8765 2.34673C21.1931 2.54074 21.4593 2.80693 21.6533 3.12353C22 3.68934 22 4.45956 22 6C22 7.54044 22 8.31066 21.6533 8.87647C21.4593 9.19307 21.1931 9.45926 20.8765 9.65327C20.3107 10 19.5404 10 18 10Z" stroke-width="1.5" stroke="currentColor"/>',
       solid: '<path d="M6.03656 1.25C6.7757 1.24999 7.38322 1.24998 7.87471 1.29671C8.38544 1.34527 8.84779 1.44953 9.26834 1.70725C9.68586 1.9631 10.0369 2.31414 10.2928 2.73166C10.5505 3.15221 10.6547 3.61456 10.7033 4.12529C10.75 4.61678 10.75 5.22429 10.75 5.96343V5.96344V6.03656V6.03658C10.75 6.77571 10.75 7.38322 10.7033 7.87471C10.6547 8.38544 10.5505 8.84779 10.2928 9.26834C10.0369 9.68586 9.68586 10.0369 9.26834 10.2928C8.84779 10.5505 8.38544 10.6547 7.87471 10.7033C7.38322 10.75 6.77571 10.75 6.03658 10.75H6.03656H5.96344H5.96343C5.22429 10.75 4.61678 10.75 4.12529 10.7033C3.61456 10.6547 3.15221 10.5505 2.73166 10.2928C2.31414 10.0369 1.9631 9.68586 1.70725 9.26834C1.44953 8.84779 1.34527 8.38544 1.29671 7.87471C1.24998 7.38322 1.24999 6.7757 1.25 6.03656V6.03655V5.96345V5.96344C1.24999 5.2243 1.24998 4.61679 1.29671 4.12529C1.34527 3.61456 1.44953 3.15221 1.70725 2.73166C1.9631 2.31414 2.31414 1.9631 2.73166 1.70725C3.15221 1.44953 3.61456 1.34527 4.12529 1.29671C4.61678 1.24998 5.2243 1.24999 5.96344 1.25H5.96345H6.03655H6.03656Z" fill="currentColor"/><path d="M6.03656 13.25C6.7757 13.25 7.38322 13.25 7.87471 13.2967C8.38544 13.3453 8.84779 13.4495 9.26834 13.7072C9.68586 13.9631 10.0369 14.3141 10.2928 14.7317C10.5505 15.1522 10.6547 15.6146 10.7033 16.1253C10.75 16.6168 10.75 17.2243 10.75 17.9634V17.9634V18.0366V18.0366C10.75 18.7757 10.75 19.3832 10.7033 19.8747C10.6547 20.3854 10.5505 20.8478 10.2928 21.2683C10.0369 21.6859 9.68586 22.0369 9.26834 22.2928C8.84779 22.5505 8.38544 22.6547 7.87471 22.7033C7.38322 22.75 6.77571 22.75 6.03658 22.75H6.03656H5.96344H5.96343C5.22429 22.75 4.61678 22.75 4.12529 22.7033C3.61456 22.6547 3.15221 22.5505 2.73166 22.2928C2.31414 22.0369 1.9631 21.6859 1.70725 21.2683C1.44953 20.8478 1.34527 20.3854 1.29671 19.8747C1.24998 19.3832 1.24999 18.7757 1.25 18.0366V18.0365V17.9635V17.9634C1.24999 17.2243 1.24998 16.6168 1.29671 16.1253C1.34527 15.6146 1.44953 15.1522 1.70725 14.7317C1.9631 14.3141 2.31414 13.9631 2.73166 13.7072C3.15221 13.4495 3.61456 13.3453 4.12529 13.2967C4.61678 13.25 5.2243 13.25 5.96344 13.25H5.96345H6.03655H6.03656Z" fill="currentColor"/><path d="M18.0366 1.25C18.7757 1.24999 19.3832 1.24998 19.8747 1.29671C20.3854 1.34527 20.8478 1.44953 21.2683 1.70725C21.6859 1.9631 22.0369 2.31414 22.2928 2.73166C22.5505 3.15221 22.6547 3.61456 22.7033 4.12529C22.75 4.61678 22.75 5.22429 22.75 5.96343V5.96344V6.03656V6.03658C22.75 6.77571 22.75 7.38322 22.7033 7.87471C22.6547 8.38544 22.5505 8.84779 22.2928 9.26834C22.0369 9.68586 21.6859 10.0369 21.2683 10.2928C20.8478 10.5505 20.3854 10.6547 19.8747 10.7033C19.3832 10.75 18.7757 10.75 18.0366 10.75H18.0366H17.9634H17.9634C17.2243 10.75 16.6168 10.75 16.1253 10.7033C15.6146 10.6547 15.1522 10.5505 14.7317 10.2928C14.3141 10.0369 13.9631 9.68586 13.7072 9.26834C13.4495 8.84779 13.3453 8.38544 13.2967 7.87471C13.25 7.38322 13.25 6.7757 13.25 6.03656V6.03655V5.96345V5.96344C13.25 5.2243 13.25 4.61679 13.2967 4.12529C13.3453 3.61456 13.4495 3.15221 13.7072 2.73166C13.9631 2.31414 14.3141 1.9631 14.7317 1.70725C15.1522 1.44953 15.6146 1.34527 16.1253 1.29671C16.6168 1.24998 17.2243 1.24999 17.9634 1.25H17.9635H18.0365H18.0366Z" fill="currentColor"/><path d="M18.0366 13.25C18.7757 13.25 19.3832 13.25 19.8747 13.2967C20.3854 13.3453 20.8478 13.4495 21.2683 13.7072C21.6859 13.9631 22.0369 14.3141 22.2928 14.7317C22.5505 15.1522 22.6547 15.6146 22.7033 16.1253C22.75 16.6168 22.75 17.2243 22.75 17.9634V17.9634V18.0366V18.0366C22.75 18.7757 22.75 19.3832 22.7033 19.8747C22.6547 20.3854 22.5505 20.8478 22.2928 21.2683C22.0369 21.6859 21.6859 22.0369 21.2683 22.2928C20.8478 22.5505 20.3854 22.6547 19.8747 22.7033C19.3832 22.75 18.7757 22.75 18.0366 22.75H18.0366H17.9634H17.9634C17.2243 22.75 16.6168 22.75 16.1253 22.7033C15.6146 22.6547 15.1522 22.5505 14.7317 22.2928C14.3141 22.0369 13.9631 21.6859 13.7072 21.2683C13.4495 20.8478 13.3453 20.3854 13.2967 19.8747C13.25 19.3832 13.25 18.7757 13.25 18.0366V18.0365V17.9635V17.9634C13.25 17.2243 13.25 16.6168 13.2967 16.1253C13.3453 15.6146 13.4495 15.1522 13.7072 14.7317C13.9631 14.3141 14.3141 13.9631 14.7317 13.7072C15.1522 13.4495 15.6146 13.3453 16.1253 13.2967C16.6168 13.25 17.2243 13.25 17.9634 13.25H17.9635H18.0365H18.0366Z" fill="currentColor"/>',
     },
-    // shopping-bag-03
+    // shopping-cart-01, the cart everywhere. It never claims the current tab, so
+    // both states share the drawing.
     cart: {
-      line: '<path d="M3.42688 12.2985L3.06164 14.4413C2.4643 17.946 2.16562 19.6983 3.08533 20.8491C4.00504 22 5.70406 22 9.1021 22H14.8979C18.2959 22 19.995 22 20.9147 20.8491C21.8344 19.6983 21.5357 17.946 20.9384 14.4413L20.5731 12.2985C20.1414 9.76583 19.9256 8.49951 19.0709 7.74975C18.2161 7 16.9883 7 14.5327 7H9.46734C7.01171 7 5.78389 7 4.92914 7.74975C4.0744 8.49951 3.85856 9.76583 3.42688 12.2985Z" stroke-width="1.5" stroke="currentColor"/><path d="M7.5 9L7.71501 5.98983C7.87559 3.74176 9.7462 2 12 2C14.2538 2 16.1244 3.74176 16.285 5.98983L16.5 9" stroke-width="1.5" stroke-linecap="round" stroke="currentColor"/>',
-      solid: '<path d="M14.5839 6.375C15.7682 6.37498 16.7296 6.37496 17.4988 6.47498C18.3026 6.57949 18.9857 6.80239 19.5654 7.31093C20.1415 7.8162 20.4645 8.47121 20.6999 9.26802C20.9273 10.0378 21.0954 11.024 21.3044 12.2502L21.3044 12.2503L21.6874 14.4975L21.6874 14.4975C21.9779 16.2013 22.2089 17.5567 22.245 18.6276C22.2821 19.7278 22.1212 20.6658 21.5006 21.4424C20.8744 22.2259 20.0045 22.5651 18.9463 22.7229C17.9265 22.875 16.6064 22.875 14.9607 22.875H14.9607H9.03931H9.03928C7.39361 22.875 6.07347 22.875 5.05369 22.7229C3.99552 22.5651 3.12563 22.2259 2.49943 21.4424C1.87881 20.6658 1.71794 19.7278 1.75501 18.6276C1.7911 17.5567 2.02213 16.2013 2.31255 14.4975L2.69558 12.2503C2.90457 11.024 3.07266 10.0378 3.30009 9.26802C3.53552 8.47121 3.85853 7.8162 4.43457 7.31093C5.01432 6.80239 5.69744 6.57949 6.50119 6.47498C7.27039 6.37496 8.23183 6.37498 9.4161 6.375H9.41612H14.5839H14.5839Z" fill="currentColor"/><path d="M12 3.125C10.2709 3.125 8.83571 4.46132 8.71251 6.18608L8.4975 9.19625C8.45815 9.74713 7.97968 10.1618 7.4288 10.1225C6.87791 10.0831 6.46324 9.60463 6.50258 9.05375L6.7176 6.04359C6.91555 3.27221 9.22161 1.125 12 1.125C14.7785 1.125 17.0845 3.27221 17.2825 6.04359L17.4975 9.05375C17.5368 9.60463 17.1222 10.0831 16.5713 10.1225C16.0204 10.1618 15.5419 9.74713 15.5026 9.19625L15.2876 6.18608C15.1644 4.46132 13.7292 3.125 12 3.125Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>',
+      line: ICON_CART_PATHS,
+      solid: ICON_CART_PATHS,
     },
     // user
     account: {
@@ -2332,7 +2310,7 @@
         <button type="button" data-close class="place-items-center grid hover:bg-interaction-base rounded-full w-9 h-9 -me-1.5 text-[#062A1C]" aria-label="إغلاق"><span class="w-5 h-5">${ICON.close}</span></button>
       </div>
       <div class="flex flex-col items-center gap-3 text-center">
-        <img src="images/abuauf/icons/discount-tag-3d.png" alt="" class="w-16 h-16 object-contain" />
+        <img src="images/abuauf/icons/custom/discount.svg" alt="" class="w-16 h-16 object-contain" />
         <p class="text-[#062A1C] text-sm leading-6">${esc(t("سيتم إضافة"))} <span class="font-bold text-cta latin" data-voucher-activate-value></span> ${esc(t("إلى رصيد محفظتك"))}</p>
         <button type="button" data-voucher-activate-confirm class="bg-cta hover:bg-cta-hover mt-1 py-3 rounded-full w-full font-semibold text-white text-sm transition-colors">${esc(t("تفعيل القسيمة"))}</button>
       </div>
@@ -2349,7 +2327,7 @@
       </div>
       <div class="flex flex-col gap-4">
         <div class="flex items-center gap-2 bg-interaction-base px-3 py-2 rounded-xl">
-          <img src="images/abuauf/icons/points-3d.png" alt="" class="w-6 h-6 object-contain" />
+          <img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-6 h-6" />
           <span class="text-[#062A1C] text-sm"><span class="font-bold latin" data-redeem-available>0</span> ${esc(t("نقطة متاحة"))}</span>
         </div>
         <div class="flex items-end gap-2">
@@ -2421,7 +2399,7 @@
            "received", not "published". Swapped in place of the form, inside
            the same sheet, so there is no second overlay to stack. -->
       <div data-review-done hidden class="flex flex-col items-center gap-3 pt-2 text-center" role="status">
-        <span class="place-items-center grid bg-interaction-base rounded-full w-16 h-16 text-cta"><span class="w-8 h-8"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        <span class="place-items-center grid bg-interaction-base rounded-full w-16 h-16 text-cta"><span class="w-8 h-8">${ICON.check}</span></span>
         <h2 class="font-bold text-[#062A1C] text-lg">${esc(t("شكراً لتقييمك!"))}</h2>
         <p class="text-neutral-secondary text-sm leading-6">${esc(t("استلمنا تقييمك وسيظهر بعد مراجعته."))}</p>
         <button type="button" data-close class="bg-cta hover:bg-cta-hover mt-2 py-3 rounded-full w-full font-semibold text-white text-sm transition-colors">${esc(t("تم"))}</button>
@@ -3427,12 +3405,12 @@
      success | error | info | wallet | spend | cart; anything else falls back to
      success, and the old `"error"` call sites keep working unchanged. */
   const TOAST_ICONS = {
-    success: '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    error: '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 8v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.3" fill="currentColor"/><path d="M10.3 3.9 2.5 18a1.9 1.9 0 0 0 1.7 2.8h15.6A1.9 1.9 0 0 0 21.5 18L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
-    info: '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 11v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.2" fill="currentColor"/></svg>',
-    wallet: '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18a1 1 0 0 1 1 1v1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 7.5v9A2.5 2.5 0 0 0 5.5 19H19a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 10.5h-4a2 2 0 0 0 0 4h4a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
-    spend: '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18a1 1 0 0 1 1 1v1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 7.5v9A2.5 2.5 0 0 0 5.5 19H19a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 12.5h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
-    cart: '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M4 5h2l1.6 10.2a1.5 1.5 0 0 0 1.5 1.3h7.8a1.5 1.5 0 0 0 1.5-1.2L20 8H6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>',
+    success: ICON.check,
+    error: ICON.error,
+    info: ICON.info,
+    wallet: ICON.wallet,
+    spend: ICON.wallet,
+    cart: ICON.cart,
   };
   function toast(msg, type) {
     const c = document.getElementById("toast-container");
@@ -5038,6 +5016,12 @@
     });
     document.querySelectorAll("[data-country-flag]").forEach((el) => {
       el.src = c.flag;
+    });
+    // Every language button names the language you are NOT in.
+    document.querySelectorAll("[data-lang-toggle]").forEach((el) => {
+      el.setAttribute("lang", l.code === "ar" ? "en" : "ar");
+      const name = el.querySelector("[data-lang-name]");
+      if (name) name.outerHTML = langNameHTML();
     });
     try {
       localStorage.setItem(LANG_KEY, l.code);
@@ -7813,9 +7797,8 @@
       // button is an outline at rest, and an outline reads as nothing at 16px.
       const heartGhost =
         '<span style="display:grid;place-items:center;width:100%;height:100%;color:#e0245e">' +
-        '<svg viewBox="0 0 24 24" fill="currentColor" style="width:100%;height:100%">' +
-        '<path d="M12 20.5s-7.5-4.6-7.5-9.6a4.4 4.4 0 0 1 7.5-3.1 4.4 4.4 0 0 1 7.5 3.1c0 5-7.5 9.6-7.5 9.6Z"/>' +
-        "</svg></span>";
+        ICON.heartFull +
+        "</span>";
       flyTo(btn, target, heartGhost).then(() => {
         pulse(target);
       });
@@ -8145,7 +8128,7 @@
      dial-code list's own filter is never auto-focused on a touch screen.
      --------------------------------------------------------------- */
   const DD_CHECK =
-    '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    ICON.check;
   let ddUid = 0;
   let ddOpen = null; // the one open dropdown's close()
 
@@ -8860,8 +8843,8 @@
     // seeded one or the table reads as two tables.
     const credit = Number(h.delta) > 0;
     const arrow = credit
-      ? '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-      : '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      ? ICON.up
+      : ICON.down;
     return (
       '<tr data-points-hist-row class="border-neutral-divider border-b last:border-0">' +
       '<td class="py-4 pe-3"><span class="inline-flex items-center gap-2 font-bold text-sm latin ' +
@@ -8874,6 +8857,7 @@
       '<td class="py-4 px-3 text-neutral-secondary text-sm whitespace-nowrap">' + esc(h.date) + "</td>" +
       '<td class="py-4 px-3 text-[#062A1C] text-sm">' + esc(t(h.reason)) + "</td>" +
       '<td class="py-4 ps-3 font-semibold text-[#062A1C] text-sm text-end latin whitespace-nowrap">' +
+      '<span class="sm:hidden font-normal text-neutral-secondary">' + esc(t("الرصيد")) + "</span> " +
       nfEn(Number(h.balance) || 0) + "</td></tr>"
     );
   }
@@ -8969,7 +8953,7 @@
   const vouchersHistory = () => { try { return JSON.parse(localStorage.getItem(V_HIST_KEY) || "[]"); } catch (e) { return []; } };
   function voucherHistRow(label, dateStr) {
     return '<div class="flex items-center gap-3 bg-white/70 p-4 border border-neutral-divider rounded-2xl">'
-      + '<img src="images/abuauf/icons/discount-tag-3d.png" alt="" class="w-11 h-11 object-contain shrink-0 opacity-60 grayscale" />'
+      + '<img src="images/abuauf/icons/custom/discount.svg" alt="" class="w-11 h-11 object-contain shrink-0 opacity-60 grayscale" />'
       + '<div class="flex flex-col flex-1 min-w-0"><span class="font-bold text-neutral-secondary text-sm">' + esc(label) + '</span>'
       + '<span class="text-neutral-secondary text-xs">' + esc(t("تم الاستخدام")) + ' ' + esc(dateStr) + '</span></div>'
       + '<span class="inline-flex items-center bg-[#E9F3E6] px-2.5 py-1 rounded-full font-semibold text-[#185039] text-xs shrink-0">' + esc(t("مستخدمة")) + '</span></div>';
@@ -8990,10 +8974,10 @@
   // Markup for an available-voucher card, matching the seeded ones the vouchers
   // page renders (build/pages/my_account_vouchers.py) so a code-added voucher is
   // indistinguishable from a seeded one — same activate (+) control, same hooks.
-  const V_PLUS = '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const V_PLUS = ICON.plus;
   function voucherCardHTML(v) {
     return '<div data-voucher data-voucher-id="' + esc(v.id) + '" class="flex items-center gap-3 bg-white shadow-custom4 p-4 rounded-2xl">'
-      + '<img src="images/abuauf/icons/discount-tag-3d.png" alt="" class="w-11 h-11 object-contain shrink-0" />'
+      + '<img src="images/abuauf/icons/custom/discount.svg" alt="" class="w-11 h-11 object-contain shrink-0" />'
       + '<div class="flex flex-col flex-1 min-w-0"><span class="font-bold text-cta text-sm">' + esc(v.label) + '</span>'
       + '<span class="text-neutral-secondary text-xs">' + esc(v.validity) + '</span></div>'
       + '<button type="button" data-voucher-activate data-value="' + esc(String(v.value)) + '" data-label="' + esc(v.label) + '" aria-label="' + esc("تفعيل " + v.label) + '" '

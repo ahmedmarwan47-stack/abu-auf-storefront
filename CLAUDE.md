@@ -170,6 +170,7 @@ logo + search. المنتجات and المزيد open `.nav-panel`s that sit ABO
 `.tab-panel`, which is the home and branches tabs: sharing it once hid them all).
 Its icons are Hugeicons Pro, rounded (Ahmed's Figma): `TAB_ICON` holds the
 stroke drawing (at rest) and the solid one (current tab) of each; CSS shows one.
+The cart never is the current tab, so both of its states are the same drawing.
 المزيد holds the support links, the language and sign-out, nothing from the account.
 **One thing owns the bottom edge at a time:** the nav is not rendered at checkout
 or on an offer page, and steps aside for the buy bar (`html.buybar-shown`) and
@@ -459,6 +460,13 @@ These have each cost real time. Read them.
 - **Icons are wrapper-driven.** Every glyph in `ICON` is `w-full h-full` +
   `currentColor`; the wrapper sets size and colour. Don't reintroduce a size
   class on the `<svg>` — it silently fights the wrapper.
+- **One icon source: `build/icons.py`** (Hugeicons Pro, rounded, exported from
+  Ahmed's Figma into `build/hugeicons.json`). Pages read `ICON` / `hi()` from it,
+  and the build writes the same drawings into the `icons:start` / `icons:end`
+  block of `scripts.js`: never edit that block or hand-draw an icon. The cart is
+  `shopping-cart-01` everywhere. The illustrated icons (account tabs, order
+  tracking, points, offers) are the custom set in `images/abuauf/icons/custom/`;
+  there are no 3D icons any more.
 - **Figma asset exports can be pre-transformed.** The logo exported upside-down
   and stretched (net vertical flip + `preserveAspectRatio="none"`). Several
   icons carry `preserveAspectRatio="none"` too. Check exported SVGs render.

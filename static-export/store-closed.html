@@ -25,11 +25,11 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=2f95454aaf" />
-    <link rel="stylesheet" href="styles.css?v=6b21568c8b" />
+    <link rel="stylesheet" href="tailwind.css?v=ac873c8e2b" />
+    <link rel="stylesheet" href="styles.css?v=e17d3c2947" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
-         64x64. It replaced the glossy 3D spec-leaf.png, which was our pick.
+         64x64.
          favicon.ico also sits at the site root, where browsers look for it
          unasked. -->
     <link rel="icon" href="favicon.ico" sizes="any" />
@@ -40,8 +40,8 @@
          always defined window.ABUAUF_I18N by the time scripts.js boots and
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
-    <script defer src="i18n-en.js?v=6b90d9d70f"></script>
-    <script defer src="scripts.js?v=19bd37ae99"></script>
+    <script defer src="i18n-en.js?v=2c145d40a8"></script>
+    <script defer src="scripts.js?v=fbee4ea540"></script>
   </head>
   <body data-page="store-closed" data-path="/store-closed" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -57,10 +57,7 @@
       <section data-reveal class="py-20">
         <div class="flex flex-col items-center gap-5 mx-auto px-4 max-w-[560px] text-center">
           <span class="place-items-center grid bg-interaction-base rounded-full size-24">
-            <svg viewBox="0 0 24 24" fill="none" class="w-12 h-12 text-cta">
-              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
-              <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" class="hi w-12 h-12 text-cta" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-width="1.5" stroke="currentColor"/><path d="M12 8V12L14 14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
           </span>
           <h1 class="font-bold text-[#062A1C] text-3xl xl:text-4xl">المتجر مغلق حالياً</h1>
           <p class="text-neutral-secondary text-base xl:text-lg leading-8">

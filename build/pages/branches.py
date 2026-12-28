@@ -2,12 +2,12 @@
 import json, os
 from catalog import EXPORT, e
 from components import page, page_header
+from icons import hi
 
 SLUG = "branches.html"
 DATA = json.load(open(os.path.join(EXPORT, "data", "branches.json"), encoding="utf-8"))
 
-PIN = ('<svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" '
-       'stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="1.7"/></svg>')
+PIN = hi("location-01", "w-5 h-5")
 
 
 def build():

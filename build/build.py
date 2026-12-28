@@ -205,6 +205,11 @@ def main(only=None):
     print(f"  {'i18n-en.js':<28} {i18n_bytes:>8,} bytes   "
           f"{i18n_text} text, {i18n_tpl} templates")
 
+    # The runtime copy of the icon set, from the same source the pages use.
+    import icons
+    if icons.sync_runtime(os.path.join(EXPORT, "scripts.js")):
+        print("  scripts.js                   icon block rewritten")
+
     total_missing = 0
     extra_pages = 0
     for name in targets:

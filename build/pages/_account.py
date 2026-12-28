@@ -6,6 +6,7 @@ sidebar, membership badge and help links are defined once here.
 """
 from catalog import e, in_category, money, title as _ptitle
 from components import ICON as _CICON, WALLET_BALANCE, page, page_header
+from icons import hi
 
 # `wallet` comes from components.WALLET_BALANCE rather than a second literal:
 # the cart/checkout wallet toggle offers to spend this exact balance, so if the
@@ -74,19 +75,18 @@ def tier_badge(tier_key, extra=""):
             f'<span class="relative z-10">{e(label)}</span></span>')
 
 I = {
-    "home": '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
-    "orders": '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6ZM3 6h18M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
-    "heart": '<path d="M12 20.5s-7.5-4.6-7.5-9.6a4.4 4.4 0 0 1 7.5-3.1 4.4 4.4 0 0 1 7.5 3.1c0 5-7.5 9.6-7.5 9.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
-    "pin": '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="1.7"/>',
-    "wallet": '<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.7"/><path d="M16 12h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
-    "user": '<circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M4 21a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
-    "star": '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
-    "voucher": '<path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 6v12" stroke="currentColor" stroke-width="1.7" stroke-dasharray="2 2.5"/>',
-    "out": '<path d="M15 17l5-5-5-5M20 12H9M12 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
-    # Chevron points to the inline end (left in RTL), matching the Figma rows.
-    "chev": '<path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
-    "close": '<path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
-    "menu": '<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+    "home": "home-03",
+    "orders": "shopping-bag-03",
+    "heart": "favourite",
+    "pin": "location-01",
+    "wallet": "wallet-01",
+    "user": "user",
+    "out": "logout-03",
+    # Points left, which is "onward" in Arabic. Every caller that means onward
+    # adds ltr:-scale-x-100 so it turns with the language.
+    "chev": "arrow-left-01-round",
+    "close": "cancel-01",
+    "menu": "menu-01",
 }
 
 NAV = [
@@ -105,27 +105,27 @@ NAV = [
 # and beside the page title; the rest keep the line-art glyph until their 3D
 # renders land (prompts handed to Ahmed). The build validates these refs, so
 # only real files may appear.
-NAV_ICON_3D = {
-    "my-account.html": "images/abuauf/icons/home-3d.png",
-    "my-account-orders.html": "images/abuauf/icons/orders-3d.png",
-    "my-account-favorites.html": "images/abuauf/icons/favorites-3d.png",
-    "my-account-addresses.html": "images/abuauf/icons/addresses-3d.png",
-    "my-account-wallet.html": "images/abuauf/icons/wallet-3d.png",
-    "my-account-vouchers.html": "images/abuauf/icons/voucher-3d.png",
-    "my-account-point.html": "images/abuauf/icons/points-3d.png",
-    "my-account-profile.html": "images/abuauf/icons/profile-3d.png",
+NAV_ART = {
+    "my-account.html": "images/abuauf/icons/custom/home.svg",
+    "my-account-orders.html": "images/abuauf/icons/custom/orders.svg",
+    "my-account-favorites.html": "images/abuauf/icons/custom/favourites.svg",
+    "my-account-addresses.html": "images/abuauf/icons/custom/addresses.svg",
+    "my-account-wallet.html": "images/abuauf/icons/custom/wallet.svg",
+    "my-account-vouchers.html": "images/abuauf/icons/custom/vouchers.svg",
+    "my-account-point.html": "images/abuauf/icons/custom/points.svg",
+    "my-account-profile.html": "images/abuauf/icons/custom/profile.svg",
 }
 
 
 def _icon(key, cls="w-5 h-5"):
-    return f'<svg viewBox="0 0 24 24" fill="none" class="{cls}">{I[key]}</svg>'
+    return hi(I[key], cls)
 
 
 def nav_icon(href, key, cls="w-6 h-6", img_cls="w-7 h-7"):
     """A tab's mark: the 3D render when one exists for that tab, else the
     line-art glyph. Keeping one lookup means the sidebar, the mobile sheet and
     the page title all show the same icon for a tab."""
-    src = NAV_ICON_3D.get(href)
+    src = NAV_ART.get(href)
     if src:
         return f'<img src="{src}" alt="" class="{img_cls} object-contain shrink-0" />'
     return f'<span class="text-cta shrink-0">{_icon(key, cls)}</span>'
@@ -216,7 +216,7 @@ def mobile_nav(active_slug):
                 <span class="flex flex-1 items-center gap-2 min-w-0">
                   <span class="truncate">{e(label)}</span>{_nav_badge(href)}
                 </span>
-                <span class="text-neutral-secondary shrink-0">{_icon('chev', 'w-4 h-4')}</span>
+                <span class="text-neutral-secondary shrink-0">{_icon('chev', 'w-4 h-4 ltr:-scale-x-100')}</span>
               </a>""" for label, href, icon in NAV)
 
     return f"""
@@ -324,18 +324,16 @@ def status_badge(o):
 
 
 _ORDER_STEPS = ["تم الطلب", "جاري التحضير", "في الطريق إليك", "تم التسليم"]
-_OCHECK = ('<svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="m5 13 4 4L19 7" '
-           'stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+_OCHECK = hi("tick-02")
 
-# One 3D visual per step (Ahmed, 2026-08-04): the client's rendered icons,
-# replacing the earlier 🧾📦🛵🎉 emoji placeholders — order placed (receipt),
-# preparing (packed box), in transit (delivery scooter), delivered (gift box).
+# One custom icon per step (Ahmed, 2026-12-28): order placed, preparing, on the
+# way, delivered.
 # Rendered as <img> by order_tracker below; the build validates these refs.
 _STEP_ART = [
-    "images/abuauf/icons/track-placed-3d.png",
-    "images/abuauf/icons/track-preparing-3d.png",
-    "images/abuauf/icons/track-transit-3d.png",
-    "images/abuauf/icons/track-delivered-3d.png",
+    "images/abuauf/icons/custom/placed.svg",
+    "images/abuauf/icons/custom/preparing.svg",
+    "images/abuauf/icons/custom/onway.svg",
+    "images/abuauf/icons/custom/delivered.svg",
 ]
 
 
@@ -382,7 +380,9 @@ def order_tracker(step, subs=None):
         check = f'<span class="track-step__check">{_OCHECK}</span>' if done else ""
         sub = (f'<span class="track-step__sub">{e(subs[i])}</span>'
                if subs and i < len(subs) else "")
-        art = f'<img src="{_STEP_ART[i]}" alt="" class="w-12 h-12 object-contain" />'
+        # The scooter drives toward the next step, so it turns with the language.
+        flip = " rtl:-scale-x-100" if "onway" in _STEP_ART[i] else ""
+        art = f'<img src="{_STEP_ART[i]}" alt="" class="w-9 h-9 object-contain{flip}" />'
         cells += f"""
                 <li class="track-step {state}">{conn}
                   <span class="track-step__art" aria-hidden="true">{art}{check}</span>
@@ -500,7 +500,7 @@ def order_drawer(orders):
         <button type="button" data-order-cancel-back class="place-items-center grid hover:bg-interaction-base rounded-full w-9 h-9 -me-1.5 text-[#062A1C]" aria-label="إغلاق">{_icon('close', 'w-5 h-5')}</button>
       </div>
       <div class="flex flex-col items-center gap-3 text-center">
-        <img src="images/abuauf/icons/orders-3d.png" alt="" class="w-16 h-16 object-contain" />
+        <img src="images/abuauf/icons/custom/orders.svg" alt="" class="w-16 h-16 object-contain" />
         <p class="font-bold text-[#062A1C] text-base">طلب رقم <span class="latin" data-order-cancel-no></span></p>
         <p class="text-neutral-secondary text-sm leading-6">هل أنت متأكد من إلغاء هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء.</p>
         <button type="button" data-order-cancel-confirm class="bg-accent-error hover:bg-[#8C1B0B] mt-1 py-3 rounded-full w-full font-semibold text-white text-sm transition-colors">نعم، إلغاء الطلب</button>
@@ -520,7 +520,7 @@ def order_rows(orders):
                     <td class="py-4 text-neutral-secondary text-sm">{e(o['date'])}</td>
                     <td class="py-4">{status_badge(o)}</td>
                     <td class="py-4 font-semibold text-[#062A1C] text-sm latin">EGP {money(order_total(o))}</td>
-                    <td class="py-4 pe-2 text-end"><span class="inline-flex justify-center items-center text-neutral-secondary group-hover:text-cta transition-colors size-8">{_icon('chev', 'w-4 h-4')}</span></td>
+                    <td class="py-4 pe-2 text-end"><span class="inline-flex justify-center items-center text-neutral-secondary group-hover:text-cta transition-colors size-8">{_icon('chev', 'w-4 h-4 ltr:-scale-x-100')}</span></td>
                   </tr>""" for o in orders)
 
 

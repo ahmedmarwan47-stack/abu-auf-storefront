@@ -21,132 +21,9 @@ import re
 from catalog import e, gift_options, money, pack_label, size_count, title
 
 # --------------------------------------------------------------------------
-# Icons — generic UI glyphs. Brand marks and Figma-authored icons are real
-# asset files under images/abuauf/, never hand-drawn here.
+# Icons live in build/icons.py (Hugeicons Pro, rounded). Never draw one here.
 # --------------------------------------------------------------------------
-ICON = {
-    "heart": '<svg viewBox="0 0 24 24" fill="none" class="w-5 h-5">'
-             '<path d="M12 20.5s-7.5-4.6-7.5-9.6a4.4 4.4 0 0 1 7.5-3.1 4.4 4.4 0 0 1 7.5 3.1c0 5-7.5 9.6-7.5 9.6Z" '
-             'stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
-    "heart_full": '<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">'
-                  '<path d="M12 20.5s-7.5-4.6-7.5-9.6a4.4 4.4 0 0 1 7.5-3.1 4.4 4.4 0 0 1 7.5 3.1c0 5-7.5 9.6-7.5 9.6Z"/></svg>',
-    # Note glyph — the order-note field's applied state. A clean lined card
-    # (rounded rect + three text lines) reads better at 16px than a
-    # folded-corner document. Wrapper-driven (w-full h-full + currentColor).
-    "note": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
-            '<rect x="4" y="3.5" width="16" height="17" rx="3" stroke="currentColor" stroke-width="1.7"/>'
-            '<path d="M8 8.5h8M8 12h8M8 15.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
-    # X — removes an applied note / promo. Wrapper-driven.
-    # Play triangle, nudged right of centre so it reads optically centred
-    # inside a circle. Opens the hero film's full-screen player.
-    "play": '<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full">'
-            '<path d="M8.5 5.6v12.8a1 1 0 0 0 1.53.85l10.2-6.4a1 1 0 0 0 0-1.7l-10.2-6.4A1 1 0 0 0 8.5 5.6Z"/></svg>',
-    "close": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
-             '<path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
-    # Rounded warning triangle (Ahmed's alert-01.svg, 2026-08-04) — the
-    # below-minimum-order notice. Recoloured to currentColor so it inherits the
-    # error ink from its wrapper instead of the export's hard-coded #141B34.
-    "alert": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
-             '<path d="M5.32171 9.68293C7.73539 5.41199 8.94222 3.27651 10.5983 2.72681C11.5093 2.4244 12.4907 2.4244 13.4017 2.72681C15.0578 3.27651 16.2646 5.41199 18.6783 9.68293C21.092 13.9539 22.2988 16.0893 21.9368 17.8293C21.7376 18.7866 21.2469 19.6549 20.535 20.3097C19.241 21.5 16.8274 21.5 12 21.5C7.17265 21.5 4.75897 21.5 3.46496 20.3097C2.75308 19.6549 2.26239 18.7866 2.06322 17.8293C1.70119 16.0893 2.90803 13.9539 5.32171 9.68293Z" stroke="currentColor" stroke-width="1.5"/>'
-             '<path d="M12.2422 17V13C12.2422 12.5286 12.2422 12.2929 12.0957 12.1464C11.9493 12 11.7136 12 11.2422 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
-             '<path d="M11.992 9H12.001" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    # Opening double-quote — testimonial cards. Two filled "66" blobs; the
-    # caller sizes and colours it (accent yellow on the dark card).
-    "quote": '<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full">'
-             '<path d="M10 6c-3.3 0-6 2.7-6 6v6h6v-6H7c0-1.7 1.3-3 3-3V6Z"/>'
-             '<path d="M20 6c-3.3 0-6 2.7-6 6v6h6v-6h-3c0-1.7 1.3-3 3-3V6Z"/></svg>',
-    "clock": '<svg viewBox="0 0 24 24" fill="none" class="w-5 h-5">'
-             '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>'
-             '<path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
-    # Horizontal chevron — carousel arrows, "read more" links. Mirrored in RTL
-    # by the caller with rtl:scale-flip / ltr:scale-flip.
-    "arrow": '<svg viewBox="0 0 24 24" fill="none" class="w-5 h-5">'
-             '<path d="M15 6 9 12l6 6" stroke="currentColor" stroke-width="2" '
-             'stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    # Vertical chevron — accordions and dropdowns, where direction is not
-    # affected by writing direction.
-    "chevron": '<svg viewBox="0 0 24 24" fill="none" class="w-5 h-5">'
-               '<path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" '
-               'stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    # --- Product-page trust row and social proof -------------------------
-    # Wrapper-driven like everything else in here: no size class on the svg,
-    # `currentColor` throughout, so the caller owns colour and scale.
-    "star": '<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full">'
-            '<path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.44 '
-            '6.19 20.5 7.3 14.03 2.6 9.45l6.5-.95L12 2.6Z"/></svg>',
-    "flame": '<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full">'
-             '<path d="M12.9 2.3c.26 2.2-.53 3.63-1.86 4.9-1.3 1.24-2.9 2.4-3.7 4.6a6.9 6.9 0 0 0 '
-             '2.03 7.7c-.5-1.5-.3-3.1.86-4.2.9-.86 1.5-1.7 1.8-2.8.9 1 1.5 2 1.7 3.2.2 1.2 0 2.4-.5 3.6a6.9 '
-             '6.9 0 0 0 3.6-6.2c-.05-3.6-2.3-5.9-3.94-10.8Z"/></svg>',
-    "truck": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
-             '<path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h8A1.5 1.5 0 0 1 14 7.5V16H3V7.5Z" '
-             'stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
-             '<path d="M14 10h3.2c.4 0 .8.18 1.1.5l2.2 2.4c.3.3.5.7.5 1.1V16h-7v-6Z" '
-             'stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
-             '<circle cx="7" cy="17.5" r="1.9" stroke="currentColor" stroke-width="1.6"/>'
-             '<circle cx="17" cy="17.5" r="1.9" stroke="currentColor" stroke-width="1.6"/></svg>',
-    "return": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
-              '<path d="M4 5v5h5" stroke="currentColor" stroke-width="1.7" '
-              'stroke-linecap="round" stroke-linejoin="round"/>'
-              '<path d="M4.6 10a8 8 0 1 1-.4 5" stroke="currentColor" stroke-width="1.7" '
-              'stroke-linecap="round"/></svg>',
-    # The brand leaf (Mark, 2026-12-28): one gradient leaf everywhere a leaf
-    # appears, served as a file so its gradient id never collides on a page.
-    "leaf": '<img src="images/abuauf/icons/leaf.svg" alt="" class="w-full h-full object-contain" />',
-    "bolt": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
-            '<path d="M13.2 2.5 5 13.4h5.6L9.8 21.5 18 10.6h-5.6l.8-8.1Z" stroke="currentColor" '
-            'stroke-width="1.6" stroke-linejoin="round"/></svg>',
-    # Stepper glyphs. SVG, not the ASCII −/+ they replace: a text glyph sits
-    # on a baseline inside a line box, so grid-centring the box still leaves
-    # the mark itself optically off-centre (Ahmed flagged it on the product
-    # stepper). A viewBox-centred path has no baseline to drift on.
-    "plus": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
-            '<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" '
-            'stroke-linecap="round"/></svg>',
-    "minus": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
-             '<path d="M5 12h14" stroke="currentColor" stroke-width="2.2" '
-             'stroke-linecap="round"/></svg>',
-    "shield": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
-              '<path d="M12 3.2 5 5.8v5.4c0 4.2 2.9 7.6 7 9.6 4.1-2 7-5.4 7-9.6V5.8L12 3.2Z" '
-              'stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
-              '<path d="m9.2 11.8 2 2 3.6-3.8" stroke="currentColor" stroke-width="1.6" '
-              'stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    "store": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
-             '<path d="M4 9.5V19a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9.5" stroke="currentColor" '
-             'stroke-width="1.6" stroke-linejoin="round"/>'
-             '<path d="M3.2 6.2 4.6 4h14.8l1.4 2.2a3 3 0 0 1-5.4 2.6 3 3 0 0 1-5.4 0 3 3 0 0 1-5.4 0 '
-             '3 3 0 0 1-1.4-2.6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
-             '<path d="M10 20v-4.5h4V20" stroke="currentColor" stroke-width="1.6" '
-             'stroke-linejoin="round"/></svg>',
-    # Wrapper-driven like every other glyph here: w-full h-full + currentColor,
-    # so the caller's span sets the size. The copy that used to live as
-    # ICON_GIFT in pages/checkout.py carried its own `w-6 h-6` and fought its
-    # wrapper — see the icons trap in CLAUDE.md.
-    "gift": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
-            '<path d="M20 12v9H4v-9M22 7H2v5h20V7ZM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Z'
-            'M12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z" stroke="currentColor" stroke-width="1.7" '
-            'stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    # Chain link — the recipe page's "copy link" share control.
-    "link": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
-            '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1" stroke="currentColor" '
-            'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
-            '<path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" stroke="currentColor" '
-            'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    "check": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
-             '<path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" '
-             'stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    # Must stay identical to ICON.trash in scripts.js — the product page draws
-    # this one at build time and the cart rows draw that one at runtime, and
-    # they are the same control in the shopper's eyes.
-    "trash": ('<svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 5V3.8A1.8 1.8 0 0 1 10.8 2h2.4A1.8 1.8 0 0 1 15 3.8V5h-1.6V3.9a.3.3 0 0 0-.3-.3h-2.2a.3.3 0 0 0-.3.3V5H9ZM4 6.25C4 5.56 4.56 5 5.25 5h13.5c.69 0 1.25.56 1.25 1.25s-.56 1.25-1.25 1.25H5.25C4.56 7.5 4 6.94 4 6.25ZM6 9h12l-.8 10.2A2 2 0 0 1 15.2 21H8.8a2 2 0 0 1-2-1.8L6 9ZM10 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75ZM14 11.75a.75.75 0 0 0-.75.75v5a.75.75 0 0 0 1.5 0v-5a.75.75 0 0 0-.75-.75Z"/></svg>'),
-    # Same artwork as the account sidebar's wallet glyph in pages/_account.py,
-    # so the toggle on the cart and the page it refers to draw the same mark.
-    "wallet": '<svg viewBox="0 0 24 24" fill="none" class="w-full h-full">'
-              '<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" '
-              'stroke="currentColor" stroke-width="1.7"/>'
-              '<path d="M16 12h3" stroke="currentColor" stroke-width="1.7" '
-              'stroke-linecap="round"/></svg>',
-}
+from icons import ICON, hi  # noqa: E402  the one icon source
 
 
 # The one source for the demo wallet balance. pages/_account.py reads this for
@@ -278,16 +155,11 @@ def chip(label, href="#", active=False, filter_slug=None):
             f'font-semibold text-sm xl:text-[13px] whitespace-nowrap transition-colors {style}">{e(label)}</a>')
 
 
-_SORT_ICON = ('<svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" aria-hidden="true">'
-              '<path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3" '
-              'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" '
-              'stroke-linejoin="round"/></svg>')
+_SORT_ICON = hi("arrow-up-down-round", "w-4 h-4")
 
 # Down chevron for the sort pill — wrapper-driven (no size on the svg), so the
 # w-3.5 span in sort_select owns its scale. Signals "this opens a menu".
-_SORT_CHEVRON = ('<svg viewBox="0 0 24 24" fill="none" class="w-full h-full" '
-                 'aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" '
-                 'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+_SORT_CHEVRON = hi("arrow-down-01-round")
 
 
 def sort_select(options, label="ترتيب حسب"):
@@ -897,7 +769,7 @@ def card_points_chip(p):
     # "buy and earn" sentence lives on the product page (points_callout).
     return ('<span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 '
             'bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap">'
-            '<img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" />'
+            '<img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" />'
             f'<span><span class="latin">{pts}</span> نقطة</span></span>')
 
 
@@ -937,7 +809,7 @@ def points_callout(p):
             '<span aria-hidden="true" class="bg-neutral-divider w-px h-4"></span>'
             '<span class="inline-flex items-center gap-1 bg-[#E9F3E6] px-2.5 py-0.5 '
             'rounded-full font-bold text-[#185039] text-xs">'
-            '<img src="images/abuauf/icons/points-3d.png" alt="" class="w-4 h-4 shrink-0 object-contain" />'
+            '<img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" />'
             f'<span>اشتري واحصل على <span class="latin">{pts}</span> نقطة</span></span></span>')
 
 
@@ -995,7 +867,7 @@ def sold_proof(p):
     label = _sold_proof_label(p) or "ضمن الأكثر مبيعاً في أبو عوف"
     return ('<span data-sold-proof class="inline-flex items-start gap-1.5 font-semibold text-accent-error text-sm">'
             '<span aria-hidden="true" class="bg-neutral-divider mt-0.5 me-0.5 w-px h-4 self-stretch"></span>'
-            f'<span class="mt-0.5 w-4 h-4 shrink-0">{ICON["flame"]}</span>'
+            f'<span class="mt-0.5 w-4 h-4 shrink-0">{ICON["crown"]}</span>'
             f'<span>{label}</span></span>')
 
 
@@ -1067,8 +939,8 @@ _BENEFIT_ICONS = ("leaf", "bolt", "shield")
 # by trust_row_3d; the flat ICON glyphs above still drive the default row.
 _BENEFIT_ICONS_3D = {
     "leaf": "images/abuauf/icons/leaf.svg",
-    "bolt": "images/abuauf/icons/spec-bolt.png",
-    "shield": "images/abuauf/icons/spec-shield.png",
+    "bolt": "images/abuauf/icons/custom/flash.svg",
+    "shield": "images/abuauf/icons/custom/quality.svg",
 }
 
 
@@ -1426,10 +1298,7 @@ def phone_field(label="رقم الموبايل", name="mobile", required=True, v
     error_html = (
         f'<p id="{e(error_id)}" data-field-error hidden role="alert" '
         f'class="flex items-center gap-1.5 font-semibold text-accent-error text-xs">'
-        f'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-4 h-4 shrink-0">'
-        f'<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>'
-        f'<path d="M12 7.5v5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
-        f'<circle cx="12" cy="16.4" r="1.05" fill="currentColor"/></svg>'
+        f'{hi("alert-circle", "w-4 h-4 shrink-0")}'
         f'<span data-field-error-text></span></p>'
     ) if error_id else ""
     if country_select:
@@ -1731,7 +1600,7 @@ def promo_field(uid="field"):
                      load, after apply, and across cart -> checkout. -->
                 <div data-promo-applied hidden class="flex justify-between items-center gap-2 bg-[#E9F3E6] px-3 py-2 rounded-xl">
                   <span class="flex items-center gap-2 min-w-0 text-[#185039] text-sm">
-                    <img src="images/abuauf/icons/discount-tag-3d.png" alt="" class="w-auto h-8 shrink-0" />
+                    <img src="images/abuauf/icons/custom/discount.svg" alt="" class="w-auto h-8 shrink-0" />
                     <span class="truncate">تم تطبيق <span class="font-bold latin" data-promo-applied-code></span></span>
                   </span>
                   <button type="button" data-promo-remove class="shrink-0 font-semibold text-accent-error text-xs underline">إلغاء</button>
@@ -1974,7 +1843,7 @@ def wallet_toggle(balance=WALLET_BALANCE):
                    switch and the balance it spends read as one wallet across the
                    site. Kept at 36px (w-9), the exact footprint of the tinted
                    circle it replaces, so the fixed-height row does not shift. -->
-              <img src="images/abuauf/icons/wallet-3d.png" alt="" class="w-9 h-9 object-contain shrink-0" />
+              <img src="images/abuauf/icons/custom/wallet.svg" alt="" class="w-9 h-9 object-contain shrink-0" />
               <span class="flex flex-1 flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
                 <span class="font-semibold text-[#062A1C] text-sm">الدفع من المحفظة</span>
                 <!-- Idle balance and the "deducted" caption share ONE grid cell,
@@ -2404,7 +2273,7 @@ def blog_card(img, tag, heading, excerpt, href="blog.html"):
             </h3>
             <p class="text-neutral-secondary text-sm leading-6 line-clamp-2">{e(excerpt)}</p>
             <a href="{href}" class="inline-flex items-center gap-1 mt-auto pt-1 font-semibold text-cta text-sm">
-              اقرأ المزيد <span class="w-4 h-4 rtl:scale-flip">{ICON['arrow']}</span>
+              اقرأ المزيد <span class="inline-flex justify-center items-center w-4 h-4 rtl:scale-flip">{hi('arrow-left-01-round')}</span>
             </a>
           </div>
           <a href="{href}" class="block bg-interaction-base w-[120px] sm:w-[150px] shrink-0 overflow-hidden">
@@ -2573,7 +2442,7 @@ def page(title_text, description, body, page_id, path, main_class="overflow-x-cl
     <link rel="stylesheet" href="styles.css" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
-         64x64. It replaced the glossy 3D spec-leaf.png, which was our pick.
+         64x64.
          favicon.ico also sits at the site root, where browsers look for it
          unasked. -->
     <link rel="icon" href="favicon.ico" sizes="any" />

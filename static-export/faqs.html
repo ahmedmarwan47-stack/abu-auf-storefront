@@ -25,11 +25,11 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=2f95454aaf" />
-    <link rel="stylesheet" href="styles.css?v=6b21568c8b" />
+    <link rel="stylesheet" href="tailwind.css?v=ac873c8e2b" />
+    <link rel="stylesheet" href="styles.css?v=e17d3c2947" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
-         64x64. It replaced the glossy 3D spec-leaf.png, which was our pick.
+         64x64.
          favicon.ico also sits at the site root, where browsers look for it
          unasked. -->
     <link rel="icon" href="favicon.ico" sizes="any" />
@@ -40,8 +40,8 @@
          always defined window.ABUAUF_I18N by the time scripts.js boots and
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
-    <script defer src="i18n-en.js?v=6b90d9d70f"></script>
-    <script defer src="scripts.js?v=19bd37ae99"></script>
+    <script defer src="i18n-en.js?v=2c145d40a8"></script>
+    <script defer src="scripts.js?v=fbee4ea540"></script>
   </head>
   <body data-page="faqs" data-path="/faqs" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -70,7 +70,7 @@
                 <div class="accordion-item border-neutral-divider border-b is-open">
                   <button type="button" class="accordion-trigger flex justify-between items-center gap-4 py-4 w-full text-start">
                     <span class="font-bold text-[#062A1C] text-base">إزاي أطلب من الموقع؟</span>
-                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
                   </button>
                   <div class="accordion-panel">
                     <div class="pb-4 text-neutral-800 text-sm leading-7"><p class="leading-8">اختار المنتجات اللي تحبها وضيفها للسلة، بعدين اضغط على «أطلب الآن» واملأ بيانات التوصيل. هتوصلك رسالة تأكيد على البريد الالكتروني ورقم الهاتف.</p></div>
@@ -79,7 +79,7 @@
                 <div class="accordion-item border-neutral-divider border-b">
                   <button type="button" class="accordion-trigger flex justify-between items-center gap-4 py-4 w-full text-start">
                     <span class="font-bold text-[#062A1C] text-base">الطلب بيوصل في قد إيه؟</span>
-                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
                   </button>
                   <div class="accordion-panel">
                     <div class="pb-4 text-neutral-800 text-sm leading-7"><p class="leading-8">داخل القاهرة الكبرى التوصيل خلال 60 دقيقة. باقي المحافظات من يوم لثلاثة أيام عمل حسب المنطقة.</p></div>
@@ -88,7 +88,7 @@
                 <div class="accordion-item border-neutral-divider border-b">
                   <button type="button" class="accordion-trigger flex justify-between items-center gap-4 py-4 w-full text-start">
                     <span class="font-bold text-[#062A1C] text-base">كام الحد الأدنى للطلب؟</span>
-                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
                   </button>
                   <div class="accordion-panel">
                     <div class="pb-4 text-neutral-800 text-sm leading-7"><p class="leading-8">الحد الأدنى للطلب 150 جنيه، ومصاريف التوصيل بتحسب حسب المنطقة وبتظهر قبل تأكيد الطلب.</p></div>
@@ -97,7 +97,7 @@
                 <div class="accordion-item border-neutral-divider border-b">
                   <button type="button" class="accordion-trigger flex justify-between items-center gap-4 py-4 w-full text-start">
                     <span class="font-bold text-[#062A1C] text-base">أقدر أستلم من الفرع؟</span>
-                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
                   </button>
                   <div class="accordion-panel">
                     <div class="pb-4 text-neutral-800 text-sm leading-7"><p class="leading-8">أيوه — اختار «الاستلام من المتجر» في صفحة إتمام الشراء وحدد الفرع الأقرب ليك.</p></div>
@@ -113,7 +113,7 @@
                 <div class="accordion-item border-neutral-divider border-b is-open">
                   <button type="button" class="accordion-trigger flex justify-between items-center gap-4 py-4 w-full text-start">
                     <span class="font-bold text-[#062A1C] text-base">طرق الدفع المتاحة إيه؟</span>
-                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
                   </button>
                   <div class="accordion-panel">
                     <div class="pb-4 text-neutral-800 text-sm leading-7"><p class="leading-8">بنقبل الدفع عند الاستلام، بطاقات الائتمان (فيزا وماستركارد)، اتصالات كاش، وفاليو، بالإضافة لرصيد المحفظة.</p></div>
@@ -122,7 +122,7 @@
                 <div class="accordion-item border-neutral-divider border-b">
                   <button type="button" class="accordion-trigger flex justify-between items-center gap-4 py-4 w-full text-start">
                     <span class="font-bold text-[#062A1C] text-base">الدفع أونلاين آمن؟</span>
-                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
                   </button>
                   <div class="accordion-panel">
                     <div class="pb-4 text-neutral-800 text-sm leading-7"><p class="leading-8">أيوه، كل عمليات الدفع بتتم من خلال بوابة دفع مؤمنة، وإحنا مابنحتفظش ببيانات بطاقتك.</p></div>
@@ -138,7 +138,7 @@
                 <div class="accordion-item border-neutral-divider border-b is-open">
                   <button type="button" class="accordion-trigger flex justify-between items-center gap-4 py-4 w-full text-start">
                     <span class="font-bold text-[#062A1C] text-base">المنتجات طازة إزاي؟</span>
-                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
                   </button>
                   <div class="accordion-panel">
                     <div class="pb-4 text-neutral-800 text-sm leading-7"><p class="leading-8">بنحمص ونعبّي على دفعات صغيرة، والتغليف بيحافظ على النكهة والريحة لحد ما يوصلك.</p></div>
@@ -147,7 +147,7 @@
                 <div class="accordion-item border-neutral-divider border-b">
                   <button type="button" class="accordion-trigger flex justify-between items-center gap-4 py-4 w-full text-start">
                     <span class="font-bold text-[#062A1C] text-base">أقدر أرجّع منتج؟</span>
-                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
                   </button>
                   <div class="accordion-panel">
                     <div class="pb-4 text-neutral-800 text-sm leading-7"><p class="leading-8">تقدر تطلب استرجاع خلال 14 يوم من الاستلام طالما المنتج في حالته الأصلية وغير مفتوح. راجع سياسة الاسترجاع للتفاصيل.</p></div>
@@ -156,7 +156,7 @@
                 <div class="accordion-item border-neutral-divider border-b">
                   <button type="button" class="accordion-trigger flex justify-between items-center gap-4 py-4 w-full text-start">
                     <span class="font-bold text-[#062A1C] text-base">إزاي أكسب نقاط؟</span>
-                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="accordion-chevron text-cta"><svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
                   </button>
                   <div class="accordion-panel">
                     <div class="pb-4 text-neutral-800 text-sm leading-7"><p class="leading-8">بتكسب نقاط على كل جنيه بتشتريه، وتقدر تستبدلها كخصم على طلبك القادم من صفحة نقاطي.</p></div>

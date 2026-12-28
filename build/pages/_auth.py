@@ -6,6 +6,7 @@ shell with a different form in the primary card, so they share this builder.
 """
 from catalog import e
 from components import field, page, page_header
+from icons import hi
 
 ICON_GOOGLE = ('<svg viewBox="0 0 24 24" class="w-5 h-5">'
                '<path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.6-.2-2.3H12v4.5h6c-.3 1.4-1.1 2.6-2.3 3.4v2.8h3.7c2.2-2 3.4-5 3.4-8.4Z"/>'
@@ -17,12 +18,9 @@ ICON_FB = ('<svg viewBox="0 0 24 24" fill="#1877F2" class="w-5 h-5">'
            'c0-2.51 1.49-3.9 3.78-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.9h-2.34V22'
            'C18.34 21.21 22 17.06 22 12.06Z"/></svg>')
 
-ICON_HOME = ('<svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z" '
-             'stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>')
-ICON_BAG2 = ('<svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6ZM3 6h18M16 10a4 4 0 0 1-8 0" '
-             'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-ICON_MAIL = ('<svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><rect x="2" y="4" width="20" height="16" rx="2" '
-             'stroke="currentColor" stroke-width="1.7"/><path d="m2 7 10 6 10-6" stroke="currentColor" stroke-width="1.7"/></svg>')
+ICON_HOME = hi("home-03", "w-5 h-5")
+ICON_BAG2 = hi("shopping-bag-03", "w-5 h-5")
+ICON_MAIL = hi("mail-01", "w-5 h-5")
 
 
 def password_field(label="كلمة السر", name="password", autocomplete="current-password"):
@@ -50,10 +48,7 @@ def password_field(label="كلمة السر", name="password", autocomplete="cur
                          field's bottom edge (Ahmed, 2026-08-03). -->
                     <button type="button" data-pw-toggle="{e(name)}" aria-label="إظهار كلمة السر"
                             class="top-1/2 end-1 absolute place-items-center grid w-11 h-11 text-neutral-secondary hover:text-cta -translate-y-1/2 transition-colors">
-                      <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5">
-                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" stroke="currentColor" stroke-width="1.7"/>
-                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/>
-                      </svg>
+                      {hi("view", "w-5 h-5")}
                     </button>
                   </div>
                 </div>"""

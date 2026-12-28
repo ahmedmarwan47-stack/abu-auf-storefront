@@ -23,23 +23,14 @@ form cannot drift. Names are required; DOB and gender are optional.
 """
 from _auth import auth_page
 from catalog import e
+from icons import hi
 from components import dob_field, email_readonly, field, gender_field, phone_field
 
 SLUG = "complete-mobile.html"
 
-ICON_SHIELD = ('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-full h-full">'
-               '<path d="M12 3 5 6v5.5c0 4.2 2.9 8.1 7 9.5 4.1-1.4 7-5.3 7-9.5V6l-7-3Z" '
-               'stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>'
-               '<path d="m9.2 12.2 2 2 3.6-3.9" stroke="currentColor" stroke-width="1.7" '
-               'stroke-linecap="round" stroke-linejoin="round"/></svg>')
-ICON_TRUCK = ('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-full h-full">'
-              '<path d="M3 7h10v9H3V7Zm10 3h4l3 3v3h-7v-6Z" stroke="currentColor" '
-              'stroke-width="1.7" stroke-linejoin="round"/>'
-              '<circle cx="7" cy="18" r="1.8" stroke="currentColor" stroke-width="1.7"/>'
-              '<circle cx="17" cy="18" r="1.8" stroke="currentColor" stroke-width="1.7"/></svg>')
-ICON_CHAT = ('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-full h-full">'
-             '<path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12Z" stroke="currentColor" '
-             'stroke-width="1.7" stroke-linejoin="round"/></svg>')
+ICON_SHIELD = hi("security-check")
+ICON_TRUCK = hi("truck-delivery", "w-full h-full rtl:-scale-x-100")
+ICON_CHAT = hi("bubble-chat")
 
 WHY = [
     (ICON_SHIELD, "رقم الموبايل هو وسيلة تسجيل دخولك — بنبعتلك رمز تحقق عليه في كل مرة."),
@@ -100,7 +91,7 @@ def build():
     # Same convention as verify.py: the 3D icon sits bare above the heading,
     # no tinted disc behind it. profile-3d because this step is the account
     # setup finishing, not an OTP — the OTP icon belongs to the next page.
-    hero = '<img src="images/abuauf/icons/profile-3d.png" alt="" class="w-20 h-20 object-contain" />'
+    hero = '<img src="images/abuauf/icons/custom/profile.svg" alt="" class="w-20 h-20 object-contain" />'
     return auth_page("أكمل بياناتك | أبو عوف",
                      "أكمل بياناتك الشخصية وأضف رقم موبايلك لإكمال تسجيل الدخول بحساب جوجل في أبو عوف.",
                      "أكمل بياناتك", form, "complete-mobile", "/complete-mobile",

@@ -11,21 +11,16 @@ from catalog import BRANCH_GROUPS, e, in_category, money
 from components import (
     checkout_summary, field, page, phone_field, radio_card, select_field,
 )
+from icons import hi
 from _payment import ICON_COD, _marks, card_panel
 
 SLUG = "checkout.html"
 
 DELIVERY_FEE = 30.0
 
-ICON_CAL = ('<svg viewBox="0 0 24 24" fill="none" class="w-6 h-6">'
-            '<rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/>'
-            '<path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>')
-ICON_TRUCK = ('<svg viewBox="0 0 24 24" fill="none" class="w-6 h-6">'
-              '<path d="M1 3h13v13H1zM14 8h4l3 3v5h-7V8ZM7.5 19a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM19.5 19a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" '
-              'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-ICON_STORE = ('<svg viewBox="0 0 24 24" fill="none" class="w-6 h-6">'
-              '<path d="M3 9 4.5 4h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6" stroke="currentColor" '
-              'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+ICON_CAL = hi("calendar-03", "w-6 h-6")
+ICON_TRUCK = hi("truck-delivery", "w-6 h-6 rtl:-scale-x-100")
+ICON_STORE = hi("store-01", "w-6 h-6")
 
 
 def build():
@@ -270,7 +265,7 @@ def build():
               <!-- When the wallet covers the whole bill there is nothing left
                    to pay with anything, so the options give way to this. -->
               <p data-payment-covered hidden class="flex items-center gap-3 bg-[#E9F3E6] px-4 py-3 rounded-xl font-semibold text-[#185039] text-sm">
-                <img src="images/abuauf/icons/wallet-3d.png" alt="" class="w-9 h-9 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/wallet.svg" alt="" class="w-9 h-9 object-contain shrink-0" />
                 سيتم دفع قيمة الطلب بالكامل من رصيد محفظتك
               </p>
             </fieldset>

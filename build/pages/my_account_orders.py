@@ -9,8 +9,10 @@ def build():
     # the row markup and the drawer both come from _account.py, so the list page
     # and the dashboard stay in step.
     table = f"""
-              <div class="overflow-x-auto">
-                <table class="w-full min-w-[560px]">
+              <!-- Below sm each row is a two-line block, not a sideways scroll
+                   (.stack-table, styles.css). -->
+              <div class="sm:overflow-x-auto">
+                <table class="w-full sm:min-w-[560px] stack-table stack-table--orders">
                   <thead>
                     <tr class="border-neutral-divider border-b text-neutral-secondary text-xs">
                       <th class="py-3 ps-2 font-medium text-start">رقم الطلب</th>

@@ -5,16 +5,10 @@ exactly COD, Etisalat Cash, Visa and Mastercard.
 """
 from catalog import e
 from components import ICON
+from icons import hi
 
-ICON_COD = ('<svg viewBox="0 0 24 24" fill="none" class="w-6 h-6">'
-            '<rect x="2" y="6" width="20" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/>'
-            '<circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.7"/>'
-            '<path d="M5 9.5v5M19 9.5v5" stroke="currentColor" stroke-width="1.7" '
-            'stroke-linecap="round"/></svg>')
-ICON_PHONE_PAY = ('<svg viewBox="0 0 24 24" fill="none" class="w-6 h-6">'
-                  '<rect x="6" y="2" width="12" height="20" rx="2.5" stroke="currentColor" stroke-width="1.7"/>'
-                  '<path d="M10 18h4M9.5 8.5h5M9.5 12h5" stroke="currentColor" stroke-width="1.7" '
-                  'stroke-linecap="round"/></svg>')
+ICON_COD = hi("cash-01", "w-6 h-6")
+ICON_PHONE_PAY = hi("smart-phone-01", "w-6 h-6")
 
 
 def _marks(*files):
@@ -121,7 +115,7 @@ def card_panel():
                       </div>
 
                       <p class="flex items-start gap-2 text-neutral-secondary text-xs leading-[18px]">
-                        <span aria-hidden="true">🔒</span>
+                        <span class="w-4 h-4 shrink-0" aria-hidden="true">{ICON["lock"]}</span>
                         <span>بيانات البطاقة لا تُحفظ على هذا الجهاز ولا تُرسل إلا لبوابة الدفع عند التأكيد.</span>
                       </p>
                       </div>

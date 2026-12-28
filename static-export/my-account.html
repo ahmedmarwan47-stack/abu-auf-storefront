@@ -25,11 +25,11 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=2f95454aaf" />
-    <link rel="stylesheet" href="styles.css?v=6b21568c8b" />
+    <link rel="stylesheet" href="tailwind.css?v=ac873c8e2b" />
+    <link rel="stylesheet" href="styles.css?v=e17d3c2947" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
-         64x64. It replaced the glossy 3D spec-leaf.png, which was our pick.
+         64x64.
          favicon.ico also sits at the site root, where browsers look for it
          unasked. -->
     <link rel="icon" href="favicon.ico" sizes="any" />
@@ -40,8 +40,8 @@
          always defined window.ABUAUF_I18N by the time scripts.js boots and
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
-    <script defer src="i18n-en.js?v=6b90d9d70f"></script>
-    <script defer src="scripts.js?v=19bd37ae99"></script>
+    <script defer src="i18n-en.js?v=2c145d40a8"></script>
+    <script defer src="scripts.js?v=fbee4ea540"></script>
   </head>
   <body data-page="my-account" data-path="/my-account" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -68,10 +68,10 @@
             <h2 class="font-bold text-[#062A1C] text-xl">مرحبا محمد</h2>
             <button type="button" data-open="accountMenu" class="flex justify-between items-center gap-3 bg-white px-5 py-3.5 border border-neutral-divider rounded-full w-full font-semibold text-[#062A1C] text-base">
               <span class="flex items-center gap-3 min-w-0">
-                <span class="text-cta shrink-0"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                <span class="text-cta shrink-0"><svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M4 5L20 5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M4 12L20 12" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M4 19L20 19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
                 <span class="truncate">الرئيسية</span>
               </span>
-              <span class="-rotate-90 text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="-rotate-90 text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="hi w-4 h-4" aria-hidden="true"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
             </button>
           </div>
 
@@ -79,64 +79,64 @@
             <div class="bg-neutral-200 mx-auto mb-4 rounded-full w-10 h-1"></div>
             <div class="flex justify-between items-center mb-2">
               <h2 class="font-bold text-[#062A1C] text-lg">القائمة</h2>
-              <button type="button" data-close class="place-items-center grid hover:bg-interaction-base border border-neutral-divider rounded-full w-8 h-8 text-[#062A1C]" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+              <button type="button" data-close class="place-items-center grid hover:bg-interaction-base border border-neutral-divider rounded-full w-8 h-8 text-[#062A1C]" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" class="hi w-4 h-4" aria-hidden="true"><path d="M19 5L5 19M5 5L19 19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button>
             </div>
             <nav class="flex flex-col">
               <a href="my-account.html" class="flex items-center gap-3 px-1 py-4 border-neutral-divider border-b font-semibold text-base text-cta">
-                <img src="images/abuauf/icons/home-3d.png" alt="" class="w-7 h-7 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/home.svg" alt="" class="w-7 h-7 object-contain shrink-0" />
                 <span class="flex flex-1 items-center gap-2 min-w-0">
                   <span class="truncate">الرئيسية</span>
                 </span>
-                <span class="text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="hi w-4 h-4 ltr:-scale-x-100" aria-hidden="true"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
               </a>
               <a href="my-account-orders.html" class="flex items-center gap-3 px-1 py-4 border-neutral-divider border-b font-semibold text-base text-[#062A1C]">
-                <img src="images/abuauf/icons/orders-3d.png" alt="" class="w-7 h-7 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/orders.svg" alt="" class="w-7 h-7 object-contain shrink-0" />
                 <span class="flex flex-1 items-center gap-2 min-w-0">
                   <span class="truncate">طلباتي</span>
                 </span>
-                <span class="text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="hi w-4 h-4 ltr:-scale-x-100" aria-hidden="true"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
               </a>
               <a href="my-account-favorites.html" class="flex items-center gap-3 px-1 py-4 border-neutral-divider border-b font-semibold text-base text-[#062A1C]">
-                <img src="images/abuauf/icons/favorites-3d.png" alt="" class="w-7 h-7 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/favourites.svg" alt="" class="w-7 h-7 object-contain shrink-0" />
                 <span class="flex flex-1 items-center gap-2 min-w-0">
                   <span class="truncate">المفضلة</span><span class="inline-flex items-center justify-center shrink-0 bg-[#E9F3E6] rounded-full px-2 min-w-[26px] h-6 font-bold text-[#185039] text-xs latin" data-favs-count>0</span>
                 </span>
-                <span class="text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="hi w-4 h-4 ltr:-scale-x-100" aria-hidden="true"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
               </a>
               <a href="my-account-addresses.html" class="flex items-center gap-3 px-1 py-4 border-neutral-divider border-b font-semibold text-base text-[#062A1C]">
-                <img src="images/abuauf/icons/addresses-3d.png" alt="" class="w-7 h-7 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/addresses.svg" alt="" class="w-7 h-7 object-contain shrink-0" />
                 <span class="flex flex-1 items-center gap-2 min-w-0">
                   <span class="truncate">عناويني</span>
                 </span>
-                <span class="text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="hi w-4 h-4 ltr:-scale-x-100" aria-hidden="true"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
               </a>
               <a href="my-account-wallet.html" class="flex items-center gap-3 px-1 py-4 border-neutral-divider border-b font-semibold text-base text-[#062A1C]">
-                <img src="images/abuauf/icons/wallet-3d.png" alt="" class="w-7 h-7 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/wallet.svg" alt="" class="w-7 h-7 object-contain shrink-0" />
                 <span class="flex flex-1 items-center gap-2 min-w-0">
                   <span class="truncate">محفظتي</span><span class="inline-flex items-center justify-center shrink-0 bg-[#E9F3E6] rounded-full px-2 min-w-[26px] h-6 font-bold text-[#185039] text-xs latin" data-wallet-amount>EGP 1200</span>
                 </span>
-                <span class="text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="hi w-4 h-4 ltr:-scale-x-100" aria-hidden="true"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
               </a>
               <a href="my-account-vouchers.html" class="flex items-center gap-3 px-1 py-4 border-neutral-divider border-b font-semibold text-base text-[#062A1C]">
-                <img src="images/abuauf/icons/voucher-3d.png" alt="" class="w-7 h-7 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/vouchers.svg" alt="" class="w-7 h-7 object-contain shrink-0" />
                 <span class="flex flex-1 items-center gap-2 min-w-0">
                   <span class="truncate">القسائم</span><span class="inline-flex items-center justify-center shrink-0 bg-[#E9F3E6] rounded-full px-2 min-w-[26px] h-6 font-bold text-[#185039] text-xs latin" data-vouchers-count>3</span>
                 </span>
-                <span class="text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="hi w-4 h-4 ltr:-scale-x-100" aria-hidden="true"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
               </a>
               <a href="my-account-point.html" class="flex items-center gap-3 px-1 py-4 border-neutral-divider border-b font-semibold text-base text-[#062A1C]">
-                <img src="images/abuauf/icons/points-3d.png" alt="" class="w-7 h-7 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/points.svg" alt="" class="w-7 h-7 object-contain shrink-0" />
                 <span class="flex flex-1 items-center gap-2 min-w-0">
                   <span class="truncate">نقاطي</span><span class="inline-flex items-center justify-center shrink-0 bg-[#E9F3E6] rounded-full px-2 min-w-[26px] h-6 font-bold text-[#185039] text-xs latin" data-points-badge>3200</span>
                 </span>
-                <span class="text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="hi w-4 h-4 ltr:-scale-x-100" aria-hidden="true"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
               </a>
               <a href="my-account-profile.html" class="flex items-center gap-3 px-1 py-4 border-neutral-divider border-b font-semibold text-base text-[#062A1C]">
-                <img src="images/abuauf/icons/profile-3d.png" alt="" class="w-7 h-7 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/profile.svg" alt="" class="w-7 h-7 object-contain shrink-0" />
                 <span class="flex flex-1 items-center gap-2 min-w-0">
                   <span class="truncate">بيانات الحساب</span>
                 </span>
-                <span class="text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="text-neutral-secondary shrink-0"><svg viewBox="0 0 24 24" fill="none" class="hi w-4 h-4 ltr:-scale-x-100" aria-hidden="true"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
               </a>
             </nav>
           </div>
@@ -146,49 +146,49 @@
             <h2 class="mt-2 mb-3 font-bold text-[#062A1C] text-xl">مرحبا محمد</h2>
             
               <a href="my-account.html" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-base transition-colors bg-interaction-base text-[#062A1C]">
-                <img src="images/abuauf/icons/home-3d.png" alt="" class="w-7 h-7 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/home.svg" alt="" class="w-7 h-7 object-contain shrink-0" />
                 <span class="flex items-center gap-2 min-w-0">
                   <span class="truncate">الرئيسية</span>
                 </span>
               </a>
               <a href="my-account-orders.html" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-base transition-colors text-neutral-800 hover:bg-interaction-base">
-                <img src="images/abuauf/icons/orders-3d.png" alt="" class="w-7 h-7 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/orders.svg" alt="" class="w-7 h-7 object-contain shrink-0" />
                 <span class="flex items-center gap-2 min-w-0">
                   <span class="truncate">طلباتي</span>
                 </span>
               </a>
               <a href="my-account-favorites.html" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-base transition-colors text-neutral-800 hover:bg-interaction-base">
-                <img src="images/abuauf/icons/favorites-3d.png" alt="" class="w-7 h-7 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/favourites.svg" alt="" class="w-7 h-7 object-contain shrink-0" />
                 <span class="flex items-center gap-2 min-w-0">
                   <span class="truncate">المفضلة</span><span class="inline-flex items-center justify-center shrink-0 bg-[#E9F3E6] rounded-full px-2 min-w-[26px] h-6 font-bold text-[#185039] text-xs latin" data-favs-count>0</span>
                 </span>
               </a>
               <a href="my-account-addresses.html" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-base transition-colors text-neutral-800 hover:bg-interaction-base">
-                <img src="images/abuauf/icons/addresses-3d.png" alt="" class="w-7 h-7 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/addresses.svg" alt="" class="w-7 h-7 object-contain shrink-0" />
                 <span class="flex items-center gap-2 min-w-0">
                   <span class="truncate">عناويني</span>
                 </span>
               </a>
               <a href="my-account-wallet.html" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-base transition-colors text-neutral-800 hover:bg-interaction-base">
-                <img src="images/abuauf/icons/wallet-3d.png" alt="" class="w-7 h-7 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/wallet.svg" alt="" class="w-7 h-7 object-contain shrink-0" />
                 <span class="flex items-center gap-2 min-w-0">
                   <span class="truncate">محفظتي</span><span class="inline-flex items-center justify-center shrink-0 bg-[#E9F3E6] rounded-full px-2 min-w-[26px] h-6 font-bold text-[#185039] text-xs latin" data-wallet-amount>EGP 1200</span>
                 </span>
               </a>
               <a href="my-account-vouchers.html" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-base transition-colors text-neutral-800 hover:bg-interaction-base">
-                <img src="images/abuauf/icons/voucher-3d.png" alt="" class="w-7 h-7 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/vouchers.svg" alt="" class="w-7 h-7 object-contain shrink-0" />
                 <span class="flex items-center gap-2 min-w-0">
                   <span class="truncate">القسائم</span><span class="inline-flex items-center justify-center shrink-0 bg-[#E9F3E6] rounded-full px-2 min-w-[26px] h-6 font-bold text-[#185039] text-xs latin" data-vouchers-count>3</span>
                 </span>
               </a>
               <a href="my-account-point.html" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-base transition-colors text-neutral-800 hover:bg-interaction-base">
-                <img src="images/abuauf/icons/points-3d.png" alt="" class="w-7 h-7 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/points.svg" alt="" class="w-7 h-7 object-contain shrink-0" />
                 <span class="flex items-center gap-2 min-w-0">
                   <span class="truncate">نقاطي</span><span class="inline-flex items-center justify-center shrink-0 bg-[#E9F3E6] rounded-full px-2 min-w-[26px] h-6 font-bold text-[#185039] text-xs latin" data-points-badge>3200</span>
                 </span>
               </a>
               <a href="my-account-profile.html" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-base transition-colors text-neutral-800 hover:bg-interaction-base">
-                <img src="images/abuauf/icons/profile-3d.png" alt="" class="w-7 h-7 object-contain shrink-0" />
+                <img src="images/abuauf/icons/custom/profile.svg" alt="" class="w-7 h-7 object-contain shrink-0" />
                 <span class="flex items-center gap-2 min-w-0">
                   <span class="truncate">بيانات الحساب</span>
                 </span>
@@ -203,7 +203,7 @@
                  together — and the second merely linked home without logging
                  out, so there were two controls, one of them lying. -->
             <button type="button" data-logout class="flex justify-center items-center gap-2 mt-4 py-3 border border-neutral-divider hover:border-cta rounded-full font-semibold text-[#062A1C] text-sm transition-colors">
-              <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><path d="M15 17l5-5-5-5M20 12H9M12 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> تسجيل الخروج
+              <svg viewBox="0 0 24 24" fill="none" class="hi w-4 h-4" aria-hidden="true"><path d="M15 17.625C14.9264 19.4769 13.3831 21.0494 11.3156 20.9988C10.8346 20.987 10.2401 20.8194 9.05112 20.484C6.18961 19.6768 3.70555 18.3203 3.10956 15.2815C3 14.723 3 14.0944 3 12.8373L3 11.1627C3 9.90561 3 9.27705 3.10956 8.71846C3.70555 5.67965 6.18961 4.32316 9.05112 3.51603C10.2401 3.18064 10.8346 3.01295 11.3156 3.00119C13.3831 2.95061 14.9264 4.52307 15 6.37501" stroke-width="1.5" stroke-linecap="round" stroke="currentColor"/><path d="M21 12H10M21 12C21 11.2998 19.0057 9.99153 18.5 9.5M21 12C21 12.7002 19.0057 14.0085 18.5 14.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg> تسجيل الخروج
             </button>
           </aside>
           <div class="flex flex-col gap-6 min-w-0">
@@ -215,7 +215,7 @@
                  signed-in user whose email is explicitly unverified. -->
             <div data-email-unverified hidden class="flex flex-wrap items-center gap-3 bg-[#FFF7E6] px-5 py-4 border border-[#EAD9A0] rounded-xl">
               <span class="place-items-center grid bg-white rounded-full text-[#8a6d1a] size-9 shrink-0">
-                <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m2 7 10 6 10-6" stroke="currentColor" stroke-width="1.7"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M2 6L8.91302 9.91697C11.4616 11.361 12.5384 11.361 15.087 9.91697L22 6" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor"/><path d="M9.09882 3.53656C11.0393 3.48781 12.9607 3.48781 14.9012 3.53657C18.0497 3.61568 19.6239 3.65523 20.7551 4.79066C21.8862 5.92609 21.9189 7.45886 21.9842 10.5244C22.0053 11.5101 22.0053 12.4899 21.9842 13.4756C21.9189 16.5412 21.8862 18.0739 20.7551 19.2094C19.6239 20.3448 18.0497 20.3843 14.9012 20.4634C12.9607 20.5122 11.0393 20.5122 9.09883 20.4634C5.95033 20.3843 4.37608 20.3448 3.24496 19.2094C2.11383 18.0739 2.08114 16.5412 2.01577 13.4756C1.99475 12.4899 1.99474 11.5101 2.01576 10.5244C2.08114 7.45885 2.11382 5.92608 3.24495 4.79065C4.37608 3.65521 5.95033 3.61566 9.09882 3.53656Z" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor"/></svg>
               </span>
               <span class="flex-1 min-w-0 text-sm leading-6">
                 <span class="font-semibold text-[#062A1C]">أكّد بريدك الإلكتروني</span>
@@ -225,12 +225,12 @@
             </div>
 
             <div class="flex items-center gap-3 bg-interaction-base px-5 py-4 rounded-xl">
-              <span class="place-items-center grid bg-primary rounded-full text-white size-7 text-sm">✓</span>
+              <span class="place-items-center grid bg-primary rounded-full text-white size-7"><span class="w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M5 14L8.5 17.5L19 6.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span></span>
               <span class="font-semibold text-[#062A1C] text-sm">شكرا لتسجيلك حساب معنا !</span>
             </div>
 
             <div class="flex flex-col gap-1">
-              <div class="flex items-center gap-3"><span class="place-items-center grid bg-interaction-base rounded-xl size-11 shrink-0"><img src="images/abuauf/icons/home-3d.png" alt="" class="w-8 h-8 object-contain shrink-0" /></span><h1 class="font-bold text-[#062A1C] text-2xl xl:text-3xl">صفحة حسابي الرئيسية</h1></div>
+              <div class="flex items-center gap-3"><span class="place-items-center grid bg-interaction-base rounded-xl size-11 shrink-0"><img src="images/abuauf/icons/custom/home.svg" alt="" class="w-8 h-8 object-contain shrink-0" /></span><h1 class="font-bold text-[#062A1C] text-2xl xl:text-3xl">صفحة حسابي الرئيسية</h1></div>
               <p class="text-neutral-secondary text-sm">يمكنك إدارة الطلبات والمحفظة ومعلومات الحساب الخاصة بك هنا.</p>
             </div>
 
@@ -253,19 +253,19 @@
               </div>
               <ol class="order-track" data-order-tracker>
                 <li class="track-step is-done">
-                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/track-placed-3d.png" alt="" class="w-12 h-12 object-contain" /><span class="track-step__check"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/custom/placed.svg" alt="" class="w-9 h-9 object-contain" /><span class="track-step__check"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M5 14L8.5 17.5L19 6.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span></span>
                   <span class="track-step__label">تم الطلب</span>
                 </li>
                 <li class="track-step is-now"><span class="track-step__conn is-filled is-active" aria-hidden="true"><span class="track-conn__arrows"><b></b><b></b><b></b></span></span>
-                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/track-preparing-3d.png" alt="" class="w-12 h-12 object-contain" /></span>
+                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/custom/preparing.svg" alt="" class="w-9 h-9 object-contain" /></span>
                   <span class="track-step__label">جاري التحضير</span>
                 </li>
                 <li class="track-step is-todo"><span class="track-step__conn  " aria-hidden="true"></span>
-                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/track-transit-3d.png" alt="" class="w-12 h-12 object-contain" /></span>
+                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/custom/onway.svg" alt="" class="w-9 h-9 object-contain rtl:-scale-x-100" /></span>
                   <span class="track-step__label">في الطريق إليك</span>
                 </li>
                 <li class="track-step is-todo"><span class="track-step__conn  " aria-hidden="true"></span>
-                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/track-delivered-3d.png" alt="" class="w-12 h-12 object-contain" /></span>
+                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/custom/delivered.svg" alt="" class="w-9 h-9 object-contain" /></span>
                   <span class="track-step__label">تم التسليم</span>
                 </li>
               </ol>
@@ -294,30 +294,30 @@
             <div class="gap-4 grid grid-cols-1 sm:grid-cols-3">
               
               <a href="my-account-point.html" class="tile-lift group flex items-center gap-3 bg-white shadow-custom4 p-4 xl:p-5 rounded-[20px] hover:-translate-y-0.5">
-                <span class="place-items-center grid bg-interaction-base rounded-2xl size-12 shrink-0" aria-hidden="true"><img src="images/abuauf/icons/points-3d.png" alt="" class="w-9 h-9 object-contain" /></span>
+                <span class="place-items-center grid bg-interaction-base rounded-2xl size-12 shrink-0" aria-hidden="true"><img src="images/abuauf/icons/custom/points.svg" alt="" class="w-9 h-9 object-contain" /></span>
                 <div class="flex flex-col flex-1 min-w-0">
                   <span class="text-neutral-secondary text-xs">نقاط الولاء</span>
                   <span class="font-bold text-[#062A1C] text-xl"><span class="latin" data-points-balance>3,200</span> <span class="font-medium text-neutral-secondary text-xs">نقطة</span></span>
                 </div>
-                <span class="text-neutral-secondary group-hover:text-cta shrink-0 transition-colors"><svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="text-neutral-secondary group-hover:text-cta shrink-0 transition-colors"><svg viewBox="0 0 24 24" fill="none" class="hi w-4 h-4 ltr:-scale-x-100" aria-hidden="true"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
               </a>
               
               <a href="my-account-wallet.html" class="tile-lift group flex items-center gap-3 bg-white shadow-custom4 p-4 xl:p-5 rounded-[20px] hover:-translate-y-0.5">
-                <span class="place-items-center grid bg-interaction-base rounded-2xl size-12 shrink-0" aria-hidden="true"><img src="images/abuauf/icons/wallet-3d.png" alt="" class="w-9 h-9 object-contain" /></span>
+                <span class="place-items-center grid bg-interaction-base rounded-2xl size-12 shrink-0" aria-hidden="true"><img src="images/abuauf/icons/custom/wallet.svg" alt="" class="w-9 h-9 object-contain" /></span>
                 <div class="flex flex-col flex-1 min-w-0">
                   <span class="text-neutral-secondary text-xs">رصيد المحفظة</span>
                   <span class="font-bold text-[#062A1C] text-xl"><span class="latin" data-wallet-amount>EGP 1200</span></span>
                 </div>
-                <span class="text-neutral-secondary group-hover:text-cta shrink-0 transition-colors"><svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="text-neutral-secondary group-hover:text-cta shrink-0 transition-colors"><svg viewBox="0 0 24 24" fill="none" class="hi w-4 h-4 ltr:-scale-x-100" aria-hidden="true"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
               </a>
               
               <a href="my-account-orders.html" class="tile-lift group flex items-center gap-3 bg-white shadow-custom4 p-4 xl:p-5 rounded-[20px] hover:-translate-y-0.5">
-                <span class="place-items-center grid bg-interaction-base rounded-2xl size-12 shrink-0" aria-hidden="true"><img src="images/abuauf/icons/orders-3d.png" alt="" class="w-9 h-9 object-contain" /></span>
+                <span class="place-items-center grid bg-interaction-base rounded-2xl size-12 shrink-0" aria-hidden="true"><img src="images/abuauf/icons/custom/orders.svg" alt="" class="w-9 h-9 object-contain" /></span>
                 <div class="flex flex-col flex-1 min-w-0">
                   <span class="text-neutral-secondary text-xs">إجمالي الطلبات</span>
                   <span class="font-bold text-[#062A1C] text-xl"><span class="latin">3</span> <span class="font-medium text-neutral-secondary text-xs">طلب</span></span>
                 </div>
-                <span class="text-neutral-secondary group-hover:text-cta shrink-0 transition-colors"><svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="text-neutral-secondary group-hover:text-cta shrink-0 transition-colors"><svg viewBox="0 0 24 24" fill="none" class="hi w-4 h-4 ltr:-scale-x-100" aria-hidden="true"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
               </a>
             </div>
 
@@ -345,7 +345,7 @@
             </div>
             
     <aside data-drawer="order" class="side-drawer side-drawer--left" aria-label="تفاصيل الطلب">
-      <button type="button" data-close aria-label="إغلاق" class="drawer-close place-items-center grid bg-white shadow-custom3 rounded-full size-8 text-[#062A1C]"><svg viewBox="0 0 24 24" fill="none" class="w-3.5 h-3.5"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+      <button type="button" data-close aria-label="إغلاق" class="drawer-close place-items-center grid bg-white shadow-custom3 rounded-full size-8 text-[#062A1C]"><svg viewBox="0 0 24 24" fill="none" class="hi w-3.5 h-3.5" aria-hidden="true"><path d="M19 5L5 19M5 5L19 19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button>
       <div class="flex justify-between items-center px-5 py-4 border-neutral-divider border-b">
         <h2 class="font-bold text-[#062A1C] text-lg">تفاصيل الطلب</h2>
       </div>
@@ -357,19 +357,19 @@
                 </div>
                 <div class="pb-1" data-order-track><ol class="order-track" data-order-tracker>
                 <li class="track-step is-done">
-                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/track-placed-3d.png" alt="" class="w-12 h-12 object-contain" /><span class="track-step__check"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/custom/placed.svg" alt="" class="w-9 h-9 object-contain" /><span class="track-step__check"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M5 14L8.5 17.5L19 6.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span></span>
                   <span class="track-step__label">تم الطلب</span>
                 </li>
                 <li class="track-step is-now"><span class="track-step__conn is-filled is-active" aria-hidden="true"><span class="track-conn__arrows"><b></b><b></b><b></b></span></span>
-                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/track-preparing-3d.png" alt="" class="w-12 h-12 object-contain" /></span>
+                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/custom/preparing.svg" alt="" class="w-9 h-9 object-contain" /></span>
                   <span class="track-step__label">جاري التحضير</span>
                 </li>
                 <li class="track-step is-todo"><span class="track-step__conn  " aria-hidden="true"></span>
-                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/track-transit-3d.png" alt="" class="w-12 h-12 object-contain" /></span>
+                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/custom/onway.svg" alt="" class="w-9 h-9 object-contain rtl:-scale-x-100" /></span>
                   <span class="track-step__label">في الطريق إليك</span>
                 </li>
                 <li class="track-step is-todo"><span class="track-step__conn  " aria-hidden="true"></span>
-                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/track-delivered-3d.png" alt="" class="w-12 h-12 object-contain" /></span>
+                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/custom/delivered.svg" alt="" class="w-9 h-9 object-contain" /></span>
                   <span class="track-step__label">تم التسليم</span>
                 </li>
               </ol></div>
@@ -446,19 +446,19 @@
                 </div>
                 <div class="pb-1" data-order-track><ol class="order-track" data-order-tracker>
                 <li class="track-step is-done">
-                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/track-placed-3d.png" alt="" class="w-12 h-12 object-contain" /><span class="track-step__check"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/custom/placed.svg" alt="" class="w-9 h-9 object-contain" /><span class="track-step__check"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M5 14L8.5 17.5L19 6.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span></span>
                   <span class="track-step__label">تم الطلب</span>
                 </li>
                 <li class="track-step is-done"><span class="track-step__conn is-filled " aria-hidden="true"></span>
-                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/track-preparing-3d.png" alt="" class="w-12 h-12 object-contain" /><span class="track-step__check"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/custom/preparing.svg" alt="" class="w-9 h-9 object-contain" /><span class="track-step__check"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M5 14L8.5 17.5L19 6.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span></span>
                   <span class="track-step__label">جاري التحضير</span>
                 </li>
                 <li class="track-step is-done"><span class="track-step__conn is-filled " aria-hidden="true"></span>
-                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/track-transit-3d.png" alt="" class="w-12 h-12 object-contain" /><span class="track-step__check"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/custom/onway.svg" alt="" class="w-9 h-9 object-contain rtl:-scale-x-100" /><span class="track-step__check"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M5 14L8.5 17.5L19 6.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span></span>
                   <span class="track-step__label">في الطريق إليك</span>
                 </li>
                 <li class="track-step is-done"><span class="track-step__conn is-filled " aria-hidden="true"></span>
-                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/track-delivered-3d.png" alt="" class="w-12 h-12 object-contain" /><span class="track-step__check"><svg viewBox="0 0 24 24" fill="none" class="w-full h-full"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                  <span class="track-step__art" aria-hidden="true"><img src="images/abuauf/icons/custom/delivered.svg" alt="" class="w-9 h-9 object-contain" /><span class="track-step__check"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M5 14L8.5 17.5L19 6.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span></span>
                   <span class="track-step__label">تم التسليم</span>
                 </li>
               </ol></div>
@@ -498,7 +498,7 @@
                   <span>شقة 3 - 220 شارع الحرية - الدور الأول</span>
                   <span>مصر الجديدة، القاهرة</span>
                 </div>
-                <button type="button" data-review-order="#30943" data-date="14 مارس 2026" data-images="images/abuauf/products/6223011438028.webp,images/abuauf/products/6223006315341-thumb.webp,images/abuauf/products/6223011438035.webp" class="inline-flex justify-center items-center gap-2 hover:bg-interaction-base py-3 border border-neutral-divider rounded-full w-full font-semibold text-[#062A1C] text-sm transition-colors"><span class="w-4 h-4 text-accent-yellow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.44 6.19 20.5 7.3 14.03 2.6 9.45l6.5-.95L12 2.6Z"/></svg></span><span data-review-order-label>قيّم طلبك</span></button>
+                <button type="button" data-review-order="#30943" data-date="14 مارس 2026" data-images="images/abuauf/products/6223011438028.webp,images/abuauf/products/6223006315341-thumb.webp,images/abuauf/products/6223011438035.webp" class="inline-flex justify-center items-center gap-2 hover:bg-interaction-base py-3 border border-neutral-divider rounded-full w-full font-semibold text-[#062A1C] text-sm transition-colors"><span class="w-4 h-4 text-accent-yellow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M11.9961 1.25C13.0454 1.25 13.8719 2.04253 14.3995 3.11191L16.1616 6.66516C16.215 6.77513 16.3417 6.92998 16.5321 7.07164C16.7223 7.21315 16.9086 7.29121 17.0311 7.3118L20.2207 7.84613C21.3729 8.03973 22.3386 8.60449 22.6521 9.5879C22.9653 10.5705 22.5064 11.5916 21.6778 12.4216L21.677 12.4225L19.1991 14.9209C19.1009 15.0199 18.9909 15.2064 18.9219 15.4494C18.8534 15.6908 18.8473 15.9107 18.8784 16.0527L18.8788 16.0547L19.5877 19.1454C19.8818 20.4317 19.7843 21.7073 18.8771 22.3742C17.9667 23.0433 16.7227 22.7467 15.5925 22.0736L12.6026 20.289C12.477 20.214 12.2614 20.1532 12.0011 20.1532C11.7427 20.1532 11.5226 20.2132 11.3888 20.291L11.3869 20.2921L8.40288 22.0732C7.27405 22.7487 6.03154 23.04 5.12111 22.3702C4.21449 21.7032 4.11214 20.43 4.40711 19.1447L5.1159 16.0547L5.11633 16.0527C5.14741 15.9107 5.14133 15.6908 5.0728 15.4494C5.0038 15.2064 4.89379 15.0199 4.79558 14.9209L2.31585 12.4206C1.49265 11.5906 1.03521 10.5704 1.34595 9.58925C1.65759 8.60525 2.62143 8.0398 3.77433 7.84606L6.96132 7.31219L6.96233 7.31202C7.07917 7.29175 7.2627 7.21456 7.45248 7.07268C7.64261 6.93054 7.76959 6.77535 7.82312 6.66516L7.82582 6.65967L9.58562 3.11097L9.58632 3.10957C10.119 2.04108 10.948 1.25 11.9961 1.25Z" fill="currentColor"/></svg></span><span data-review-order-label>قيّم طلبك</span></button>
               </div>
       </div>
     </aside>
@@ -514,10 +514,10 @@
       <div class="xl:hidden bg-neutral-200 mx-auto mb-4 rounded-full w-10 h-1"></div>
       <div class="flex justify-between items-center mb-4">
         <h2 id="orderCancel-sheet-title" class="font-bold text-[#062A1C] text-lg">إلغاء الطلب</h2>
-        <button type="button" data-order-cancel-back class="place-items-center grid hover:bg-interaction-base rounded-full w-9 h-9 -me-1.5 text-[#062A1C]" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        <button type="button" data-order-cancel-back class="place-items-center grid hover:bg-interaction-base rounded-full w-9 h-9 -me-1.5 text-[#062A1C]" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M19 5L5 19M5 5L19 19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button>
       </div>
       <div class="flex flex-col items-center gap-3 text-center">
-        <img src="images/abuauf/icons/orders-3d.png" alt="" class="w-16 h-16 object-contain" />
+        <img src="images/abuauf/icons/custom/orders.svg" alt="" class="w-16 h-16 object-contain" />
         <p class="font-bold text-[#062A1C] text-base">طلب رقم <span class="latin" data-order-cancel-no></span></p>
         <p class="text-neutral-secondary text-sm leading-6">هل أنت متأكد من إلغاء هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء.</p>
         <button type="button" data-order-cancel-confirm class="bg-accent-error hover:bg-[#8C1B0B] mt-1 py-3 rounded-full w-full font-semibold text-white text-sm transition-colors">نعم، إلغاء الطلب</button>

@@ -542,7 +542,7 @@ def _render(p, offer=None):
             -->
             <div class="flex flex-wrap justify-between items-center gap-x-3 gap-y-1 bg-interaction-base px-4 py-2.5 rounded-xl">
               <span class="flex items-center gap-2 min-w-0 font-semibold text-primary text-sm">
-                <span class="place-items-center grid bg-primary rounded-full text-white size-5 text-xs shrink-0" aria-hidden="true">✓</span>
+                <span class="place-items-center grid bg-primary rounded-full text-white size-5 shrink-0" aria-hidden="true"><span class="w-3.5 h-3.5">{ICON["check"]}</span></span>
                 <span>التوصيل خلال 60 دقيقة في <span data-loc-promise data-i18n-skip>الشروق، القاهرة</span></span>
               </span>
               <button type="button" data-open="location" class="-my-3 py-3 font-semibold text-cta text-sm underline shrink-0">تغيير المنطقة</button>

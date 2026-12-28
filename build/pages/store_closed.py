@@ -1,5 +1,6 @@
 """Store closed / out-of-hours notice."""
 from components import page
+from icons import hi
 
 SLUG = "store-closed.html"
 
@@ -9,10 +10,7 @@ def build():
       <section class="py-20">
         <div class="flex flex-col items-center gap-5 mx-auto px-4 max-w-[560px] text-center">
           <span class="place-items-center grid bg-interaction-base rounded-full size-24">
-            <svg viewBox="0 0 24 24" fill="none" class="w-12 h-12 text-cta">
-              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
-              <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
+            __CLOCK__
           </span>
           <h1 class="font-bold text-[#062A1C] text-3xl xl:text-4xl">المتجر مغلق حالياً</h1>
           <p class="text-neutral-secondary text-base xl:text-lg leading-8">
@@ -26,4 +24,4 @@ def build():
         </div>
       </section>"""
     return page("المتجر مغلق | أبو عوف", "مواعيد عمل متجر أبو عوف الإلكتروني.",
-                body, "store-closed", "/store-closed")
+                body.replace("__CLOCK__", hi("clock-01", "w-12 h-12 text-cta")), "store-closed", "/store-closed")

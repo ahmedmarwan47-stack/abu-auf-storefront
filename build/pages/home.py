@@ -116,27 +116,21 @@ CATEGORY_ORDER = [
     ("Gifting & Sharing", "الهدايا"),
 ]
 
-# Gifts section copy (Ahmed, 2026-08-06) — the banner used to carry a single
-# tagline and a 2×2 grid of unrelated product-spread photos (snacks, pretzels,
-# coffee), none of them gift-specific. It now leads with a proper intro
-# paragraph, three benefit rows and a strip of occasion chips, so the section
-# reads as an actual pitch for the gifting range rather than a bare headline.
-# All in-house Arabic, unsigned like every other string we wrote — flagged in
-# DESIGN-NOTES. Nothing here asserts a product claim; it restates the range
-# (dates/nuts/dried-fruit boxes) and the site-wide delivery promise.
+# Gifts section (Ahmed, 2026-12-28): shop by occasion. One lead card with the
+# pitch and the only link, beside four occasion tiles. The tiles are DISPLAY
+# ONLY by his request: no href, no hover, so nothing on them promises a click.
+# In-house Arabic, unsigned like every other string we wrote (DESIGN-NOTES §1).
 GIFT_INTRO = "من علب التمور وصواني المكسرات وبوكسات المناسبات — بتغليف أنيق وتوصيل لكل محافظات مصر."
 
-# (3D icon file, heading) — the pre-rendered 3D icons in images/abuauf/icons,
-# the same client render family used on the product spec row and the account
-# cards (Ahmed, 2026-08-06). spec-delivery is the green scooter carrying a
-# gift, which reads for both the range and the delivery line.
-GIFT_FEATURES = [
-    ("spec-shield.png", "تغليف فخم جاهز للإهداء"),
-    ("leaf.svg", "تشكيلة مختارة بعناية"),
-    ("spec-delivery.png", "توصيل لكل محافظات مصر"),
+# (occasion, line, real product photo, tile colour). gift-dates-box.webp is the
+# Dates Deluxe product photo with its white fringe cleaned off for the tile.
+_GIFT_BEIGE, _GIFT_GREEN = "bg-[#F3EEE4]", "bg-[#dceae3]"
+GIFT_OCCASIONS = [
+    ("رمضان", "شنط وبوكسات رمضان", "products/Pr-02_11zon.webp", _GIFT_GREEN),
+    ("الأعياد", "علب تمور فاخرة", "site/gift-dates-box.webp", _GIFT_BEIGE),
+    ("المناسبات", "صواني مكسرات وفواكه", "products/Pr_11zon-1-2.webp", _GIFT_BEIGE),
+    ("شكراً", "سلال هدايا جاهزة", "products/Pr-05_11zon.webp", _GIFT_GREEN),
 ]
-
-GIFT_OCCASIONS = ["رمضان", "الأعياد", "المناسبات", "التخرّج", "شكراً"]
 
 REVIEWS = [
     ("منى عبد الله", "القاهرة",
@@ -204,7 +198,7 @@ def build():
 
     tab_btns = "".join(
         f'<button type="button" class="tab-btn{" is-active" if i == 0 else ""} pb-3 '
-        f'font-semibold text-lg xl:text-xl" data-tab="{key}">{e(label)}</button>'
+        f'font-semibold text-[13px] min-[360px]:text-[15px] sm:text-lg xl:text-xl whitespace-nowrap" data-tab="{key}">{e(label)}</button>'
         for i, (key, label, _) in enumerate(RAILS)
     )
     tab_panels = "".join(
@@ -273,55 +267,37 @@ def build():
       <!-- =========================== PRODUCT RAILS =========================== -->
       <section data-reveal class="bg-white py-8 xl:py-12">
         <div class="mx-auto px-4 max-w-[1536px]" data-tabs>
-          <div class="flex justify-center gap-8 xl:gap-12 mb-10 border-neutral-divider border-b">{tab_btns}</div>
+          <div class="flex justify-between sm:justify-center sm:gap-8 xl:gap-12 mb-10 border-neutral-divider border-b">{tab_btns}</div>
 {tab_panels}
         </div>
       </section>
 
-      <!-- ============================ GIFTS BANNER ============================
-           Copy-led pitch for the gifting range (Ahmed, 2026-08-06): occasion
-           chips as an eyebrow, then the title, a short intro, three icon-only
-           benefit rows and the CTA; a single ISOLATED gift image fills the
-           wider grid track opposite, in place of the old 2×2 grid of
-           unrelated product-spread photos.
-
-           Ordering: copy is DOM-first so it takes the RTL-right column at lg;
-           the image is second, so it takes the left. On mobile the order is
-           flipped with `order-*` so the gift image leads and the copy follows,
-           which reads better than a headline over a blank column. -->
+      <!-- =========================== GIFTS BY OCCASION ===========================
+           Lead card (title, intro, CTA, the isolated gift photo) and four
+           occasion tiles. The CTA is the section's only link; the tiles are
+           plain list items on purpose (Ahmed, 2026-12-28). -->
       <section data-reveal class="py-8 xl:py-12">
         <div class="mx-auto px-4 max-w-[1536px]">
-          <div class="items-center gap-6 xl:gap-10 grid lg:grid-cols-[1fr_auto] xl:grid-cols-[1fr_570px] bg-beige px-6 xl:px-12 py-8 xl:py-10 rounded-[20px]">
-            <div class="flex flex-col gap-5 order-2 lg:order-1">
-              <div class="flex flex-wrap gap-2">{"".join(f'''
-                <span class="bg-white/70 px-3 py-1 rounded-full font-medium text-primary text-xs">{e(o)}</span>''' for o in GIFT_OCCASIONS)}
+          <div class="gap-3 lg:gap-4 grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,2fr)]">
+            <div class="flex flex-col sm:flex-row lg:flex-col justify-between items-center lg:items-stretch gap-5 bg-beige p-6 xl:p-9 rounded-[20px] min-w-0">
+              <div class="flex flex-col items-start gap-3 w-full sm:flex-1 lg:flex-none min-w-0">
+                <h2 class="font-bold text-[#062A1C] text-3xl xl:text-[42px] leading-tight">الهدايا والمناسبات</h2>
+                <p class="text-neutral-800 text-base leading-7">{e(GIFT_INTRO)}</p>
+                {button("تسوق الهدايا", "shop-gifting-seasonal.html", "primary", "lg", "mt-2 self-start")}
               </div>
-              <h2 class="font-bold text-[#062A1C] text-4xl xl:text-6xl leading-tight">الهدايا والمناسبات</h2>
-              <p class="max-w-xl text-neutral-800 text-base xl:text-lg leading-8">{e(GIFT_INTRO)}</p>
-              <ul class="flex flex-col gap-3 mt-1">{"".join(f'''
-                <li class="flex items-center gap-2.5">
-                  <img src="images/abuauf/icons/{ic}" alt="" class="size-9 xl:size-10 object-contain shrink-0" loading="lazy" />
-                  <p class="font-semibold text-[#062A1C] text-sm xl:text-base">{e(t)}</p>
-                </li>''' for ic, t in GIFT_FEATURES)}
-              </ul>
-              {button("تسوق الهدايا", "shop-gifting-seasonal.html", "primary", "lg", "mt-3 self-start")}
-            </div>
-            <!-- At xl the photo column is a fixed 570px wide track and the
-                 wrapper stretches to the row height (= copy height, since the
-                 card no longer sets a fixed h — that was clipping the CTA).
-                 img `h-full w-full object-contain` fits the 3:2 source inside
-                 that 570×row_h box; when the copy runs taller than 380px the
-                 photo shows small beige stripes above and below rather than
-                 being cropped or distorted. The explicit column width is
-                 required because a height-driven img has no intrinsic width
-                 and a plain `auto` track would collapse to 0. Below xl the
-                 photo is width-driven with a cap so the copy column keeps
-                 room. -->
-            <div class="flex justify-center items-center order-1 lg:order-2 xl:self-stretch">
               <img src="images/abuauf/site/gifts-isolated.d86d0c74.webp"
                    alt="تشكيلة هدايا أبو عوف — شنطة هدايا بشريطة ذهبية تضم مكسرات وزبدة فول سوداني وفواكه مجففة وتمور"
-                   class="mx-auto w-full max-w-[640px] lg:max-w-[560px] xl:max-w-none xl:h-full xl:w-full object-contain" loading="lazy" />
+                   class="w-full sm:w-1/2 lg:w-full h-auto lg:h-[250px] xl:h-[280px] object-contain" loading="lazy" />
             </div>
+            <ul class="gap-3 lg:gap-4 grid grid-cols-2 min-w-0">{"".join(f'''
+              <li class="flex flex-col justify-between gap-3 {bg} p-4 xl:p-6 rounded-[20px] min-w-0">
+                <img src="images/abuauf/{img}" alt="" class="mx-auto w-full h-28 sm:h-36 xl:h-44 object-contain" loading="lazy" />
+                <div>
+                  <h3 class="font-bold text-[#062A1C] text-lg xl:text-[22px] leading-snug">{e(name)}</h3>
+                  <p class="text-neutral-800 text-xs sm:text-sm xl:text-base">{e(line)}</p>
+                </div>
+              </li>''' for name, line, img, bg in GIFT_OCCASIONS)}
+            </ul>
           </div>
         </div>
       </section>

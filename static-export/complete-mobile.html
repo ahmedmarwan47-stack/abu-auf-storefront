@@ -25,11 +25,11 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=2f95454aaf" />
-    <link rel="stylesheet" href="styles.css?v=6b21568c8b" />
+    <link rel="stylesheet" href="tailwind.css?v=ac873c8e2b" />
+    <link rel="stylesheet" href="styles.css?v=e17d3c2947" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
-         64x64. It replaced the glossy 3D spec-leaf.png, which was our pick.
+         64x64.
          favicon.ico also sits at the site root, where browsers look for it
          unasked. -->
     <link rel="icon" href="favicon.ico" sizes="any" />
@@ -40,8 +40,8 @@
          always defined window.ABUAUF_I18N by the time scripts.js boots and
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
-    <script defer src="i18n-en.js?v=6b90d9d70f"></script>
-    <script defer src="scripts.js?v=19bd37ae99"></script>
+    <script defer src="i18n-en.js?v=2c145d40a8"></script>
+    <script defer src="scripts.js?v=fbee4ea540"></script>
   </head>
   <body data-page="complete-mobile" data-path="/complete-mobile" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -68,7 +68,7 @@
                form_contents=True and its own flex-1 regions so the CTA centres
                on the same line as the create-account button (Ahmed, 2026-08-04). -->
           <div class="flex flex-col gap-6 bg-white shadow-custom4 p-8 xl:p-10 rounded-[20px] min-w-0">
-            <div class="flex justify-center"><img src="images/abuauf/icons/profile-3d.png" alt="" class="w-20 h-20 object-contain" /></div>
+            <div class="flex justify-center"><img src="images/abuauf/icons/custom/profile.svg" alt="" class="w-20 h-20 object-contain" /></div>
             <h1 class="font-bold text-[#062A1C] text-2xl xl:text-3xl text-center">أكمل بياناتك</h1>
             <form class="flex flex-col gap-5" data-google-mobile-form novalidate>
               <p class="text-neutral-secondary text-sm text-center leading-7">
@@ -122,7 +122,7 @@
                            placeholder="1001234567"
                            class="flex-1 bg-transparent px-3 py-3 outline-none min-w-0 text-[#062A1C] text-base latin" />
                   </div>
-                  <p id="mobile-error" data-field-error hidden role="alert" class="flex items-center gap-1.5 font-semibold text-accent-error text-xs"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-4 h-4 shrink-0"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5v5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1.05" fill="currentColor"/></svg><span data-field-error-text></span></p>
+                  <p id="mobile-error" data-field-error hidden role="alert" class="flex items-center gap-1.5 font-semibold text-accent-error text-xs"><svg viewBox="0 0 24 24" fill="none" class="hi w-4 h-4 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-width="1.5" stroke="currentColor"/><path d="M11.992 15H12.001" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12 12L12 8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg><span data-field-error-text></span></p>
                   <p class="text-neutral-secondary text-xs">هنبعتلك كود تأكيد من 6 أرقام على الرقم ده.</p>
                 </div>
 
@@ -162,15 +162,15 @@
 
                 <ul class="flex flex-col gap-3.5" role="list">
                   <li class="flex items-start gap-3">
-                    <span class="place-items-center grid bg-white rounded-full text-cta size-8 shrink-0 p-1.5"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-full h-full"><path d="M12 3 5 6v5.5c0 4.2 2.9 8.1 7 9.5 4.1-1.4 7-5.3 7-9.5V6l-7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9.2 12.2 2 2 3.6-3.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="place-items-center grid bg-white rounded-full text-cta size-8 shrink-0 p-1.5"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M4.73371 4.7549C7.04018 4.01899 8.99043 2 11.9982 2C15.0061 2 16.9585 4.01915 19.2659 4.75499C20.2037 5.05405 20.6726 5.20358 20.8624 5.41449C21.0522 5.6254 21.1078 5.93364 21.219 6.55013C22.4086 13.146 19.8116 19.2439 13.6126 21.6175C12.9466 21.8725 12.6135 22 12.0015 22C11.3894 22 11.0564 21.8725 10.3903 21.6175C4.1909 19.244 1.59143 13.146 2.78072 6.55013C2.89186 5.93375 2.94743 5.62556 3.1372 5.41465C3.32697 5.20374 3.79589 5.05413 4.73371 4.7549Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M9 13C9 13 10 13 11 15C11 15 14.1765 10 17 9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
                     <span class="text-neutral-800 text-sm leading-6">رقم الموبايل هو وسيلة تسجيل دخولك — بنبعتلك رمز تحقق عليه في كل مرة.</span>
                   </li>
                   <li class="flex items-start gap-3">
-                    <span class="place-items-center grid bg-white rounded-full text-cta size-8 shrink-0 p-1.5"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-full h-full"><path d="M3 7h10v9H3V7Zm10 3h4l3 3v3h-7v-6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7" cy="18" r="1.8" stroke="currentColor" stroke-width="1.7"/><circle cx="17" cy="18" r="1.8" stroke="currentColor" stroke-width="1.7"/></svg></span>
+                    <span class="place-items-center grid bg-white rounded-full text-cta size-8 shrink-0 p-1.5"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full rtl:-scale-x-100" aria-hidden="true"><circle cx="17" cy="18" r="2" stroke-width="1.5" stroke="currentColor"/><circle cx="7" cy="18" r="2" stroke-width="1.5" stroke="currentColor"/><path d="M5 17.9724C3.90328 17.9178 3.2191 17.7546 2.73223 17.2678C2.24536 16.7809 2.08222 16.0967 2.02755 15M9 18H15M19 17.9724C20.0967 17.9178 20.7809 17.7546 21.2678 17.2678C22 16.5355 22 15.357 22 13V11H17.3C16.5555 11 16.1832 11 15.882 10.9021C15.2731 10.7043 14.7957 10.2269 14.5979 9.61803C14.5 9.31677 14.5 8.94451 14.5 8.2C14.5 7.08323 14.5 6.52485 14.3532 6.07295C14.0564 5.15964 13.3404 4.44358 12.4271 4.14683C11.9752 4 11.4168 4 10.3 4H2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M2 8H8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M2 11H6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M14.5 6H16.3212C17.7766 6 18.5042 6 19.0964 6.35371C19.6886 6.70742 20.0336 7.34811 20.7236 8.6295L22 11" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
                     <span class="text-neutral-800 text-sm leading-6">مندوب التوصيل بيتواصل معاك على الرقم ده لتأكيد موعد وصول الطلب.</span>
                   </li>
                   <li class="flex items-start gap-3">
-                    <span class="place-items-center grid bg-white rounded-full text-cta size-8 shrink-0 p-1.5"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="w-full h-full"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+                    <span class="place-items-center grid bg-white rounded-full text-cta size-8 shrink-0 p-1.5"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M22 11.5667C22 16.8499 17.5222 21.1334 12 21.1334C11.3507 21.1343 10.7032 21.0742 10.0654 20.9545C9.60633 20.8682 9.37678 20.8251 9.21653 20.8496C9.05627 20.8741 8.82918 20.9948 8.37499 21.2364C7.09014 21.9197 5.59195 22.161 4.15111 21.893C4.69874 21.2194 5.07275 20.4112 5.23778 19.5448C5.33778 19.0148 5.09 18.5 4.71889 18.1231C3.03333 16.4115 2 14.1051 2 11.5667C2 6.28357 6.47778 2 12 2C17.5222 2 22 6.28357 22 11.5667Z" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor"/><path d="M11.9955 12H12.0045M15.991 12H16M8 12H8.00897" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
                     <span class="text-neutral-800 text-sm leading-6">هتوصلك إشعارات حالة الطلب ونقاط محفظتك على نفس الرقم.</span>
                   </li>
                 </ul>

@@ -45,7 +45,7 @@ def build():
               <button type="button" data-resend-otp class="link-sweep self-center font-semibold text-cta text-sm">إعادة إرسال الرمز</button>"""
     # The 3D OTP icon sits bare above the heading (Ahmed, 2026-08-04) — no
     # tinted disc behind it.
-    hero = '<img src="images/abuauf/icons/otp-3d.png" alt="" class="w-20 h-20 object-contain" />'
+    hero = '<img src="images/abuauf/icons/custom/verify.svg" alt="" class="w-20 h-20 object-contain" />'
     return auth_page("رمز التحقق | أبو عوف",
                      "أدخل رمز التحقق المرسل إلى رقم موبايلك لإتمام تسجيل الدخول في أبو عوف.",
                      "التحقق من رقم الموبايل", form, "verify", "/verify",

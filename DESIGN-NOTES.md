@@ -687,7 +687,7 @@ on-brand, and it is **not** the client's approved copy.
 | **Free-delivery threshold** `FREE_SHIP = 500` (`scripts.js`) | 2026-08-02: the cart's "add X for free delivery" bar and the fee it waives. An in-house number — confirm the client's real free-shipping threshold (or remove) before launch |
 | **Demo dead links** (`DEMO_DEAD_PAGES` in `scripts.js`) | 2026-08-02: for the client walkthrough of the shipping cycle, the chrome's links to the static informational pages (about, blog(s), branches, contact, policies, rewards, export, store-closed) resolve to `#` so the demo does not wander into unfinished pages. The shopping/checkout/account flow is untouched. **Empty the set to restore full navigation for launch.** |
 | **All English strings** in the `EN` dictionary in `scripts.js` | Standard commerce terminology written in-house — `Offers & Discounts`, `Checkout`, `View cart`. Not the client's wording. **Product names are the one exception** — those are real catalogue data |
-| **Gifts home section** (`GIFT_INTRO` / `GIFT_FEATURES` / `GIFT_OCCASIONS` in `build/pages/home.py`) | 2026-08-06: the gifts banner was rewritten from a single tagline + a 2×2 grid of unrelated product-spread photos to a copy-led pitch — intro paragraph, three benefit rows (the client 3D spec icons — shield/leaf/delivery), occasion chips (`رمضان/الأعياد/…`). In-house Arabic, needs sign-off. (The old banner's unconfirmed `20٪` discount eyebrow was removed 2026-08-06 at Ahmed's request.) The hero image is `images/abuauf/site/gifts-isolated.webp`, a **real** Abu Auf gift set (nuts pack, creamy peanut butter jar, Premium Fresh Food pack, Mabrom dates tub, gold ribbon + gift tag, on a base of nuts/dried fruit/oats), a client-supplied **pre-cut transparent PNG** used as-is — no cropping, flood, or edge processing (earlier auto-cut passes were degrading an already-clean alpha). Its native 902px was outresolved by the desktop slot on retina (displays ~812 CSS px ≈ 1624 device px), so it is Lanczos-upscaled to 1650px wide and saved as WebP; content and alpha untouched. Made deliberately large on desktop — its grid track is the wider one (1.18fr vs 0.82fr). To swap in another cut-out, drop a transparent PNG/WebP at the same path — the markup keys off the filename only |
+| **Gifts home section** (`GIFT_INTRO` / `GIFT_OCCASIONS` in `build/pages/home.py`) | **2026-12-28: now shop by occasion** (Ahmed), a lead card plus four occasion tiles with real product photos. The tiles are display only by his request; the button is the only link. The benefit rows are gone. Occasion lines and their English are in-house, needs sign-off. History: 2026-08-06: the gifts banner was rewritten from a single tagline + a 2×2 grid of unrelated product-spread photos to a copy-led pitch — intro paragraph, three benefit rows (the client 3D spec icons — shield/leaf/delivery), occasion chips (`رمضان/الأعياد/…`). In-house Arabic, needs sign-off. (The old banner's unconfirmed `20٪` discount eyebrow was removed 2026-08-06 at Ahmed's request.) The hero image is `images/abuauf/site/gifts-isolated.webp`, a **real** Abu Auf gift set (nuts pack, creamy peanut butter jar, Premium Fresh Food pack, Mabrom dates tub, gold ribbon + gift tag, on a base of nuts/dried fruit/oats), a client-supplied **pre-cut transparent PNG** used as-is — no cropping, flood, or edge processing (earlier auto-cut passes were degrading an already-clean alpha). Its native 902px was outresolved by the desktop slot on retina (displays ~812 CSS px ≈ 1624 device px), so it is Lanczos-upscaled to 1650px wide and saved as WebP; content and alpha untouched. Made deliberately large on desktop — its grid track is the wider one (1.18fr vs 0.82fr). To swap in another cut-out, drop a transparent PNG/WebP at the same path — the markup keys off the filename only |
 
 ### Cart figures — now matching the live site
 
@@ -2883,3 +2883,38 @@ read as an unrecognisable blob at 24px. The truck is mirrored with
 `rtl:-scale-x-100` so it faces the reading direction in both languages. The
 scooter PNG still serves the home page's spec cards, where it is shown large.
 This is the site's first Hugeicons glyph; the rest of `ICON` is Figma exports.
+
+### One icon library and a custom set (Ahmed, 2026-12-28)
+
+**Everyday icons** are Hugeicons Pro, rounded, all from `build/icons.py`. They
+replaced 67 separate drawings with line weights from 0.9px to 3.2px on phones.
+Line by default; solid for a selected state and for the bin. The stroke is held
+at one thickness at every size (`.hi` in styles.css). The cart is
+`shopping-cart-01` (his pick, Figma node 4:2915). The best-seller flame became
+`crown`, because the library has no plain flame.
+
+**Custom icons** (`images/abuauf/icons/custom/`) replaced every 3D render and the
+points page emoji: thin dark outline, one pale green shape offset behind it, a
+leaf where it fits. In-house artwork, after the style of Ahmed's HRMS icons.
+Points is a medal, not a coin. `points-small` and `flash-small` are simpler
+drawings for 14 to 16px; `points-on-dark` is for the green points card.
+
+**Left alone:** brand, payment and social marks, flags, the gradient leaf, and
+the orange offers seal with its twin on the promo chip. The 3D files are still in
+`images/abuauf/icons/` but nothing uses them.
+
+**The order page uses the shared tracker** (`order_tracker()`), no longer its own
+numbered dots.
+
+**The masthead cart disc is `#0d2419`** from 768px. As `bg-cta` it matched the
+header exactly once the CTA became the brand green, and disappeared.
+
+### Language link in the checkout header (Ahmed, 2026-12-28)
+
+Checkout has no utility bar, so the other language's name sits at the end of the
+masthead as an underlined link, level with the page's 1100px content; the logo
+stays centred. It is the same `[data-lang-toggle]` as everywhere else. Typed
+fields survive the switch, because only the chrome is redrawn.
+`applyLang()` now repaints the name in every toggle: after a refresh in English
+they all still said "English".
+
