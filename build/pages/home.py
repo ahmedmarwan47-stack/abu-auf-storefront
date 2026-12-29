@@ -1,5 +1,5 @@
 """Home page — Figma node 4842:55826."""
-from catalog import e, home_categories, new_arrivals, rail_products, category
+from catalog import e, home_categories, in_category, money, new_arrivals, rail_products, category
 from bundles import BUNDLES
 from components import bundle_card
 from components import (
@@ -116,22 +116,16 @@ CATEGORY_ORDER = [
     ("Gifting & Sharing", "الهدايا"),
 ]
 
-# Gifts section (Ahmed, 2026-12-28): shop by occasion. One lead card with the
-# pitch and the only link, beside four occasion tiles. The tiles are DISPLAY
-# ONLY by his request: no href, no hover, so nothing on them promises a click.
-# In-house Arabic, unsigned like every other string we wrote (DESIGN-NOTES §1).
-GIFT_INTRO = "من علب التمور وصواني المكسرات وبوكسات المناسبات — بتغليف أنيق وتوصيل لكل محافظات مصر."
-
-# (occasion, line, real product photo, tile colour). The photos are the client's
-# product shots trimmed to the product (site/gift-*.webp): the originals carry
-# up to a third of empty margin, which kept them small whatever the box size.
-_GIFT_BEIGE, _GIFT_GREEN = "bg-[#F3EEE4]", "bg-[#dceae3]"
-GIFT_OCCASIONS = [
-    ("رمضان", "شنط وبوكسات رمضان", "site/gift-ramadan.webp", _GIFT_GREEN),
-    ("الأعياد", "علب تمور فاخرة", "site/gift-eid.webp", _GIFT_BEIGE),
-    ("المناسبات", "صواني مكسرات وفواكه", "site/gift-occasions.webp", _GIFT_BEIGE),
-    ("شكراً", "سلال هدايا جاهزة", "site/gift-thanks.webp", _GIFT_GREEN),
-]
+# Gifts section (Ahmed, 2026-12-29). Abu Auf do not sell ready-made gifts: they
+# sell an empty basket in four sizes, bought WITH an order. Some orders arrive
+# packed inside it and some cannot, so the copy never promises that (Ahmed). So the section sells a touch added to your own order, never a filled
+# hamper, and never says "gift": that is checkout's send-as-a-gift option (Ahmed). Count and starting price come from the catalogue.
+# site/gift-basket.webp is the client's own empty basket with real catalogue
+# products standing in it. In-house Arabic,
+# unsigned like every other string we wrote (DESIGN-NOTES §1).
+GIFT_TITLE = "أضف لمسة مميزة لطلبك"
+GIFT_INTRO = "سلة أبو عوف توصل مع طلبك، وتخلّي منتجاتك شكلها أحلى."
+GIFT_BASKETS = in_category("Gifting & Sharing")
 
 REVIEWS = [
     ("منى عبد الله", "القاهرة",
@@ -273,32 +267,22 @@ def build():
         </div>
       </section>
 
-      <!-- =========================== GIFTS BY OCCASION ===========================
-           Lead card (title, intro, CTA, the isolated gift photo) and four
-           occasion tiles. The CTA is the section's only link; the tiles are
-           plain list items on purpose (Ahmed, 2026-12-28). -->
-      <section data-reveal class="py-8 xl:py-12">
+      <!-- =========================== GIFT BASKET ===========================
+           One low banner, half the height of the occasion tiles it replaced
+           (Ahmed, 2026-12-29). The basket is taller than the card from
+           lg, so it rises out of the top edge. -->
+      <section data-reveal class="py-8 lg:pt-20 xl:pb-12">
         <div class="mx-auto px-4 max-w-[1536px]">
-          <div class="gap-3 lg:gap-4 grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,2fr)]">
-            <div class="flex flex-col sm:flex-row lg:flex-col justify-between items-center lg:items-stretch gap-5 bg-beige p-6 xl:p-9 rounded-[20px] min-w-0">
-              <div class="flex flex-col items-start gap-3 w-full sm:flex-1 lg:flex-none min-w-0">
-                <h2 class="font-bold text-[#062A1C] text-2xl xl:text-4xl leading-tight">الهدايا والمناسبات</h2>
-                <p class="text-neutral-800 text-base leading-7">{e(GIFT_INTRO)}</p>
-                {button("تسوق الهدايا", "shop-gifting-seasonal.html", "primary", "lg", "mt-2 self-start")}
-              </div>
-              <img src="images/abuauf/site/gifts-isolated.d86d0c74.webp"
-                   alt="تشكيلة هدايا أبو عوف — شنطة هدايا بشريطة ذهبية تضم مكسرات وزبدة فول سوداني وفواكه مجففة وتمور"
-                   class="w-full sm:w-1/2 lg:w-[calc(100%+32px)] xl:w-[calc(100%+56px)] lg:-mx-4 xl:-mx-7 max-w-none h-auto lg:h-[320px] xl:h-[400px] object-contain object-bottom" loading="lazy" />
+          <div class="flex lg:flex-row flex-col items-center gap-4 lg:gap-8 bg-beige px-6 xl:px-14 pt-6 lg:pt-0 pb-6 lg:pb-0 rounded-[20px] lg:h-[300px] min-w-0">
+            <div class="flex flex-col items-start gap-3 w-full lg:flex-1 min-w-0">
+              <h2 class="font-bold text-[#062A1C] text-2xl xl:text-4xl leading-tight">{e(GIFT_TITLE)}</h2>
+              <p class="max-w-[30em] text-neutral-800 text-base xl:text-lg leading-7">{e(GIFT_INTRO)}</p>
+              <p class="font-semibold text-[#062A1C] text-sm xl:text-base"><span>{len(GIFT_BASKETS)} مقاسات</span> <span aria-hidden="true">·</span> <span>تبدأ من</span> <span class="latin">EGP {money(min(p["price"] for p in GIFT_BASKETS))}</span></p>
+              {button("اختر سلتك", "shop-gifting-seasonal.html", "primary", "lg", "mt-1 self-start")}
             </div>
-            <ul class="gap-3 lg:gap-4 grid grid-cols-2 min-w-0">{"".join(f'''
-              <li class="flex flex-col justify-between gap-2 xl:gap-3 {bg} p-2 sm:p-3 xl:p-4 rounded-[20px] min-w-0">
-                <img src="images/abuauf/{img}" alt="" class="mx-auto w-[88%] aspect-square sm:aspect-auto sm:h-56 xl:h-60 object-contain" loading="lazy" />
-                <div class="px-2 pb-2">
-                  <h3 class="font-bold text-[#062A1C] text-lg xl:text-[22px] leading-snug">{e(name)}</h3>
-                  <p class="text-neutral-800 text-xs sm:text-sm xl:text-base">{e(line)}</p>
-                </div>
-              </li>''' for name, line, img, bg in GIFT_OCCASIONS)}
-            </ul>
+            <img src="images/abuauf/site/gift-basket.webp" width="910" height="743"
+                 alt="سلة هدايا أبو عوف فيها منتجات من الطلب"
+                 class="lg:self-end lg:mb-5 xl:me-10 w-[240px] sm:w-[290px] lg:w-[360px] xl:w-[414px] h-auto shrink-0" loading="lazy" />
           </div>
         </div>
       </section>

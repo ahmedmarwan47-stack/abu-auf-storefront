@@ -168,18 +168,9 @@ stray backslashes on the Arabic side:
 | 1270 | `سلة هدايا \\` | Gift Basket "Medium" |
 | 10549 | `لب سورى مقشر \\` | Raw Sunflower Seeds "Raw" – 450 g |
 
-The backslashes are all that survived of a quoted size suffix in the
-storefront's flight payload. So **1269 and 1270 are now both plain
-`سلة هدايا`** — same name, same page title, adjacent in the shop grid, with
-nothing to tell them apart but the price.
-
-The English says Small and Medium. Writing `صغيرة`/`وسط` into the Arabic would
-be **authoring product names for the client**, which is the line this project
-does not cross — same rule as the branch phone numbers. Left identical and
-flagged.
-
-**Needs:** the client to confirm the real Arabic names, or a re-scrape that
-recovers the suffix.
+The backslashes were all that survived of a quoted size suffix. **Resolved
+2026-12-29** for the baskets: the four on the live gifts page (1269 صغير, 1270
+وسط, 1271 لارج, 1272 اكس-لارج) were re-fetched with the client's own full names.
 
 ### ~~Product compare-at price~~ — RESOLVED, and the struck prices are real
 
@@ -687,7 +678,7 @@ on-brand, and it is **not** the client's approved copy.
 | **Free-delivery threshold** `FREE_SHIP = 500` (`scripts.js`) | 2026-08-02: the cart's "add X for free delivery" bar and the fee it waives. An in-house number — confirm the client's real free-shipping threshold (or remove) before launch |
 | **Demo dead links** (`DEMO_DEAD_PAGES` in `scripts.js`) | 2026-08-02: for the client walkthrough of the shipping cycle, the chrome's links to the static informational pages (about, blog(s), branches, contact, policies, rewards, export, store-closed) resolve to `#` so the demo does not wander into unfinished pages. The shopping/checkout/account flow is untouched. **Empty the set to restore full navigation for launch.** |
 | **All English strings** in the `EN` dictionary in `scripts.js` | Standard commerce terminology written in-house — `Offers & Discounts`, `Checkout`, `View cart`. Not the client's wording. **Product names are the one exception** — those are real catalogue data |
-| **Gifts home section** (`GIFT_INTRO` / `GIFT_OCCASIONS` in `build/pages/home.py`) | **2026-12-28: now shop by occasion** (Ahmed), a lead card plus four occasion tiles with real product photos. The tiles are display only by his request; the button is the only link. The benefit rows are gone. Occasion lines and their English are in-house, needs sign-off. History: 2026-08-06: the gifts banner was rewritten from a single tagline + a 2×2 grid of unrelated product-spread photos to a copy-led pitch — intro paragraph, three benefit rows (the client 3D spec icons — shield/leaf/delivery), occasion chips (`رمضان/الأعياد/…`). In-house Arabic, needs sign-off. (The old banner's unconfirmed `20٪` discount eyebrow was removed 2026-08-06 at Ahmed's request.) The hero image is `images/abuauf/site/gifts-isolated.webp`, a **real** Abu Auf gift set (nuts pack, creamy peanut butter jar, Premium Fresh Food pack, Mabrom dates tub, gold ribbon + gift tag, on a base of nuts/dried fruit/oats), a client-supplied **pre-cut transparent PNG** used as-is — no cropping, flood, or edge processing (earlier auto-cut passes were degrading an already-clean alpha). Its native 902px was outresolved by the desktop slot on retina (displays ~812 CSS px ≈ 1624 device px), so it is Lanczos-upscaled to 1650px wide and saved as WebP; content and alpha untouched. Made deliberately large on desktop — its grid track is the wider one (1.18fr vs 0.82fr). To swap in another cut-out, drop a transparent PNG/WebP at the same path — the markup keys off the filename only |
+| **Gifts home section** (`GIFT_TITLE` / `GIFT_INTRO` in `build/pages/home.py`) | **2026-12-29: now one low banner selling the basket** (Ahmed), because the live gifts page sells only an empty basket in four sizes, bought along with an order. Title in-house, line by Ahmed; both need sign-off, as does the English. `site/gift-basket.webp` is our composite: the client's own empty basket with real catalogue products standing in it, not one photograph. The eleven gift products that are not on the live site were replaced by its four baskets. 1271 is out of stock on the live site and still sellable here. Open: the food line «جودة أبو عوف في كل قضمة» still shows on the basket pages. History: 2026-12-28: shop by occasion (Ahmed), a lead card plus four occasion tiles with real product photos. The tiles are display only by his request; the button is the only link. The benefit rows are gone. Occasion lines and their English are in-house, needs sign-off. History: 2026-08-06: the gifts banner was rewritten from a single tagline + a 2×2 grid of unrelated product-spread photos to a copy-led pitch — intro paragraph, three benefit rows (the client 3D spec icons — shield/leaf/delivery), occasion chips (`رمضان/الأعياد/…`). In-house Arabic, needs sign-off. (The old banner's unconfirmed `20٪` discount eyebrow was removed 2026-08-06 at Ahmed's request.) The hero image is `images/abuauf/site/gifts-isolated.webp`, a **real** Abu Auf gift set (nuts pack, creamy peanut butter jar, Premium Fresh Food pack, Mabrom dates tub, gold ribbon + gift tag, on a base of nuts/dried fruit/oats), a client-supplied **pre-cut transparent PNG** used as-is — no cropping, flood, or edge processing (earlier auto-cut passes were degrading an already-clean alpha). Its native 902px was outresolved by the desktop slot on retina (displays ~812 CSS px ≈ 1624 device px), so it is Lanczos-upscaled to 1650px wide and saved as WebP; content and alpha untouched. Made deliberately large on desktop — its grid track is the wider one (1.18fr vs 0.82fr). To swap in another cut-out, drop a transparent PNG/WebP at the same path — the markup keys off the filename only |
 
 ### Cart figures — now matching the live site
 

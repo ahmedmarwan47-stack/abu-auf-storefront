@@ -75,7 +75,7 @@
    "name": "Gifting & Sharing",
    "ar": "الهدايا والمشاركة",
    "slug": "gifting-seasonal",
-   "count": 9,
+   "count": 4,
    "image": "images/abuauf/categories/gifts.webp",
    "nav": true,
    "home": true
@@ -1350,9 +1350,7 @@
    "popularityRank": 83,
    "descHtmlAr": "3 قطع تمر",
    "subCats": [
-    "dates-datesdried-fruits",
-    "gifts-basket",
-    "ramadan-gifts"
+    "dates-datesdried-fruits"
    ]
   },
   {
@@ -2365,252 +2363,8 @@
    ]
   },
   {
-   "id": 87692,
-   "name": "Ramadan Bag 2",
-   "slug": "ramadan-bag-2",
-   "category": "Gifting & Sharing",
-   "categoryAr": "الهدايا والمشاركة",
-   "categorySlug": "gifting-seasonal",
-   "image": "images/abuauf/products/Pr-03_11zon.webp",
-   "shortDesc": "",
-   "onSale": false,
-   "inStock": false,
-   "price": 1750.0,
-   "regular": 1750.0,
-   "sale": null,
-   "currency": "EGP",
-   "nameAr": "شنطة رمضان 2",
-   "images": [
-    "images/abuauf/products/Pr-03_11zon.webp"
-   ],
-   "popularityRank": 347,
-   "descHtmlAr": "المحتويات:\n\n• عين جمل مقشر - 140 جم\n• لوز نئ مقشر - 140 جم\n• بندق نئ مقشر - 140 جم\n• كاجو محمص - 140 جم\n• جوز هند - 250 جم\n• مشمشيه - 180 جم\n• قراصيا بنوى - 180 جم\n• زبيب جولدن - 250 جم\n• قمر الدين - 400 جم\n• تين قرص - 300 جم\n• تمر - 625 جم\n• سوبيا - 400 جم\n• عصير بودر - 400 جم\n• كركدية - 200 جم",
-   "subCats": [
-    "gifts-basket",
-    "ramadan-boxes-bags",
-    "ramadan-gifts"
-   ]
-  },
-  {
-   "id": 87691,
-   "name": "Ramadan Bag 1",
-   "slug": "ramadan-bag-1",
-   "category": "Gifting & Sharing",
-   "categoryAr": "الهدايا والمشاركة",
-   "categorySlug": "gifting-seasonal",
-   "image": "images/abuauf/products/Pr-02_11zon.webp",
-   "shortDesc": "",
-   "onSale": false,
-   "inStock": false,
-   "price": 1000.0,
-   "regular": 1000.0,
-   "sale": null,
-   "currency": "EGP",
-   "nameAr": "شنطة رمضان 1",
-   "images": [
-    "images/abuauf/products/Pr-02_11zon.webp"
-   ],
-   "popularityRank": 364,
-   "descHtmlAr": "المحتويات:\n\n• عين جمل مقشر - 140 جم\n• لوز نئ مقشر - 140 جم\n• قمر الدين - 400 جم\n• قراصيا بنوى - 180 جم\n• زبيب جولدن - 250 جم\n• جوز هند - 250 جم\n• تين قرص - 300 جم\n• تمر - 625 جم\n• سوداني حلواني - 300 جم\n• عصير بودر - 400 جم\n• كركدية - 200 جم",
-   "subCats": [
-    "gifts-basket",
-    "ramadan-boxes-bags",
-    "ramadan-gifts"
-   ]
-  },
-  {
-   "id": 87676,
-   "name": "Ramadan Carton Box",
-   "slug": "ramadan-carton-box",
-   "category": "Gifting & Sharing",
-   "categoryAr": "الهدايا والمشاركة",
-   "categorySlug": "gifting-seasonal",
-   "image": "images/abuauf/products/Pr-01_11zon.webp",
-   "shortDesc": "",
-   "onSale": false,
-   "inStock": false,
-   "price": 750.0,
-   "regular": 750.0,
-   "sale": null,
-   "currency": "EGP",
-   "nameAr": "بوكس رمضان كرتون",
-   "images": [
-    "images/abuauf/products/Pr-01_11zon.webp"
-   ],
-   "popularityRank": 397,
-   "descHtmlAr": "محتويات البوكس:\n\n• قمر الدين - 400 جم\n• عين جمل مقشر - 140 جم\n• قراصيا بنوى - 180 جم\n• زبيب جولدن - 250 جم\n• جوز هند - 250 جم\n• سوداني حلواني - 300 جم\n• تمر - 625 جم\n• عصير بودر - 400 جم\n• كركدية - 200 جم",
-   "subCats": [
-    "gifts-basket",
-    "ramadan-boxes-bags",
-    "ramadan-gifts"
-   ]
-  },
-  {
-   "id": 87667,
-   "name": "Premium Yamish Box",
-   "slug": "premium-yamish-box",
-   "category": "Gifting & Sharing",
-   "categoryAr": "الهدايا والمشاركة",
-   "categorySlug": "gifting-seasonal",
-   "image": "images/abuauf/products/Pr_11zon-1-3.webp",
-   "shortDesc": "",
-   "onSale": false,
-   "inStock": false,
-   "price": 870.0,
-   "regular": 870.0,
-   "sale": null,
-   "currency": "EGP",
-   "nameAr": "بوكس ياميش بريميوم",
-   "images": [
-    "images/abuauf/products/Pr_11zon-1-3.webp"
-   ],
-   "popularityRank": 401,
-   "descHtmlAr": "المحتويات:\n\n• عين جمل\n• فستق\n• لوز مملح\n• كاجو مملح\n• مشمش مجفف\n• قراصيا بالنواه\n• زبيب جولدن\n• تمر",
-   "subCats": [
-    "gifts-basket",
-    "ramadan-gifts"
-   ]
-  },
-  {
-   "id": 7169,
-   "name": "Golden Dates box",
-   "slug": "golden-dates-box",
-   "category": "Gifting & Sharing",
-   "categoryAr": "الهدايا والمشاركة",
-   "categorySlug": "gifting-seasonal",
-   "image": "images/abuauf/products/Dates-Deluxe-Box-Thumb.webp",
-   "shortDesc": "Explore our Golden Dates Box, a symphony of aromas crafted for true dates enthusiasts to savor post-fasting during Ramadan. Immerse yourself in the richness of Medjool Dates stuffe",
-   "onSale": false,
-   "inStock": false,
-   "price": 650.0,
-   "regular": 650.0,
-   "sale": null,
-   "currency": "EGP",
-   "nameAr": "علبة تمور جولد",
-   "images": [
-    "images/abuauf/products/Dates-Deluxe-Box-Thumb.webp"
-   ],
-   "popularityRank": 418,
-   "descHtmlAr": "<p style=\"text-align: left\"><strong> :يحتوي بوكس تمور جولد علي</strong></p>\n\n<ul>\n <li>تمر مجدول محشو عين جمل</li>\n <li>تمر مجدول محشو لوز</li>\n <li>تمر مجدول محشو فستق</li>\n <li>تمر مجدول محشو كاجو بخار</li>\n <li>تمر مجدول محشو مشمشية \"</li>\n</ul>",
-   "subCats": [
-    "gifts-basket",
-    "ramadan-gifts"
-   ]
-  },
-  {
-   "id": 90084,
-   "name": "Medjool dates stuffed nuts – 740 gm",
-   "slug": "medjool-dates-stuffed-nuts-740-gm",
-   "category": "Gifting & Sharing",
-   "categoryAr": "الهدايا والمشاركة",
-   "categorySlug": "gifting-seasonal",
-   "image": "images/abuauf/products/Pr-84_11zon.webp",
-   "shortDesc": "",
-   "onSale": false,
-   "inStock": false,
-   "price": 550.0,
-   "regular": 550.0,
-   "sale": null,
-   "currency": "EGP",
-   "nameAr": "تمر مجدول محشو بالمكسرات - 740 جم",
-   "images": [
-    "images/abuauf/products/Pr-84_11zon.webp"
-   ],
-   "popularityRank": 420,
-   "descHtmlAr": "يحتوي على:\n\n \n\n•تمر مجدول محشو عين جمل\n\n•تمر مجدول محشو فستق\n\n•تمر مجدول محشو كاجو\n\n•تمر مجدول محشو لوز\n\n•تمر مجدول محشو مشمش",
-   "subCats": [
-    "dates-datesdried-fruits",
-    "gifts-basket",
-    "ramadan-gifts"
-   ]
-  },
-  {
-   "id": 1270,
-   "name": "Gift Basket &#8220;Medium&#8221;",
-   "slug": "gift-basket-medium",
-   "category": "Gifting & Sharing",
-   "categoryAr": "الهدايا والمشاركة",
-   "categorySlug": "gifting-seasonal",
-   "image": "images/abuauf/products/106.webp",
-   "shortDesc": "Add a touch of modern elegance to all your occasions, and ensure your gift remains unforgettable and etched in the minds of your adored ones with Abu Auf's Gift Box.",
-   "onSale": false,
-   "inStock": true,
-   "price": 400.0,
-   "regular": 400.0,
-   "sale": null,
-   "currency": "EGP",
-   "nameAr": "سلة هدايا \\",
-   "images": [
-    "images/abuauf/products/106.webp",
-    "images/abuauf/products/gallery/106-1.webp",
-    "images/abuauf/products/gallery/106-2.webp",
-    "images/abuauf/products/gallery/106-3.webp",
-    "images/abuauf/products/gallery/106-4.webp"
-   ],
-   "popularityRank": 433,
-   "descAr": "أضف لمسة عصرية انيقة لجميع مناسبتك واجعل هديتك لا تنسى وتظل علقة في أذهان من تحب مع بوكس الهدايا من ابو عوف.",
-   "descHtmlAr": "<strong>مقاس البوكس:</strong>\n<ul>\n <li>بوكس وسط</li>\n</ul>",
-   "subCats": [
-    "gifts-basket",
-    "ramadan-boxes-bags"
-   ]
-  },
-  {
-   "id": 87678,
-   "name": "Ramadan Silver box",
-   "slug": "ramadan-silver-box",
-   "category": "Gifting & Sharing",
-   "categoryAr": "الهدايا والمشاركة",
-   "categorySlug": "gifting-seasonal",
-   "image": "images/abuauf/products/Pr-04_11zon.webp",
-   "shortDesc": "",
-   "onSale": false,
-   "inStock": false,
-   "price": 3500.0,
-   "regular": 3500.0,
-   "sale": null,
-   "currency": "EGP",
-   "nameAr": "بوكس رمضان سيلفر",
-   "images": [
-    "images/abuauf/products/Pr-04_11zon.webp"
-   ],
-   "popularityRank": 441,
-   "descHtmlAr": "محتويات البوكس:\n\n• عين جمل مقشر - 140 جم\n• لوز نئ مقشر - 140 جم\n• بندق نئ مقشر - 140 جم\n• كاجو محمص - 140 جم\n• فستق محمص - 140 جم\n• جوز هند - 250 جم\n• مشمشيه - 180 جم\n• قراصيا بنوى - 180 جم\n• زبيب جولدن - 250 جم\n• تين قرص - 300 جم\n• قمر الدين - 400 جم\n• تمر سكري - 400 جم\n• تمر - 625 جم\n• تمر باللوز - 200 جم\n• سوبيا - 400 جم\n• تمر هندي بالبذر - 350 جم\n• كركدية - 200 جم\n• قهوة محوج فاتح - 200 جم\n• قهوة عربي - 100 جم",
-   "subCats": [
-    "gifts-basket",
-    "ramadan-boxes-bags",
-    "ramadan-gifts"
-   ]
-  },
-  {
-   "id": 87662,
-   "name": "Nuts & Dried Fruits Tray",
-   "slug": "nuts-dried-fruits-tray-2",
-   "category": "Gifting & Sharing",
-   "categoryAr": "الهدايا والمشاركة",
-   "categorySlug": "gifting-seasonal",
-   "image": "images/abuauf/products/Pr_11zon-1-2.webp",
-   "shortDesc": "",
-   "onSale": false,
-   "inStock": false,
-   "price": 530.0,
-   "regular": 530.0,
-   "sale": null,
-   "currency": "EGP",
-   "nameAr": "صينية مكسرات وفواكه مجففه",
-   "images": [
-    "images/abuauf/products/Pr_11zon-1-2.webp"
-   ],
-   "popularityRank": 446,
-   "descHtmlAr": "المحتويات:\n• كاجو مملح\n• لوز نئ\n• عين جمل\n• مشمش مجفف\n• زبيب\n• تمر",
-   "subCats": [
-    "gifts-basket",
-    "ramadan-gifts"
-   ]
-  },
-  {
    "id": 1269,
-   "name": "Gift Basket &#8220;Small&#8221;",
+   "name": "Gift Basket “Small”",
    "slug": "gift-basket-small",
    "category": "Gifting & Sharing",
    "categoryAr": "الهدايا والمشاركة",
@@ -2623,7 +2377,7 @@
    "regular": 250.0,
    "sale": null,
    "currency": "EGP",
-   "nameAr": "سلة هدايا \\",
+   "nameAr": "سلة هدايا “صغير”",
    "images": [
     "images/abuauf/products/107.webp",
     "images/abuauf/products/gallery/107-1.webp",
@@ -2636,36 +2390,93 @@
    "descAr": "إذا كان لديك مناسبة عزيزة عليك، فأنت بحاجة إلي أضافة لمسة أنيقة لهديتك قبل تقدميها لمن تحب، فقط اكتشف بوكس الهدايا الانيق من ابو عوف وأجعل هديتك مميزة لا تنسى.",
    "descHtmlAr": "<strong>مقاس البوكس:</strong>\n<ul>\n <li>بوكس صغير</li>\n</ul>",
    "subCats": [
-    "gifts-basket",
-    "ramadan-boxes-bags"
+    "gifts-basket"
    ]
   },
   {
-   "id": 87683,
-   "name": "Ramadan Golden box",
-   "slug": "ramadan-golden-box",
+   "id": 1270,
+   "name": "Gift Basket “Medium”",
+   "slug": "gift-basket-medium",
    "category": "Gifting & Sharing",
    "categoryAr": "الهدايا والمشاركة",
    "categorySlug": "gifting-seasonal",
-   "image": "images/abuauf/products/Pr-05_11zon.webp",
-   "shortDesc": "",
+   "image": "images/abuauf/products/106.webp",
+   "shortDesc": "Add a touch of modern elegance to all your occasions, and ensure your gift remains unforgettable and etched in the minds of your adored ones with Abu Auf's Gift Box.",
    "onSale": false,
-   "inStock": false,
-   "price": 6000.0,
-   "regular": 6000.0,
+   "inStock": true,
+   "price": 400.0,
+   "regular": 400.0,
    "sale": null,
    "currency": "EGP",
-   "nameAr": "بوكس رمضان جولد",
+   "nameAr": "سلة هدايا “وسط”",
    "images": [
-    "images/abuauf/products/Pr-05_11zon.webp"
+    "images/abuauf/products/106.webp",
+    "images/abuauf/products/gallery/106-1.webp",
+    "images/abuauf/products/gallery/106-2.webp",
+    "images/abuauf/products/gallery/106-3.webp",
+    "images/abuauf/products/gallery/106-4.webp"
    ],
-   "popularityRank": 463,
-   "descHtmlAr": "محتويات البوكس:\n\n• لوز محمص - 300 جم\n• بندق محمص - 300 جم\n• عين جمل مقشر - 300 جم\n• كاجو محمص - 300 جم\n• فستق محمص - 300 جم\n• فستق مقشر نئ - 100 جم\n• صنوبر - 50 جم\n• جوز هند - 250 جم\n• مشمشيه - 300 جم\n• قراصيا بدون نواه - 500 جم\n• زبيب جولدن - 300 جم\n• قمر الدين - 400 جم\n• تين قرص - 300 جم\n• تمر مجدول - 1 كيلو\n• تمر المدينة - 400 جم\n• قهوة محوج فاتح - 200 جم\n• قهوة عربي - 100 جم\n• سوبيا - 400 جم\n• عصير بودر - 400 جم\n• كركدية - 200 جم\n• تمر هندي بالبذر - 350 جم",
+   "popularityRank": 433,
+   "descAr": "أضف لمسة عصرية انيقة لجميع مناسبتك واجعل هديتك لا تنسى وتظل علقة في أذهان من تحب مع بوكس الهدايا من ابو عوف.",
+   "descHtmlAr": "<strong>مقاس البوكس:</strong>\n<ul>\n <li>بوكس وسط</li>\n</ul>",
    "subCats": [
-    "gifts-basket",
-    "ramadan-boxes-bags",
-    "ramadan-gifts"
+    "gifts-basket"
    ]
+  },
+  {
+   "id": 1271,
+   "category": "Gifting & Sharing",
+   "categoryAr": "الهدايا والمشاركة",
+   "categorySlug": "gifting-seasonal",
+   "shortDesc": "Elevate your presence on every occasion, whether it's a birthday or any other cherished celebration, with Abu Auf's Elegant Gift Box.",
+   "onSale": false,
+   "sale": null,
+   "currency": "EGP",
+   "name": "Gift Basket “Large”",
+   "nameAr": "سلة هدايا “لارج”",
+   "slug": "gift-basket-large",
+   "image": "images/abuauf/products/105.webp",
+   "images": [
+    "images/abuauf/products/105.webp",
+    "images/abuauf/products/gallery/105-1.webp",
+    "images/abuauf/products/gallery/105-2.webp"
+   ],
+   "price": 500.0,
+   "regular": 500.0,
+   "inStock": false,
+   "subCats": [
+    "gifts-basket"
+   ],
+   "descHtmlAr": "<strong>مقاس البوكس:</strong>\n<ul>\n <li>بوكس لارج</li>\n</ul>",
+   "descAr": "إخرج عن المعتاد في كل مناسبة، عيد ميلاد وغيرهم من أهم الاحتفالات العزاز عليك مع بوكس الهدايا الانيق من ابو عوف، المصمم لإضافة لمسة عصرية تجعل هديتك تظل عالقة في الأذهان."
+  },
+  {
+   "id": 1272,
+   "category": "Gifting & Sharing",
+   "categoryAr": "الهدايا والمشاركة",
+   "categorySlug": "gifting-seasonal",
+   "shortDesc": "An ideal selection for various occasions, Abu Auf's gift box is elegant and quality.",
+   "onSale": false,
+   "sale": null,
+   "currency": "EGP",
+   "name": "Gift Basket “X-Large”",
+   "nameAr": "سلة هدايا “اكس-لارج”",
+   "slug": "gift-basket-x-large",
+   "image": "images/abuauf/products/104.webp",
+   "images": [
+    "images/abuauf/products/104.webp",
+    "images/abuauf/products/gallery/104-1.webp",
+    "images/abuauf/products/gallery/104-2.webp",
+    "images/abuauf/products/gallery/104-3.webp"
+   ],
+   "price": 600.0,
+   "regular": 600.0,
+   "inStock": true,
+   "subCats": [
+    "gifts-basket"
+   ],
+   "descHtmlAr": "<strong>مقاس البوكس:</strong>\n<ul>\n <li>بوكس اكس لارج</li>\n</ul>",
+   "descAr": "اختيار مثالي لأكثر من مناسبة، بفضل شكله الانيق وخامتة عالية الجودة، بوكس الهدايا من ابو عوف اصبح الاختيار الارقي لكل أنواع الهدايا التي تقدمها لمن تحب سواء في اعياد ميلاد، مناسبات شخصية أو غيرهم من أنواع الاحتفالات الاقرب لقلبك."
   },
   {
    "id": 1563,

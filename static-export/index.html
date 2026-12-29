@@ -25,7 +25,7 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=4a803674dc" />
+    <link rel="stylesheet" href="tailwind.css?v=c9bb8743f0" />
     <link rel="stylesheet" href="styles.css?v=309e0e066c" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
@@ -40,7 +40,7 @@
          always defined window.ABUAUF_I18N by the time scripts.js boots and
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
-    <script defer src="i18n-en.js?v=6e328633b8"></script>
+    <script defer src="i18n-en.js?v=f8786a7661"></script>
     <script defer src="scripts.js?v=7e7761b966"></script>
   </head>
   <body data-page="home" data-path="/" class="antialiased bg-white">
@@ -2258,53 +2258,22 @@
         </div>
       </section>
 
-      <!-- =========================== GIFTS BY OCCASION ===========================
-           Lead card (title, intro, CTA, the isolated gift photo) and four
-           occasion tiles. The CTA is the section's only link; the tiles are
-           plain list items on purpose (Ahmed, 2026-12-28). -->
-      <section data-reveal class="py-8 xl:py-12">
+      <!-- =========================== GIFT BASKET ===========================
+           One low banner, half the height of the occasion tiles it replaced
+           (Ahmed, 2026-12-29). The basket is taller than the card from
+           lg, so it rises out of the top edge. -->
+      <section data-reveal class="py-8 lg:pt-20 xl:pb-12">
         <div class="mx-auto px-4 max-w-[1536px]">
-          <div class="gap-3 lg:gap-4 grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,2fr)]">
-            <div class="flex flex-col sm:flex-row lg:flex-col justify-between items-center lg:items-stretch gap-5 bg-beige p-6 xl:p-9 rounded-[20px] min-w-0">
-              <div class="flex flex-col items-start gap-3 w-full sm:flex-1 lg:flex-none min-w-0">
-                <h2 class="font-bold text-[#062A1C] text-2xl xl:text-4xl leading-tight">الهدايا والمناسبات</h2>
-                <p class="text-neutral-800 text-base leading-7">من علب التمور وصواني المكسرات وبوكسات المناسبات — بتغليف أنيق وتوصيل لكل محافظات مصر.</p>
-                <a href="shop-gifting-seasonal.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto btn-main px-8 bg-cta hover:bg-cta-hover text-white mt-2 self-start">تسوق الهدايا</a>
-              </div>
-              <img src="images/abuauf/site/gifts-isolated.d86d0c74.webp"
-                   alt="تشكيلة هدايا أبو عوف — شنطة هدايا بشريطة ذهبية تضم مكسرات وزبدة فول سوداني وفواكه مجففة وتمور"
-                   class="w-full sm:w-1/2 lg:w-[calc(100%+32px)] xl:w-[calc(100%+56px)] lg:-mx-4 xl:-mx-7 max-w-none h-auto lg:h-[320px] xl:h-[400px] object-contain object-bottom" loading="lazy" />
+          <div class="flex lg:flex-row flex-col items-center gap-4 lg:gap-8 bg-beige px-6 xl:px-14 pt-6 lg:pt-0 pb-6 lg:pb-0 rounded-[20px] lg:h-[300px] min-w-0">
+            <div class="flex flex-col items-start gap-3 w-full lg:flex-1 min-w-0">
+              <h2 class="font-bold text-[#062A1C] text-2xl xl:text-4xl leading-tight">أضف لمسة مميزة لطلبك</h2>
+              <p class="max-w-[30em] text-neutral-800 text-base xl:text-lg leading-7">سلة أبو عوف توصل مع طلبك، وتخلّي منتجاتك شكلها أحلى.</p>
+              <p class="font-semibold text-[#062A1C] text-sm xl:text-base"><span>4 مقاسات</span> <span aria-hidden="true">·</span> <span>تبدأ من</span> <span class="latin">EGP 250</span></p>
+              <a href="shop-gifting-seasonal.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto btn-main px-8 bg-cta hover:bg-cta-hover text-white mt-1 self-start">اختر سلتك</a>
             </div>
-            <ul class="gap-3 lg:gap-4 grid grid-cols-2 min-w-0">
-              <li class="flex flex-col justify-between gap-2 xl:gap-3 bg-[#dceae3] p-2 sm:p-3 xl:p-4 rounded-[20px] min-w-0">
-                <img src="images/abuauf/site/gift-ramadan.webp" alt="" class="mx-auto w-[88%] aspect-square sm:aspect-auto sm:h-56 xl:h-60 object-contain" loading="lazy" />
-                <div class="px-2 pb-2">
-                  <h3 class="font-bold text-[#062A1C] text-lg xl:text-[22px] leading-snug">رمضان</h3>
-                  <p class="text-neutral-800 text-xs sm:text-sm xl:text-base">شنط وبوكسات رمضان</p>
-                </div>
-              </li>
-              <li class="flex flex-col justify-between gap-2 xl:gap-3 bg-[#F3EEE4] p-2 sm:p-3 xl:p-4 rounded-[20px] min-w-0">
-                <img src="images/abuauf/site/gift-eid.webp" alt="" class="mx-auto w-[88%] aspect-square sm:aspect-auto sm:h-56 xl:h-60 object-contain" loading="lazy" />
-                <div class="px-2 pb-2">
-                  <h3 class="font-bold text-[#062A1C] text-lg xl:text-[22px] leading-snug">الأعياد</h3>
-                  <p class="text-neutral-800 text-xs sm:text-sm xl:text-base">علب تمور فاخرة</p>
-                </div>
-              </li>
-              <li class="flex flex-col justify-between gap-2 xl:gap-3 bg-[#F3EEE4] p-2 sm:p-3 xl:p-4 rounded-[20px] min-w-0">
-                <img src="images/abuauf/site/gift-occasions.webp" alt="" class="mx-auto w-[88%] aspect-square sm:aspect-auto sm:h-56 xl:h-60 object-contain" loading="lazy" />
-                <div class="px-2 pb-2">
-                  <h3 class="font-bold text-[#062A1C] text-lg xl:text-[22px] leading-snug">المناسبات</h3>
-                  <p class="text-neutral-800 text-xs sm:text-sm xl:text-base">صواني مكسرات وفواكه</p>
-                </div>
-              </li>
-              <li class="flex flex-col justify-between gap-2 xl:gap-3 bg-[#dceae3] p-2 sm:p-3 xl:p-4 rounded-[20px] min-w-0">
-                <img src="images/abuauf/site/gift-thanks.webp" alt="" class="mx-auto w-[88%] aspect-square sm:aspect-auto sm:h-56 xl:h-60 object-contain" loading="lazy" />
-                <div class="px-2 pb-2">
-                  <h3 class="font-bold text-[#062A1C] text-lg xl:text-[22px] leading-snug">شكراً</h3>
-                  <p class="text-neutral-800 text-xs sm:text-sm xl:text-base">سلال هدايا جاهزة</p>
-                </div>
-              </li>
-            </ul>
+            <img src="images/abuauf/site/gift-basket.webp" width="910" height="743"
+                 alt="سلة هدايا أبو عوف فيها منتجات من الطلب"
+                 class="lg:self-end lg:mb-5 xl:me-10 w-[240px] sm:w-[290px] lg:w-[360px] xl:w-[414px] h-auto shrink-0" loading="lazy" />
           </div>
         </div>
       </section>

@@ -535,7 +535,7 @@ These have each cost real time. Read them.
 
 ```bash
 npm install                               # once; Tailwind CLI (v3) for the CSS build
-python3 build/build.py                    # 36 page(s) + 106 fanned-out, no missing assets,
+python3 build/build.py                    # 36 page(s) + 99 fanned-out, no missing assets,
                                           # and rebuilds static-export/tailwind.css
 node --check static-export/scripts.js
 grep -ril 'koueider\|kouider' static-export/   # must return nothing
@@ -551,7 +551,7 @@ The old "31/31 clean" overflow figure no longer reproduces and should not be
 quoted — `.sr-only` is `width:1px` + `overflow:hidden` by design and the sweep
 counts it as overflow, so nearly every page now reports one. Verified identical
 against the previous commit; see HANDOFF §5 for the detail and the fix. The sweep's page list is the 31 core
-pages; the 99 generated product pages share one layout, so sweep a
+pages; the 92 generated product pages share one layout, so sweep a
 representative sample rather than all of them (multi-size + gallery, e.g.
 `product-1322`; single-image + no client copy, e.g. `product-1631`).
 
@@ -586,7 +586,7 @@ single utility class (`styles.css` does this for three controls already).
 
 ## Data
 
-- `static-export/data/catalog.json` — 99 products (`nameAr` + English `name`,
+- `static-export/data/catalog.json` — 92 products (`nameAr` + English `name`,
   `categorySlug`, price/sale, `images`, `popularityRank`, `sizes`, and the
   client's own Arabic copy in `descAr`/`descHtmlAr`), 12 categories
 - `static-export/data/branches.json` — a list of **27 governorates**, each
@@ -611,7 +611,7 @@ one-item carousel.
 Abu Auf record no weight at all — the Store API returns `weight: ""` for every
 product — so "80 جم" / "12 قطعة" is parsed off the client's own Arabic name,
 which is the same reason `fetch_sizes.py` has to recover sibling SKUs by
-stripping that suffix. 82 of 99 yield a label; the 17 that do not are gift
+stripping that suffix. 81 of 92 yield a label; the 11 that do not are gift
 boxes, baskets and multi-item offers with no single pack size, and they render
 no tag rather than a guessed one. `pack_tag()` puts it under the product title,
 and the size chips repoint it (`[data-pack-value]`) so it can never state a
@@ -623,7 +623,7 @@ much". **Abu Auf do not use product variations** — the Store API returns
 everything. Each size is a separate SKU with the weight in its name, so
 `fetch_sizes.py` recovers them by grouping the store on the name with the size
 suffix stripped. 41 base products across their store are sold in more than one
-size; 10 of our 99. Each entry carries that SKU's own `price` and `id`, and
+size; 10 of our 92. Each entry carries that SKU's own `price` and `id`, and
 `size_chips()` renders nothing below two sizes rather than imply a choice that
 does not exist.
 
@@ -632,6 +632,12 @@ Scrapers: `build/scrape_assets.py`, `build/fetch_arabic_names.py`,
 `build/fetch_popularity.py`, `build/fetch_sizes.py`,
 `build/fetch_descriptions.py`, `build/fetch_branches.py`, `build/fetch_recipes.py` (the client's 17
 recipes → `data/recipes.json`; `recipe.html` renders one — DESIGN-NOTES §1).
+
+**Gifts are four empty baskets** (Ahmed, 2026-12-29): 1269, 1270, 1271, 1272,
+exactly what the live gifts page sells. A basket is an ordinary product (same
+card, same page) bought ALONG with an order. Some orders arrive packed inside it
+and some cannot, so **no copy may promise that**, and the home section never says
+"gift", which is checkout's send-as-a-gift option.
 
 **Category pages** (Mark, 2026-12-28): every nav category opens its own
 `shop-<slug>.html` (coffee keeps `shop-category.html`), built by
@@ -646,7 +652,7 @@ mega-menu child lands as `#<sub-slug>` with its chip applied.
 `descAr`/`descHtmlAr` are the client's own Arabic `short_description` and
 benefits `description` HTML, pulled by `fetch_descriptions.py` from the
 product detail pages' flight payload (the Store API truncates them, and only
-in English). 97 of 99 products have them; the two that don't (62393, 1631)
+in English). 90 of 92 products have them; the two that don't (62393, 1631)
 render without a description — same rule as the branch phones, absence over
 invention. The per-product pages key off these.
 
@@ -676,7 +682,7 @@ See `DESIGN-NOTES.md`. **Blocking:** the three legal pages are in-house
 placeholder and must be replaced with the client's legal copy. Also outstanding:
 branch phone numbers, and sign-off on every in-house English and Arabic string.
 (Sale prices are **no longer** outstanding — `regular`/`sale`/`onSale` are real
-API fields and 6 of 99 products carry a genuine discount. See DESIGN-NOTES §1.)
+API fields and 6 of 92 products carry a genuine discount. See DESIGN-NOTES §1.)
 
 ### Deploying to GitHub Pages
 

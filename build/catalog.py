@@ -157,7 +157,7 @@ def pack_label(p):
     suffix. So the name is the only place this figure exists, and parsing it is
     reading real data rather than deriving a new one.
 
-    82 of our 99 products yield a label. The 17 that do not are gift boxes,
+    81 of our 92 products yield a label. The 11 that do not are gift boxes,
     baskets, trays and multi-item offers — things that genuinely have no single
     pack size ("عرض معمول (1 سادة + 1 قرفة + ...)"). They get no tag rather than
     a guessed one, the same rule that left the branch phones missing.
