@@ -276,7 +276,8 @@ inputs: the paint runs from the first star up to the chosen one, which no
 whole page grid is one `<form data-checkout-form novalidate>`. The summary
 `<aside>` is `contents` below `lg`, so its three parts (items, extras, totals)
 are re-placed by `order-*` around the form on phones; never render a control
-twice to get a layout. `syncCheckoutFlow()` derives everything shown from what
+twice to get a layout. The wallet card alone is MOVED below `lg`, to its own
+block above the payment section (`initWalletPlace()`, Ahmed, 2026-12-29). `syncCheckoutFlow()` derives everything shown from what
 is chosen (address hidden+disabled for pickup, methods hidden when the wallet
 covers the bill, CTA label) — call it after any
 programmatic `.checked`, which fires no event. Delivery time/method are

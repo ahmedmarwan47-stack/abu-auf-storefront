@@ -2754,6 +2754,29 @@ input:checked + .radio-card-accent {
   min-height: 56px;
 }
 
+/* Below lg the card sits above the payment section, so when it covers the whole
+   bill it says so itself and the section, which would be a title over nothing,
+   steps aside (Ahmed, 2026-12-29). At lg the two are in different columns and both stay. */
+.wallet-full {
+  display: none;
+}
+@media (max-width: 1023.98px) {
+  [data-payment-section][data-covered] {
+    display: none;
+  }
+  .wallet-toggle[data-covers] .wallet-part {
+    display: none;
+  }
+  .wallet-toggle[data-covers] .wallet-full {
+    display: inline;
+  }
+  /* The longer line reaches the switch at 320, so there the amount wraps. */
+  .wallet-toggle[data-covers] [data-wallet-used] {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+}
+
 /* --- The switch, shared -----------------------------------------------------
    ONE switch for the whole site, keyed off `[data-switch]`. The wallet toggle
    and the checkout gift toggle both use it; anything else that needs an on/off

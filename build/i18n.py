@@ -1278,6 +1278,7 @@ CHROME = {
     "تم تطبيق التفضيلات": "Preferences applied",
     "تم إلغاء خصم المحفظة": "Wallet discount removed",
     "تم خصم": "Deducted",
+    "تم خصم كامل المبلغ": "Full amount deducted",
     "من الإجمالي": "from the total",
     "متبقي": "remaining",
     "لاستكمال الحد الأدنى للطلب": "to reach the minimum order",

@@ -1472,7 +1472,9 @@ def checkout_summary(lines_html, subtotal, total, delivery_fee):
     the form, directly above the CTA. Each control exists ONCE in the DOM, so
     there is no second gift switch or promo field to keep in step.
 
-    Extras order: wallet, gift, note, promo (Ahmed, 2026-12-29).
+    Extras order: wallet, gift, note, promo (Ahmed, 2026-12-29). Below `lg` the
+    wallet leaves the extras for its own block above the payment section:
+    initWalletPlace() in scripts.js moves the one node, so tab order follows.
     """
     edit_link = '<a href="cart.html" class="link-sweep font-semibold text-cta text-sm">تعديل</a>'
     # The wallet leads and the note sits where the wallet was (Ahmed,
@@ -1861,10 +1863,11 @@ def wallet_toggle(balance=WALLET_BALANCE):
                      Switched ON it says what was taken off this bill, "تم خصم
                      EGP 322.50", painted by renderCart from the same figure as
                      the summary's wallet row. Plain text in both states, no white
-                     pill (Ahmed, 2026-12-29). -->
+                     pill (Ahmed, 2026-12-29). Below lg, when it covers the
+                     whole bill, `wallet-full` replaces `wallet-part`. -->
                 <span class="grid">
                   <span class="col-start-1 row-start-1 inline-flex items-center self-start font-bold text-accent-green text-xs leading-5 latin" data-wallet-idle data-wallet-amount>EGP {balance}</span>
-                  <span class="col-start-1 row-start-1 inline-flex items-center gap-1 self-start font-semibold text-accent-green text-xs leading-5 whitespace-nowrap invisible" data-wallet-used><span>تم خصم</span><span class="font-bold latin" data-wallet-used-amount></span></span>
+                  <span class="col-start-1 row-start-1 inline-flex items-center gap-1 self-start font-semibold text-accent-green text-xs leading-5 whitespace-nowrap invisible" data-wallet-used><span class="wallet-part">تم خصم</span><span class="wallet-full">تم خصم كامل المبلغ</span><span class="font-bold latin" data-wallet-used-amount></span></span>
                 </span>
               </span>
               <!-- The real control. sr-only rather than display:none so it

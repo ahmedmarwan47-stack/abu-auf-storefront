@@ -780,13 +780,15 @@ page plus a card page. Since 2026-12-22 it is one page whatever the method.
 | CTA | "تأكيد الطلب" places the order (COD, Etisalat, or a wallet that covers the whole bill, which hides the methods). "ادفع EGP …" for a card. No step breadcrumb (removed, Ahmed 2026-12-07) |
 | Promo code | **a chip** on checkout and the cart page (Ahmed 2026-12-09, to a Shopify-style "Add discount" reference, replacing the always-open field of 2026-12-06); not in the cart drawer (2026-12-22). "أضف كود خصم" with the seal glyph, outlined pill, **36px** tall (13px label, 16px glyph; shrunk from 44px on request — above the 24px floor, below the 44px goal, §7). Pressing it swaps in the field (focused); Escape, or focus leaving it with nothing typed and no message, folds it back. A typed code or an "invalid" message keeps it open. The input's label is `sr-only` "كود الخصم" |
 | Gift | compact card **in the summary** on desktop |
-| Phones | summary folds to its header (title, item count, total); the extras (gift, note, wallet, promo) and the payment summary sit at the foot of the form, above the CTA |
+| Phones | summary folds to its header (title, item count, total); the wallet card is its own block above the payment section's title (Ahmed, 2026-12-29), and when it covers the whole bill it says so itself ("تم خصم كامل المبلغ") and the payment section is not shown; the other extras (gift, note, promo) and the payment summary sit at the foot of the form, above the CTA |
 
 **How the phone layout works without duplicating controls.** The summary
 `<aside>` is `display: contents` below `lg`, so its three parts (item list,
 extras, totals) become items of the page grid and `order-*` places them around
 the form. Each control exists once — there is no second gift switch to keep in
-step. The whole grid is the `<form>`, so the gift and promo fields in the
+step. The wallet is the one exception to `order-*`: its place is inside another
+grid item, so `initWalletPlace()` moves the single node at the `lg` breakpoint.
+The whole grid is the `<form>`, so the gift and promo fields in the
 summary belong to the order.
 
 **Extras order:** gift, note, then wallet and promo — whatever changes the

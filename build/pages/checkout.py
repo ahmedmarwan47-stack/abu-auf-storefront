@@ -236,6 +236,12 @@ def build():
               </fieldset>
             </fieldset>
 
+            <!-- Below lg the wallet card is a block of its own here, above the
+                 payment section and not its first option (Ahmed, 2026-12-29).
+                 Empty in the markup: initWalletPlace() in scripts.js moves the
+                 summary's one card in and back out. -->
+            <div data-wallet-slot class="lg:hidden empty:hidden"></div>
+
             <!-- PAYMENT finishes on this page whatever the method (Ahmed,
                  2026-12-22). A card opens its fields right under the option,
                  inside the same outline; the others have nothing to fill in.
@@ -265,8 +271,11 @@ def build():
                 </div>
               </div>
               <!-- When the wallet covers the whole bill there is nothing left
-                   to pay with anything, so the options give way to this. -->
-              <p data-payment-covered hidden class="flex items-center gap-3 bg-[#E9F3E6] px-4 py-3 rounded-xl font-semibold text-[#185039] text-sm">
+                   to pay with anything, so the options give way to this. Only
+                   at lg: below it the wallet card just above says it itself
+                   and this whole section steps aside (Ahmed, 2026-12-29: one
+                   green box, not two). -->
+              <p data-payment-covered hidden class="hidden lg:flex items-center gap-3 bg-[#E9F3E6] px-4 py-3 rounded-xl font-semibold text-[#185039] text-sm">
                 <img src="images/abuauf/icons/custom/wallet.svg" alt="" class="w-9 h-9 object-contain shrink-0" />
                 سيتم دفع قيمة الطلب بالكامل من رصيد محفظتك
               </p>

@@ -10014,6 +10014,10 @@
     const coveredNote = form.querySelector("[data-payment-covered]");
     if (options) options.hidden = covered;
     if (coveredNote) coveredNote.hidden = !covered;
+    const walletCard = form.querySelector("[data-wallet-toggle]");
+    if (walletCard) walletCard.toggleAttribute("data-covers", covered);
+    const paySection = form.querySelector("[data-payment-section]");
+    if (paySection) paySection.toggleAttribute("data-covered", covered);
 
     const pay = covered ? "wallet" : checkedVal(form, "payment-method");
     const card = pay === "card";
@@ -10341,6 +10345,21 @@
       e.preventDefault();
       history.back();
     });
+  }
+
+  /* The wallet card is a way to pay, so below lg it is a block of its own
+     above the payment section; at lg it leads the summary's extras (Ahmed, 2026-12-29).
+     The ONE card is moved, not copied and not re-ordered in CSS: the slot is
+     inside another grid item, and moving it keeps tab order as it is seen. */
+  function initWalletPlace() {
+    const slot = document.querySelector("[data-wallet-slot]");
+    const extras = document.querySelector("[data-summary-extras]");
+    const card = extras && extras.querySelector("[data-wallet-toggle]");
+    if (!slot || !card) return;
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const placeWallet = () => (mq.matches ? extras : slot).prepend(card);
+    placeWallet();
+    if (mq.addEventListener) mq.addEventListener("change", placeWallet);
   }
 
   function initSummaryToggle() {
@@ -10976,6 +10995,7 @@
     initAddresses();
     initCheckoutAddress();
     initCheckoutFlow();
+    initWalletPlace();
     initSummaryToggle();
     initCheckoutBack();
     initPointsRedeem();
