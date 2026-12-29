@@ -122,14 +122,15 @@ CATEGORY_ORDER = [
 # In-house Arabic, unsigned like every other string we wrote (DESIGN-NOTES §1).
 GIFT_INTRO = "من علب التمور وصواني المكسرات وبوكسات المناسبات — بتغليف أنيق وتوصيل لكل محافظات مصر."
 
-# (occasion, line, real product photo, tile colour). gift-dates-box.webp is the
-# Dates Deluxe product photo with its white fringe cleaned off for the tile.
+# (occasion, line, real product photo, tile colour). The photos are the client's
+# product shots trimmed to the product (site/gift-*.webp): the originals carry
+# up to a third of empty margin, which kept them small whatever the box size.
 _GIFT_BEIGE, _GIFT_GREEN = "bg-[#F3EEE4]", "bg-[#dceae3]"
 GIFT_OCCASIONS = [
-    ("رمضان", "شنط وبوكسات رمضان", "products/Pr-02_11zon.webp", _GIFT_GREEN),
-    ("الأعياد", "علب تمور فاخرة", "site/gift-dates-box.webp", _GIFT_BEIGE),
-    ("المناسبات", "صواني مكسرات وفواكه", "products/Pr_11zon-1-2.webp", _GIFT_BEIGE),
-    ("شكراً", "سلال هدايا جاهزة", "products/Pr-05_11zon.webp", _GIFT_GREEN),
+    ("رمضان", "شنط وبوكسات رمضان", "site/gift-ramadan.webp", _GIFT_GREEN),
+    ("الأعياد", "علب تمور فاخرة", "site/gift-eid.webp", _GIFT_BEIGE),
+    ("المناسبات", "صواني مكسرات وفواكه", "site/gift-occasions.webp", _GIFT_BEIGE),
+    ("شكراً", "سلال هدايا جاهزة", "site/gift-thanks.webp", _GIFT_GREEN),
 ]
 
 REVIEWS = [
@@ -287,12 +288,12 @@ def build():
               </div>
               <img src="images/abuauf/site/gifts-isolated.d86d0c74.webp"
                    alt="تشكيلة هدايا أبو عوف — شنطة هدايا بشريطة ذهبية تضم مكسرات وزبدة فول سوداني وفواكه مجففة وتمور"
-                   class="w-full sm:w-1/2 lg:w-full h-auto lg:h-[250px] xl:h-[280px] object-contain" loading="lazy" />
+                   class="w-full sm:w-1/2 lg:w-[calc(100%+32px)] xl:w-[calc(100%+56px)] lg:-mx-4 xl:-mx-7 max-w-none h-auto lg:h-[320px] xl:h-[400px] object-contain object-bottom" loading="lazy" />
             </div>
             <ul class="gap-3 lg:gap-4 grid grid-cols-2 min-w-0">{"".join(f'''
-              <li class="flex flex-col justify-between gap-3 {bg} p-4 xl:p-6 rounded-[20px] min-w-0">
-                <img src="images/abuauf/{img}" alt="" class="mx-auto w-full h-28 sm:h-36 xl:h-44 object-contain" loading="lazy" />
-                <div>
+              <li class="flex flex-col justify-between gap-2 xl:gap-3 {bg} p-2 sm:p-3 xl:p-4 rounded-[20px] min-w-0">
+                <img src="images/abuauf/{img}" alt="" class="mx-auto w-[88%] aspect-square sm:aspect-auto sm:h-56 xl:h-60 object-contain" loading="lazy" />
+                <div class="px-2 pb-2">
                   <h3 class="font-bold text-[#062A1C] text-lg xl:text-[22px] leading-snug">{e(name)}</h3>
                   <p class="text-neutral-800 text-xs sm:text-sm xl:text-base">{e(line)}</p>
                 </div>
