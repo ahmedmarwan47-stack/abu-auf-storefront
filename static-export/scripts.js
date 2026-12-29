@@ -6700,6 +6700,8 @@
     });
     document.querySelectorAll("[data-cart-discount-row]").forEach((el) => (el.hidden = !walletUsed));
     document.querySelectorAll("[data-cart-discount]").forEach((el) => (el.textContent = "− " + egp(walletUsed)));
+    // The same figure on the switch itself (Ahmed, 2026-12-29).
+    document.querySelectorAll("[data-wallet-used-amount]").forEach((el) => (el.textContent = egp(walletUsed)));
     document.querySelectorAll("[data-cart-promo-row]").forEach((el) => (el.hidden = !promo));
     document.querySelectorAll("[data-cart-promo-discount]").forEach((el) => (el.textContent = "− " + egp(promo)));
     document.querySelectorAll("[data-cart-shortfall]").forEach((el) => (el.textContent = egp(shortfall)));

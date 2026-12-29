@@ -18,6 +18,8 @@ SLUG = "checkout.html"
 
 DELIVERY_FEE = 30.0
 
+# "Within 60 minutes" is a clock; a booked slot is a calendar (Ahmed, 2026-12-29).
+ICON_CLOCK = hi("clock-01", "w-6 h-6")
 ICON_CAL = hi("calendar-03", "w-6 h-6")
 ICON_TRUCK = hi("truck-delivery", "w-6 h-6 rtl:-scale-x-100")
 ICON_STORE = hi("store-01", "w-6 h-6")
@@ -144,31 +146,31 @@ def build():
                  radio and the defaults stand. -->
             <!-- Time (Ahmed, 2026-12-08): the line is the promise alone —
                  "خلال 60 دقيقة", or the picked slot — with no "اليوم" title
-                 and no dot (styles.css, [data-choice="time"]), and its link
-                 sits BESIDE that line at lg; below lg it goes to the far (left) end
-                 of the line, as the other sections' links do.
-                 flex-wrap: on a narrow phone with a long slot the link drops
-                 under the line instead of squeezing it. -->
+                 and no dot (styles.css, [data-choice="time"]). Every section's
+                 link sits right BESIDE its title, at every width (Ahmed,
+                 2026-12-29). The icon is a clock for the 60-minute promise and
+                 a calendar once a slot is booked: each card carries its own,
+                 and only the chosen card shows. -->
             <fieldset class="min-w-0" data-choice="time" aria-labelledby="h-time">
-              <h2 id="h-time" class="mb-3 font-bold text-[#062A1C] text-lg">وقت التوصيل</h2>
-              <div class="flex flex-wrap justify-between lg:justify-start items-center gap-x-4 gap-y-1 min-w-0">
-                <div class="choice-options flex sm:flex-row flex-col gap-3 min-w-0">
-{radio_card("delivery-time", "now", "اليوم", "خلال 60 دقيقة", ICON_CAL, checked=True)}
-{radio_card("delivery-time", "later", "اختر موعداً", "", ICON_CAL,
-            meta_key="later", meta_prompt="حدد اليوم والوقت", opens="schedule", meta_below=True)}
-                </div>
+              <div class="flex flex-wrap items-baseline gap-x-4 mb-3">
+                <h2 id="h-time" class="font-bold text-[#062A1C] text-lg">وقت التوصيل</h2>
                 <button type="button" data-choice-pick="later" data-choice-default="now"
                         data-label-pick="حدد اليوم والوقت" data-label-back="التوصيل خلال 60 دقيقة" hidden
-                        class="-my-3 py-3 font-semibold text-cta text-sm underline underline-offset-4 shrink-0">حدد اليوم والوقت</button>
+                        class="-my-3 py-3 font-semibold text-cta text-sm text-start underline underline-offset-4 shrink-0">حدد اليوم والوقت</button>
+              </div>
+              <div class="choice-options flex sm:flex-row flex-col gap-3 min-w-0">
+{radio_card("delivery-time", "now", "اليوم", "خلال 60 دقيقة", ICON_CLOCK, checked=True)}
+{radio_card("delivery-time", "later", "اختر موعداً", "", ICON_CAL,
+            meta_key="later", meta_prompt="حدد اليوم والوقت", opens="schedule", meta_below=True)}
               </div>
             </fieldset>
 
             <fieldset class="min-w-0" data-choice="method" aria-labelledby="h-method">
-              <div class="flex justify-between items-center gap-3 mb-3">
+              <div class="flex flex-wrap items-baseline gap-x-4 mb-3">
                 <h2 id="h-method" class="font-bold text-[#062A1C] text-lg">طريقة التوصيل</h2>
                 <button type="button" data-choice-pick="pickup" data-choice-default="delivery"
                         data-label-pick="اختر توصيل من الفرع" data-label-back="التوصيل للعنوان" hidden
-                        class="-my-3 py-3 font-semibold text-cta text-sm text-end underline underline-offset-4 shrink-0">اختر توصيل من الفرع</button>
+                        class="-my-3 py-3 font-semibold text-cta text-sm text-start underline underline-offset-4 shrink-0">اختر توصيل من الفرع</button>
               </div>
               <div class="choice-options flex sm:flex-row flex-col gap-3 min-w-0">
 {radio_card("delivery-method", "delivery", "توصيل", "برسوم توصيل إضافية", ICON_TRUCK, checked=True)}
@@ -184,13 +186,13 @@ def build():
                  deliver to, and a disabled fieldset takes its required fields
                  out of validation with it. -->
             <fieldset class="flex flex-col gap-3" data-delivery-address aria-labelledby="h-address">
-              <div class="flex justify-between items-center gap-3">
+              <div class="flex flex-wrap items-baseline gap-x-4">
                 <h2 id="h-address" class="font-bold text-[#062A1C] text-lg">عنوان التوصيل</h2>
                 <button type="button" data-pick-proxy="method" hidden
-                        class="-my-3 py-3 font-semibold text-cta text-sm text-end underline underline-offset-4 shrink-0">اختر توصيل من الفرع</button>
+                        class="-my-3 py-3 font-semibold text-cta text-sm text-start underline underline-offset-4 shrink-0">اختر توصيل من الفرع</button>
                 <!-- A gift order rules pickup out; the link gives way to the
                      reason rather than vanishing. -->
-                <span data-pick-proxy-blocked hidden class="max-w-[160px] text-neutral-secondary text-xs leading-[18px] text-end shrink-0">الاستلام غير متاح لطلبات الهدايا</span>
+                <span data-pick-proxy-blocked hidden class="text-neutral-secondary text-xs leading-[18px]">الاستلام غير متاح لطلبات الهدايا</span>
               </div>
 
               <!-- SAVED ADDRESSES — signed-in shoppers only. Cards side by

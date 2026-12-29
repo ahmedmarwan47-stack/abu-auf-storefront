@@ -887,6 +887,12 @@ line in `toast()` drops them too if that is still wanted.
 
 ### Delivery block: two states, one column (Ahmed's Figma, 2026-12-08)
 
+**Changed 2026-12-29 (Ahmed):** every section's link sits right beside its title
+(16px gap), at every width, no longer at the end of the row or beside the line.
+The time icon is a clock (`clock-01`) for the 60-minute promise and a calendar
+(`calendar-03`) once a slot is booked. The wallet switch, when on, shows the
+amount it took off the bill ("تم خصم EGP 322.50").
+
 Built to Ahmed's edited frames 5419:24608 (delivering) and 5417:24612 (picking
 up). The time and method sections no longer sit side by side at xl; the block
 is one column with 32px between sections. Each section's link moves to the end

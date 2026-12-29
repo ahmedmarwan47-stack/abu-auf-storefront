@@ -1857,10 +1857,13 @@ def wallet_toggle(balance=WALLET_BALANCE):
                      `accent-green` (#346853), the system's "Green Text" token,
                      NOT bright `success` (#16BB55) which fails AA on this tint.
                      data-wallet-amount stays so syncWalletBalance can update the
-                     figure when redeemed points top the wallet up. -->
+                     figure when redeemed points top the wallet up.
+                     Switched ON it says what was taken off this bill, "تم خصم
+                     EGP 322.50", painted by renderCart from the same figure as
+                     the summary's wallet row (Ahmed, 2026-12-29). -->
                 <span class="grid">
                   <span class="col-start-1 row-start-1 inline-flex items-center self-start bg-white/70 px-2 rounded-full font-bold text-accent-green text-xs leading-5 latin" data-wallet-idle data-wallet-amount>EGP {balance}</span>
-                  <span class="col-start-1 row-start-1 inline-flex items-center self-start font-semibold text-accent-green text-xs leading-5 invisible" data-wallet-used>تم الخصم</span>
+                  <span class="col-start-1 row-start-1 inline-flex items-center gap-1 self-start font-semibold text-accent-green text-xs leading-5 whitespace-nowrap invisible" data-wallet-used><span>تم خصم</span><span class="bg-white/70 px-1.5 rounded-full font-bold latin" data-wallet-used-amount></span></span>
                 </span>
               </span>
               <!-- The real control. sr-only rather than display:none so it
