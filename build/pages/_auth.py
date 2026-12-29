@@ -128,10 +128,12 @@ def auth_page(title_text, description, heading, form_html, page_id, path,
     h_attrs = (" " + heading_attrs) if heading_attrs else ""
     form_class = "contents" if form_contents else "flex flex-col gap-5"
     hero_html = f'<div class="flex justify-center">{hero}</div>' if hero else ""
+    # One max-w only: with both on the element the 1536 won, and a lone card (and
+    # its six code boxes) stretched across the desktop page.
     body = f"""{page_header("", [("الرئيسية", "index.html"), (crumb, None)])}
 
       <section class="py-8 xl:py-12">
-        <div class="items-stretch gap-6 xl:gap-8 grid grid-cols-1 {'lg:grid-cols-2' if side else 'max-w-[560px] mx-auto'} mx-auto px-4 max-w-[1536px]">
+        <div class="items-stretch gap-6 xl:gap-8 grid grid-cols-1 {'lg:grid-cols-2 max-w-[1536px]' if side else 'max-w-[560px]'} mx-auto px-4">
           {SIDE_CARD if side else ''}
           <!-- The two auth cards are equal-height (items-stretch on the grid).
                Titles pin to the top (aligned); the sign-in page passes
