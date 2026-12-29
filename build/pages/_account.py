@@ -141,7 +141,7 @@ def account_title(active_slug, title):
     icon = (f'<span class="place-items-center grid bg-interaction-base rounded-xl size-11 shrink-0">{inner}</span>'
             if icon_key else "")
     return (f'<div class="flex items-center gap-3">{icon}'
-            f'<h1 class="font-bold text-[#062A1C] text-2xl xl:text-3xl">{e(title)}</h1></div>')
+            f'<h1 class="font-bold text-[#062A1C] text-[28px] xl:text-[40px] leading-tight">{e(title)}</h1></div>')
 
 
 def _nav_badge(href):
@@ -190,7 +190,7 @@ def sidebar(active_slug):
                  The old red "تسجيل الخروج" text button AND this one shipped
                  together — and the second merely linked home without logging
                  out, so there were two controls, one of them lying. -->
-            <button type="button" data-logout class="flex justify-center items-center gap-2 mt-4 py-3 border border-neutral-divider hover:border-cta rounded-full font-semibold text-[#062A1C] text-sm transition-colors">
+            <button type="button" data-logout class="btn-std flex justify-center items-center gap-2 mt-4 border border-neutral-divider hover:border-cta rounded-full font-semibold text-[#062A1C] transition-colors">
               {_icon('out', 'w-4 h-4')} تسجيل الخروج
             </button>
           </aside>"""
@@ -267,8 +267,8 @@ def account_page(title_text, description, content, page_id, path,
 
 
 def card(heading, inner, cta=None, cta_href="#"):
-    action = (f'<a href="{cta_href}" class="hover:bg-interaction-base px-5 py-2 border '
-              f'border-neutral-divider rounded-full font-semibold text-[#062A1C] text-xs '
+    action = (f'<a href="{cta_href}" class="btn-small hover:bg-interaction-base px-5 border '
+              f'border-neutral-divider rounded-full font-semibold text-[#062A1C] '
               f'transition-colors">{e(cta)}</a>') if cta else ""
     # h2, not h3: these cards are the account page's top-level sections and
     # the only heading above them is the page h1, so h3 skipped a level and
@@ -404,8 +404,8 @@ def order_review_btn(o):
     images = ",".join(p["image"] for p, q in o["items"])
     return (f'<button type="button" data-review-order="{e(o["no"])}" data-date="{e(o["date"])}" '
             f'data-images="{e(images)}" '
-            f'class="inline-flex justify-center items-center gap-2 hover:bg-interaction-base py-3 border border-neutral-divider '
-            f'rounded-full w-full font-semibold text-[#062A1C] text-sm transition-colors">'
+            f'class="btn-std inline-flex justify-center items-center gap-2 hover:bg-interaction-base border border-neutral-divider '
+            f'rounded-full w-full font-semibold text-[#062A1C] transition-colors">'
             f'<span class="w-4 h-4 text-accent-yellow" aria-hidden="true">{_CICON["star"]}</span>'
             f'<span data-review-order-label>قيّم طلبك</span></button>')
 
@@ -503,7 +503,7 @@ def order_drawer(orders):
         <img src="images/abuauf/icons/custom/orders.svg" alt="" class="w-16 h-16 object-contain" />
         <p class="font-bold text-[#062A1C] text-base">طلب رقم <span class="latin" data-order-cancel-no></span></p>
         <p class="text-neutral-secondary text-sm leading-6">هل أنت متأكد من إلغاء هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء.</p>
-        <button type="button" data-order-cancel-confirm class="bg-accent-error hover:bg-[#8C1B0B] mt-1 py-3 rounded-full w-full font-semibold text-white text-sm transition-colors">نعم، إلغاء الطلب</button>
+        <button type="button" data-order-cancel-confirm class="btn-std bg-accent-error hover:bg-[#8C1B0B] mt-1 rounded-full w-full font-semibold text-white transition-colors">نعم، إلغاء الطلب</button>
         <button type="button" data-order-cancel-back class="link-sweep self-center py-1 font-semibold text-[#062A1C] text-sm">الرجوع</button>
       </div>
     </div>"""
@@ -538,7 +538,7 @@ def order_tracking_card(o):
                   <span class="font-bold text-[#062A1C] text-base">تتبع طلبك الحالي</span>
                   <span class="font-semibold text-neutral-secondary text-sm latin">{e(o['no'])}</span>
                 </div>
-                <button type="button" data-order-open="{e(o['no'])}" class="bg-cta hover:bg-cta-hover px-6 py-2.5 rounded-full font-semibold text-white text-sm transition-colors">تفاصيل الطلب</button>
+                <button type="button" data-order-open="{e(o['no'])}" class="btn-small bg-cta hover:bg-cta-hover px-6 rounded-full font-semibold text-white transition-colors">تفاصيل الطلب</button>
               </div>
               {_order_tracker(o['step'])}
             </div>"""
@@ -569,7 +569,7 @@ def reorder_card(o):
                 </div>
               </div>
               <div class="flex items-center gap-2">
-                <button type="button" data-order-open="{e(o['no'])}" class="hover:bg-interaction-base px-4 py-2 border border-neutral-divider rounded-full font-semibold text-[#062A1C] text-xs transition-colors">التفاصيل</button>
-                <button type="button" data-reorder class="bg-cta hover:bg-cta-hover px-5 py-2 rounded-full font-semibold text-white text-xs transition-colors">إعادة الطلب</button>
+                <button type="button" data-order-open="{e(o['no'])}" class="btn-small hover:bg-interaction-base px-4 border border-neutral-divider rounded-full font-semibold text-[#062A1C] transition-colors">التفاصيل</button>
+                <button type="button" data-reorder class="btn-small bg-cta hover:bg-cta-hover px-5 rounded-full font-semibold text-white transition-colors">إعادة الطلب</button>
               </div>
             </div>"""

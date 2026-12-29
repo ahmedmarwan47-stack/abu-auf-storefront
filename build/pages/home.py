@@ -81,7 +81,7 @@ def _film_slide():
                   </button>
                   <div class="bottom-6 md:bottom-12 absolute flex flex-col items-start gap-4 md:gap-5 start-5 md:start-16 end-5 md:end-auto max-w-[520px] md:max-w-none" lang="en">
                     <p class="w-full font-bold text-white text-3xl md:text-5xl leading-tight latin hero-film__headline">{_film_headline(f['headline'])}</p>
-                    <a href="{f['href']}" class="inline-flex items-center gap-2 bg-white hover:bg-beige px-7 py-3 rounded-full min-h-11 font-semibold text-[#062A1C] text-base transition-colors latin btn-elevate">
+                    <a href="{f['href']}" class="btn-main inline-flex items-center gap-2 bg-white hover:bg-beige px-7 rounded-full font-semibold text-[#062A1C] transition-colors latin btn-elevate">
                       {e(f['cta'])}
                     </a>
                   </div>
@@ -281,7 +281,7 @@ def build():
           <div class="gap-3 lg:gap-4 grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,2fr)]">
             <div class="flex flex-col sm:flex-row lg:flex-col justify-between items-center lg:items-stretch gap-5 bg-beige p-6 xl:p-9 rounded-[20px] min-w-0">
               <div class="flex flex-col items-start gap-3 w-full sm:flex-1 lg:flex-none min-w-0">
-                <h2 class="font-bold text-[#062A1C] text-3xl xl:text-[42px] leading-tight">الهدايا والمناسبات</h2>
+                <h2 class="font-bold text-[#062A1C] text-2xl xl:text-4xl leading-tight">الهدايا والمناسبات</h2>
                 <p class="text-neutral-800 text-base leading-7">{e(GIFT_INTRO)}</p>
                 {button("تسوق الهدايا", "shop-gifting-seasonal.html", "primary", "lg", "mt-2 self-start")}
               </div>
@@ -356,7 +356,7 @@ def build():
                whole string as one text node. -->
           <div class="flex flex-col gap-6 px-4 xl:ps-4 xl:pe-10 py-12 xl:py-20">
             <p class="font-semibold text-accent-yellow text-lg xl:text-xl">عن أبو عوف</p>
-            <h2 class="font-bold text-3xl xl:text-5xl text-balance leading-tight">نحن نغير مفهوم الأكل الصحي في جميع أنحاء العالم</h2>
+            <h2 class="font-bold text-2xl xl:text-4xl text-balance leading-tight">نحن نغير مفهوم الأكل الصحي في جميع أنحاء العالم</h2>
             <p class="text-white/80 text-base xl:text-lg leading-8">{e(ABOUT_COPY)}</p>
             {button("اعرف المزيد", "#", "accent", "lg", "mt-2 self-start")}
           </div>
@@ -381,7 +381,7 @@ def build():
           {section_heading("أشهي الوصفات من أبو عوف")}
           <div class="gap-6 xl:gap-8 grid lg:grid-cols-2">{"".join(recipe_card(*r) for r in RECIPES)}
           </div>
-          <div class="flex justify-center mt-10">{button("كل الوصفات", "blogs.html")}</div>
+          <div class="flex justify-center mt-10">{button("كل الوصفات", "blogs.html", "primary", "sm")}</div>
         </div>
       </section>
 

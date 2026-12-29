@@ -2918,3 +2918,19 @@ fields survive the switch, because only the chrome is redrawn.
 `applyLang()` now repaints the name in every toggle: after a refresh in English
 they all still said "English".
 
+### Type and button pass (Ahmed, 2026-12-29)
+
+- Three button sizes replace about twelve heights (30 to 58px). See CLAUDE.md.
+- Page titles were 32 or 24 on phones and 48, 36 or 32 on desktop; now 28 / 40.
+  Section titles went 32 to 24 on phones so they stay under the page title, and
+  32, 36, 42 and 48 to 36 on desktop.
+- Product page: price 28, name 32 on desktop; the best-seller line is 500. The
+  points label on cards is 500. Category subtitles are 16 regular at most.
+- Not taken up: 14px cart prices and 12px tracking labels on phones.
+- The wallet is offered at checkout only, and leads the extras there; the note
+  sits where it was. `orderTotals()` ignores it on any page without its switch.
+- Two causes worth remembering: `[data-roll]` set `position: relative` and beat
+  the cart badge's `absolute`; and a rail in a hidden tab measures 0, so
+  `applyFit()` has to run again when its tab opens (`track._refit`).
+- On phones a card's old price drops its "EGP" so it fits beside the price.
+

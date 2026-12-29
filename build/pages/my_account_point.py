@@ -112,7 +112,7 @@ def build():
     content = f"""
             <div class="flex flex-wrap justify-between items-center gap-3">
               {account_title("my-account-point.html", "نقاطي")}
-              <button type="button" data-open="pointsRedeem" class="btn-elevate flex items-center gap-2 bg-cta hover:bg-cta-hover px-6 py-3 rounded-full font-semibold text-white text-sm transition-colors">
+              <button type="button" data-open="pointsRedeem" class="btn-std btn-elevate flex items-center gap-2 bg-cta hover:bg-cta-hover px-6 rounded-full font-semibold text-white transition-colors">
                 <span class="w-4 h-4">{_COIN}</span>استبدال النقاط
               </button>
             </div>

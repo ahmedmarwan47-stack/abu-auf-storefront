@@ -2,7 +2,7 @@
 from catalog import in_category, money, rail_products
 from components import (
     ICON, cart_line, carousel, freeship_bar, order_notes, page, page_header,
-    promo_field, wallet_toggle, product_card, section_heading,
+    promo_field, product_card, section_heading,
 )
 
 SLUG = "cart.html"
@@ -31,8 +31,8 @@ def build():
     # Always the anchor now, tagged data-cart-checkout, and renderCart gates
     # it on every cart:change exactly as it already gated the drawer's.
     order_btn = (
-        '<a href="checkout.html" data-cart-checkout class="block bg-cta hover:bg-cta-hover '
-        'py-4 rounded-full w-full font-semibold text-white text-base text-center '
+        '<a href="checkout.html" data-cart-checkout class="btn-main bg-cta hover:bg-cta-hover '
+        'rounded-full w-full font-semibold text-white text-center '
         'transition-colors">إتمام الطلب</a>'
     )
     # Same reasoning: always rendered, hidden by default, and shown with the
@@ -62,7 +62,7 @@ def build():
                crumbs and title; gap-8 below = the old section's py-8, so
                below lg the page reads exactly as before. -->
           <div class="flex flex-col gap-8 xl:gap-10 lg:order-1 min-w-0">
-            <h1 class="font-bold text-[#062A1C] text-3xl xl:text-5xl">سلة التسوق</h1>
+            <h1 class="font-bold text-[#062A1C] text-[28px] xl:text-[40px] leading-tight">سلة التسوق</h1>
             <div class="bg-white shadow-custom4 px-6 py-2 rounded-[20px] min-w-0" data-cart-lines>{lines}
             </div>
           </div>
@@ -77,13 +77,11 @@ def build():
             <div class="flex flex-col gap-4 bg-white shadow-custom4 p-6 rounded-[20px]">
               <h2 class="font-bold text-[#062A1C] text-xl">ملخص السلة</h2>
 {freeship_bar()}
-              <!-- Note, wallet, promo — the checkout summary's order (Ahmed,
-                   2026-12-09): the note leads, and whatever changes the price
-                   sits last, directly above the totals. The cart has no gift
-                   switch, so the checkout's gift row simply has no slot here. -->
+              <!-- Note, then promo. The wallet is offered at checkout only
+                   (Ahmed, 2026-12-29), and orderTotals() leaves it out of any
+                   page that has no wallet switch. -->
               <div>{order_notes()}
               </div>
-{wallet_toggle()}
 {promo_field()}
               <div class="flex flex-col gap-2 pt-3 border-neutral-divider border-t text-sm">
                 <div class="flex justify-between">

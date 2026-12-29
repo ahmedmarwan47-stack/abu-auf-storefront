@@ -24,7 +24,7 @@ def build():
 
     content = f"""
             <div class="flex flex-wrap justify-between items-center gap-3">
-              <h1 class="font-bold text-[#062A1C] text-2xl xl:text-3xl">طلب رقم <span class="latin">#30941</span></h1>
+              <h1 class="font-bold text-[#062A1C] text-[28px] xl:text-[40px] leading-tight">طلب رقم <span class="latin">#30941</span></h1>
               <span class="bg-accent-yellow px-4 py-1.5 rounded-full font-semibold text-[#062A1C] text-xs">تحت التحضير</span>
             </div>
             {card("", order_tracker(1))}

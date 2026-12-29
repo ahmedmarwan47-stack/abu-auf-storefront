@@ -162,7 +162,7 @@ def build():
               <span class="inline-flex items-center gap-1.5 self-start bg-interaction-base px-3 py-1.5 rounded-full font-semibold text-primary text-sm">
                 {ICON['clock']}{_minutes(r['totalTime'])}
               </span>
-              <h1 class="font-bold text-[#062A1C] text-2xl xl:text-4xl leading-tight">{e(name)}</h1>
+              <h1 class="font-bold text-[#062A1C] text-2xl xl:text-[32px] leading-tight">{e(name)}</h1>
               <p class="text-neutral-secondary text-base xl:text-lg leading-8">{e(r['introAr'])}</p>
             </div>
 

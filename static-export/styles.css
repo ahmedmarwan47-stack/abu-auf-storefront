@@ -805,7 +805,7 @@ select {
    Modifiers:
      (default)              32px circles, 42px tall — cart lines, sticky bar
      .mini-stepper--sm      28px circles, 36px tall — tight grids (bundle)
-     .mini-stepper--lg      44px circles, 54px tall — beside the product
+     .mini-stepper--lg      44px circles, 56px tall — beside the product
                             page's 54px buy button
      .mini-stepper--embed   no pill: a flat strip across the foot of its card,
                             divided off by a hairline (bundle flavours)
@@ -912,8 +912,10 @@ select {
   --glyph: 12px;
   --num: 13px;
 }
+/* 44 + 2x5 + the border = 56, the height of the .btn-main beside it. */
 .mini-stepper.mini-stepper--lg {
   --step: 44px;
+  --pad: 5px;
   --glyph: 18px;
   --num: 16px;
 }
@@ -4204,13 +4206,13 @@ input:checked + .radio-card-accent {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 56px;
   padding: 8px 12px;
   border-radius: 9999px;
   background: #e3e5e0;
   color: #454b45;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 20px;
+  line-height: 28px;
   font-weight: 600;
   text-align: center;
   transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
@@ -4227,8 +4229,6 @@ input:checked + .radio-card-accent {
 @media (min-width: 1024px) {
   .offer-cta {
     padding-inline: 24px;
-    font-size: 16px;
-    line-height: 24px;
   }
   .offer-bar .offer-cta {
     min-width: 240px;
@@ -4720,8 +4720,13 @@ img.img-wait {
    rises from below; down is the mirror. The real text stays in place but
    transparent so the box never changes size mid-roll; the clip is vertical
    only, so a wider new number is never cropped. */
-[data-roll] {
+/* :where, so a counter that is already positioned keeps its place: as a plain
+   rule this outranked the cart badge's `absolute` and dropped it out of its
+   corner for the length of the roll (Ahmed, 2026-12-29). */
+:where([data-roll]) {
   position: relative;
+}
+[data-roll] {
   color: transparent !important;
   clip-path: inset(0 -1em);
 }
@@ -4845,5 +4850,125 @@ img.img-wait {
   }
   .stack-table--orders td:nth-child(5) > span {
     width: 24px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Checkbox (Ahmed, 2026-12-29). The browser drew its own box, unlike anything
+   else on the site. Same input, our box: the fields' white and border, brand
+   green when on, and the Hugeicons tick (tick-02). The state is :checked and
+   nothing else.
+   ------------------------------------------------------------------------- */
+input.check-box {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-inline: 0;
+  border: 1.5px solid #8b958e;
+  border-radius: 6px;
+  background: #fff center / 14px 14px no-repeat;
+  cursor: pointer;
+  transition: background-color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+}
+input.check-box:checked {
+  border-color: #185039;
+  background-color: #185039;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5 14L8.5 17.5L19 6.5' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+@media (hover: hover) and (pointer: fine) {
+  input.check-box:not(:checked):hover,
+  label:hover > input.check-box:not(:checked) {
+    border-color: #185039;
+  }
+}
+@media (forced-colors: active) {
+  input.check-box {
+    appearance: auto;
+    -webkit-appearance: auto;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Button sizes (Ahmed, 2026-12-29). Three, and every text button is one:
+     .btn-main   56px, 20px text: the action the page exists for
+     .btn-std    44px, 16px text: everything else worth a button
+     .btn-small  36px, 14px text: quiet controls inside a card or a row
+   They own height, text size and centring. Markup keeps colour, width and side
+   padding, and never sets py-*, min-h-* or text-* on a button. Weight is 600.
+   ------------------------------------------------------------------------- */
+:is(a, button).btn-main,
+:is(a, button).btn-std,
+:is(a, button).btn-small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 4px;
+  font-weight: 600;
+  text-align: center;
+}
+:is(a, button).btn-main {
+  min-height: 56px;
+  font-size: 20px;
+  line-height: 28px;
+}
+:is(a, button).btn-std {
+  min-height: 44px;
+  font-size: 16px;
+  line-height: 22px;
+}
+:is(a, button).btn-small {
+  min-height: 36px;
+  font-size: 14px;
+  line-height: 20px;
+}
+/* The offer's bar shares its row with the slots, so its CTA is the 44/16 one. */
+.offer-bar .offer-cta {
+  min-height: 44px;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+/* ---------------------------------------------------------------------------
+   Checkout below lg (Ahmed, 2026-12-29): the header stays on top with a way
+   back, and the order button stays on the bottom edge. Fixed, not sticky: in
+   the form's grid a sticky item can only move inside its own row.
+   ------------------------------------------------------------------------- */
+@media (max-width: 1023.98px) {
+  body[data-page="checkout"] #site-header {
+    position: sticky;
+    top: 0;
+    z-index: 45;
+  }
+  /* A field the browser scrolls to must clear both bars. */
+  html:has(body[data-page="checkout"]) {
+    scroll-padding-block: 96px 112px;
+  }
+  body[data-page="checkout"] {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  .checkout-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid #e3e5e0;
+    background: #fff;
+    box-shadow: 0 -8px 24px -12px rgba(6, 42, 28, 0.25);
+  }
+  /* Nothing to press after a declined card, and nothing over an open sheet or
+     the keyboard. */
+  .checkout-bar:has([data-checkout-submit][hidden]),
+  body.no-scroll .checkout-bar,
+  html.kb-open .checkout-bar {
+    visibility: hidden;
+  }
+}
+/* The smallest phones: give the words the room, not the padding. */
+@media (max-width: 359.98px) {
+  :is(a, button).btn-std {
+    padding-inline: 10px;
   }
 }

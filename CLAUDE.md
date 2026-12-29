@@ -190,6 +190,16 @@ in the suggestions row too (Ahmed, 2026-12-23): `syncUpsell()` runs on every
 `cart:change`, and the cart line is the only place its quantity changes. Do not
 put a stepper back on `.mini-card`.
 
+**Button sizes** (Ahmed, 2026-12-29) — every text button is `.btn-main` (56px,
+20px text), `.btn-std` (44/16) or `.btn-small` (36/14), all in `styles.css`.
+They own height, text size and centring; markup gives colour, width and `px-*`
+and never `py-*`, `min-h-*` or `text-*`. Titles: page 28 on phones / 40 desktop,
+section 24 / 36, product name 24 / 32 with its price 24 / 28.
+
+**Checkout below `lg`** (Ahmed, 2026-12-29) — sticky header with a back arrow
+(`[data-checkout-back]`: where the shopper came from, else the cart) and the
+order button fixed to the bottom (`.checkout-bar`).
+
 **Buy bar** — `.sticky-buybar`, shared by the product and offer pages, always
 from the BOTTOM: on the edge below `lg`, a floating card (880px at most, 24px up)
 from `lg`. No counter on phones, so the name gets the room, on two lines if it
@@ -464,7 +474,8 @@ These have each cost real time. Read them.
   Ahmed's Figma into `build/hugeicons.json`). Pages read `ICON` / `hi()` from it,
   and the build writes the same drawings into the `icons:start` / `icons:end`
   block of `scripts.js`: never edit that block or hand-draw an icon. The cart is
-  `shopping-cart-01` everywhere. The illustrated icons (account tabs, order
+  `shopping-cart-01`, solid, everywhere. Checkboxes are `input.check-box`
+  (styles.css), never the browser's own box. The illustrated icons (account tabs, order
   tracking, points, offers) are the custom set in `images/abuauf/icons/custom/`;
   there are no 3D icons any more.
 - **Figma asset exports can be pre-transformed.** The logo exported upside-down

@@ -39,7 +39,7 @@ def build():
             <span class="bg-interaction-base px-3 py-1 rounded-full font-semibold text-primary text-xs">{e(tag)}</span>
             <span class="text-neutral-secondary text-xs">قراءة {e(read)}</span>
           </div>
-          <h1 class="font-bold text-[#062A1C] text-3xl xl:text-4xl leading-tight">{e(heading)}</h1>
+          <h1 class="font-bold text-[#062A1C] text-2xl xl:text-[32px] leading-tight">{e(heading)}</h1>
           <p class="text-neutral-secondary text-base xl:text-lg leading-8">{e(excerpt)}</p>
           <div class="rounded-[20px] overflow-hidden">
             <img src="{e(img)}" alt="{e(heading)}" class="w-full h-[260px] xl:h-[420px] object-cover" />

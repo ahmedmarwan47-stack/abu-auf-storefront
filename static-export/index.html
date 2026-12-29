@@ -25,8 +25,8 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=ac873c8e2b" />
-    <link rel="stylesheet" href="styles.css?v=e17d3c2947" />
+    <link rel="stylesheet" href="tailwind.css?v=2968f9d7ce" />
+    <link rel="stylesheet" href="styles.css?v=309e0e066c" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
          64x64.
@@ -41,7 +41,7 @@
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
     <script defer src="i18n-en.js?v=2c145d40a8"></script>
-    <script defer src="scripts.js?v=73b47acb58"></script>
+    <script defer src="scripts.js?v=cf07733be6"></script>
   </head>
   <body data-page="home" data-path="/" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -93,7 +93,7 @@
                   </button>
                   <div class="bottom-6 md:bottom-12 absolute flex flex-col items-start gap-4 md:gap-5 start-5 md:start-16 end-5 md:end-auto max-w-[520px] md:max-w-none" lang="en">
                     <p class="w-full font-bold text-white text-3xl md:text-5xl leading-tight latin hero-film__headline"><span dir="ltr" class="md:whitespace-nowrap">More Popcorn Flavors,</span><br><span dir="ltr">More Moods</span></p>
-                    <a href="product-1331.html" class="inline-flex items-center gap-2 bg-white hover:bg-beige px-7 py-3 rounded-full min-h-11 font-semibold text-[#062A1C] text-base transition-colors latin btn-elevate">
+                    <a href="product-1331.html" class="btn-main inline-flex items-center gap-2 bg-white hover:bg-beige px-7 rounded-full font-semibold text-[#062A1C] transition-colors latin btn-elevate">
                       Shop Now
                     </a>
                   </div>
@@ -146,7 +146,7 @@
       <!-- ========================= SHOP BY CATEGORY ========================= -->
       <section data-reveal class="py-12 xl:py-16">
         <div class="mx-auto px-4 max-w-[1536px]">
-          <h2 class="mb-10 xl:mb-12 font-bold text-[#062A1C] text-3xl xl:text-4xl text-center">تسوق منتجاتنا</h2>
+          <h2 class="mb-10 xl:mb-12 font-bold text-[#062A1C] text-2xl xl:text-4xl text-center">تسوق منتجاتنا</h2>
           <!-- TWO per row on mobile (Ahmed, 2026-08-02). The old one-per-row was
                forced because the tiles were a FIXED 220px and two of those clip
                at 375px. They are now FLUID below sm (`w-full` + `aspect-square`
@@ -166,7 +166,7 @@
           </span>
           <span class="flex flex-col gap-1">
             <span class="font-bold text-[#062A1C] group-hover:text-primary text-base sm:text-xl xl:text-2xl transition-colors">التمور والفواكه المجففة</span>
-            <span class="font-medium text-neutral-secondary text-sm sm:text-base xl:text-xl">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
+            <span class="font-normal text-neutral-secondary text-sm sm:text-base">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
           </span>
         </a>
         <a href="shop-nuts-crackers.html" class="group flex flex-col items-center gap-3 sm:gap-4 w-full sm:w-[220px] xl:w-[250px] text-center">
@@ -175,7 +175,7 @@
           </span>
           <span class="flex flex-col gap-1">
             <span class="font-bold text-[#062A1C] group-hover:text-primary text-base sm:text-xl xl:text-2xl transition-colors">المكسرات</span>
-            <span class="font-medium text-neutral-secondary text-sm sm:text-base xl:text-xl">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
+            <span class="font-normal text-neutral-secondary text-sm sm:text-base">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
           </span>
         </a>
         <a href="shop-category.html" class="group flex flex-col items-center gap-3 sm:gap-4 w-full sm:w-[220px] xl:w-[250px] text-center">
@@ -184,7 +184,7 @@
           </span>
           <span class="flex flex-col gap-1">
             <span class="font-bold text-[#062A1C] group-hover:text-primary text-base sm:text-xl xl:text-2xl transition-colors">القهوة</span>
-            <span class="font-medium text-neutral-secondary text-sm sm:text-base xl:text-xl">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
+            <span class="font-normal text-neutral-secondary text-sm sm:text-base">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
           </span>
         </a>
         <a href="shop-spices-kitchen-baking.html" class="group flex flex-col items-center gap-3 sm:gap-4 w-full sm:w-[220px] xl:w-[250px] text-center">
@@ -193,7 +193,7 @@
           </span>
           <span class="flex flex-col gap-1">
             <span class="font-bold text-[#062A1C] group-hover:text-primary text-base sm:text-xl xl:text-2xl transition-colors">البهارات والزيوت</span>
-            <span class="font-medium text-neutral-secondary text-sm sm:text-base xl:text-xl">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
+            <span class="font-normal text-neutral-secondary text-sm sm:text-base">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
           </span>
         </a>
         <a href="shop-healthy-snacks.html" class="group flex flex-col items-center gap-3 sm:gap-4 w-full sm:w-[220px] xl:w-[250px] text-center">
@@ -202,7 +202,7 @@
           </span>
           <span class="flex flex-col gap-1">
             <span class="font-bold text-[#062A1C] group-hover:text-primary text-base sm:text-xl xl:text-2xl transition-colors">الوجبات صحية</span>
-            <span class="font-medium text-neutral-secondary text-sm sm:text-base xl:text-xl">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
+            <span class="font-normal text-neutral-secondary text-sm sm:text-base">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
           </span>
         </a>
         <a href="shop-gifting-seasonal.html" class="group flex flex-col items-center gap-3 sm:gap-4 w-full sm:w-[220px] xl:w-[250px] text-center">
@@ -211,7 +211,7 @@
           </span>
           <span class="flex flex-col gap-1">
             <span class="font-bold text-[#062A1C] group-hover:text-primary text-base sm:text-xl xl:text-2xl transition-colors">الهدايا</span>
-            <span class="font-medium text-neutral-secondary text-sm sm:text-base xl:text-xl">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
+            <span class="font-normal text-neutral-secondary text-sm sm:text-base">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
           </span>
         </a>
           </div>
@@ -228,7 +228,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="best-seller" data-price="20.0" data-id="1563" data-name="كيس سناكس بروتين طماطم بالريحان - 60 جم" data-name-en="Protein Snacks Tomato Basil – 60 gm" data-image="images/abuauf/products/image-600x600-5.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1563.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">20</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">20</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -243,7 +243,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1563.html" data-product-title class="hover:text-primary transition-colors">كيس سناكس بروتين طماطم بالريحان - 60 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -256,7 +256,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -284,7 +284,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="best-seller" data-price="20.0" data-id="6390" data-name="بسكويت بالبيتزا - 80 جم" data-name-en="Biscuits With Pizza Flavor – 80gm" data-image="images/abuauf/products/6223011431074.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-6390.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">20</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">20</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -299,7 +299,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-6390.html" data-product-title class="hover:text-primary transition-colors">بسكويت بالبيتزا - 80 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -312,7 +312,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -340,7 +340,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="best-seller" data-price="90.0" data-id="1454" data-name="علبة معمول بعجوه المجدول مغطى بالشيكولاته - 12 قطعة" data-name-en="Maamoul With Chocolate box – 12 pieces" data-image="images/abuauf/products/6223006311473-thumb.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1454.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">90</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">90</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -355,7 +355,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1454.html" data-product-title class="hover:text-primary transition-colors">علبة معمول بعجوه المجدول مغطى بالشيكولاته - 12 قطعة</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -368,7 +368,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -396,7 +396,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="nuts-crackers" data-price="35.5" data-id="1320" data-name="فول سوداني بالشيكولاتة - 100 جم" data-name-en="Chocolate Peanuts – 100 gm" data-image="images/abuauf/products/2000208000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1320.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">36</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">36</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -411,7 +411,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1320.html" data-product-title class="hover:text-primary transition-colors">فول سوداني بالشيكولاتة - 100 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -424,7 +424,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -452,7 +452,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="nuts-crackers" data-price="121.0" data-id="1280" data-name="عين جمل مقشر - 100 جم" data-name-en="Shelled Walnuts – 100 gm" data-image="images/abuauf/products/2000079000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1280.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">121</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">121</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -467,7 +467,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1280.html" data-product-title class="hover:text-primary transition-colors">عين جمل مقشر - 100 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -480,7 +480,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -508,7 +508,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="nuts-crackers" data-price="156.0" data-id="1287" data-name="كاجو محمص ملح جامبو - 100 جم" data-name-en="Roasted Salted Cashews Jumbo – 100 gm" data-image="images/abuauf/products/2000404000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1287.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">156</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">156</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -523,7 +523,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1287.html" data-product-title class="hover:text-primary transition-colors">كاجو محمص ملح جامبو - 100 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -536,7 +536,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -564,7 +564,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="nuts-crackers" data-price="17.0" data-id="10573" data-name="سودانى كرى كرى بطعم الجبنة -45 جم" data-name-en="Peanuts Krikri Cheese Flavor – 45 gm" data-image="images/abuauf/products/6223011434013-6.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-10573.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">17</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">17</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -579,7 +579,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-10573.html" data-product-title class="hover:text-primary transition-colors">سودانى كرى كرى بطعم الجبنة -45 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -592,7 +592,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -620,7 +620,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="nuts-crackers" data-price="146.5" data-id="1288" data-name="فستق امريكى ملح - 100 جم" data-name-en="American Pistachios – 100 gm" data-image="images/abuauf/products/2000197000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1288.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">146</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">146</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -635,7 +635,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1288.html" data-product-title class="hover:text-primary transition-colors">فستق امريكى ملح - 100 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -648,7 +648,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -676,7 +676,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="nuts-crackers" data-price="33.0" data-id="1319" data-name="فول سودانى بطعم الجبنه - 100 جم" data-name-en="Cheese Peanuts – 100 gm" data-image="images/abuauf/products/Thumb-2000150000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1319.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">33</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">33</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -691,7 +691,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1319.html" data-product-title class="hover:text-primary transition-colors">فول سودانى بطعم الجبنه - 100 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -704,7 +704,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -732,7 +732,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="nuts-crackers" data-sizes="2" data-price="45.0" data-id="1343" data-name="مقرمشات صينية - 100 جم" data-name-en="Chinese Crackers – 100 gm" data-image="images/abuauf/products/2000048000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1343.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">45</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">45</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -747,7 +747,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1343.html" data-product-title class="hover:text-primary transition-colors">مقرمشات صينية - 100 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -760,7 +760,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <a href="product-1343.html" data-card-choose
-                          class="btn-elevate block bg-cta hover:bg-cta-hover py-3 rounded-full w-full font-semibold text-white text-sm text-center">اختر الحجم</a>
+                          class="btn-std btn-elevate block bg-cta hover:bg-cta-hover rounded-full w-full font-semibold text-white text-center">اختر الحجم</a>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -788,7 +788,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="nuts-crackers" data-price="132.0" data-id="1282" data-name="لوز نىء - 100 جم" data-name-en="Raw Almond – 100 gm" data-image="images/abuauf/products/2000065000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1282.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">132</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">132</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -803,7 +803,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1282.html" data-product-title class="hover:text-primary transition-colors">لوز نىء - 100 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -816,7 +816,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -859,7 +859,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="new-arrivals" data-price="45.0" data-id="10532" data-name="بار مكسرات بالبندق والشيكولاته - 40 جم" data-name-en="Nuts Bar Chocolate &amp; Hazelnut – 40 gm" data-image="images/abuauf/products/6223011433511.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-10532.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">45</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">45</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -874,7 +874,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-10532.html" data-product-title class="hover:text-primary transition-colors">بار مكسرات بالبندق والشيكولاته - 40 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -887,7 +887,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -915,7 +915,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="new-arrivals" data-price="25.0" data-id="8543" data-name="جيلى بينسون كولا -65 جم" data-name-en="Jelly Benson Cola 65gm" data-image="images/abuauf/products/image-600x600-4.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-8543.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">25</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">25</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -930,7 +930,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-8543.html" data-product-title class="hover:text-primary transition-colors">جيلى بينسون كولا -65 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -943,7 +943,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -971,7 +971,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="new-arrivals" data-price="25.0" data-id="33417" data-name="جيلى بينسون فراولة - 65 جم" data-name-en="Jelly Benson Strawberry – 65 GM" data-image="images/abuauf/products/6223001690047-thumb.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-33417.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">25</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">25</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -986,7 +986,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-33417.html" data-product-title class="hover:text-primary transition-colors">جيلى بينسون فراولة - 65 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -999,7 +999,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -1027,7 +1027,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="new-arrivals" data-price="45.0" data-id="10533" data-name="بار مكسرات باللوز والبريتزل المملح -40 جم" data-name-en="Nuts Bar Salted Pretzel &amp; Almond- 40gm" data-image="images/abuauf/products/6223011433528.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-10533.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">45</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">45</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -1042,7 +1042,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-10533.html" data-product-title class="hover:text-primary transition-colors">بار مكسرات باللوز والبريتزل المملح -40 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -1055,7 +1055,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -1083,7 +1083,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="coffee-beverage" data-price="91.0" data-id="1358" data-name="بن أبو عوف ساده فاتح - 100 جم" data-name-en="Light roasted plain Abu Auf Coffee – 100 gm" data-image="images/abuauf/products/2000466000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1358.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">91</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">91</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -1098,7 +1098,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1358.html" data-product-title class="hover:text-primary transition-colors">بن أبو عوف ساده فاتح - 100 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -1111,7 +1111,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -1139,7 +1139,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="coffee-beverage" data-sizes="3" data-price="82.5" data-id="8560" data-name="قهوة بن برازيلى سادة فاتح - 100 جم" data-name-en="Light roasted plain Brazilian Coffee – 100 gm" data-image="images/abuauf/products/2000463000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-8560.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">82</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">82</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -1154,7 +1154,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-8560.html" data-product-title class="hover:text-primary transition-colors">قهوة بن برازيلى سادة فاتح - 100 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -1167,7 +1167,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <a href="product-8560.html" data-card-choose
-                          class="btn-elevate block bg-cta hover:bg-cta-hover py-3 rounded-full w-full font-semibold text-white text-sm text-center">اختر الحجم</a>
+                          class="btn-std btn-elevate block bg-cta hover:bg-cta-hover rounded-full w-full font-semibold text-white text-center">اختر الحجم</a>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -1195,7 +1195,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="coffee-beverage" data-sizes="2" data-price="82.5" data-id="8561" data-name="قهوة بن برازيلى سادة وسط - 100 جم" data-name-en="Medium roasted plain Brazilian Coffee – 100 gm" data-image="images/abuauf/products/2000464000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-8561.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">82</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">82</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -1210,7 +1210,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-8561.html" data-product-title class="hover:text-primary transition-colors">قهوة بن برازيلى سادة وسط - 100 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -1223,7 +1223,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <a href="product-8561.html" data-card-choose
-                          class="btn-elevate block bg-cta hover:bg-cta-hover py-3 rounded-full w-full font-semibold text-white text-sm text-center">اختر الحجم</a>
+                          class="btn-std btn-elevate block bg-cta hover:bg-cta-hover rounded-full w-full font-semibold text-white text-center">اختر الحجم</a>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -1251,7 +1251,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="coffee-beverage" data-price="91.0" data-id="1359" data-name="بن أبو عوف ساده وسط - 100 جم" data-name-en="Medium roasted plain Abu Auf Coffee – 100 gm" data-image="images/abuauf/products/2000467000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1359.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">91</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">91</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -1266,7 +1266,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1359.html" data-product-title class="hover:text-primary transition-colors">بن أبو عوف ساده وسط - 100 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -1279,7 +1279,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -1307,7 +1307,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="coffee-beverage" data-price="110.0" data-id="1361" data-name="بن ابوعوف محوج فاتح - 100 جم" data-name-en="Light Roasted Blended Abu Auf Coffee – 100 gm" data-image="images/abuauf/products/2000505000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1361.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">110</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">110</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -1322,7 +1322,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1361.html" data-product-title class="hover:text-primary transition-colors">بن ابوعوف محوج فاتح - 100 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -1335,7 +1335,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -1363,7 +1363,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="coffee-beverage" data-price="110.0" data-id="1362" data-name="بن ابوعوف محوج وسط - 100 جم" data-name-en="Medium roasted blended Abu Auf Coffee – 100 gm" data-image="images/abuauf/products/2000506000000.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1362.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">110</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">110</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -1378,7 +1378,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1362.html" data-product-title class="hover:text-primary transition-colors">بن ابوعوف محوج وسط - 100 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -1391,7 +1391,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -1419,7 +1419,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="coffee-beverage" data-price="200.0" data-id="7482" data-name="قهوة سريعة التحضير جولد - 85 جرام" data-name-en="Instant Coffee Gold – 85 gm" data-image="images/abuauf/products/6223004760198.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-7482.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">200</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">200</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -1434,7 +1434,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-7482.html" data-product-title class="hover:text-primary transition-colors">قهوة سريعة التحضير جولد - 85 جرام</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -1447,7 +1447,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -1475,7 +1475,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="coffee-beverage" data-price="160.0" data-id="7481" data-name="قهوة سريعة التحضير كلاسيك(برطمان) - 100 جرام" data-name-en="Instant Coffee Classic (Jar) – 100 gm" data-image="images/abuauf/products/6223004760181.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-7481.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">160</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">160</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -1490,7 +1490,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-7481.html" data-product-title class="hover:text-primary transition-colors">قهوة سريعة التحضير كلاسيك(برطمان) - 100 جرام</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -1503,7 +1503,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -1559,13 +1559,13 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="offer-maamoul-offer-any-4-boxes.html" class="hover:text-primary transition-colors">عرض معمول - اختر 4 علب</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 250</span>
-                  <span class="text-neutral-secondary text-sm line-through latin">EGP 325</span>
+                  <span style="line-height:.62" class="text-neutral-secondary text-xs xl:text-sm line-through whitespace-nowrap latin"><span class="max-xl:hidden">EGP </span>325</span>
                 </div>
                 <div class="mt-auto pt-1">
                   <a href="offer-maamoul-offer-any-4-boxes.html" data-offer-build
-                     class="btn-elevate block bg-cta hover:bg-cta-hover py-3 rounded-full w-full font-semibold text-white text-sm text-center">كوّن عرضك</a>
+                     class="btn-std btn-elevate block bg-cta hover:bg-cta-hover rounded-full w-full font-semibold text-white text-center">كوّن عرضك</a>
                 </div>
               </div>
             </div>
@@ -1573,7 +1573,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="offers-promotions" data-price="250.0" data-id="1571" data-name="عرض معمول (1سادة + 1 قرفه + 1 شيكولاتة و 1 معمول بالشيكولاتة البيضاء )" data-name-en="Maamoul offer (1 Plain + 1 Cinnamon + 1 Chocolate + 1 White chocolate)" data-image="images/abuauf/products/330-thumb.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1571.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">250</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">250</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -1588,12 +1588,12 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1571.html" data-product-title class="hover:text-primary transition-colors">عرض معمول (1سادة + 1 قرفه + 1 شيكولاتة و 1 معمول بالشيكولاتة البيضاء )</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
                   <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 250</span>
-                  <span class="text-neutral-secondary text-sm line-through latin">EGP 325</span>
+                  <span style="line-height:.62" class="text-neutral-secondary text-xs xl:text-sm line-through whitespace-nowrap latin"><span class="max-xl:hidden">EGP </span>325</span>
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -1601,7 +1601,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -1629,7 +1629,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="offers-promotions" data-price="250.0" data-id="39400" data-name="عرض معمول (1 سادة + 1 قرفة + 1 شيكولاتة + 1 فراولة)" data-name-en="Maamoul offer (1 Plain + 1 Cinnamon + 1 Chocolate + 1 Strawberry)" data-image="images/abuauf/products/349-thumb.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-39400.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">250</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">250</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -1644,12 +1644,12 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-39400.html" data-product-title class="hover:text-primary transition-colors">عرض معمول (1 سادة + 1 قرفة + 1 شيكولاتة + 1 فراولة)</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
                   <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 250</span>
-                  <span class="text-neutral-secondary text-sm line-through latin">EGP 325</span>
+                  <span style="line-height:.62" class="text-neutral-secondary text-xs xl:text-sm line-through whitespace-nowrap latin"><span class="max-xl:hidden">EGP </span>325</span>
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -1657,7 +1657,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -1685,7 +1685,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="offers-promotions" data-has-gift data-price="355.0" data-id="1321" data-name="ابوعوف مكسرات مشكلة - 275 جم" data-name-en="Abu Auf Mixed Nuts – 275 gm" data-image="images/abuauf/products/Pr-666.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1321.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">355</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">355</span> نقطة</span></span>
                 <span class="inline-flex top-2 sm:top-3 start-2 sm:start-3 z-10 absolute items-center gap-1 bg-accent-yellow px-1.5 sm:px-2 py-1 rounded-full font-bold text-[#062A1C] text-xs whitespace-nowrap"><span class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M4 11V15C4 18.2998 4 19.9497 5.02513 20.9749C6.05025 22 7.70017 22 11 22H13C16.2998 22 17.9497 22 18.9749 20.9749C20 19.9497 20 18.2998 20 15V11" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M5.5 11H18.5C19.4346 11 19.9019 11 20.25 10.8392C20.478 10.7339 20.6674 10.5824 20.799 10.4C21 10.1215 21 9.74769 21 9C21 8.25231 21 7.87846 20.799 7.6C20.6674 7.41758 20.478 7.26609 20.25 7.16077C19.9019 7 19.4346 7 18.5 7H5.5C4.56538 7 4.09808 7 3.75 7.16077C3.52197 7.26609 3.33261 7.41758 3.20096 7.6C3 7.87846 3 8.25231 3 9C3 9.74769 3 10.1215 3.20096 10.4C3.33261 10.5824 3.52197 10.7339 3.75 10.8392C4.09808 11 4.56538 11 5.5 11Z" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor"/><path d="M12 7V5.85714C12 3.7269 10.2731 2 8.14286 2H7.78571C6.79949 2 6 2.79949 6 3.78571C6 5.56091 7.43908 7 9.21429 7H12Z" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor"/><path d="M12 7V5.85714C12 3.7269 13.7269 2 15.8571 2H16.2143C17.2005 2 18 2.79949 18 3.78571C18 5.56091 16.5609 7 14.7857 7H12Z" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor"/><path d="M12 11L12 22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span><span class="sr-only sm:not-sr-only">هدية مجانية</span></span>
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -1700,7 +1700,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1321.html" data-product-title class="hover:text-primary transition-colors">ابوعوف مكسرات مشكلة - 275 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -1713,7 +1713,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <a href="product-1321.html" data-card-choose
-                          class="btn-elevate block bg-cta hover:bg-cta-hover py-3 rounded-full w-full font-semibold text-white text-sm text-center">اختر هديتك</a>
+                          class="btn-std btn-elevate block bg-cta hover:bg-cta-hover rounded-full w-full font-semibold text-white text-center">اختر هديتك</a>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -1741,7 +1741,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="offers-promotions" data-price="320.0" data-id="1322" data-name="كاجو محمص -275 جم" data-name-en="Roasted Cashew – 275 gm" data-image="images/abuauf/products/6223006317659.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1322.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">320</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">320</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -1756,7 +1756,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1322.html" data-product-title class="hover:text-primary transition-colors">كاجو محمص -275 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -1769,7 +1769,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -1797,7 +1797,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="offers-promotions" data-price="51.0" data-id="10576" data-name="عرض سناكس بروتين بزبدة الفول السودانى 35 جم ( 3+1 مجانا )" data-name-en="Protein snacks Peanut Butter 35 gm offer ( 3+1 Free )" data-image="images/abuauf/products/PR000085.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-10576.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">51</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">51</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -1812,7 +1812,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-10576.html" data-product-title class="hover:text-primary transition-colors">عرض سناكس بروتين بزبدة الفول السودانى 35 جم ( 3+1 مجانا )</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -1825,7 +1825,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -1853,7 +1853,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="offers-promotions" data-price="290.0" data-id="1325" data-name="عين جمل ارباع - 275 جم" data-name-en="Walnut Quarters – 275 gm" data-image="images/abuauf/products/6224002106353.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1325.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">290</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">290</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -1868,7 +1868,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1325.html" data-product-title class="hover:text-primary transition-colors">عين جمل ارباع - 275 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -1881,7 +1881,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -1909,7 +1909,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="offers-promotions" data-price="335.0" data-id="1323" data-name="فستق محمص - 275 جم" data-name-en="Roasted Pistachio – 275 gm" data-image="images/abuauf/products/Pr-642.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1323.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">335</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">335</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -1924,7 +1924,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1323.html" data-product-title class="hover:text-primary transition-colors">فستق محمص - 275 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -1937,7 +1937,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -1965,7 +1965,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="offers-promotions" data-price="100.0" data-id="10581" data-name="عرض بريتزل (اشتري 3 بسعر أقل)" data-name-en="Pretzel Offer (buy 3 for less)" data-image="images/abuauf/products/525-1-1.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-10581.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">100</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">100</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -1980,12 +1980,12 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-10581.html" data-product-title class="hover:text-primary transition-colors">عرض بريتزل (اشتري 3 بسعر أقل)</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
                   <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 100</span>
-                  <span class="text-neutral-secondary text-sm line-through latin">EGP 130</span>
+                  <span style="line-height:.62" class="text-neutral-secondary text-xs xl:text-sm line-through whitespace-nowrap latin"><span class="max-xl:hidden">EGP </span>130</span>
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -1993,7 +1993,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -2021,7 +2021,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="offers-promotions" data-price="250.0" data-id="1572" data-name="عرض معمول ( 2 سادة + 1 قرفه + 1 شيكولاتة)" data-name-en="Maamoul offer (2 Plain + 1 Cinnamon + 1 Chocolate)" data-image="images/abuauf/products/331-thumb.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1572.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">250</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">250</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -2036,12 +2036,12 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1572.html" data-product-title class="hover:text-primary transition-colors">عرض معمول ( 2 سادة + 1 قرفه + 1 شيكولاتة)</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
                   <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 250</span>
-                  <span class="text-neutral-secondary text-sm line-through latin">EGP 325</span>
+                  <span style="line-height:.62" class="text-neutral-secondary text-xs xl:text-sm line-through whitespace-nowrap latin"><span class="max-xl:hidden">EGP </span>325</span>
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -2049,7 +2049,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -2077,7 +2077,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="offers-promotions" data-price="250.0" data-id="62393" data-name="عرض معمول (2 شيكولاتة + 1 قرفة + 1 ساده)" data-name-en="Maamoul offer (2 Chocolate + 1 Cinnamon + 1 Plain)" data-image="images/abuauf/products/332-thumb.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-62393.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">250</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">250</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -2092,12 +2092,12 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-62393.html" data-product-title class="hover:text-primary transition-colors">عرض معمول (2 شيكولاتة + 1 قرفة + 1 ساده)</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
                   <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 250</span>
-                  <span class="text-neutral-secondary text-sm line-through latin">EGP 325</span>
+                  <span style="line-height:.62" class="text-neutral-secondary text-xs xl:text-sm line-through whitespace-nowrap latin"><span class="max-xl:hidden">EGP </span>325</span>
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -2105,7 +2105,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -2133,7 +2133,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="offers-promotions" data-price="320.0" data-id="1324" data-name="لوز محمص ملح -275 جم" data-name-en="Roasted Salted Almonds – 275 gm" data-image="images/abuauf/products/6224002106377-1-1.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1324.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">320</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">320</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -2148,7 +2148,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1324.html" data-product-title class="hover:text-primary transition-colors">لوز محمص ملح -275 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -2161,7 +2161,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -2189,7 +2189,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="offers-promotions" data-price="50.0" data-id="10574" data-name="عرض لب سورى -250 جم (1+1مجانا)" data-name-en="Sunflower Seeds Offer -250gm (1+1 Free)" data-image="images/abuauf/products/PR000035.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-10574.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">50</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">50</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -2204,7 +2204,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-10574.html" data-product-title class="hover:text-primary transition-colors">عرض لب سورى -250 جم (1+1مجانا)</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -2217,7 +2217,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -2267,9 +2267,9 @@
           <div class="gap-3 lg:gap-4 grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,2fr)]">
             <div class="flex flex-col sm:flex-row lg:flex-col justify-between items-center lg:items-stretch gap-5 bg-beige p-6 xl:p-9 rounded-[20px] min-w-0">
               <div class="flex flex-col items-start gap-3 w-full sm:flex-1 lg:flex-none min-w-0">
-                <h2 class="font-bold text-[#062A1C] text-3xl xl:text-[42px] leading-tight">الهدايا والمناسبات</h2>
+                <h2 class="font-bold text-[#062A1C] text-2xl xl:text-4xl leading-tight">الهدايا والمناسبات</h2>
                 <p class="text-neutral-800 text-base leading-7">من علب التمور وصواني المكسرات وبوكسات المناسبات — بتغليف أنيق وتوصيل لكل محافظات مصر.</p>
-                <a href="shop-gifting-seasonal.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto px-8 py-4 text-base xl:text-lg bg-cta hover:bg-cta-hover text-white mt-2 self-start">تسوق الهدايا</a>
+                <a href="shop-gifting-seasonal.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto btn-main px-8 bg-cta hover:bg-cta-hover text-white mt-2 self-start">تسوق الهدايا</a>
               </div>
               <img src="images/abuauf/site/gifts-isolated.d86d0c74.webp"
                    alt="تشكيلة هدايا أبو عوف — شنطة هدايا بشريطة ذهبية تضم مكسرات وزبدة فول سوداني وفواكه مجففة وتمور"
@@ -2332,14 +2332,14 @@
            a re-scrape of the full category replaces it. See DESIGN-NOTES §1. -->
       <section data-reveal class="py-12 xl:py-16">
         <div class="mx-auto px-4 max-w-[1536px]">
-          <div class="flex flex-wrap justify-between items-center gap-4 mb-10"><h2 class="font-bold text-[#062A1C] text-3xl xl:text-4xl">وصل حديثاً</h2><a href="shop.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors px-6 py-2.5 text-sm border border-cta text-cta hover:bg-interaction-base ">تسوق الكل</a></div>
+          <div class="flex flex-wrap justify-between items-center gap-4 mb-10"><h2 class="font-bold text-[#062A1C] text-2xl xl:text-4xl">وصل حديثاً</h2><a href="shop.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors btn-std px-6 border border-cta text-cta hover:bg-interaction-base ">تسوق الكل</a></div>
           
           <div class="relative carousel " style="--carousel-gap:24px">
             <div class="carousel-track">
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="new-arrivals" data-price="45.0" data-id="10532" data-name="بار مكسرات بالبندق والشيكولاته - 40 جم" data-name-en="Nuts Bar Chocolate &amp; Hazelnut – 40 gm" data-image="images/abuauf/products/6223011433511.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-10532.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">45</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">45</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -2354,7 +2354,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-10532.html" data-product-title class="hover:text-primary transition-colors">بار مكسرات بالبندق والشيكولاته - 40 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -2367,7 +2367,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -2395,7 +2395,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="new-arrivals" data-price="25.0" data-id="8543" data-name="جيلى بينسون كولا -65 جم" data-name-en="Jelly Benson Cola 65gm" data-image="images/abuauf/products/image-600x600-4.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-8543.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">25</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">25</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -2410,7 +2410,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-8543.html" data-product-title class="hover:text-primary transition-colors">جيلى بينسون كولا -65 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -2423,7 +2423,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -2451,7 +2451,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="new-arrivals" data-price="25.0" data-id="33417" data-name="جيلى بينسون فراولة - 65 جم" data-name-en="Jelly Benson Strawberry – 65 GM" data-image="images/abuauf/products/6223001690047-thumb.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-33417.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">25</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">25</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -2466,7 +2466,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-33417.html" data-product-title class="hover:text-primary transition-colors">جيلى بينسون فراولة - 65 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -2479,7 +2479,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -2507,7 +2507,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="new-arrivals" data-price="45.0" data-id="10533" data-name="بار مكسرات باللوز والبريتزل المملح -40 جم" data-name-en="Nuts Bar Salted Pretzel &amp; Almond- 40gm" data-image="images/abuauf/products/6223011433528.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-10533.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">45</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">45</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -2522,7 +2522,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-10533.html" data-product-title class="hover:text-primary transition-colors">بار مكسرات باللوز والبريتزل المملح -40 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -2535,7 +2535,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -2563,7 +2563,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="dates-dried-fruits" data-price="25.0" data-id="89548" data-name="تمر هلال رمضان - 3 قطع" data-name-en="Ramadan Helal Dates – 3 Pieces" data-image="images/abuauf/products/Pr-08.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-89548.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">25</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">25</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -2578,7 +2578,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-89548.html" data-product-title class="hover:text-primary transition-colors">تمر هلال رمضان - 3 قطع</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -2591,7 +2591,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -2619,7 +2619,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="offers-promotions" data-price="250.0" data-id="62393" data-name="عرض معمول (2 شيكولاتة + 1 قرفة + 1 ساده)" data-name-en="Maamoul offer (2 Chocolate + 1 Cinnamon + 1 Plain)" data-image="images/abuauf/products/332-thumb.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-62393.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">250</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">250</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -2634,12 +2634,12 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-62393.html" data-product-title class="hover:text-primary transition-colors">عرض معمول (2 شيكولاتة + 1 قرفة + 1 ساده)</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
                   <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 250</span>
-                  <span class="text-neutral-secondary text-sm line-through latin">EGP 325</span>
+                  <span style="line-height:.62" class="text-neutral-secondary text-xs xl:text-sm line-through whitespace-nowrap latin"><span class="max-xl:hidden">EGP </span>325</span>
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -2647,7 +2647,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -2675,7 +2675,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="healthy-snacks" data-price="65.0" data-id="46238" data-name="بسكويت محشو تمر - 12 قطعة" data-name-en="Date Biscuit – 12 Pieces" data-image="images/abuauf/products/image-600x600-1.png">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-46238.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">65</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">65</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -2690,7 +2690,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-46238.html" data-product-title class="hover:text-primary transition-colors">بسكويت محشو تمر - 12 قطعة</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -2703,7 +2703,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -2731,7 +2731,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="offers-promotions" data-price="250.0" data-id="39400" data-name="عرض معمول (1 سادة + 1 قرفة + 1 شيكولاتة + 1 فراولة)" data-name-en="Maamoul offer (1 Plain + 1 Cinnamon + 1 Chocolate + 1 Strawberry)" data-image="images/abuauf/products/349-thumb.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-39400.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">250</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">250</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -2746,12 +2746,12 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-39400.html" data-product-title class="hover:text-primary transition-colors">عرض معمول (1 سادة + 1 قرفة + 1 شيكولاتة + 1 فراولة)</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
                   <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP 250</span>
-                  <span class="text-neutral-secondary text-sm line-through latin">EGP 325</span>
+                  <span style="line-height:.62" class="text-neutral-secondary text-xs xl:text-sm line-through whitespace-nowrap latin"><span class="max-xl:hidden">EGP </span>325</span>
                 </div>
                 <!-- Add button is full width now that the favourites heart is
                      gone (Ahmed, 2026-07-29). The stepper that replaces it is
@@ -2759,7 +2759,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -2787,7 +2787,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="dates-dried-fruits" data-price="220.0" data-id="17436" data-name="تمر صحارى بالشيكولاته غامقه باللوز - 300 جرام" data-name-en="Sahara Dates Dark chocolate With Almonds – 300 Gram" data-image="images/abuauf/products/6223011437304.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-17436.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">220</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">220</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -2802,7 +2802,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-17436.html" data-product-title class="hover:text-primary transition-colors">تمر صحارى بالشيكولاته غامقه باللوز - 300 جرام</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -2815,7 +2815,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -2843,7 +2843,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="healthy-snacks" data-price="11.0" data-id="16502" data-name="بافس بالشطة والليمون 40 جرام" data-name-en="Puffs with chili and lemon 40 GM" data-image="images/abuauf/products/6223011438035.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-16502.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">11</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">11</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -2858,7 +2858,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-16502.html" data-product-title class="hover:text-primary transition-colors">بافس بالشطة والليمون 40 جرام</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -2871,7 +2871,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -2899,7 +2899,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="healthy-snacks" data-price="11.0" data-id="16499" data-name="بافس بالجبنة 40 جرام" data-name-en="Puffs Cheese 40 GM" data-image="images/abuauf/products/6223011438028.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-16499.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">11</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">11</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -2914,7 +2914,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-16499.html" data-product-title class="hover:text-primary transition-colors">بافس بالجبنة 40 جرام</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -2927,7 +2927,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -2955,7 +2955,7 @@
           <article class="product-card carousel-slide w-[260px] xl:w-[300px] shrink-0" data-product data-cat="healthy-snacks" data-price="11.0" data-id="16494" data-name="بافس بالكاتشب 40 جرام" data-name-en="Puffs Ketchup 40 GM" data-image="images/abuauf/products/6223011438011.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-16494.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">11</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">11</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -2970,7 +2970,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-16494.html" data-product-title class="hover:text-primary transition-colors">بافس بالكاتشب 40 جرام</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -2983,7 +2983,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -3027,7 +3027,7 @@
       <!-- ============================== REVIEWS ============================== -->
       <section data-reveal class="py-12 xl:py-16">
         <div class="mx-auto px-4 max-w-[1536px]">
-          <div class="flex flex-wrap justify-between items-center gap-4 mb-10"><h2 class="font-bold text-[#062A1C] text-3xl xl:text-4xl">أراء العملاء</h2><a href="#" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors px-6 py-2.5 text-sm border border-cta text-cta hover:bg-interaction-base ">كل التعليقات</a></div>
+          <div class="flex flex-wrap justify-between items-center gap-4 mb-10"><h2 class="font-bold text-[#062A1C] text-2xl xl:text-4xl">أراء العملاء</h2><a href="#" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors btn-std px-6 border border-cta text-cta hover:bg-interaction-base ">كل التعليقات</a></div>
           <!-- Dark cards. On mobile they scroll horizontally (narrower cards,
                a peek of the next, full-bleed to the screen edge) rather than
                stacking full-width and tall (Ahmed, 2026-08-02); from md they
@@ -3114,9 +3114,9 @@
                whole string as one text node. -->
           <div class="flex flex-col gap-6 px-4 xl:ps-4 xl:pe-10 py-12 xl:py-20">
             <p class="font-semibold text-accent-yellow text-lg xl:text-xl">عن أبو عوف</p>
-            <h2 class="font-bold text-3xl xl:text-5xl text-balance leading-tight">نحن نغير مفهوم الأكل الصحي في جميع أنحاء العالم</h2>
+            <h2 class="font-bold text-2xl xl:text-4xl text-balance leading-tight">نحن نغير مفهوم الأكل الصحي في جميع أنحاء العالم</h2>
             <p class="text-white/80 text-base xl:text-lg leading-8">تأسست شركة أبو عوف في عام 2010 وأصبحت من أشهر الأسماء في الأسواق لتقديم منتجات القهوة الطبيعية عالية الجودة والمكسرات وزبد المكسرات والأطعمة الصحية والفاكهة المجففة.. وأكثر. فلكل مُنتَج حكايته الخاصة؛ وبسبب اهتمامنا المستمر بالتفاصيل، فإن كل خطوة في عملية الإنتاج في أبو عوف تُدار بعناية لضمان إنتاج منتجات عالية الجودة يتم توصيلها بحب وملئها بالمكونات المغذية من الطبيعة الأم.</p>
-            <a href="#" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto px-8 py-4 text-base xl:text-lg bg-accent-yellow hover:bg-accent-500 text-[#062A1C] mt-2 self-start">اعرف المزيد</a>
+            <a href="#" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto btn-main px-8 bg-accent-yellow hover:bg-accent-500 text-[#062A1C] mt-2 self-start">اعرف المزيد</a>
           </div>
           <div class="lg:order-first h-[320px] lg:h-full min-h-[420px]">
             <img src="images/abuauf/site/About-Homepage.webp" alt="فرع أبو عوف" class="w-full h-full object-cover" loading="lazy" />
@@ -3127,7 +3127,7 @@
       <!-- =============================== BLOG =============================== -->
       <section data-reveal class="py-12 xl:py-16">
         <div class="mx-auto px-4 max-w-[1536px]">
-          <div class="flex flex-wrap justify-between items-center gap-4 mb-10"><h2 class="font-bold text-[#062A1C] text-3xl xl:text-4xl">آخر الأخبار</h2><a href="blogs.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors px-6 py-2.5 text-sm border border-cta text-cta hover:bg-interaction-base ">كل المقالات</a></div>
+          <div class="flex flex-wrap justify-between items-center gap-4 mb-10"><h2 class="font-bold text-[#062A1C] text-2xl xl:text-4xl">آخر الأخبار</h2><a href="blogs.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors btn-std px-6 border border-cta text-cta hover:bg-interaction-base ">كل المقالات</a></div>
           <div class="gap-6 xl:gap-8 grid md:grid-cols-2 lg:grid-cols-3">
         <article class="flex bg-white shadow-custom4 rounded-2xl overflow-hidden">
           <div class="flex flex-col flex-1 gap-2 p-4 xl:p-5 min-w-0">
@@ -3181,7 +3181,7 @@
       <!-- ============================== RECIPES ============================== -->
       <section data-reveal class="bg-interaction-base py-12 xl:py-16">
         <div class="mx-auto px-4 max-w-[1536px]">
-          <div class="flex flex-wrap justify-between items-center gap-4 mb-10"><h2 class="font-bold text-[#062A1C] text-3xl xl:text-4xl">أشهي الوصفات من أبو عوف</h2></div>
+          <div class="flex flex-wrap justify-between items-center gap-4 mb-10"><h2 class="font-bold text-[#062A1C] text-2xl xl:text-4xl">أشهي الوصفات من أبو عوف</h2></div>
           <div class="gap-6 xl:gap-8 grid lg:grid-cols-2">
         <article class="flex bg-white shadow-custom4 rounded-2xl overflow-hidden">
           <!-- min-w-0: the image is a fixed 160px shrink-0, so without this the
@@ -3191,7 +3191,7 @@
             <span class="font-semibold text-primary text-sm">مخبوزات</span>
             <h3 class="font-bold text-[#062A1C] text-xl xl:text-2xl leading-8 break-words">جرانولا بار بالتمر والمكسرات</h3>
             <p class="text-neutral-secondary text-base leading-7 line-clamp-2">مخبوزات الطازة هي أحلى أختيار لنقنقة سريعة او لافكار لذيذة في اللانش بوكس، اختار النوع اللي تحبه.</p>
-            <a href="recipe.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto px-6 py-2.5 text-sm bg-cta hover:bg-cta-hover text-white mt-auto">شاهد الوصفة</a>
+            <a href="recipe.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto btn-std px-6 bg-cta hover:bg-cta-hover text-white mt-auto">شاهد الوصفة</a>
           </div>
           <div class="relative w-[160px] xl:w-[320px] shrink-0">
             <img src="images/abuauf/site/4-1-1.webp" alt="جرانولا بار بالتمر والمكسرات" class="w-full h-full object-cover" loading="lazy" />
@@ -3208,7 +3208,7 @@
             <span class="font-semibold text-primary text-sm">مشروبات</span>
             <h3 class="font-bold text-[#062A1C] text-xl xl:text-2xl leading-8 break-words">قهوة مثلجة بزبدة الفول السوداني</h3>
             <p class="text-neutral-secondary text-base leading-7 line-clamp-2">وصفة سريعة تجمع بين القهوة المطحونة الطازة وزبدة الفول السوداني لمشروب غني ومنعش.</p>
-            <a href="recipe.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto px-6 py-2.5 text-sm bg-cta hover:bg-cta-hover text-white mt-auto">شاهد الوصفة</a>
+            <a href="recipe.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto btn-std px-6 bg-cta hover:bg-cta-hover text-white mt-auto">شاهد الوصفة</a>
           </div>
           <div class="relative w-[160px] xl:w-[320px] shrink-0">
             <img src="images/abuauf/site/big.webp" alt="قهوة مثلجة بزبدة الفول السوداني" class="w-full h-full object-cover" loading="lazy" />
@@ -3218,7 +3218,7 @@
           </div>
         </article>
           </div>
-          <div class="flex justify-center mt-10"><a href="blogs.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto px-8 py-3 text-base bg-cta hover:bg-cta-hover text-white ">كل الوصفات</a></div>
+          <div class="flex justify-center mt-10"><a href="blogs.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto btn-std px-6 bg-cta hover:bg-cta-hover text-white ">كل الوصفات</a></div>
         </div>
       </section>
 
@@ -3229,16 +3229,16 @@
 
             <div class="flex flex-col items-center gap-4 bg-interaction-base px-6 py-12 xl:py-16 rounded-[20px] text-center">
               <img src="images/abuauf/site/pick-up.webp" alt="" class="w-[100px] h-[100px] object-contain" loading="lazy" />
-              <h3 class="mt-4 font-bold text-[#062A1C] text-2xl xl:text-3xl">فروع أبو عوف</h3>
+              <h3 class="mt-4 font-bold text-[#062A1C] text-2xl xl:text-4xl">فروع أبو عوف</h3>
               <p class="max-w-[280px] text-neutral-800 text-base xl:text-lg leading-7">يوجد أكثر من <span class="latin">150</span> فرع أبو عوف في مصر, أكتشف الأقرب اليك</p>
-              <a href="#" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto px-8 py-4 text-base xl:text-lg bg-cta hover:bg-cta-hover text-white mt-4">اكتشف الفروع</a>
+              <a href="#" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto btn-main px-8 bg-cta hover:bg-cta-hover text-white mt-4">اكتشف الفروع</a>
             </div>
 
             <div class="flex flex-col items-center gap-4 bg-interaction-base px-6 py-12 xl:py-16 rounded-[20px] text-center">
               <img src="images/abuauf/site/Abu-Auf-flags.webp" alt="" class="w-[168px] h-[100px] object-contain" loading="lazy" />
-              <h3 class="mt-4 font-bold text-[#062A1C] text-2xl xl:text-3xl">منتجات أبو عوف خارج مصر</h3>
+              <h3 class="mt-4 font-bold text-[#062A1C] text-2xl xl:text-4xl">منتجات أبو عوف خارج مصر</h3>
               <p class="max-w-[280px] text-neutral-800 text-base xl:text-lg leading-7">ما بين أسواق أوروبا، آسيا، أمريكا و الوطن العربي</p>
-              <a href="#" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto px-8 py-4 text-base xl:text-lg bg-cta hover:bg-cta-hover text-white mt-4">اعرف أكثر</a>
+              <a href="#" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto btn-main px-8 bg-cta hover:bg-cta-hover text-white mt-4">اعرف أكثر</a>
             </div>
           </div>
         </div>

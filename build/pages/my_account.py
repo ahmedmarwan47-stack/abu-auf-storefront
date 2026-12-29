@@ -49,7 +49,7 @@ def build():
                 <span class="font-semibold text-[#062A1C]">أكّد بريدك الإلكتروني</span>
                 <span class="text-[#5f5035]"> — بعتنالك رسالة تأكيد على بريدك، أكّده عشان يوصلك كل جديد عن طلباتك.</span>
               </span>
-              <button type="button" data-verify-email class="shrink-0 bg-cta hover:bg-cta-hover px-5 py-2.5 rounded-full font-semibold text-white text-sm transition-colors">تأكيد البريد</button>
+              <button type="button" data-verify-email class="btn-std shrink-0 bg-cta hover:bg-cta-hover px-5 rounded-full font-semibold text-white transition-colors">تأكيد البريد</button>
             </div>
 
             <div class="flex items-center gap-3 bg-interaction-base px-5 py-4 rounded-xl">
@@ -68,7 +68,7 @@ def build():
             <div class="flex flex-col gap-4">
               <div class="flex flex-wrap justify-between items-center gap-3">
                 <h2 class="font-bold text-[#062A1C] text-lg">طلباتي</h2>
-                <a href="my-account-orders.html" class="hover:bg-interaction-base px-5 py-2 border border-neutral-divider rounded-full font-semibold text-[#062A1C] text-xs transition-colors">كل الطلبات</a>
+                <a href="my-account-orders.html" class="btn-small hover:bg-interaction-base px-5 border border-neutral-divider rounded-full font-semibold text-[#062A1C] transition-colors">كل الطلبات</a>
               </div>
               {order_tracking_card(current)}
               {reorder_card(last)}
@@ -87,7 +87,7 @@ def build():
               <p class="text-neutral-secondary text-sm">أنسخ الرابط أدناه وشاركه مع عائلتك وأصدقائك واحصل على خصومات حصرية</p>
               <div class="flex items-center gap-2 bg-interaction-base px-4 py-2 rounded-xl">
                 <span data-ref-link class="flex-1 min-w-0 text-neutral-secondary text-xs truncate latin">WWW.ABUAUF.COM/REF/1-0200,20409</span>
-                <button type="button" data-copy-ref class="bg-cta hover:bg-cta-hover px-4 py-1.5 rounded-full font-semibold text-white text-xs transition-colors">نسخ</button>
+                <button type="button" data-copy-ref class="btn-small bg-cta hover:bg-cta-hover px-4 rounded-full font-semibold text-white transition-colors">نسخ</button>
               </div>''')}
 
             <h2 class="font-bold text-[#062A1C] text-lg">بياناتي</h2>

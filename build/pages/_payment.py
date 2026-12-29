@@ -111,7 +111,7 @@ def card_panel():
                         </p>
                         <p class="text-[#062A1C] text-sm leading-5">لم نستلم أي مبلغ، وطلبك محفوظ كما هو.</p>
                         <button type="button" data-card-cod
-                                class="flex justify-center items-center bg-cta hover:bg-cta-hover mt-1 px-4 py-2.5 rounded-full w-full min-h-12 font-semibold text-white text-base leading-6 text-center transition-colors"><span>أكمل الطلب بالدفع عند الاستلام</span></button>
+                                class="btn-std flex justify-center items-center bg-cta hover:bg-cta-hover mt-1 px-4 rounded-full w-full font-semibold text-white leading-6 text-center transition-colors"><span>أكمل الطلب بالدفع عند الاستلام</span></button>
                       </div>
 
                       <p class="flex items-start gap-2 text-neutral-secondary text-xs leading-[18px]">

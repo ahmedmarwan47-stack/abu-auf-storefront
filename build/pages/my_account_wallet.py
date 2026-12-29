@@ -58,7 +58,7 @@ def build():
                   <span class="font-bold text-cta text-4xl latin" data-wallet-amount>EGP {CUSTOMER['wallet']}</span>
                 </div>
               </div>
-              <a href="my-account-vouchers.html" class="btn-elevate bg-cta hover:bg-cta-hover px-6 py-3 rounded-full font-semibold text-white text-sm text-center transition-colors">استكشف القسائم</a>
+              <a href="my-account-vouchers.html" class="btn-std btn-elevate bg-cta hover:bg-cta-hover px-6 rounded-full font-semibold text-white text-center transition-colors">استكشف القسائم</a>
             </div>
 
             {card("سجل المعاملات", f'''<div class="sm:overflow-x-auto"><table class="w-full sm:min-w-[460px] text-start stack-table stack-table--ledger">

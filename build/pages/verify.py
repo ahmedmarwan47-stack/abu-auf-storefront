@@ -41,7 +41,7 @@ def build():
 {_otp_boxes()}
               </div>
               <p data-otp-msg hidden class="font-semibold text-accent-error text-sm text-center"></p>
-              <button type="submit" data-otp-submit class="btn-elevate bg-cta hover:bg-cta-hover py-4 rounded-full font-semibold text-white text-base transition-colors">تأكيد وتسجيل الدخول</button>
+              <button type="submit" data-otp-submit class="btn-main btn-elevate bg-cta hover:bg-cta-hover rounded-full font-semibold text-white transition-colors">تأكيد وتسجيل الدخول</button>
               <button type="button" data-resend-otp class="link-sweep self-center font-semibold text-cta text-sm">إعادة إرسال الرمز</button>"""
     # The 3D OTP icon sits bare above the heading (Ahmed, 2026-08-04) — no
     # tinted disc behind it.

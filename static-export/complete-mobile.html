@@ -25,8 +25,8 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=ac873c8e2b" />
-    <link rel="stylesheet" href="styles.css?v=e17d3c2947" />
+    <link rel="stylesheet" href="tailwind.css?v=2968f9d7ce" />
+    <link rel="stylesheet" href="styles.css?v=309e0e066c" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
          64x64.
@@ -41,7 +41,7 @@
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
     <script defer src="i18n-en.js?v=2c145d40a8"></script>
-    <script defer src="scripts.js?v=73b47acb58"></script>
+    <script defer src="scripts.js?v=cf07733be6"></script>
   </head>
   <body data-page="complete-mobile" data-path="/complete-mobile" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -69,7 +69,7 @@
                on the same line as the create-account button (Ahmed, 2026-08-04). -->
           <div class="flex flex-col gap-6 bg-white shadow-custom4 p-8 xl:p-10 rounded-[20px] min-w-0">
             <div class="flex justify-center"><img src="images/abuauf/icons/custom/profile.svg" alt="" class="w-20 h-20 object-contain" /></div>
-            <h1 class="font-bold text-[#062A1C] text-2xl xl:text-3xl text-center">أكمل بياناتك</h1>
+            <h1 class="font-bold text-[#062A1C] text-[28px] xl:text-[40px] leading-tight text-center">أكمل بياناتك</h1>
             <form class="flex flex-col gap-5" data-google-mobile-form novalidate>
               <p class="text-neutral-secondary text-sm text-center leading-7">
                 تم تسجيل دخولك بحساب جوجل بنجاح. فاضل خطوة واحدة — راجع بياناتك وضيف
@@ -175,7 +175,7 @@
                   </li>
                 </ul>
               <button type="submit" data-mobile-submit
-                      class="btn-elevate bg-cta hover:bg-cta-hover py-4 rounded-full font-semibold text-white text-base transition-colors">متابعة</button>
+                      class="btn-main btn-elevate bg-cta hover:bg-cta-hover rounded-full font-semibold text-white transition-colors">متابعة</button>
               <p class="text-neutral-secondary text-xs text-center leading-6">
                 باستكمال التسجيل أنت موافق على
                 <a href="terms-conditions.html" class="font-semibold text-cta underline">الشروط والأحكام</a>.

@@ -53,7 +53,7 @@ def build():
     content = f"""
             <div class="flex flex-wrap justify-between items-center gap-3">
               {account_title("my-account-vouchers.html", "القسائم")}
-              <button type="button" data-open="voucherAdd" class="btn-elevate flex items-center gap-2 bg-cta hover:bg-cta-hover px-6 py-3 rounded-full font-semibold text-white text-sm transition-colors">
+              <button type="button" data-open="voucherAdd" class="btn-std btn-elevate flex items-center gap-2 bg-cta hover:bg-cta-hover px-6 rounded-full font-semibold text-white transition-colors">
                 <span class="w-4 h-4">{_PLUS}</span>أضف قسيمة
               </button>
             </div>

@@ -25,8 +25,8 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=ac873c8e2b" />
-    <link rel="stylesheet" href="styles.css?v=e17d3c2947" />
+    <link rel="stylesheet" href="tailwind.css?v=2968f9d7ce" />
+    <link rel="stylesheet" href="styles.css?v=309e0e066c" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
          64x64.
@@ -41,7 +41,7 @@
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
     <script defer src="i18n-en.js?v=2c145d40a8"></script>
-    <script defer src="scripts.js?v=73b47acb58"></script>
+    <script defer src="scripts.js?v=cf07733be6"></script>
   </head>
   <body data-page="my-account" data-path="/my-account" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -202,7 +202,7 @@
                  The old red "تسجيل الخروج" text button AND this one shipped
                  together — and the second merely linked home without logging
                  out, so there were two controls, one of them lying. -->
-            <button type="button" data-logout class="flex justify-center items-center gap-2 mt-4 py-3 border border-neutral-divider hover:border-cta rounded-full font-semibold text-[#062A1C] text-sm transition-colors">
+            <button type="button" data-logout class="btn-std flex justify-center items-center gap-2 mt-4 border border-neutral-divider hover:border-cta rounded-full font-semibold text-[#062A1C] transition-colors">
               <svg viewBox="0 0 24 24" fill="none" class="hi w-4 h-4" aria-hidden="true"><path d="M15 17.625C14.9264 19.4769 13.3831 21.0494 11.3156 20.9988C10.8346 20.987 10.2401 20.8194 9.05112 20.484C6.18961 19.6768 3.70555 18.3203 3.10956 15.2815C3 14.723 3 14.0944 3 12.8373L3 11.1627C3 9.90561 3 9.27705 3.10956 8.71846C3.70555 5.67965 6.18961 4.32316 9.05112 3.51603C10.2401 3.18064 10.8346 3.01295 11.3156 3.00119C13.3831 2.95061 14.9264 4.52307 15 6.37501" stroke-width="1.5" stroke-linecap="round" stroke="currentColor"/><path d="M21 12H10M21 12C21 11.2998 19.0057 9.99153 18.5 9.5M21 12C21 12.7002 19.0057 14.0085 18.5 14.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg> تسجيل الخروج
             </button>
           </aside>
@@ -221,7 +221,7 @@
                 <span class="font-semibold text-[#062A1C]">أكّد بريدك الإلكتروني</span>
                 <span class="text-[#5f5035]"> — بعتنالك رسالة تأكيد على بريدك، أكّده عشان يوصلك كل جديد عن طلباتك.</span>
               </span>
-              <button type="button" data-verify-email class="shrink-0 bg-cta hover:bg-cta-hover px-5 py-2.5 rounded-full font-semibold text-white text-sm transition-colors">تأكيد البريد</button>
+              <button type="button" data-verify-email class="btn-std shrink-0 bg-cta hover:bg-cta-hover px-5 rounded-full font-semibold text-white transition-colors">تأكيد البريد</button>
             </div>
 
             <div class="flex items-center gap-3 bg-interaction-base px-5 py-4 rounded-xl">
@@ -230,7 +230,7 @@
             </div>
 
             <div class="flex flex-col gap-1">
-              <div class="flex items-center gap-3"><span class="place-items-center grid bg-interaction-base rounded-xl size-11 shrink-0"><img src="images/abuauf/icons/custom/home.svg" alt="" class="w-8 h-8 object-contain shrink-0" /></span><h1 class="font-bold text-[#062A1C] text-2xl xl:text-3xl">صفحة حسابي الرئيسية</h1></div>
+              <div class="flex items-center gap-3"><span class="place-items-center grid bg-interaction-base rounded-xl size-11 shrink-0"><img src="images/abuauf/icons/custom/home.svg" alt="" class="w-8 h-8 object-contain shrink-0" /></span><h1 class="font-bold text-[#062A1C] text-[28px] xl:text-[40px] leading-tight">صفحة حسابي الرئيسية</h1></div>
               <p class="text-neutral-secondary text-sm">يمكنك إدارة الطلبات والمحفظة ومعلومات الحساب الخاصة بك هنا.</p>
             </div>
 
@@ -240,7 +240,7 @@
             <div class="flex flex-col gap-4">
               <div class="flex flex-wrap justify-between items-center gap-3">
                 <h2 class="font-bold text-[#062A1C] text-lg">طلباتي</h2>
-                <a href="my-account-orders.html" class="hover:bg-interaction-base px-5 py-2 border border-neutral-divider rounded-full font-semibold text-[#062A1C] text-xs transition-colors">كل الطلبات</a>
+                <a href="my-account-orders.html" class="btn-small hover:bg-interaction-base px-5 border border-neutral-divider rounded-full font-semibold text-[#062A1C] transition-colors">كل الطلبات</a>
               </div>
               
             <div data-order-card="#30941" class="flex flex-col gap-4 bg-white shadow-custom4 p-6 rounded-[20px]">
@@ -249,7 +249,7 @@
                   <span class="font-bold text-[#062A1C] text-base">تتبع طلبك الحالي</span>
                   <span class="font-semibold text-neutral-secondary text-sm latin">#30941</span>
                 </div>
-                <button type="button" data-order-open="#30941" class="bg-cta hover:bg-cta-hover px-6 py-2.5 rounded-full font-semibold text-white text-sm transition-colors">تفاصيل الطلب</button>
+                <button type="button" data-order-open="#30941" class="btn-small bg-cta hover:bg-cta-hover px-6 rounded-full font-semibold text-white transition-colors">تفاصيل الطلب</button>
               </div>
               <ol class="order-track" data-order-tracker>
                 <li class="track-step is-done">
@@ -282,8 +282,8 @@
                 </div>
               </div>
               <div class="flex items-center gap-2">
-                <button type="button" data-order-open="#30943" class="hover:bg-interaction-base px-4 py-2 border border-neutral-divider rounded-full font-semibold text-[#062A1C] text-xs transition-colors">التفاصيل</button>
-                <button type="button" data-reorder class="bg-cta hover:bg-cta-hover px-5 py-2 rounded-full font-semibold text-white text-xs transition-colors">إعادة الطلب</button>
+                <button type="button" data-order-open="#30943" class="btn-small hover:bg-interaction-base px-4 border border-neutral-divider rounded-full font-semibold text-[#062A1C] transition-colors">التفاصيل</button>
+                <button type="button" data-reorder class="btn-small bg-cta hover:bg-cta-hover px-5 rounded-full font-semibold text-white transition-colors">إعادة الطلب</button>
               </div>
             </div>
             </div>
@@ -325,18 +325,18 @@
               <p class="text-neutral-secondary text-sm">أنسخ الرابط أدناه وشاركه مع عائلتك وأصدقائك واحصل على خصومات حصرية</p>
               <div class="flex items-center gap-2 bg-interaction-base px-4 py-2 rounded-xl">
                 <span data-ref-link class="flex-1 min-w-0 text-neutral-secondary text-xs truncate latin">WWW.ABUAUF.COM/REF/1-0200,20409</span>
-                <button type="button" data-copy-ref class="bg-cta hover:bg-cta-hover px-4 py-1.5 rounded-full font-semibold text-white text-xs transition-colors">نسخ</button>
+                <button type="button" data-copy-ref class="btn-small bg-cta hover:bg-cta-hover px-4 rounded-full font-semibold text-white transition-colors">نسخ</button>
               </div></div>
 
             <h2 class="font-bold text-[#062A1C] text-lg">بياناتي</h2>
             <div class="gap-6 grid md:grid-cols-2">
-              <div class="flex flex-col gap-4 bg-white shadow-custom4 p-6 rounded-[20px]"><div class="flex justify-between items-center gap-3"><h2 class="font-bold text-[#062A1C] text-base">بيانات الحساب</h2><a href="my-account-profile.html" class="hover:bg-interaction-base px-5 py-2 border border-neutral-divider rounded-full font-semibold text-[#062A1C] text-xs transition-colors">تعديل</a></div>
+              <div class="flex flex-col gap-4 bg-white shadow-custom4 p-6 rounded-[20px]"><div class="flex justify-between items-center gap-3"><h2 class="font-bold text-[#062A1C] text-base">بيانات الحساب</h2><a href="my-account-profile.html" class="btn-small hover:bg-interaction-base px-5 border border-neutral-divider rounded-full font-semibold text-[#062A1C] transition-colors">تعديل</a></div>
                 <div class="flex flex-col gap-1 text-sm">
                   <span class="text-[#062A1C]">محمد عادل</span>
                   <span class="text-neutral-secondary latin">mosawabi15@gmail.com</span>
                   <span class="text-neutral-secondary latin">0109809839</span>
                 </div></div>
-              <div class="flex flex-col gap-4 bg-white shadow-custom4 p-6 rounded-[20px]"><div class="flex justify-between items-center gap-3"><h2 class="font-bold text-[#062A1C] text-base">عنواني الرئيسي</h2><a href="my-account-addresses.html" class="hover:bg-interaction-base px-5 py-2 border border-neutral-divider rounded-full font-semibold text-[#062A1C] text-xs transition-colors">تعديل</a></div>
+              <div class="flex flex-col gap-4 bg-white shadow-custom4 p-6 rounded-[20px]"><div class="flex justify-between items-center gap-3"><h2 class="font-bold text-[#062A1C] text-base">عنواني الرئيسي</h2><a href="my-account-addresses.html" class="btn-small hover:bg-interaction-base px-5 border border-neutral-divider rounded-full font-semibold text-[#062A1C] transition-colors">تعديل</a></div>
                 <div class="flex flex-col gap-1 text-neutral-secondary text-sm">
                   <span>شقة 3 - 220 شارع الحرية - الدور الأول</span>
                   <span>مصر الجديدة</span>
@@ -498,7 +498,7 @@
                   <span>شقة 3 - 220 شارع الحرية - الدور الأول</span>
                   <span>مصر الجديدة، القاهرة</span>
                 </div>
-                <button type="button" data-review-order="#30943" data-date="14 مارس 2026" data-images="images/abuauf/products/6223011438028.webp,images/abuauf/products/6223006315341-thumb.webp,images/abuauf/products/6223011438035.webp" class="inline-flex justify-center items-center gap-2 hover:bg-interaction-base py-3 border border-neutral-divider rounded-full w-full font-semibold text-[#062A1C] text-sm transition-colors"><span class="w-4 h-4 text-accent-yellow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M11.9961 1.25C13.0454 1.25 13.8719 2.04253 14.3995 3.11191L16.1616 6.66516C16.215 6.77513 16.3417 6.92998 16.5321 7.07164C16.7223 7.21315 16.9086 7.29121 17.0311 7.3118L20.2207 7.84613C21.3729 8.03973 22.3386 8.60449 22.6521 9.5879C22.9653 10.5705 22.5064 11.5916 21.6778 12.4216L21.677 12.4225L19.1991 14.9209C19.1009 15.0199 18.9909 15.2064 18.9219 15.4494C18.8534 15.6908 18.8473 15.9107 18.8784 16.0527L18.8788 16.0547L19.5877 19.1454C19.8818 20.4317 19.7843 21.7073 18.8771 22.3742C17.9667 23.0433 16.7227 22.7467 15.5925 22.0736L12.6026 20.289C12.477 20.214 12.2614 20.1532 12.0011 20.1532C11.7427 20.1532 11.5226 20.2132 11.3888 20.291L11.3869 20.2921L8.40288 22.0732C7.27405 22.7487 6.03154 23.04 5.12111 22.3702C4.21449 21.7032 4.11214 20.43 4.40711 19.1447L5.1159 16.0547L5.11633 16.0527C5.14741 15.9107 5.14133 15.6908 5.0728 15.4494C5.0038 15.2064 4.89379 15.0199 4.79558 14.9209L2.31585 12.4206C1.49265 11.5906 1.03521 10.5704 1.34595 9.58925C1.65759 8.60525 2.62143 8.0398 3.77433 7.84606L6.96132 7.31219L6.96233 7.31202C7.07917 7.29175 7.2627 7.21456 7.45248 7.07268C7.64261 6.93054 7.76959 6.77535 7.82312 6.66516L7.82582 6.65967L9.58562 3.11097L9.58632 3.10957C10.119 2.04108 10.948 1.25 11.9961 1.25Z" fill="currentColor"/></svg></span><span data-review-order-label>قيّم طلبك</span></button>
+                <button type="button" data-review-order="#30943" data-date="14 مارس 2026" data-images="images/abuauf/products/6223011438028.webp,images/abuauf/products/6223006315341-thumb.webp,images/abuauf/products/6223011438035.webp" class="btn-std inline-flex justify-center items-center gap-2 hover:bg-interaction-base border border-neutral-divider rounded-full w-full font-semibold text-[#062A1C] transition-colors"><span class="w-4 h-4 text-accent-yellow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M11.9961 1.25C13.0454 1.25 13.8719 2.04253 14.3995 3.11191L16.1616 6.66516C16.215 6.77513 16.3417 6.92998 16.5321 7.07164C16.7223 7.21315 16.9086 7.29121 17.0311 7.3118L20.2207 7.84613C21.3729 8.03973 22.3386 8.60449 22.6521 9.5879C22.9653 10.5705 22.5064 11.5916 21.6778 12.4216L21.677 12.4225L19.1991 14.9209C19.1009 15.0199 18.9909 15.2064 18.9219 15.4494C18.8534 15.6908 18.8473 15.9107 18.8784 16.0527L18.8788 16.0547L19.5877 19.1454C19.8818 20.4317 19.7843 21.7073 18.8771 22.3742C17.9667 23.0433 16.7227 22.7467 15.5925 22.0736L12.6026 20.289C12.477 20.214 12.2614 20.1532 12.0011 20.1532C11.7427 20.1532 11.5226 20.2132 11.3888 20.291L11.3869 20.2921L8.40288 22.0732C7.27405 22.7487 6.03154 23.04 5.12111 22.3702C4.21449 21.7032 4.11214 20.43 4.40711 19.1447L5.1159 16.0547L5.11633 16.0527C5.14741 15.9107 5.14133 15.6908 5.0728 15.4494C5.0038 15.2064 4.89379 15.0199 4.79558 14.9209L2.31585 12.4206C1.49265 11.5906 1.03521 10.5704 1.34595 9.58925C1.65759 8.60525 2.62143 8.0398 3.77433 7.84606L6.96132 7.31219L6.96233 7.31202C7.07917 7.29175 7.2627 7.21456 7.45248 7.07268C7.64261 6.93054 7.76959 6.77535 7.82312 6.66516L7.82582 6.65967L9.58562 3.11097L9.58632 3.10957C10.119 2.04108 10.948 1.25 11.9961 1.25Z" fill="currentColor"/></svg></span><span data-review-order-label>قيّم طلبك</span></button>
               </div>
       </div>
     </aside>
@@ -520,7 +520,7 @@
         <img src="images/abuauf/icons/custom/orders.svg" alt="" class="w-16 h-16 object-contain" />
         <p class="font-bold text-[#062A1C] text-base">طلب رقم <span class="latin" data-order-cancel-no></span></p>
         <p class="text-neutral-secondary text-sm leading-6">هل أنت متأكد من إلغاء هذا الطلب؟ لا يمكن التراجع عن هذا الإجراء.</p>
-        <button type="button" data-order-cancel-confirm class="bg-accent-error hover:bg-[#8C1B0B] mt-1 py-3 rounded-full w-full font-semibold text-white text-sm transition-colors">نعم، إلغاء الطلب</button>
+        <button type="button" data-order-cancel-confirm class="btn-std bg-accent-error hover:bg-[#8C1B0B] mt-1 rounded-full w-full font-semibold text-white transition-colors">نعم، إلغاء الطلب</button>
         <button type="button" data-order-cancel-back class="link-sweep self-center py-1 font-semibold text-[#062A1C] text-sm">الرجوع</button>
       </div>
     </div>

@@ -46,7 +46,7 @@ def build():
               <textarea id="message" name="message" rows="5" required
                         class="bg-white px-4 py-3 border-2 border-neutral-divider focus:border-cta rounded-xl outline-none w-full text-[#062A1C] text-base transition-colors"></textarea>
             </div>
-            <button type="submit" class="bg-cta hover:bg-cta-hover py-4 rounded-full font-semibold text-white text-base transition-colors">أرسال</button>
+            <button type="submit" class="btn-main bg-cta hover:bg-cta-hover rounded-full font-semibold text-white transition-colors">أرسال</button>
           </form>
         </div>
       </section>"""

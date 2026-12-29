@@ -341,7 +341,7 @@ def _render(p, offer=None):
                 <span class="text-neutral-secondary text-xs">الإجمالي</span>
                 <span class="font-bold text-[#062A1C] text-lg latin" data-bundle-total>EGP {money(related_total)}</span>
               </div>
-              <button type="button" data-bundle-add class="bg-cta hover:bg-cta-hover px-5 py-2.5 rounded-full font-semibold text-white text-sm whitespace-nowrap transition-colors">أضف الكل للسلة</button>
+              <button type="button" data-bundle-add class="btn-std bg-cta hover:bg-cta-hover px-5 rounded-full font-semibold text-white whitespace-nowrap transition-colors">أضف الكل للسلة</button>
             </div>
           </div>"""
 
@@ -378,7 +378,7 @@ def _render(p, offer=None):
                 {old_price}
                 <span data-price-display data-unit-price="{p.get('sale') or p.get('price') or 0}"
                       style="line-height:.6"
-                      class="bg-accent-yellow px-3 rounded font-bold text-[#062A1C] text-2xl latin">EGP {money(p['price'])}</span>
+                      class="bg-accent-yellow px-3 rounded font-bold text-[#062A1C] text-2xl xl:text-[28px] latin">EGP {money(p['price'])}</span>
               </div>"""
         purchase_html = f"""            {size_chips(p)}
 
@@ -406,7 +406,7 @@ def _render(p, offer=None):
                  once it has scrolled above the viewport. -->
             <div data-buy-block class="flex items-center gap-3">
 {qty_stepper(cart_bound=True)}
-              <button type="button" data-buy-cta class="flex-1 bg-cta hover:bg-cta-hover py-4 rounded-full font-semibold text-white text-base transition-colors">
+              <button type="button" data-buy-cta class="btn-main flex-1 bg-cta hover:bg-cta-hover rounded-full font-semibold text-white transition-colors">
                 اشتري الان
               </button>
             </div>
@@ -450,7 +450,7 @@ def _render(p, offer=None):
                `hidden`, never one rewritten: the translation keys off the
                original text nodes. -->
           <button type="button" data-sticky-buy
-                  class="bg-cta hover:bg-cta-hover px-5 lg:px-8 rounded-full min-h-11 font-semibold text-white text-sm whitespace-nowrap transition-colors shrink-0"><span data-buy-idle>اشتري الان</span><span data-buy-held hidden>عرض السلة</span></button>
+                  class="btn-std bg-cta hover:bg-cta-hover px-5 lg:px-8 rounded-full font-semibold text-white whitespace-nowrap transition-colors shrink-0"><span data-buy-idle>اشتري الان</span><span data-buy-held hidden>عرض السلة</span></button>
         </div>
       </div>"""
         _pid = p.get("id", 0)
@@ -499,7 +499,7 @@ def _render(p, offer=None):
           <div class="flex flex-col gap-4 lg:bg-[#F7F7F7] lg:shadow-custom4 lg:p-6 xl:p-8 lg:rounded-[20px] min-w-0"{host_attrs}>
             <div class="flex flex-col gap-3">
               {best_seller_badge(p)}
-              <h1 class="font-bold text-[#062A1C] text-2xl xl:text-4xl leading-tight">{e(name)}</h1>
+              <h1 class="font-bold text-[#062A1C] text-2xl xl:text-[32px] leading-tight">{e(name)}</h1>
               <!-- Price straight under the name, before the pack size (Ahmed's
                    Figma, 2026-12-23); it used to follow the description. -->
               {price_html}
@@ -540,12 +540,14 @@ def _render(p, offer=None):
                  a 44px hit area through -my-3/py-3 without making the box
                  taller.
             -->
-            <div class="flex flex-wrap justify-between items-center gap-x-3 gap-y-1 bg-interaction-base px-4 py-2.5 rounded-xl">
-              <span class="flex items-center gap-2 min-w-0 font-semibold text-primary text-sm">
-                <span class="place-items-center grid bg-primary rounded-full text-white size-5 shrink-0" aria-hidden="true"><span class="w-3.5 h-3.5">{ICON["check"]}</span></span>
-                <span>التوصيل خلال 60 دقيقة في <span data-loc-promise data-i18n-skip>الشروق، القاهرة</span></span>
+            <!-- One line at every width (Ahmed, 2026-12-29): 12px on phones, and
+                 only a long area name gives way, with an ellipsis. -->
+            <div class="flex justify-between items-center gap-2 sm:gap-3 bg-interaction-base px-3 sm:px-4 py-2.5 rounded-xl">
+              <span class="flex items-center gap-1.5 sm:gap-2 min-w-0 font-semibold text-primary text-xs sm:text-sm">
+                <span class="place-items-center grid bg-primary rounded-full text-white size-4 sm:size-5 shrink-0" aria-hidden="true"><span class="w-3 h-3 sm:w-3.5 sm:h-3.5">{ICON["check"]}</span></span>
+                <span class="truncate">التوصيل خلال 60 دقيقة في <span data-loc-promise data-i18n-skip>الشروق، القاهرة</span></span>
               </span>
-              <button type="button" data-open="location" class="-my-3 py-3 font-semibold text-cta text-sm underline shrink-0">تغيير المنطقة</button>
+              <button type="button" data-open="location" class="-my-3 py-3 font-semibold text-cta text-xs sm:text-sm underline shrink-0">تغيير المنطقة</button>
             </div>
 
             <!-- Divider between the CTA and the product specs below it. It is a

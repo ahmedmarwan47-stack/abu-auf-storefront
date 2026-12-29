@@ -58,9 +58,11 @@ def button(label, href="#", variant="primary", size="md", extra="", full_mobile=
     rides on the heading's own row).
     """
     sizes = {
-        "sm": "px-6 py-2.5 text-sm",
-        "md": "px-8 py-3 text-base",
-        "lg": "px-8 py-4 text-base xl:text-lg",
+        # The three heights and text sizes live in styles.css (.btn-main 56/20,
+        # .btn-std 44/16, .btn-small 36/14); here only the side padding.
+        "sm": "btn-std px-6",
+        "md": "btn-main px-8",
+        "lg": "btn-main px-8",
     }
     variants = {
         "primary": "bg-cta hover:bg-cta-hover text-white",
@@ -75,11 +77,11 @@ def button(label, href="#", variant="primary", size="md", extra="", full_mobile=
 def section_heading(heading, cta_label=None, cta_href="#", centered=False):
     """Section title with an optional trailing link — Figma 'Section Header'."""
     if centered:
-        return (f'<h2 class="mb-10 xl:mb-12 font-bold text-[#062A1C] text-3xl xl:text-4xl '
+        return (f'<h2 class="mb-10 xl:mb-12 font-bold text-[#062A1C] text-2xl xl:text-4xl '
                 f'text-center">{e(heading)}</h2>')
     cta = button(cta_label, cta_href, "secondary", "sm", full_mobile=False) if cta_label else ""
     return (f'<div class="flex flex-wrap justify-between items-center gap-4 mb-10">'
-            f'<h2 class="font-bold text-[#062A1C] text-3xl xl:text-4xl">{e(heading)}</h2>{cta}</div>')
+            f'<h2 class="font-bold text-[#062A1C] text-2xl xl:text-4xl">{e(heading)}</h2>{cta}</div>')
 
 
 def carousel(slides_html, gap=24, arrows_top="130px", autoplay=False, dots=False, extra="", track_attr=""):
@@ -152,7 +154,7 @@ def chip(label, href="#", active=False, filter_slug=None):
     # it — a mouse does not need 44px, and 36px clears the 24px WCAG 2.5.8 AA
     # floor comfortably.
     return (f'<a href="{href}"{attr} class="inline-flex items-center min-h-11 xl:min-h-9 px-5 xl:px-4 py-2 xl:py-1.5 border rounded-full '
-            f'font-semibold text-sm xl:text-[13px] whitespace-nowrap transition-colors {style}">{e(label)}</a>')
+            f'font-semibold text-sm whitespace-nowrap transition-colors {style}">{e(label)}</a>')
 
 
 _SORT_ICON = hi("arrow-up-down-round", "w-4 h-4")
@@ -230,7 +232,7 @@ def page_header(heading, trail=None):
     """
     crumbs = f"{breadcrumb(trail)}" if trail else ""
     head = (
-        f'\n          <h1 class="font-bold text-[#062A1C] text-3xl xl:text-5xl">{e(heading)}</h1>'
+        f'\n          <h1 class="font-bold text-[#062A1C] text-[28px] xl:text-[40px] leading-tight">{e(heading)}</h1>'
         if heading
         else ""
     )
@@ -768,7 +770,7 @@ def card_points_chip(p):
     # Number only (Ahmed, 2026-10-04): the card says "N نقطة"; the full
     # "buy and earn" sentence lives on the product page (points_callout).
     return ('<span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 '
-            'bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap">'
+            'bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap">'
             '<img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" />'
             f'<span><span class="latin">{pts}</span> نقطة</span></span>')
 
@@ -865,7 +867,7 @@ def sold_proof(p):
     flame on the first line rather than centring against a two-line block.
     """
     label = _sold_proof_label(p) or "ضمن الأكثر مبيعاً في أبو عوف"
-    return ('<span data-sold-proof class="inline-flex items-start gap-1.5 font-semibold text-accent-error text-sm">'
+    return ('<span data-sold-proof class="inline-flex items-start gap-1.5 font-medium text-accent-error text-sm">'
             '<span aria-hidden="true" class="bg-neutral-divider mt-0.5 me-0.5 w-px h-4 self-stretch"></span>'
             f'<span class="mt-0.5 w-4 h-4 shrink-0">{ICON["crown"]}</span>'
             f'<span>{label}</span></span>')
@@ -1029,8 +1031,10 @@ def specs_block(tagline, desc, points):
     # PNG of Ahmed, 2026-08-02). The tagline carries no icon; the copy leads.
     leaf3d = "images/abuauf/icons/leaf.svg"
     bullets = "".join(f"""
-                <li class="flex items-start gap-2.5">
-                  <img src="{leaf3d}" alt="" class="mt-1 w-6 h-6 object-contain shrink-0" />
+                <li class="flex items-start gap-2">
+                  <!-- A 24px box, one line of text tall, so the leaf centres on the
+                       first line even when the copy wraps. -->
+                  <span class="flex items-center h-6 shrink-0"><img src="{leaf3d}" alt="" class="w-[18px] h-auto" /></span>
                   <span class="text-[#062A1C] text-sm leading-6">{e(point)}</span>
                 </li>""" for point in points)
     return f"""
@@ -1468,17 +1472,16 @@ def checkout_summary(lines_html, subtotal, total, delivery_fee):
     the form, directly above the CTA. Each control exists ONCE in the DOM, so
     there is no second gift switch or promo field to keep in step.
 
-    Extras order: note, gift, then the two MONEY controls, so whatever changes
-    the price sits directly above the price.
+    Extras order: wallet, gift, note, promo (Ahmed, 2026-12-29).
     """
     edit_link = '<a href="cart.html" class="link-sweep font-semibold text-cta text-sm">تعديل</a>'
-    # The note leads and the gift switch follows it, at every width (Ahmed,
-    # 2026-12-08). Wallet and promo stay last, beside the price.
+    # The wallet leads and the note sits where the wallet was (Ahmed,
+    # 2026-12-29, swapping the two). Promo stays last, beside the price.
     extras_inner = f"""
+{wallet_toggle()}
+{gift_toggle()}
               <div>{order_notes()}
               </div>
-{gift_toggle()}
-{wallet_toggle()}
 {promo_field(uid="checkout")}"""
     return f"""
           <aside aria-label="ملخص الطلب"
@@ -1574,7 +1577,7 @@ def promo_field(uid="field"):
     return f"""
               <div data-promo class="flex flex-col gap-2">
                 <button type="button" data-promo-chip aria-expanded="false" aria-controls="promo-box-{uid}"
-                        class="inline-flex items-center gap-1.5 self-start bg-white hover:bg-interaction-base px-3 border border-neutral-divider rounded-full min-h-9 font-semibold text-[#062A1C] text-[13px] transition-colors">
+                        class="btn-small inline-flex items-center gap-1.5 self-start bg-white hover:bg-interaction-base px-3 border border-neutral-divider rounded-full font-semibold text-[#062A1C] transition-colors">
                   <span class="inline-flex text-cta w-4 h-4 shrink-0" aria-hidden="true">{PROMO_GLYPH}</span>
                   أضف كود خصم
                 </button>
@@ -1590,7 +1593,7 @@ def promo_field(uid="field"):
                          eye. An outline keeps it clearly actionable while the
                          filled CTA stays the one obvious next step. -->
                     <button type="button" data-promo-apply
-                            class="bg-white hover:bg-interaction-base px-4 border border-cta rounded-full min-h-11 font-semibold text-cta text-sm whitespace-nowrap transition-colors">تطبيق</button>
+                            class="btn-std bg-white hover:bg-interaction-base px-4 border border-cta rounded-full font-semibold text-cta whitespace-nowrap transition-colors">تطبيق</button>
                   </div>
                   <p data-promo-msg hidden class="text-xs leading-5"></p>
                 </div>
@@ -1642,7 +1645,7 @@ def order_notes():
                        above the 24px WCAG 2.5.8 floor. -->
                   <div class="flex items-center gap-1 self-end">
                     <button type="button" data-note-cancel class="px-3 py-1.5 font-semibold text-neutral-secondary text-xs">إلغاء</button>
-                    <button type="button" data-order-note-save class="bg-cta hover:bg-cta-hover px-4 py-1.5 rounded-full font-semibold text-white text-xs transition-colors">حفظ الملاحظة</button>
+                    <button type="button" data-order-note-save class="btn-small bg-cta hover:bg-cta-hover px-4 rounded-full font-semibold text-white transition-colors">حفظ الملاحظة</button>
                   </div>
                 </div>
                 <!-- Filled note: reads as a standard input. The flex-1 button is
@@ -1884,7 +1887,7 @@ def bundle_item(p, checked=True):
                        data-id="{e(p.get('id', 0))}" data-name="{e(_title(p))}"
                        data-price="{e(p['price'])}" data-image="{e(p['image'])}"
                        class="flex items-center gap-3 py-2 cursor-pointer">
-                  <input type="checkbox" data-bundle-check{' checked' if checked else ''} class="accent-[#185039] shrink-0 rounded w-5 h-5" />
+                  <input type="checkbox" data-bundle-check{' checked' if checked else ''} class="check-box" />
                   <img src="{e(p['image'])}" alt="" class="bg-interaction-base shrink-0 p-1 rounded-lg w-12 h-12 object-contain" loading="lazy" />
                   <span class="flex-1 min-w-0 text-[#062A1C] text-sm leading-5 line-clamp-2">{e(_title(p))}</span>
                   <span class="bg-accent-yellow px-2 py-0.5 rounded font-bold text-[#062A1C] text-xs latin shrink-0">EGP {money(p['price'])}</span>
@@ -1905,7 +1908,7 @@ def product_card(p, slide=True, cat=None):
     sub-category so its chips can filter within one category.
     """
     on_sale = p.get("sale") and p["sale"] < p["regular"]
-    old = (f'<span class="text-neutral-secondary text-sm line-through latin">EGP {money(p["regular"])}</span>'
+    old = (f'<span style="line-height:.62" class="text-neutral-secondary text-xs xl:text-sm line-through whitespace-nowrap latin"><span class="max-xl:hidden">EGP </span>{money(p["regular"])}</span>'
            if on_sale else "")
     wrapper = ("carousel-slide w-[260px] xl:w-[300px] shrink-0" if slide else "w-full")
     # Filter/sort keys for the listing pages. Everything here is a real field
@@ -1944,13 +1947,13 @@ def product_card(p, slide=True, cat=None):
     _cta_break = "\n                          "
     if n_sizes >= 2:
         cta = (f'<a href="product-{p.get("id", 0)}.html" data-card-choose{_cta_break}'
-               f'class="btn-elevate block bg-cta hover:bg-cta-hover py-3 rounded-full w-full font-semibold text-white text-sm text-center">اختر الحجم</a>')
+               f'class="btn-std btn-elevate block bg-cta hover:bg-cta-hover rounded-full w-full font-semibold text-white text-center">اختر الحجم</a>')
     elif has_gift:
         cta = (f'<a href="product-{p.get("id", 0)}.html" data-card-choose{_cta_break}'
-               f'class="btn-elevate block bg-cta hover:bg-cta-hover py-3 rounded-full w-full font-semibold text-white text-sm text-center">اختر هديتك</a>')
+               f'class="btn-std btn-elevate block bg-cta hover:bg-cta-hover rounded-full w-full font-semibold text-white text-center">اختر هديتك</a>')
     else:
         cta = (f'<button type="button" data-add-to-cart{_cta_break}'
-               f'class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>')
+               f'class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>')
 
     return f"""
           <article class="product-card {wrapper}" {keys}>
@@ -1971,7 +1974,7 @@ def product_card(p, slide=True, cat=None):
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-{p.get('id', 0)}.html" data-product-title class="hover:text-primary transition-colors">{e(title(p))}</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -2030,7 +2033,7 @@ def bundle_card(b, slide=True):
     from bundles import offer_slug
     href = offer_slug(b)
     wrapper = ("carousel-slide w-[260px] xl:w-[300px] shrink-0" if slide else "w-full")
-    old = (f'<span class="text-neutral-secondary text-sm line-through latin">EGP {money(b["compare_at"])}</span>'
+    old = (f'<span style="line-height:.62" class="text-neutral-secondary text-xs xl:text-sm line-through whitespace-nowrap latin"><span class="max-xl:hidden">EGP </span>{money(b["compare_at"])}</span>'
            if b.get("compare_at") else "")
     return f"""
           <article class="product-card {wrapper}" data-offer-card data-cat="offers-promotions"
@@ -2049,13 +2052,13 @@ def bundle_card(b, slide=True):
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="{href}" class="hover:text-primary transition-colors">{e(b['name_ar'])}</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <span style="line-height:.62" class="bg-accent-yellow px-2 rounded font-bold text-[#062A1C] text-base latin">EGP {money(b['price'])}</span>
                   {old}
                 </div>
                 <div class="mt-auto pt-1">
                   <a href="{href}" data-offer-build
-                     class="btn-elevate block bg-cta hover:bg-cta-hover py-3 rounded-full w-full font-semibold text-white text-sm text-center">كوّن عرضك</a>
+                     class="btn-std btn-elevate block bg-cta hover:bg-cta-hover rounded-full w-full font-semibold text-white text-center">كوّن عرضك</a>
                 </div>
               </div>
             </div>
@@ -2083,7 +2086,7 @@ def category_tile(cat, label=None, href=None):
           </span>
           <span class="flex flex-col gap-1">
             <span class="font-bold text-[#062A1C] group-hover:text-primary text-base sm:text-xl xl:text-2xl transition-colors">{e(name)}</span>
-            <span class="font-medium text-neutral-secondary text-sm sm:text-base xl:text-xl">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
+            <span class="font-normal text-neutral-secondary text-sm sm:text-base">تشكيلة متنوعة تبدا من <span class="latin">17</span> جنية</span>
           </span>
         </a>"""
 
@@ -2197,7 +2200,7 @@ def reviews_section(score, count, reviews, visible=4):
         more = f"""
           <div class="flex justify-center mt-10 xl:mt-12" data-reviews-more-wrap>
             <button type="button" data-reviews-more
-                    class="btn-elevate flex items-center gap-2 bg-white hover:bg-interaction-base px-6 border border-neutral-divider rounded-full min-h-11 font-semibold text-[#062A1C] text-sm transition-colors">
+                    class="btn-std btn-elevate flex items-center gap-2 bg-white hover:bg-interaction-base px-6 border border-neutral-divider rounded-full font-semibold text-[#062A1C] transition-colors">
               عرض المزيد من التقييمات
               <span class="inline-flex text-neutral-secondary" aria-hidden="true">{ICON['chevron']}</span>
             </button>
@@ -2214,7 +2217,7 @@ def reviews_section(score, count, reviews, visible=4):
                rather than decoration on the heading. -->
           <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
             <div class="flex flex-wrap items-center gap-x-4 gap-y-3 min-w-0">
-              <h2 class="font-bold text-[#062A1C] text-3xl xl:text-4xl">آراء العملاء</h2>
+              <h2 class="font-bold text-[#062A1C] text-2xl xl:text-4xl">آراء العملاء</h2>
               <!-- ONE mark, not the five-mark row (Ahmed, 2026-09-13). Five
                    marks are how a single review reports ITS score, where the
                    shape carries the value; the summary is a number with a
@@ -2235,7 +2238,7 @@ def reviews_section(score, count, reviews, visible=4):
                  with it. Same classes as button(variant="secondary"); it is a
                  <button> rather than an <a> because it opens the sheet. -->
             <button type="button" data-open="reviewWrite"
-                    class="btn-elevate flex items-center gap-2 hover:bg-interaction-base px-6 border border-cta rounded-full min-h-11 font-semibold text-cta text-sm transition-colors">
+                    class="btn-std btn-elevate flex items-center gap-2 hover:bg-interaction-base px-6 border border-cta rounded-full font-semibold text-cta transition-colors">
               <span class="w-4 h-4" aria-hidden="true">{ICON['star']}</span>
               اكتب تقييمك
             </button>
@@ -2308,7 +2311,7 @@ def info_card(img, heading, body, cta_label, cta_href, img_class="w-[100px] h-[1
     return f"""
             <div class="flex flex-col items-center gap-4 bg-interaction-base px-6 py-12 xl:py-16 rounded-[20px] text-center">
               <img src="{e(img)}" alt="" class="{img_class} object-contain" loading="lazy" />
-              <h3 class="mt-4 font-bold text-[#062A1C] text-2xl xl:text-3xl">{e(heading)}</h3>
+              <h3 class="mt-4 font-bold text-[#062A1C] text-2xl xl:text-4xl">{e(heading)}</h3>
               <p class="max-w-[280px] text-neutral-800 text-base xl:text-lg leading-7">{body}</p>
               {button(cta_label, cta_href, "primary", "lg", "mt-4")}
             </div>"""

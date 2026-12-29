@@ -25,8 +25,8 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=ac873c8e2b" />
-    <link rel="stylesheet" href="styles.css?v=e17d3c2947" />
+    <link rel="stylesheet" href="tailwind.css?v=2968f9d7ce" />
+    <link rel="stylesheet" href="styles.css?v=309e0e066c" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
          64x64.
@@ -41,7 +41,7 @@
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
     <script defer src="i18n-en.js?v=2c145d40a8"></script>
-    <script defer src="scripts.js?v=73b47acb58"></script>
+    <script defer src="scripts.js?v=cf07733be6"></script>
   </head>
   <body data-page="recipe" data-path="/recipes/date-dark-choco-granola-bars" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -98,7 +98,7 @@
               <span class="inline-flex items-center gap-1.5 self-start bg-interaction-base px-3 py-1.5 rounded-full font-semibold text-primary text-sm">
                 <svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-width="1.5" stroke="currentColor"/><path d="M12 8V12L14 14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg><span class="latin">10</span> دقيقة
               </span>
-              <h1 class="font-bold text-[#062A1C] text-2xl xl:text-4xl leading-tight">أصابع جرانولا التمر والشوكولاتة الداكنة</h1>
+              <h1 class="font-bold text-[#062A1C] text-2xl xl:text-[32px] leading-tight">أصابع جرانولا التمر والشوكولاتة الداكنة</h1>
               <p class="text-neutral-secondary text-base xl:text-lg leading-8">وصفة جديدة في إنتظار محبي الجرانولا من أبو عوف، اتبع الخطوات التالية واستمتع بأشهي أصابع جرانولا بالتمر مع الشوكولاته الداكنه، اختيار لذيذ لتسالي سريعة وسط يوم مزدحم</p>
             </div>
 
@@ -163,7 +163,7 @@
           <article class="product-card w-full" data-product data-cat="kitchen-baking" data-price="175.0" data-id="1402" data-name="زبده الفول السوداني - 330 جم" data-name-en="Peanut Butter – 330 gm" data-image="images/abuauf/products/6223004763762-1-1.webp">
             <div class="product-card__frame flex flex-col bg-white shadow-custom4 rounded-2xl h-full overflow-hidden">
               <a href="product-1402.html" class="product-card__media product-ratio block relative bg-white p-4">
-                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-bold text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">175</span> نقطة</span></span>
+                <span data-card-points class="inline-flex top-2 sm:top-3 end-2 sm:end-3 z-10 absolute items-center gap-1 bg-[#E9F3E6] shadow-custom4 px-2 py-1 rounded-full font-medium text-[#185039] text-xs whitespace-nowrap"><img src="images/abuauf/icons/custom/points-small.svg" alt="" class="w-4 h-4 shrink-0" /><span><span class="latin">175</span> نقطة</span></span>
                 
                 <!-- data-product-img: the flight to the cart throws THIS, not
                      the card's first <img> — the points chip's icon comes
@@ -178,7 +178,7 @@
                 <h3 class="min-h-10 font-semibold text-[#062A1C] text-sm xl:text-base leading-5 line-clamp-2">
                   <a href="product-1402.html" data-product-title class="hover:text-primary transition-colors">زبده الفول السوداني - 330 جم</a>
                 </h3>
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <div class="flex flex-wrap items-center gap-x-1.5 xl:gap-x-2 gap-y-1">
                   <!-- Same marker-band price as the product page (Ahmed): the
                        inline line-height pulls the yellow in shorter than the
                        digits instead of a tall pill around them. -->
@@ -191,7 +191,7 @@
                      the card's height. -->
                 <div class="mt-auto pt-1">
                   <button type="button" data-add-to-cart
-                          class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>
+                          class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>
                   <!-- Shown by scripts.js once the product is in the cart, in
                        place of the add button. `hidden` is safe to toggle on a
                        flex container here only because styles.css forces
@@ -235,7 +235,7 @@
       <!-- ============================= RELATED ============================= -->
       <section data-reveal class="bg-interaction-base py-12">
         <div class="mx-auto px-4 max-w-[1536px]">
-          <div class="flex flex-wrap justify-between items-center gap-4 mb-10"><h2 class="font-bold text-[#062A1C] text-3xl xl:text-4xl">وصفات مماثلة</h2></div>
+          <div class="flex flex-wrap justify-between items-center gap-4 mb-10"><h2 class="font-bold text-[#062A1C] text-2xl xl:text-4xl">وصفات مماثلة</h2></div>
           <div class="gap-6 xl:gap-8 grid lg:grid-cols-2">
         <article class="flex bg-white shadow-custom4 rounded-2xl overflow-hidden">
           <!-- min-w-0: the image is a fixed 160px shrink-0, so without this the
@@ -245,7 +245,7 @@
             <span class="font-semibold text-primary text-sm">الوصفات</span>
             <h3 class="font-bold text-[#062A1C] text-xl xl:text-2xl leading-8 break-words">مافين الشوفان وزبدة الفول السوداني بالشوكولاتة</h3>
             <p class="text-neutral-secondary text-base leading-7 line-clamp-2">مافين الشوفان مع زبدة الفول السوداني والشوكولاته، ألذ إضافة بجانب مشروباتك الدافئة المفضلة او كتسالي لذيذة صحية، جرب وصفة المافين من أبوعوف واتبع الخطوات للحصول علي أشهي مافين.</p>
-            <a href="recipe.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto px-6 py-2.5 text-sm bg-cta hover:bg-cta-hover text-white mt-auto">شاهد الوصفة</a>
+            <a href="recipe.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto btn-std px-6 bg-cta hover:bg-cta-hover text-white mt-auto">شاهد الوصفة</a>
           </div>
           <div class="relative w-[160px] xl:w-[320px] shrink-0">
             <img src="images/abuauf/recipes/oat-muffins-with-chocolate-peanut-butter.webp" alt="مافين الشوفان وزبدة الفول السوداني بالشوكولاتة" class="w-full h-full object-cover" loading="lazy" />
@@ -262,7 +262,7 @@
             <span class="font-semibold text-primary text-sm">الوصفات</span>
             <h3 class="font-bold text-[#062A1C] text-xl xl:text-2xl leading-8 break-words">ترافل المكسرات والفواكه المجففة</h3>
             <p class="text-neutral-secondary text-base leading-7 line-clamp-2">قدم لضيوفك ألذ حلوي جديدة لا تقاوم مع وصفة الترافل بالمكسرات والفواكه المجففة من أبوعوف،في كل قضمة ستشعر بمزيج لذيذ يسعد الحواس، أتفرج علي الوصفة وفرح أحبابك</p>
-            <a href="recipe.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto px-6 py-2.5 text-sm bg-cta hover:bg-cta-hover text-white mt-auto">شاهد الوصفة</a>
+            <a href="recipe.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto btn-std px-6 bg-cta hover:bg-cta-hover text-white mt-auto">شاهد الوصفة</a>
           </div>
           <div class="relative w-[160px] xl:w-[320px] shrink-0">
             <img src="images/abuauf/recipes/festive-nut-dried-fruit-truffles.webp" alt="ترافل المكسرات والفواكه المجففة" class="w-full h-full object-cover" loading="lazy" />
@@ -279,7 +279,7 @@
             <span class="font-semibold text-primary text-sm">الوصفات</span>
             <h3 class="font-bold text-[#062A1C] text-xl xl:text-2xl leading-8 break-words">كوكيز عيد الميلاد الخالية من السكر</h3>
             <p class="text-neutral-secondary text-base leading-7 line-clamp-2">استمتع بالكوكيز المفضلة لديك دون التأثير علي نظام الدايت الخاص بك مع وصفة الكوكيز الخالية من السكر المقدمة من أبوعوف مصر، فقط اتبع الخطوات وأحصل علي الذ كوكيز</p>
-            <a href="recipe.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto px-6 py-2.5 text-sm bg-cta hover:bg-cta-hover text-white mt-auto">شاهد الوصفة</a>
+            <a href="recipe.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto btn-std px-6 bg-cta hover:bg-cta-hover text-white mt-auto">شاهد الوصفة</a>
           </div>
           <div class="relative w-[160px] xl:w-[320px] shrink-0">
             <img src="images/abuauf/recipes/cutout-sugar-free-christmas-cookies.webp" alt="كوكيز عيد الميلاد الخالية من السكر" class="w-full h-full object-cover" loading="lazy" />
@@ -296,7 +296,7 @@
             <span class="font-semibold text-primary text-sm">الوصفات</span>
             <h3 class="font-bold text-[#062A1C] text-xl xl:text-2xl leading-8 break-words">كب كيك الشيكولاتة الغنية</h3>
             <p class="text-neutral-secondary text-base leading-7 line-clamp-2">وصفة لذيذة سهلة التحضير، تحلي جميع تجمعاتك مع وصفة الكب كيك بالشوكولاته من علي موقع أبوعوف مصر.</p>
-            <a href="recipe.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto px-6 py-2.5 text-sm bg-cta hover:bg-cta-hover text-white mt-auto">شاهد الوصفة</a>
+            <a href="recipe.html" class="inline-flex justify-center items-center rounded-full font-semibold transition-colors w-full sm:w-auto btn-std px-6 bg-cta hover:bg-cta-hover text-white mt-auto">شاهد الوصفة</a>
           </div>
           <div class="relative w-[160px] xl:w-[320px] shrink-0">
             <img src="images/abuauf/recipes/christmas-chocolatemuffins.webp" alt="كب كيك الشيكولاتة الغنية" class="w-full h-full object-cover" loading="lazy" />

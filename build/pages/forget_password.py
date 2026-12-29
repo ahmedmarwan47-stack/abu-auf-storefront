@@ -11,7 +11,7 @@ def build():
                 أدخل البريد الالكتروني المسجل وهنبعتلك رابط لإعادة تعيين كلمة المرور.
               </p>
 {field("البريد الالكتروني", "email", "email", required=True)}
-              <button type="submit" class="bg-cta hover:bg-cta-hover py-4 rounded-full font-semibold text-white text-base transition-colors">أرسال</button>
+              <button type="submit" class="btn-main bg-cta hover:bg-cta-hover rounded-full font-semibold text-white transition-colors">أرسال</button>
               <a href="login.html" class="font-semibold text-cta text-sm text-center underline">العودة لتسجيل الدخول</a>"""
     return auth_page("نسيت كلمة المرور | أبو عوف",
                      "استعد كلمة المرور الخاصة بحسابك في أبو عوف.",

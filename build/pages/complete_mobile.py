@@ -76,7 +76,7 @@ def build():
 {gender_field()}
 {_why_list()}
               <button type="submit" data-mobile-submit
-                      class="btn-elevate bg-cta hover:bg-cta-hover py-4 rounded-full font-semibold text-white text-base transition-colors">متابعة</button>
+                      class="btn-main btn-elevate bg-cta hover:bg-cta-hover rounded-full font-semibold text-white transition-colors">متابعة</button>
               <p class="text-neutral-secondary text-xs text-center leading-6">
                 باستكمال التسجيل أنت موافق على
                 <a href="terms-conditions.html" class="font-semibold text-cta underline">الشروط والأحكام</a>.

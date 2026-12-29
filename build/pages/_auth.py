@@ -80,7 +80,7 @@ SIDE_CARD = f"""
               <!-- Secondary to the sign-in CTA (Ahmed, 2026-08-04): sign-in is
                    the primary action, so create-account is an outline button —
                    same size (py-4) so it aligns with متابعة, lighter weight. -->
-              <a href="register.html" class="bg-transparent hover:bg-white py-4 border-2 border-cta rounded-full font-semibold text-cta text-base text-center transition-colors">إنشاء حساب</a>
+              <a href="register.html" class="btn-main bg-transparent hover:bg-white border-2 border-cta rounded-full font-semibold text-cta text-center transition-colors">إنشاء حساب</a>
               <div class="flex flex-1 flex-col justify-center gap-4 pt-6 border-neutral-divider border-t">
                 <p class="flex items-start gap-3 text-neutral-secondary text-sm leading-6">
                   <span class="mt-0.5 text-cta shrink-0">{ICON_MAIL}</span>
@@ -100,10 +100,10 @@ SOCIAL = f"""
                          so this button does NOT necessarily land on the
                          dashboard: initAuthUI routes an account with no mobile
                          on file to complete-mobile.html first. -->
-                    <button type="button" data-google-signin class="flex justify-center items-center gap-2 hover:bg-interaction-base py-3 border border-neutral-divider rounded-full font-semibold text-[#062A1C] text-sm transition-colors">
+                    <button type="button" data-google-signin class="btn-std flex justify-center items-center gap-2 hover:bg-interaction-base border border-neutral-divider rounded-full font-semibold text-[#062A1C] transition-colors">
                       {ICON_GOOGLE}<span>سجل بأستخدام جوجل</span>
                     </button>
-                    <button type="button" class="flex justify-center items-center gap-2 hover:bg-interaction-base py-3 border border-neutral-divider rounded-full font-semibold text-[#062A1C] text-sm transition-colors">
+                    <button type="button" class="btn-std flex justify-center items-center gap-2 hover:bg-interaction-base border border-neutral-divider rounded-full font-semibold text-[#062A1C] transition-colors">
                       {ICON_FB}<span>سجل بأستخدام فيسبوك</span>
                     </button>
                   </div>
@@ -139,7 +139,7 @@ def auth_page(title_text, description, heading, form_html, page_id, path,
                on the same line as the create-account button (Ahmed, 2026-08-04). -->
           <div class="flex flex-col gap-6 bg-white shadow-custom4 p-8 xl:p-10 rounded-[20px] min-w-0">
             {hero_html}
-            <h1 class="font-bold text-[#062A1C] text-2xl xl:text-3xl text-center"{h_attrs}>{e(heading)}</h1>
+            <h1 class="font-bold text-[#062A1C] text-[28px] xl:text-[40px] leading-tight text-center"{h_attrs}>{e(heading)}</h1>
             <form class="{form_class}"{attrs}>{form_html}
             </form>
             {SOCIAL if social else ''}

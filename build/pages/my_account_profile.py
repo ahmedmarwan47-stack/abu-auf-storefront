@@ -33,7 +33,7 @@ def build():
 
 {gender_field("female")}
 
-                <button type="submit" class="bg-cta hover:bg-cta-hover mt-1 py-3.5 rounded-full w-full font-semibold text-white text-sm transition-colors">حفظ التعديلات</button>
+                <button type="submit" class="btn-main bg-cta hover:bg-cta-hover mt-1 rounded-full w-full font-semibold text-white transition-colors">حفظ التعديلات</button>
               </form>"""
 
     content = f"""

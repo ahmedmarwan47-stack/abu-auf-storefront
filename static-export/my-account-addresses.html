@@ -25,8 +25,8 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=ac873c8e2b" />
-    <link rel="stylesheet" href="styles.css?v=e17d3c2947" />
+    <link rel="stylesheet" href="tailwind.css?v=2968f9d7ce" />
+    <link rel="stylesheet" href="styles.css?v=309e0e066c" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
          64x64.
@@ -41,7 +41,7 @@
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
     <script defer src="i18n-en.js?v=2c145d40a8"></script>
-    <script defer src="scripts.js?v=73b47acb58"></script>
+    <script defer src="scripts.js?v=cf07733be6"></script>
   </head>
   <body data-page="my-account-addresses" data-path="/my-account/addresses" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -202,14 +202,14 @@
                  The old red "تسجيل الخروج" text button AND this one shipped
                  together — and the second merely linked home without logging
                  out, so there were two controls, one of them lying. -->
-            <button type="button" data-logout class="flex justify-center items-center gap-2 mt-4 py-3 border border-neutral-divider hover:border-cta rounded-full font-semibold text-[#062A1C] text-sm transition-colors">
+            <button type="button" data-logout class="btn-std flex justify-center items-center gap-2 mt-4 border border-neutral-divider hover:border-cta rounded-full font-semibold text-[#062A1C] transition-colors">
               <svg viewBox="0 0 24 24" fill="none" class="hi w-4 h-4" aria-hidden="true"><path d="M15 17.625C14.9264 19.4769 13.3831 21.0494 11.3156 20.9988C10.8346 20.987 10.2401 20.8194 9.05112 20.484C6.18961 19.6768 3.70555 18.3203 3.10956 15.2815C3 14.723 3 14.0944 3 12.8373L3 11.1627C3 9.90561 3 9.27705 3.10956 8.71846C3.70555 5.67965 6.18961 4.32316 9.05112 3.51603C10.2401 3.18064 10.8346 3.01295 11.3156 3.00119C13.3831 2.95061 14.9264 4.52307 15 6.37501" stroke-width="1.5" stroke-linecap="round" stroke="currentColor"/><path d="M21 12H10M21 12C21 11.2998 19.0057 9.99153 18.5 9.5M21 12C21 12.7002 19.0057 14.0085 18.5 14.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg> تسجيل الخروج
             </button>
           </aside>
           <div class="flex flex-col gap-6 min-w-0">
             <div class="flex flex-wrap justify-between items-center gap-3">
-              <div class="flex items-center gap-3"><span class="place-items-center grid bg-interaction-base rounded-xl size-11 shrink-0"><img src="images/abuauf/icons/custom/addresses.svg" alt="" class="w-8 h-8 object-contain shrink-0" /></span><h1 class="font-bold text-[#062A1C] text-2xl xl:text-3xl">عناويني</h1></div>
-              <button type="button" data-address-add class="bg-cta hover:bg-cta-hover px-6 py-2.5 rounded-full font-semibold text-white text-sm transition-colors">اضف عنوان</button>
+              <div class="flex items-center gap-3"><span class="place-items-center grid bg-interaction-base rounded-xl size-11 shrink-0"><img src="images/abuauf/icons/custom/addresses.svg" alt="" class="w-8 h-8 object-contain shrink-0" /></span><h1 class="font-bold text-[#062A1C] text-[28px] xl:text-[40px] leading-tight">عناويني</h1></div>
+              <button type="button" data-address-add class="btn-std bg-cta hover:bg-cta-hover px-6 rounded-full font-semibold text-white transition-colors">اضف عنوان</button>
             </div>
             <div class="gap-6 grid md:grid-cols-2" data-addresses-grid><div class="flex flex-col gap-4 bg-white shadow-custom4 p-6 rounded-[20px]"><div class="flex justify-between items-center gap-3"><h2 class="font-bold text-[#062A1C] text-base">المنزل</h2></div><div class="flex flex-col gap-1 text-neutral-secondary text-sm">
               <span>شقة 3 - 220 شارع الحرية - الدور الأول</span><span>مصر الجديدة، القاهرة</span>
@@ -221,7 +221,7 @@
                  card's sit a row lower. Grid rows already stretch to equal
                  height, so the shorter card just distributes the slack above. -->
             <div class="flex gap-2 mt-auto">
-              <button type="button" class="hover:bg-interaction-base px-4 py-1.5 border border-neutral-divider rounded-full font-semibold text-[#062A1C] text-xs transition-colors">تعديل</button>
+              <button type="button" class="btn-small hover:bg-interaction-base px-4 border border-neutral-divider rounded-full font-semibold text-[#062A1C] transition-colors">تعديل</button>
               <button type="button" class="px-4 py-1.5 font-semibold text-accent-error text-xs">حذف</button>
             </div></div><div class="flex flex-col gap-4 bg-white shadow-custom4 p-6 rounded-[20px]"><div class="flex justify-between items-center gap-3"><h2 class="font-bold text-[#062A1C] text-base">العمل</h2></div><div class="flex flex-col gap-1 text-neutral-secondary text-sm">
               <span>مبنى 12 - شارع التسعين الشمالي</span><span>التجمع الخامس، القاهرة</span>
@@ -233,7 +233,7 @@
                  card's sit a row lower. Grid rows already stretch to equal
                  height, so the shorter card just distributes the slack above. -->
             <div class="flex gap-2 mt-auto">
-              <button type="button" class="hover:bg-interaction-base px-4 py-1.5 border border-neutral-divider rounded-full font-semibold text-[#062A1C] text-xs transition-colors">تعديل</button>
+              <button type="button" class="btn-small hover:bg-interaction-base px-4 border border-neutral-divider rounded-full font-semibold text-[#062A1C] transition-colors">تعديل</button>
               <button type="button" class="px-4 py-1.5 font-semibold text-accent-error text-xs">حذف</button>
             </div></div></div>
           </div>

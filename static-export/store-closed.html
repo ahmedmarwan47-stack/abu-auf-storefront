@@ -25,8 +25,8 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=ac873c8e2b" />
-    <link rel="stylesheet" href="styles.css?v=e17d3c2947" />
+    <link rel="stylesheet" href="tailwind.css?v=2968f9d7ce" />
+    <link rel="stylesheet" href="styles.css?v=309e0e066c" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
          64x64.
@@ -41,7 +41,7 @@
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
     <script defer src="i18n-en.js?v=2c145d40a8"></script>
-    <script defer src="scripts.js?v=73b47acb58"></script>
+    <script defer src="scripts.js?v=cf07733be6"></script>
   </head>
   <body data-page="store-closed" data-path="/store-closed" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -59,14 +59,14 @@
           <span class="place-items-center grid bg-interaction-base rounded-full size-24">
             <svg viewBox="0 0 24 24" fill="none" class="hi w-12 h-12 text-cta" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-width="1.5" stroke="currentColor"/><path d="M12 8V12L14 14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
           </span>
-          <h1 class="font-bold text-[#062A1C] text-3xl xl:text-4xl">المتجر مغلق حالياً</h1>
+          <h1 class="font-bold text-[#062A1C] text-[28px] xl:text-[40px] leading-tight">المتجر مغلق حالياً</h1>
           <p class="text-neutral-secondary text-base xl:text-lg leading-8">
             مواعيد العمل من <span class="latin">9</span> صباحاً حتى <span class="latin">11</span> مساءً يومياً.
             تقدر تتصفح المنتجات دلوقتي وتكمل طلبك في المواعيد.
           </p>
           <div class="flex flex-wrap justify-center gap-3 mt-2">
-            <a href="shop.html" class="bg-cta hover:bg-cta-hover px-8 py-3 rounded-full font-semibold text-white text-base transition-colors">تصفح المنتجات</a>
-            <a href="branches.html" class="hover:bg-interaction-base px-8 py-3 border border-cta rounded-full font-semibold text-cta text-base transition-colors">أقرب فرع</a>
+            <a href="shop.html" class="btn-main bg-cta hover:bg-cta-hover px-8 rounded-full font-semibold text-white transition-colors">تصفح المنتجات</a>
+            <a href="branches.html" class="btn-main hover:bg-interaction-base px-8 border border-cta rounded-full font-semibold text-cta transition-colors">أقرب فرع</a>
           </div>
         </div>
       </section>

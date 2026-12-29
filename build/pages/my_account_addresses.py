@@ -27,7 +27,7 @@ def build():
                  card's sit a row lower. Grid rows already stretch to equal
                  height, so the shorter card just distributes the slack above. -->
             <div class="flex gap-2 mt-auto">
-              <button type="button" class="hover:bg-interaction-base px-4 py-1.5 border border-neutral-divider rounded-full font-semibold text-[#062A1C] text-xs transition-colors">تعديل</button>
+              <button type="button" class="btn-small hover:bg-interaction-base px-4 border border-neutral-divider rounded-full font-semibold text-[#062A1C] transition-colors">تعديل</button>
               <button type="button" class="px-4 py-1.5 font-semibold text-accent-error text-xs">حذف</button>
             </div>''')
         for label, line1, line2, default in ADDRESSES)
@@ -35,7 +35,7 @@ def build():
     content = f"""
             <div class="flex flex-wrap justify-between items-center gap-3">
               {account_title("my-account-addresses.html", "عناويني")}
-              <button type="button" data-address-add class="bg-cta hover:bg-cta-hover px-6 py-2.5 rounded-full font-semibold text-white text-sm transition-colors">اضف عنوان</button>
+              <button type="button" data-address-add class="btn-std bg-cta hover:bg-cta-hover px-6 rounded-full font-semibold text-white transition-colors">اضف عنوان</button>
             </div>
             <div class="gap-6 grid md:grid-cols-2" data-addresses-grid>{cards}</div>"""
 

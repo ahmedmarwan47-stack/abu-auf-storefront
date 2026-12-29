@@ -92,7 +92,7 @@ def build():
               class="items-start gap-x-10 gap-y-6 lg:gap-y-8 grid grid-cols-1 lg:grid-cols-[1fr_380px] mx-auto px-4 max-w-[1100px]">
 
           <div class="flex flex-col gap-3 order-1 lg:order-none lg:col-span-2 min-w-0">
-            <h1 class="font-bold text-[#062A1C] text-2xl xl:text-3xl">إتمام عملية الشراء بأمان</h1>
+            <h1 class="font-bold text-[#062A1C] text-[28px] xl:text-[40px] leading-tight">إتمام عملية الشراء بأمان</h1>
           </div>
 
           <!-- RTL start: the form body -->
@@ -278,9 +278,10 @@ def build():
                method (scripts.js syncCheckoutFlow): "ادفع EGP 262" for a card,
                "تأكيد الطلب" for anything paid on delivery or from the wallet. data-cart-checkout keeps the empty / below-minimum
                gate renderCart already applies to every checkout CTA. -->
-          <div class="flex flex-col gap-3 order-6 lg:order-none lg:col-start-1 lg:row-start-3 min-w-0">
+          <!-- Below lg it is a bar on the bottom edge (.checkout-bar). -->
+          <div class="checkout-bar flex flex-col gap-3 order-6 lg:order-none lg:col-start-1 lg:row-start-3 min-w-0">
             <button type="submit" data-checkout-submit data-cart-checkout
-                    class="flex justify-center items-center gap-2 bg-cta hover:bg-cta-hover disabled:opacity-60 py-4 rounded-full w-full min-h-11 font-semibold text-white text-base transition-colors">
+                    class="btn-main flex justify-center items-center gap-2 bg-cta hover:bg-cta-hover disabled:opacity-60 rounded-full w-full font-semibold text-white transition-colors">
               <span data-cta-label>تأكيد الطلب</span>
               <span data-cta-amount class="latin"></span>
             </button>

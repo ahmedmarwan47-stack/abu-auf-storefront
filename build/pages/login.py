@@ -22,7 +22,7 @@ def build():
               <div class="flex flex-1 flex-col justify-center">
 {phone_field("رقم الموبايل", "mobile", help_text="هنبعتلك كود تأكيد من 6 أرقام على رقمك — من غير كلمة مرور.")}
               </div>
-              <button type="submit" class="btn-elevate bg-cta hover:bg-cta-hover py-4 rounded-full font-semibold text-white text-base">متابعة</button>
+              <button type="submit" class="btn-main btn-elevate bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">متابعة</button>
               <div class="flex flex-1 flex-col justify-center gap-5">
                 <p class="text-neutral-secondary text-sm text-center">
                   لسه معندكش حساب؟ <a href="register.html" class="font-semibold text-cta underline">أنشئ حساب جديد</a>

@@ -25,8 +25,8 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=ac873c8e2b" />
-    <link rel="stylesheet" href="styles.css?v=e17d3c2947" />
+    <link rel="stylesheet" href="tailwind.css?v=2968f9d7ce" />
+    <link rel="stylesheet" href="styles.css?v=309e0e066c" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
          64x64.
@@ -41,7 +41,7 @@
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
     <script defer src="i18n-en.js?v=2c145d40a8"></script>
-    <script defer src="scripts.js?v=73b47acb58"></script>
+    <script defer src="scripts.js?v=cf07733be6"></script>
   </head>
   <body data-page="checkout" data-path="/checkout" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -79,7 +79,7 @@
               class="items-start gap-x-10 gap-y-6 lg:gap-y-8 grid grid-cols-1 lg:grid-cols-[1fr_380px] mx-auto px-4 max-w-[1100px]">
 
           <div class="flex flex-col gap-3 order-1 lg:order-none lg:col-span-2 min-w-0">
-            <h1 class="font-bold text-[#062A1C] text-2xl xl:text-3xl">إتمام عملية الشراء بأمان</h1>
+            <h1 class="font-bold text-[#062A1C] text-[28px] xl:text-[40px] leading-tight">إتمام عملية الشراء بأمان</h1>
           </div>
 
           <!-- RTL start: the form body -->
@@ -462,7 +462,7 @@
                         </p>
                         <p class="text-[#062A1C] text-sm leading-5">لم نستلم أي مبلغ، وطلبك محفوظ كما هو.</p>
                         <button type="button" data-card-cod
-                                class="flex justify-center items-center bg-cta hover:bg-cta-hover mt-1 px-4 py-2.5 rounded-full w-full min-h-12 font-semibold text-white text-base leading-6 text-center transition-colors"><span>أكمل الطلب بالدفع عند الاستلام</span></button>
+                                class="btn-std flex justify-center items-center bg-cta hover:bg-cta-hover mt-1 px-4 rounded-full w-full font-semibold text-white leading-6 text-center transition-colors"><span>أكمل الطلب بالدفع عند الاستلام</span></button>
                       </div>
 
                       <p class="flex items-start gap-2 text-neutral-secondary text-xs leading-[18px]">
@@ -594,35 +594,52 @@
 
             <!-- Order extras -->
             <div data-summary-extras class="flex flex-col gap-4 min-w-0">
-              <div>
-              <div data-note class="flex flex-col gap-2">
-                <button type="button" data-note-open class="flex items-center gap-2 self-start min-h-11 font-semibold text-cta text-sm">
-                  <span class="place-items-center grid bg-interaction-base rounded-full size-6 shrink-0"><span class="w-3.5 h-3.5"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M12 4V20M20 12H4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span></span>
-                  أضف ملاحظة على الطلب
-                </button>
-                <div data-note-edit hidden class="flex flex-col gap-2">
-                  <!-- aria-label, not placeholder alone: a placeholder disappears
-                       the moment you type, so it cannot be the accessible name. -->
-                  <textarea rows="3" placeholder="أضف ملاحظة على طلبك" aria-label="ملاحظات على الطلب" data-order-note
-                            class="bg-white px-4 py-3 border-2 border-neutral-divider focus:border-cta rounded-xl outline-none w-full text-[#062A1C] text-sm transition-colors"></textarea>
-                  <!-- Compact buttons (Ahmed, 2026-08-04): the save was oversized
-                       for a note editor. Padding-based height (~34px) — still well
-                       above the 24px WCAG 2.5.8 floor. -->
-                  <div class="flex items-center gap-1 self-end">
-                    <button type="button" data-note-cancel class="px-3 py-1.5 font-semibold text-neutral-secondary text-xs">إلغاء</button>
-                    <button type="button" data-order-note-save class="bg-cta hover:bg-cta-hover px-4 py-1.5 rounded-full font-semibold text-white text-xs transition-colors">حفظ الملاحظة</button>
-                  </div>
-                </div>
-                <!-- Filled note: reads as a standard input. The flex-1 button is
-                     the edit trigger (clicking the note text reopens the editor);
-                     the X removes it. Hover cue lives on `.note-filled`. -->
-                <div data-note-view hidden class="note-filled flex items-center gap-2 bg-white px-3 py-2.5 border-2 border-neutral-divider rounded-xl transition-colors">
-                  <span class="shrink-0 text-primary"><span class="block w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M17 2V4M12 2V4M7 2V4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10.5 22H13.5C16.7998 22 18.4497 22 19.4749 20.9749C20.5 19.9497 20.5 18.2998 20.5 15V10C20.5 6.70017 20.5 5.05025 19.4749 4.02513C18.4497 3 16.7998 3 13.5 3H10.5C7.20017 3 5.55025 3 4.52513 4.02513C3.5 5.05025 3.5 6.70017 3.5 10V15C3.5 18.2998 3.5 19.9497 4.52513 20.9749C5.55025 22 7.20017 22 10.5 22Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8 15H12M8 10H16" stroke-width="1.5" stroke-linecap="round" stroke="currentColor"/></svg></span></span>
-                  <button type="button" data-note-edit-btn class="flex-1 min-w-0 text-start text-[#062A1C] text-sm truncate" aria-label="تعديل الملاحظة"><span data-note-text></span></button>
-                  <button type="button" data-note-remove class="place-items-center grid shrink-0 rounded-full size-6 text-neutral-secondary hover:text-accent-error hover:bg-interaction-base transition-colors" aria-label="حذف الملاحظة"><span class="w-3.5 h-3.5"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M19 5L5 19M5 5L19 19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span></button>
-                </div>
-              </div>
-              </div>
+
+            <!-- Light green, not the brand yellow it shipped as (Ahmed,
+                 2026-07-26). #E9F3E6 is already this project's "good news"
+                 tint — the discount chip in the summary directly below is drawn
+                 on it — so the toggle and the saving it produces now read as
+                 the same thought. Yellow is the PRICE colour here (every price
+                 chip on the site is accent-yellow), which put the wallet in the
+                 same visual family as the amounts it reduces. -->
+            <!-- Minimised to ONE line (Ahmed, 2026-08-04): the balance sits
+                 beside "الدفع من المحفظة" instead of stacked under it, so the
+                 widget is a compact row rather than a two-line card. -->
+            <!-- 56px at every width, matching the closed gift card (Ahmed,
+                 2026-12-08): min-h-14 with a thin py-1.5, so the row is 56
+                 whether the balance sits beside the label or, in a narrow
+                 phone column, wraps under it (42px of text + 12). -->
+            <label data-wallet-toggle data-wallet-balance="1200"
+                   class="wallet-toggle flex items-center gap-3 bg-[#E9F3E6] px-4 py-1.5 rounded-xl min-h-14 cursor-pointer">
+              <!-- The client's 3D wallet render (Ahmed, 2026-08-05), the same
+                   glyph the account dashboard, the wallet page and the wallet
+                   stat card already use — so the summary's "pay from wallet"
+                   switch and the balance it spends read as one wallet across the
+                   site. Kept at 36px (w-9), the exact footprint of the tinted
+                   circle it replaces, so the fixed-height row does not shift. -->
+              <img src="images/abuauf/icons/custom/wallet.svg" alt="" class="w-9 h-9 object-contain shrink-0" />
+              <span class="flex flex-1 flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+                <span class="font-semibold text-[#062A1C] text-sm">الدفع من المحفظة</span>
+                <!-- Idle balance and the "deducted" caption share ONE grid cell,
+                     so whichever shows, the row is the same height and a toggle
+                     cannot resize the summary column. `invisible` (not the
+                     `hidden` attribute) keeps both in flow while hiding the
+                     inactive one from assistive tech. The balance carries
+                     `accent-green` (#346853), the system's "Green Text" token,
+                     NOT bright `success` (#16BB55) which fails AA on this tint.
+                     data-wallet-amount stays so syncWalletBalance can update the
+                     figure when redeemed points top the wallet up. -->
+                <span class="grid">
+                  <span class="col-start-1 row-start-1 inline-flex items-center self-start bg-white/70 px-2 rounded-full font-bold text-accent-green text-xs leading-5 latin" data-wallet-idle data-wallet-amount>EGP 1200</span>
+                  <span class="col-start-1 row-start-1 inline-flex items-center self-start font-semibold text-accent-green text-xs leading-5 invisible" data-wallet-used>تم الخصم</span>
+                </span>
+              </span>
+              <!-- The real control. sr-only rather than display:none so it
+                   stays focusable and announceable; the painted switch beside
+                   it is aria-hidden decoration driven off :checked. -->
+              <input type="checkbox" data-switch data-wallet-switch class="sr-only" />
+              <span class="switch shrink-0" aria-hidden="true"><span class="switch__knob"></span></span>
+            </label>
 
               <!-- Order matters: input, then label, then panel, all SIBLINGS.
                    The CSS opens the panel with `[data-gift-switch]:checked ~
@@ -719,56 +736,39 @@
                   </div>
                 </div>
               </div>
-
-            <!-- Light green, not the brand yellow it shipped as (Ahmed,
-                 2026-07-26). #E9F3E6 is already this project's "good news"
-                 tint — the discount chip in the summary directly below is drawn
-                 on it — so the toggle and the saving it produces now read as
-                 the same thought. Yellow is the PRICE colour here (every price
-                 chip on the site is accent-yellow), which put the wallet in the
-                 same visual family as the amounts it reduces. -->
-            <!-- Minimised to ONE line (Ahmed, 2026-08-04): the balance sits
-                 beside "الدفع من المحفظة" instead of stacked under it, so the
-                 widget is a compact row rather than a two-line card. -->
-            <!-- 56px at every width, matching the closed gift card (Ahmed,
-                 2026-12-08): min-h-14 with a thin py-1.5, so the row is 56
-                 whether the balance sits beside the label or, in a narrow
-                 phone column, wraps under it (42px of text + 12). -->
-            <label data-wallet-toggle data-wallet-balance="1200"
-                   class="wallet-toggle flex items-center gap-3 bg-[#E9F3E6] px-4 py-1.5 rounded-xl min-h-14 cursor-pointer">
-              <!-- The client's 3D wallet render (Ahmed, 2026-08-05), the same
-                   glyph the account dashboard, the wallet page and the wallet
-                   stat card already use — so the summary's "pay from wallet"
-                   switch and the balance it spends read as one wallet across the
-                   site. Kept at 36px (w-9), the exact footprint of the tinted
-                   circle it replaces, so the fixed-height row does not shift. -->
-              <img src="images/abuauf/icons/custom/wallet.svg" alt="" class="w-9 h-9 object-contain shrink-0" />
-              <span class="flex flex-1 flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
-                <span class="font-semibold text-[#062A1C] text-sm">الدفع من المحفظة</span>
-                <!-- Idle balance and the "deducted" caption share ONE grid cell,
-                     so whichever shows, the row is the same height and a toggle
-                     cannot resize the summary column. `invisible` (not the
-                     `hidden` attribute) keeps both in flow while hiding the
-                     inactive one from assistive tech. The balance carries
-                     `accent-green` (#346853), the system's "Green Text" token,
-                     NOT bright `success` (#16BB55) which fails AA on this tint.
-                     data-wallet-amount stays so syncWalletBalance can update the
-                     figure when redeemed points top the wallet up. -->
-                <span class="grid">
-                  <span class="col-start-1 row-start-1 inline-flex items-center self-start bg-white/70 px-2 rounded-full font-bold text-accent-green text-xs leading-5 latin" data-wallet-idle data-wallet-amount>EGP 1200</span>
-                  <span class="col-start-1 row-start-1 inline-flex items-center self-start font-semibold text-accent-green text-xs leading-5 invisible" data-wallet-used>تم الخصم</span>
-                </span>
-              </span>
-              <!-- The real control. sr-only rather than display:none so it
-                   stays focusable and announceable; the painted switch beside
-                   it is aria-hidden decoration driven off :checked. -->
-              <input type="checkbox" data-switch data-wallet-switch class="sr-only" />
-              <span class="switch shrink-0" aria-hidden="true"><span class="switch__knob"></span></span>
-            </label>
+              <div>
+              <div data-note class="flex flex-col gap-2">
+                <button type="button" data-note-open class="flex items-center gap-2 self-start min-h-11 font-semibold text-cta text-sm">
+                  <span class="place-items-center grid bg-interaction-base rounded-full size-6 shrink-0"><span class="w-3.5 h-3.5"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M12 4V20M20 12H4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span></span>
+                  أضف ملاحظة على الطلب
+                </button>
+                <div data-note-edit hidden class="flex flex-col gap-2">
+                  <!-- aria-label, not placeholder alone: a placeholder disappears
+                       the moment you type, so it cannot be the accessible name. -->
+                  <textarea rows="3" placeholder="أضف ملاحظة على طلبك" aria-label="ملاحظات على الطلب" data-order-note
+                            class="bg-white px-4 py-3 border-2 border-neutral-divider focus:border-cta rounded-xl outline-none w-full text-[#062A1C] text-sm transition-colors"></textarea>
+                  <!-- Compact buttons (Ahmed, 2026-08-04): the save was oversized
+                       for a note editor. Padding-based height (~34px) — still well
+                       above the 24px WCAG 2.5.8 floor. -->
+                  <div class="flex items-center gap-1 self-end">
+                    <button type="button" data-note-cancel class="px-3 py-1.5 font-semibold text-neutral-secondary text-xs">إلغاء</button>
+                    <button type="button" data-order-note-save class="btn-small bg-cta hover:bg-cta-hover px-4 rounded-full font-semibold text-white transition-colors">حفظ الملاحظة</button>
+                  </div>
+                </div>
+                <!-- Filled note: reads as a standard input. The flex-1 button is
+                     the edit trigger (clicking the note text reopens the editor);
+                     the X removes it. Hover cue lives on `.note-filled`. -->
+                <div data-note-view hidden class="note-filled flex items-center gap-2 bg-white px-3 py-2.5 border-2 border-neutral-divider rounded-xl transition-colors">
+                  <span class="shrink-0 text-primary"><span class="block w-4 h-4"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M17 2V4M12 2V4M7 2V4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10.5 22H13.5C16.7998 22 18.4497 22 19.4749 20.9749C20.5 19.9497 20.5 18.2998 20.5 15V10C20.5 6.70017 20.5 5.05025 19.4749 4.02513C18.4497 3 16.7998 3 13.5 3H10.5C7.20017 3 5.55025 3 4.52513 4.02513C3.5 5.05025 3.5 6.70017 3.5 10V15C3.5 18.2998 3.5 19.9497 4.52513 20.9749C5.55025 22 7.20017 22 10.5 22Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8 15H12M8 10H16" stroke-width="1.5" stroke-linecap="round" stroke="currentColor"/></svg></span></span>
+                  <button type="button" data-note-edit-btn class="flex-1 min-w-0 text-start text-[#062A1C] text-sm truncate" aria-label="تعديل الملاحظة"><span data-note-text></span></button>
+                  <button type="button" data-note-remove class="place-items-center grid shrink-0 rounded-full size-6 text-neutral-secondary hover:text-accent-error hover:bg-interaction-base transition-colors" aria-label="حذف الملاحظة"><span class="w-3.5 h-3.5"><svg viewBox="0 0 24 24" fill="none" class="hi w-full h-full" aria-hidden="true"><path d="M19 5L5 19M5 5L19 19" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span></button>
+                </div>
+              </div>
+              </div>
 
               <div data-promo class="flex flex-col gap-2">
                 <button type="button" data-promo-chip aria-expanded="false" aria-controls="promo-box-checkout"
-                        class="inline-flex items-center gap-1.5 self-start bg-white hover:bg-interaction-base px-3 border border-neutral-divider rounded-full min-h-9 font-semibold text-[#062A1C] text-[13px] transition-colors">
+                        class="btn-small inline-flex items-center gap-1.5 self-start bg-white hover:bg-interaction-base px-3 border border-neutral-divider rounded-full font-semibold text-[#062A1C] transition-colors">
                   <span class="inline-flex text-cta w-4 h-4 shrink-0" aria-hidden="true"><svg viewBox="0 0 25.2 25.2" fill="currentColor" class="w-full h-full"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.5799 0.820101C13.4864 -0.273367 11.7136 -0.273367 10.6201 0.820101L9.87077 1.56943C9.08312 2.35708 8.01483 2.79958 6.90092 2.79958H5.6C4.0536 2.79958 2.8 4.05318 2.8 5.59958V6.9005C2.8 8.01441 2.3575 9.0827 1.56985 9.87035L0.8201 10.6201C-0.273368 11.7136 -0.273366 13.4864 0.820102 14.5799L1.56985 15.3296C2.3575 16.1173 2.8 17.1856 2.8 18.2995V19.5996C2.8 21.146 4.0536 22.3996 5.6 22.3996H6.90008C8.01399 22.3996 9.08228 22.8421 9.86993 23.6297L10.6201 24.3799C11.7136 25.4734 13.4864 25.4734 14.5799 24.3799L15.3301 23.6297C16.1177 22.8421 17.186 22.3996 18.2999 22.3996H19.6C21.1464 22.3996 22.4 21.146 22.4 19.5996V18.2995C22.4 17.1856 22.8425 16.1173 23.6301 15.3296L24.3799 14.5799C25.4734 13.4864 25.4734 11.7136 24.3799 10.6201L23.6301 9.87035C22.8425 9.0827 22.4 8.01441 22.4 6.90051V5.59958C22.4 4.05318 21.1464 2.79958 19.6 2.79958H18.2991C17.1852 2.79958 16.1169 2.35708 15.3292 1.56942L14.5799 0.820101ZM16.5649 9.17658C16.9938 8.53324 16.8199 7.66402 16.1766 7.23513C15.5332 6.80624 14.664 6.98008 14.2351 7.62342L8.63513 16.0234C8.20624 16.6668 8.38008 17.536 9.02342 17.9649C9.66676 18.3938 10.536 18.2199 10.9649 17.5766L16.5649 9.17658ZM7.7 11.2C8.8598 11.2 9.8 10.2598 9.8 9.1C9.8 7.9402 8.8598 7 7.7 7C6.5402 7 5.6 7.9402 5.6 9.1C5.6 10.2598 6.5402 11.2 7.7 11.2ZM19.6 16.1C19.6 17.2598 18.6598 18.2 17.5 18.2C16.3402 18.2 15.4 17.2598 15.4 16.1C15.4 14.9402 16.3402 14 17.5 14C18.6598 14 19.6 14.9402 19.6 16.1Z"/></svg></span>
                   أضف كود خصم
                 </button>
@@ -784,7 +784,7 @@
                          eye. An outline keeps it clearly actionable while the
                          filled CTA stays the one obvious next step. -->
                     <button type="button" data-promo-apply
-                            class="bg-white hover:bg-interaction-base px-4 border border-cta rounded-full min-h-11 font-semibold text-cta text-sm whitespace-nowrap transition-colors">تطبيق</button>
+                            class="btn-std bg-white hover:bg-interaction-base px-4 border border-cta rounded-full font-semibold text-cta whitespace-nowrap transition-colors">تطبيق</button>
                   </div>
                   <p data-promo-msg hidden class="text-xs leading-5"></p>
                 </div>
@@ -836,9 +836,10 @@
                method (scripts.js syncCheckoutFlow): "ادفع EGP 262" for a card,
                "تأكيد الطلب" for anything paid on delivery or from the wallet. data-cart-checkout keeps the empty / below-minimum
                gate renderCart already applies to every checkout CTA. -->
-          <div class="flex flex-col gap-3 order-6 lg:order-none lg:col-start-1 lg:row-start-3 min-w-0">
+          <!-- Below lg it is a bar on the bottom edge (.checkout-bar). -->
+          <div class="checkout-bar flex flex-col gap-3 order-6 lg:order-none lg:col-start-1 lg:row-start-3 min-w-0">
             <button type="submit" data-checkout-submit data-cart-checkout
-                    class="flex justify-center items-center gap-2 bg-cta hover:bg-cta-hover disabled:opacity-60 py-4 rounded-full w-full min-h-11 font-semibold text-white text-base transition-colors">
+                    class="btn-main flex justify-center items-center gap-2 bg-cta hover:bg-cta-hover disabled:opacity-60 rounded-full w-full font-semibold text-white transition-colors">
               <span data-cta-label>تأكيد الطلب</span>
               <span data-cta-amount class="latin"></span>
             </button>

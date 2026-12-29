@@ -351,7 +351,7 @@
     chevronDown: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
     star: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M11.9961 1.25C13.0454 1.25 13.8719 2.04253 14.3995 3.11191L16.1616 6.66516C16.215 6.77513 16.3417 6.92998 16.5321 7.07164C16.7223 7.21315 16.9086 7.29121 17.0311 7.3118L20.2207 7.84613C21.3729 8.03973 22.3386 8.60449 22.6521 9.5879C22.9653 10.5705 22.5064 11.5916 21.6778 12.4216L21.677 12.4225L19.1991 14.9209C19.1009 15.0199 18.9909 15.2064 18.9219 15.4494C18.8534 15.6908 18.8473 15.9107 18.8784 16.0527L18.8788 16.0547L19.5877 19.1454C19.8818 20.4317 19.7843 21.7073 18.8771 22.3742C17.9667 23.0433 16.7227 22.7467 15.5925 22.0736L12.6026 20.289C12.477 20.214 12.2614 20.1532 12.0011 20.1532C11.7427 20.1532 11.5226 20.2132 11.3888 20.291L11.3869 20.2921L8.40288 22.0732C7.27405 22.7487 6.03154 23.04 5.12111 22.3702C4.21449 21.7032 4.11214 20.43 4.40711 19.1447L5.1159 16.0547L5.11633 16.0527C5.14741 15.9107 5.14133 15.6908 5.0728 15.4494C5.0038 15.2064 4.89379 15.0199 4.79558 14.9209L2.31585 12.4206C1.49265 11.5906 1.03521 10.5704 1.34595 9.58925C1.65759 8.60525 2.62143 8.0398 3.77433 7.84606L6.96132 7.31219L6.96233 7.31202C7.07917 7.29175 7.2627 7.21456 7.45248 7.07268C7.64261 6.93054 7.76959 6.77535 7.82312 6.66516L7.82582 6.65967L9.58562 3.11097L9.58632 3.10957C10.119 2.04108 10.948 1.25 11.9961 1.25Z\" fill=\"currentColor\"/></svg>",
     logout: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M15 17.625C14.9264 19.4769 13.3831 21.0494 11.3156 20.9988C10.8346 20.987 10.2401 20.8194 9.05112 20.484C6.18961 19.6768 3.70555 18.3203 3.10956 15.2815C3 14.723 3 14.0944 3 12.8373L3 11.1627C3 9.90561 3 9.27705 3.10956 8.71846C3.70555 5.67965 6.18961 4.32316 9.05112 3.51603C10.2401 3.18064 10.8346 3.01295 11.3156 3.00119C13.3831 2.95061 14.9264 4.52307 15 6.37501\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke=\"currentColor\"/><path d=\"M21 12H10M21 12C21 11.2998 19.0057 9.99153 18.5 9.5M21 12C21 12.7002 19.0057 14.0085 18.5 14.5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
-    cart: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M8 16H15.2632C19.7508 16 20.4333 13.1808 21.261 9.06908C21.4998 7.88311 21.6192 7.29013 21.3321 6.89507C21.045 6.5 20.4947 6.5 19.3941 6.5H6\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke=\"currentColor\"/><path d=\"M8 16L5.37873 3.51493C5.15615 2.62459 4.35618 2 3.43845 2H2.5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke=\"currentColor\"/><path d=\"M8.88 16H8.46857C7.10522 16 6 17.1513 6 18.5714C6 18.8081 6.1842 19 6.41143 19H17.5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><circle cx=\"10.5\" cy=\"20.5\" r=\"1.5\" stroke-width=\"1.5\" stroke=\"currentColor\"/><circle cx=\"17.5\" cy=\"20.5\" r=\"1.5\" stroke-width=\"1.5\" stroke=\"currentColor\"/></svg>",
+    cart: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M1.5 2C1.5 1.44772 1.94772 1 2.5 1H3.43845C4.81505 1 6.015 1.93689 6.34887 3.27239L6.35349 3.29084L8.75951 14.7507C8.87299 15.2912 8.52682 15.8214 7.98632 15.9348C7.44582 16.0483 6.91566 15.7021 6.80218 15.1616L4.40464 3.74218C4.28811 3.30517 3.89205 3 3.43845 3H2.5C1.94772 3 1.5 2.55228 1.5 2Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"currentColor\"/><path d=\"M21.9392 6.45417C21.6333 6.03323 21.2009 5.87453 20.7861 5.80867C20.4157 5.74986 19.9521 5.74993 19.4483 5.75001L5.08203 5.75001L7.39151 16.75H15.2636C16.4615 16.75 17.4602 16.5622 18.2933 16.1756C19.1348 15.785 19.7674 15.21 20.2536 14.5004C21.1921 13.1307 21.5912 11.2313 21.9967 9.2171L22.0061 9.17024C22.1174 8.61746 22.2152 8.13213 22.2424 7.73698C22.2712 7.31751 22.2336 6.85935 21.9392 6.45417Z\" fill=\"currentColor\"/><path d=\"M5.96124 15.987C6.55421 15.2897 7.43219 14.7617 8.46857 14.7617H9C9.55228 14.7617 10 15.2094 10 15.7617C10 16.314 9.55228 16.7617 9 16.7617H8.46857C8.1416 16.7617 7.78529 16.9293 7.48481 17.2826C7.30846 17.49 7.17262 17.7388 7.09019 18.0016H17.5C18.0523 18.0016 18.5 18.4493 18.5 19.0016C18.5 19.5539 18.0523 19.1245 17.5 19.1245L16.0969 20.0016H11.9557L10.5696 19.1245L9.18357 20.0016H6.41143C5.59384 20.0016 5 19.3231 5 18.573C5 17.6124 5.36948 16.6828 5.96124 15.987Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"currentColor\"/><path d=\"M10.5 19.4961C10.0858 19.4961 9.75 19.8319 9.75 20.2461C9.75 20.6603 10.0858 20.9961 10.5 20.9961C10.9142 20.9961 11.25 20.6603 11.25 20.2461C11.25 19.8319 10.9142 19.4961 10.5 19.4961ZM8.25 20.2461C8.25 19.0035 9.25736 17.9961 10.5 17.9961C11.7426 17.9961 12.75 19.0035 12.75 20.2461C12.75 21.4887 11.7426 22.4961 10.5 22.4961C9.25736 22.4961 8.25 21.4887 8.25 20.2461Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"currentColor\"/><path d=\"M17.5 19.4961C17.0858 19.4961 16.75 19.8319 16.75 20.2461C16.75 20.6603 17.0858 20.9961 17.5 20.9961C17.9142 20.9961 18.25 20.6603 18.25 20.2461C18.25 19.8319 17.9142 19.4961 17.5 19.4961ZM15.25 20.2461C15.25 19.0035 16.2574 17.9961 17.5 17.9961C18.7426 17.9961 19.75 19.0035 19.75 20.2461C19.75 21.4887 18.7426 22.4961 17.5 22.4961C16.2574 22.4961 15.25 21.4887 15.25 20.2461Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"currentColor\"/></svg>",
     arrowRight: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
     arrowLeft: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
     up: "<svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"hi w-full h-full\" aria-hidden=\"true\"><path d=\"M12 4L12 20\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M17 8.99996C17 8.99996 13.3176 4.00001 12 4C10.6824 3.99999 7 9 7 9\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>",
@@ -1294,7 +1294,7 @@
           <span class="label">${esc(t("المنطقة"))}</span>
           <select id="loc-area-${uid}" data-loc-area required data-dd-filter class="select-control mt-1 px-3 border border-neutral-divider rounded-lg w-full h-12 text-[#062A1C]"></select>
         </label>
-        <button type="submit" class="bg-cta hover:bg-cta-hover mt-2 py-3 rounded-full min-h-11 font-semibold text-white transition-colors">${esc(t("أختار المنطقة"))}</button>
+        <button type="submit" class="btn-std bg-cta hover:bg-cta-hover mt-2 rounded-full font-semibold text-white transition-colors">${esc(t("أختار المنطقة"))}</button>
       </form>`;
   }
 
@@ -1309,6 +1309,12 @@
 
   /* Checkout has no utility bar, so the language is an underlined link at the
      end of the masthead, clear of the centred logo (Ahmed, 2026-12-28). */
+  /* Phones and tablets: the way out of a page with no menu (Ahmed,
+     2026-12-29). Goes back to where the shopper was; see initCheckoutBack. */
+  function checkoutBackHTML() {
+    return `<a href="cart.html" data-checkout-back aria-label="${esc(t("الرجوع"))}" class="lg:hidden top-1/2 start-1 absolute place-items-center grid text-white size-11 -translate-y-1/2"><span class="w-6 h-6 ltr:-scale-x-100">${ICON.arrowRight}</span></a>`;
+  }
+
   function checkoutLangHTML() {
     return `<button type="button" data-lang-toggle lang="${currentLang() === "ar" ? "en" : "ar"}" data-i18n-skip class="top-1/2 end-4 absolute flex items-center min-h-11 font-semibold text-white hover:text-white/80 text-sm underline underline-offset-4 -translate-y-1/2 transition-colors">${langNameHTML()}</button>`;
   }
@@ -1373,7 +1379,7 @@
             <!-- Checkout centres the logo (Ahmed, 2026-08-04): the account/
                  search/cart group is dropped on checkout, so justify-center puts
                  the bare logo dead-centre instead of parked at the RTL start. -->
-            ${checkout ? checkoutLangHTML() : ""}
+            ${checkout ? checkoutBackHTML() + checkoutLangHTML() : ""}
             <!-- RTL start (right edge): logo, products, delivery -->
             <div class="flex items-center gap-6 min-w-0">
               <!-- The client's own asset (abuauf.com/images/logo_white.webp,
@@ -1554,7 +1560,7 @@
              logo takes the start edge and search the end. Checkout keeps its
              centred logo, with the language link at the end. -->
         <div class="relative flex items-center ${checkout ? "justify-center" : "justify-between"} gap-2 bg-primary px-4 py-2 text-white">
-          ${checkout ? checkoutLangHTML() : ""}
+          ${checkout ? checkoutBackHTML() + checkoutLangHTML() : ""}
           <a href="index.html" class="block shrink-0"><img src="images/abuauf/brand/logo-abuauf-white.webp" alt="أبو عوف" class="w-[120px] h-[31px] object-contain" /></a>
           ${
             checkout
@@ -1693,7 +1699,7 @@
               <h2 class="font-bold text-[#062A1C] text-2xl md:text-3xl xl:text-4xl leading-tight xl:leading-[48px]">عندك اي اسئلة؟ كل حاجة هنا..</h2>
               <p class="font-semibold text-primary text-sm xl:text-xl leading-relaxed">لو عندك أي استفسار أو عايز تطرح أي سؤال ، هتلاقي كل حاجة هنا</p>
             </div>
-            <a href="faqs.html" class="self-start bg-cta hover:bg-cta-hover px-8 xl:px-10 py-3 xl:py-[18px] rounded-full font-semibold text-white text-sm xl:text-xl transition-colors">الاسئلة و الاجابات</a>
+            <a href="faqs.html" class="btn-main self-start bg-cta hover:bg-cta-hover px-8 xl:px-10 rounded-full font-semibold text-white transition-colors">الاسئلة و الاجابات</a>
           </div>
 
           <div class="flex flex-col justify-center gap-6 py-6 md:py-[42px] flex-1">
@@ -1706,7 +1712,7 @@
               <input type="email" required aria-label="البريد الالكتروني"
                      placeholder="أدخل عنوان البريد الالكتروني"
                      class="flex-1 bg-transparent outline-none min-w-0 font-normal text-[#062A1C] placeholder:text-onBeigeMuted text-sm xl:text-base" />
-              <button type="submit" class="bg-cta hover:bg-cta-hover px-5 py-2 xl:py-2.5 rounded-full font-bold text-white text-sm xl:text-base whitespace-nowrap transition-colors">اشتراك</button>
+              <button type="submit" class="btn-small bg-cta hover:bg-cta-hover px-5 rounded-full font-bold text-white whitespace-nowrap transition-colors">اشتراك</button>
             </form>
           </div>
         </div>
@@ -1958,7 +1964,7 @@
           <span class="text-neutral-secondary text-xs leading-4 whitespace-nowrap" data-cart-foot-note></span>
         </div>
         <a href="checkout.html" data-cart-checkout data-cart-cta
-           class="cart-cta flex flex-1 justify-center items-center bg-cta hover:bg-cta-hover px-4 rounded-full min-w-0 min-h-12 font-semibold text-white text-sm leading-5 text-center transition-colors">${esc(t("إتمام الطلب"))}</a>`;
+           class="btn-main cart-cta flex flex-1 justify-center items-center bg-cta hover:bg-cta-hover px-4 rounded-full min-w-0 font-semibold text-white leading-5 text-center transition-colors">${esc(t("إتمام الطلب"))}</a>`;
 
     return `
     <div data-backdrop class="overlay-backdrop"></div>
@@ -2159,7 +2165,7 @@
           </label>`,
           ).join("")}
         </fieldset>
-        <button type="button" data-locale-apply disabled class="bg-cta enabled:hover:bg-cta-hover disabled:bg-interaction-disabled py-3 rounded-full w-full font-semibold text-white text-sm transition-colors disabled:cursor-not-allowed">${esc(t("تغيير الدولة"))}</button>
+        <button type="button" data-locale-apply disabled class="btn-std bg-cta enabled:hover:bg-cta-hover disabled:bg-interaction-disabled rounded-full w-full font-semibold text-white transition-colors disabled:cursor-not-allowed">${esc(t("تغيير الدولة"))}</button>
       </div>
     </div>
 
@@ -2190,10 +2196,10 @@
                    class="mt-1 px-3 border border-neutral-divider focus:border-cta rounded-lg outline-none w-full h-12 text-[#062A1C] text-sm transition-colors" />
           </label>
           <label class="flex items-center gap-2 py-1 cursor-pointer">
-            <input type="checkbox" name="main" class="accent-[#185039] size-4" />
+            <input type="checkbox" name="main" class="check-box" />
             <span class="text-[#062A1C] text-sm">${esc(t("اجعله العنوان الرئيسي"))}</span>
           </label>
-          <button type="submit" class="bg-cta hover:bg-cta-hover mt-1 py-3 rounded-full font-semibold text-white text-sm transition-colors">${esc(t("حفظ العنوان"))}</button>
+          <button type="submit" class="btn-std bg-cta hover:bg-cta-hover mt-1 rounded-full font-semibold text-white transition-colors">${esc(t("حفظ العنوان"))}</button>
         </form>
     </div>
 
@@ -2243,7 +2249,7 @@
         </div>
         <div class="px-5 pb-5">
           <button type="button" data-store-confirm disabled
-                  class="disabled:opacity-40 bg-cta hover:bg-cta-hover py-3 rounded-full w-full font-semibold text-white transition-colors disabled:cursor-not-allowed">${esc(t("تأكيد الفرع"))}</button>
+                  class="btn-std disabled:opacity-40 bg-cta hover:bg-cta-hover rounded-full w-full font-semibold text-white transition-colors disabled:cursor-not-allowed">${esc(t("تأكيد الفرع"))}</button>
         </div>
       </div>
     </div>
@@ -2278,7 +2284,7 @@
         </div>
         <div class="px-5 pb-5">
           <button type="button" data-sched-confirm disabled
-                  class="disabled:opacity-40 bg-cta hover:bg-cta-hover py-3 rounded-full w-full font-semibold text-white transition-colors disabled:cursor-not-allowed">${esc(t("تأكيد الموعد"))}</button>
+                  class="btn-std disabled:opacity-40 bg-cta hover:bg-cta-hover rounded-full w-full font-semibold text-white transition-colors disabled:cursor-not-allowed">${esc(t("تأكيد الموعد"))}</button>
         </div>
       </div>
     </div>
@@ -2299,7 +2305,7 @@
                  class="mt-1 px-3 border border-neutral-divider focus:border-cta rounded-lg outline-none w-full h-12 text-[#062A1C] text-sm text-start transition-colors latin" />
         </label>
         <p class="text-neutral-secondary text-xs">${esc(t("الكود صالح للاستخدام مرة واحدة فقط."))}</p>
-        <button type="submit" class="bg-cta hover:bg-cta-hover mt-1 py-3 rounded-full font-semibold text-white text-sm transition-colors">${esc(t("أضف القسيمة"))}</button>
+        <button type="submit" class="btn-std bg-cta hover:bg-cta-hover mt-1 rounded-full font-semibold text-white transition-colors">${esc(t("أضف القسيمة"))}</button>
       </form>
     </div>
 
@@ -2312,7 +2318,7 @@
       <div class="flex flex-col items-center gap-3 text-center">
         <img src="images/abuauf/icons/custom/discount.svg" alt="" class="w-16 h-16 object-contain" />
         <p class="text-[#062A1C] text-sm leading-6">${esc(t("سيتم إضافة"))} <span class="font-bold text-cta latin" data-voucher-activate-value></span> ${esc(t("إلى رصيد محفظتك"))}</p>
-        <button type="button" data-voucher-activate-confirm class="bg-cta hover:bg-cta-hover mt-1 py-3 rounded-full w-full font-semibold text-white text-sm transition-colors">${esc(t("تفعيل القسيمة"))}</button>
+        <button type="button" data-voucher-activate-confirm class="btn-std bg-cta hover:bg-cta-hover mt-1 rounded-full w-full font-semibold text-white transition-colors">${esc(t("تفعيل القسيمة"))}</button>
       </div>
     </div>
 
@@ -2341,7 +2347,7 @@
         <p class="text-neutral-secondary text-sm">${esc(t("القيمة"))}: <span class="font-bold text-cta latin" data-redeem-egp>EGP 0</span></p>
         <p data-redeem-msg hidden class="font-semibold text-accent-error text-xs"></p>
         <div class="pt-1">
-          <button type="button" data-redeem-confirm class="bg-cta hover:bg-cta-hover px-6 py-3 rounded-full w-full font-semibold text-white text-sm transition-colors">${esc(t("تأكيد الاستبدال"))}</button>
+          <button type="button" data-redeem-confirm class="btn-std bg-cta hover:bg-cta-hover px-6 rounded-full w-full font-semibold text-white transition-colors">${esc(t("تأكيد الاستبدال"))}</button>
         </div>
       </div>
     </div>
@@ -2391,7 +2397,7 @@
                     class="bg-white p-3 border border-neutral-divider focus:border-cta rounded-xl outline-none w-full text-[#062A1C] text-sm leading-7 transition-colors resize-none"></textarea>
         </label>
         <p data-review-msg hidden class="font-semibold text-accent-error text-xs"></p>
-        <button type="submit" data-review-submit class="bg-cta hover:bg-cta-hover py-3 rounded-full w-full font-semibold text-white text-sm transition-colors">${esc(t("إرسال التقييم"))}</button>
+        <button type="submit" data-review-submit class="btn-std bg-cta hover:bg-cta-hover rounded-full w-full font-semibold text-white transition-colors">${esc(t("إرسال التقييم"))}</button>
       </form>
       </div>
       <!-- Sent. The review is NOT added to the list on the page: a real
@@ -2402,7 +2408,7 @@
         <span class="place-items-center grid bg-interaction-base rounded-full w-16 h-16 text-cta"><span class="w-8 h-8">${ICON.check}</span></span>
         <h2 class="font-bold text-[#062A1C] text-lg">${esc(t("شكراً لتقييمك!"))}</h2>
         <p class="text-neutral-secondary text-sm leading-6">${esc(t("استلمنا تقييمك وسيظهر بعد مراجعته."))}</p>
-        <button type="button" data-close class="bg-cta hover:bg-cta-hover mt-2 py-3 rounded-full w-full font-semibold text-white text-sm transition-colors">${esc(t("تم"))}</button>
+        <button type="button" data-close class="btn-std bg-cta hover:bg-cta-hover mt-2 rounded-full w-full font-semibold text-white transition-colors">${esc(t("تم"))}</button>
       </div>
     </div>
 
@@ -3522,10 +3528,15 @@
        cards. If the script never runs, the slides keep their Tailwind widths —
        the current no-JS behaviour. */
     const firstSlide0 = track.querySelector(".carousel-slide");
-    const fitCols = !loop && !!firstSlide0 && firstSlide0.hasAttribute("data-product");
+    // Any product slide, not the first: the offers rail opens on a bundle card,
+    // which is no [data-product] host, and so was never fitted at all.
+    const fitCols = !loop && !!track.querySelector(".carousel-slide[data-product]");
     function applyFit() {
       if (!fitCols) return;
       const w = track.clientWidth;
+      // A rail in a hidden tab has no width to divide. Its first real size
+      // arrives through the ResizeObserver below.
+      if (!w) return;
       const cols = w >= 1280 ? 5 : w >= 1024 ? 4 : w >= 640 ? 3 : 2;
       const cardW = Math.max(1, Math.floor((w - (cols - 1) * gap) / cols));
       track.querySelectorAll(".carousel-slide").forEach((s) => {
@@ -3642,6 +3653,22 @@
         applyFit();
         update();
       });
+    }
+    /* A rail inside a hidden tab measures 0, so it can only be fitted once the
+       tab opens; without this the home tabs each had their own card size
+       (Ahmed, 2026-12-29). Observers run before the frame is painted, so the
+       cards are never seen at the wrong size. */
+    if (fitCols) {
+      let fitted = track.clientWidth;
+      track._refit = () => {
+        const w = track.clientWidth;
+        if (!w || w === fitted) return;
+        fitted = w;
+        measureGap();
+        applyFit();
+        update();
+      };
+      if (window.ResizeObserver) new ResizeObserver(track._refit).observe(track);
     }
 
     /* "Within half a slide of the end" — not an exact comparison, and not a
@@ -3973,6 +4000,8 @@
           panels.forEach((p) =>
             p.toggleAttribute("hidden", p.getAttribute("data-panel") !== target),
           );
+          // The rail in the tab just opened has a width for the first time.
+          tabs.querySelectorAll(".carousel-track").forEach((tr) => tr._refit && tr._refit());
         });
       });
     });
@@ -5505,7 +5534,7 @@
       '<p class="font-bold text-[#062A1C] text-lg">' + esc(t("سلتك فارغة")) + "</p>" +
       '<p class="max-w-[30ch] text-neutral-secondary text-sm leading-6">' +
       esc(t("المنتجات اللي تضيفها هتظهر هنا.")) + "</p>" +
-      '<a href="shop.html" class="btn-elevate flex justify-center items-center bg-cta hover:bg-cta-hover mt-3 px-6 rounded-full min-h-11 font-semibold text-white text-sm transition-colors">' +
+      '<a href="shop.html" class="btn-std btn-elevate flex justify-center items-center bg-cta hover:bg-cta-hover mt-3 px-6 rounded-full font-semibold text-white transition-colors">' +
       esc(t("تصفح المنتجات")) + "</a>" +
       "</div>"
     );
@@ -6548,7 +6577,10 @@
     const gross = empty ? 0 : sub + deliveryFee;
     const promo = empty ? 0 : Math.min(promoDiscount(sub), gross);
     const afterPromo = Math.max(0, gross - promo);
-    const walletUsed = empty ? 0 : Math.min(walletApplied(), afterPromo);
+    // Only where the switch is (checkout). Anywhere else the total would drop
+    // with nothing on the page to say why (Ahmed, 2026-12-29).
+    const hasWallet = !!document.querySelector("[data-wallet-switch]");
+    const walletUsed = empty || !hasWallet ? 0 : Math.min(walletApplied(), afterPromo);
     const total = Math.max(0, afterPromo - walletUsed);
     return { items, sub, empty, deliveryFee, gross, promo, afterPromo, walletUsed, total };
   }
@@ -7700,9 +7732,9 @@
             <div class="pt-2">
               ${
                 choose
-                  ? `<a href="product-${id}.html" data-card-choose class="btn-elevate block bg-cta hover:bg-cta-hover py-3 rounded-full w-full font-semibold text-white text-sm text-center">${esc(t(choose))}</a>`
+                  ? `<a href="product-${id}.html" data-card-choose class="btn-std btn-elevate block bg-cta hover:bg-cta-hover rounded-full w-full font-semibold text-white text-center">${esc(t(choose))}</a>`
                   : `<button type="button" data-add-to-cart
-                      class="btn-elevate w-full bg-cta hover:bg-cta-hover py-3 rounded-full font-semibold text-white text-sm">اضف الى السلة</button>`
+                      class="btn-std btn-elevate w-full bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">اضف الى السلة</button>`
               }
               <div data-card-stepper hidden role="group" aria-label="العدد" class="mini-stepper mini-stepper--card">
                 <button type="button" data-card-step="-1" data-line-dec aria-label="إنقاص" class="mini-step"><span data-line-dec-minus>${ICON.minus}</span><span data-line-dec-trash hidden>${ICON.trash}</span></button>
@@ -9277,7 +9309,7 @@
         </div>
         ${a.main ? `<span class="bg-interaction-base px-3 py-1 rounded-full font-semibold text-primary text-xs self-start">${esc(t("العنوان الرئيسي"))}</span>` : ""}
         <div class="flex gap-2 mt-auto">
-          <button type="button" data-address-edit class="hover:bg-interaction-base px-4 py-1.5 border border-neutral-divider rounded-full font-semibold text-[#062A1C] text-xs transition-colors">${esc(t("تعديل"))}</button>
+          <button type="button" data-address-edit class="btn-small hover:bg-interaction-base px-4 border border-neutral-divider rounded-full font-semibold text-[#062A1C] transition-colors">${esc(t("تعديل"))}</button>
           <button type="button" data-address-remove class="px-4 py-1.5 font-semibold text-accent-error text-xs">${esc(t("حذف"))}</button>
         </div>
       </div>`;
@@ -10290,6 +10322,25 @@
   /* Phone summary: collapsed by default, total in its header. The collapse
      only means anything below lg (styles.css scopes it to a media query);
      `inert` keeps a screen reader and the keyboard out of the folded list. */
+  /* Back returns to the page the shopper came from. Arriving any other way (a
+     fresh tab, or straight from signing in) it is the plain link to the cart. */
+  function initCheckoutBack() {
+    if (!isCheckout()) return;
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("[data-checkout-back]")) return;
+      let from = null;
+      try {
+        from = new URL(document.referrer);
+      } catch (err) {
+        return;
+      }
+      if (from.origin !== location.origin || history.length < 2) return;
+      if (/(login|register|verify|complete-mobile|checkout|thank-you)\.html/.test(from.pathname)) return;
+      e.preventDefault();
+      history.back();
+    });
+  }
+
   function initSummaryToggle() {
     const box = document.querySelector("[data-summary]");
     const btn = box && box.querySelector("[data-summary-toggle]");
@@ -10924,6 +10975,7 @@
     initCheckoutAddress();
     initCheckoutFlow();
     initSummaryToggle();
+    initCheckoutBack();
     initPointsRedeem();
     initReviews();
     initVouchers();

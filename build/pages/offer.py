@@ -73,7 +73,7 @@ def price_html(b):
            if b.get("compare_at") else "")
     return f"""<div class="flex flex-wrap items-center gap-3 min-h-7">
                 {old}
-                <span style="line-height:.6" class="bg-accent-yellow px-3 rounded font-bold text-[#062A1C] text-2xl latin">EGP {money(b["price"])}</span>
+                <span style="line-height:.6" class="bg-accent-yellow px-3 rounded font-bold text-[#062A1C] text-2xl xl:text-[28px] latin">EGP {money(b["price"])}</span>
               </div>"""
 
 

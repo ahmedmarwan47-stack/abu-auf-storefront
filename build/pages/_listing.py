@@ -81,7 +81,7 @@ def listing(title_text, description, heading, trail, chips, products,
           </p>
           {product_grid(products, cat_of=cat_of, lead=lead_html)}
           <div class="flex justify-center mt-12">
-            <button type="button" class="hover:bg-interaction-base px-10 py-3 border border-cta rounded-full font-semibold text-cta text-base transition-colors">
+            <button type="button" class="btn-std hover:bg-interaction-base px-10 border border-cta rounded-full font-semibold text-cta transition-colors">
               عرض المزيد
             </button>
           </div>

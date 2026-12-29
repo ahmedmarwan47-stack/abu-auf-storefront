@@ -27,7 +27,7 @@ def build():
               <p class="font-bold text-[#062A1C] text-lg">لا توجد منتجات في المفضلة</p>
               <p class="text-neutral-secondary text-sm">المنتجات اللي تحفظها هتظهر هنا.</p>
               <a href="shop.html"
-                 class="flex justify-center items-center bg-cta hover:bg-cta-hover mt-2 px-6 rounded-full min-h-11 font-semibold text-white text-sm transition-colors">تصفح المنتجات</a>
+                 class="btn-std flex justify-center items-center bg-cta hover:bg-cta-hover mt-2 px-6 rounded-full font-semibold text-white transition-colors">تصفح المنتجات</a>
             </div>"""
     return account_page("المفضلة | أبو عوف", "المنتجات اللي حفظتها في المفضلة.",
                         content, "my-account-favorites", "/my-account/favorites",

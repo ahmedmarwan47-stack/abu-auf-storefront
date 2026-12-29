@@ -74,7 +74,7 @@ def build():
         <div class="flex flex-col gap-3 mx-auto px-4 max-w-[1200px]">
           <div class="flex items-center gap-3">
             <span class="place-items-center grid bg-primary rounded-full text-white size-8">{CHECK}</span>
-            <h1 class="font-bold text-[#062A1C] text-2xl xl:text-3xl">شكراً لك</h1>
+            <h1 class="font-bold text-[#062A1C] text-[28px] xl:text-[40px] leading-tight">شكراً لك</h1>
           </div>
           <p class="font-semibold text-[#062A1C] text-base">تم تقديم طلبك بنجاح</p>
           <p class="text-neutral-secondary text-sm leading-7">
@@ -146,7 +146,7 @@ def build():
                  order is placed the natural next step is back to the store, not
                  a second solid-green CTA competing with the confirmation. Full
                  width on mobile, content-width aligned to the end from sm up. -->
-            <a href="shop.html" class="bg-white hover:bg-interaction-base px-8 py-3 border border-cta rounded-full w-full sm:w-auto sm:self-end font-semibold text-cta text-sm text-center transition-colors">متابعة التسوق</a>
+            <a href="shop.html" class="btn-std bg-white hover:bg-interaction-base px-8 border border-cta rounded-full w-full sm:w-auto sm:self-end font-semibold text-cta text-center transition-colors">متابعة التسوق</a>
           </div>
         </div>
       </section>

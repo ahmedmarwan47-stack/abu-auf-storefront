@@ -4,7 +4,7 @@ Everything here is Hugeicons Pro, ROUNDED, exported from Ahmed's Figma file
 (3L07ZPPtu2qPZI5j6v9d71) into hugeicons.json, keyed by its Hugeicons name:
 `line` is the stroke set, `solid` the solid set. Line is the default; solid is
 for a selected state (saved heart, stars) and for the marks asked for as solid
-(the bin). Never hand-draw one here; export the glyph and add it.
+(the bin, the cart). Never hand-draw one here; export the glyph and add it.
 
 components.py reads ICON from this module, and build.py writes the same
 drawings into the marked block in static-export/scripts.js, so the two can no
@@ -84,8 +84,8 @@ RUNTIME = {
     "chevronDown": hi("arrow-down-01-round"),
     "star": ICON["star"],
     "logout": hi("logout-03"),
-    # Ahmed's pick for the cart everywhere (Figma 4:2915, 2026-12-28).
-    "cart": hi("shopping-cart-01"),
+    # Ahmed's pick for the cart everywhere (Figma 4:2915), solid since 2026-12-29.
+    "cart": hi("shopping-cart-01", style="solid"),
     "arrowRight": hi("arrow-right-01-round"),
     "arrowLeft": hi("arrow-left-01-round"),
     "up": ICON["up"],

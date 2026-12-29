@@ -25,8 +25,8 @@
          styles.css contains rules whose whole purpose is to beat a utility
          ([hidden] !important, the focus ring re-armed over `outline-none`,
          the sticky-nav selector). Reverse these two and they stop working. -->
-    <link rel="stylesheet" href="tailwind.css?v=ac873c8e2b" />
-    <link rel="stylesheet" href="styles.css?v=e17d3c2947" />
+    <link rel="stylesheet" href="tailwind.css?v=2968f9d7ce" />
+    <link rel="stylesheet" href="styles.css?v=309e0e066c" />
     <!-- The client's OWN favicon (Ahmed, 2026-12-06), byte for byte what
          abuauf.com serves at /favicon.ico and /icon.png: the flat green leaf,
          64x64.
@@ -41,7 +41,7 @@
          merges it. A plain script rather than a fetch, so the language switch
          still works from file://. -->
     <script defer src="i18n-en.js?v=2c145d40a8"></script>
-    <script defer src="scripts.js?v=73b47acb58"></script>
+    <script defer src="scripts.js?v=cf07733be6"></script>
   </head>
   <body data-page="login" data-path="/login" class="antialiased bg-white">
     <!-- First focusable thing on the page. The header is three bands and a
@@ -88,7 +88,7 @@
               <!-- Secondary to the sign-in CTA (Ahmed, 2026-08-04): sign-in is
                    the primary action, so create-account is an outline button —
                    same size (py-4) so it aligns with متابعة, lighter weight. -->
-              <a href="register.html" class="bg-transparent hover:bg-white py-4 border-2 border-cta rounded-full font-semibold text-cta text-base text-center transition-colors">إنشاء حساب</a>
+              <a href="register.html" class="btn-main bg-transparent hover:bg-white border-2 border-cta rounded-full font-semibold text-cta text-center transition-colors">إنشاء حساب</a>
               <div class="flex flex-1 flex-col justify-center gap-4 pt-6 border-neutral-divider border-t">
                 <p class="flex items-start gap-3 text-neutral-secondary text-sm leading-6">
                   <span class="mt-0.5 text-cta shrink-0"><svg viewBox="0 0 24 24" fill="none" class="hi w-5 h-5" aria-hidden="true"><path d="M2 6L8.91302 9.91697C11.4616 11.361 12.5384 11.361 15.087 9.91697L22 6" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor"/><path d="M9.09882 3.53656C11.0393 3.48781 12.9607 3.48781 14.9012 3.53657C18.0497 3.61568 19.6239 3.65523 20.7551 4.79066C21.8862 5.92609 21.9189 7.45886 21.9842 10.5244C22.0053 11.5101 22.0053 12.4899 21.9842 13.4756C21.9189 16.5412 21.8862 18.0739 20.7551 19.2094C19.6239 20.3448 18.0497 20.3843 14.9012 20.4634C12.9607 20.5122 11.0393 20.5122 9.09883 20.4634C5.95033 20.3843 4.37608 20.3448 3.24496 19.2094C2.11383 18.0739 2.08114 16.5412 2.01577 13.4756C1.99475 12.4899 1.99474 11.5101 2.01576 10.5244C2.08114 7.45885 2.11382 5.92608 3.24495 4.79065C4.37608 3.65521 5.95033 3.61566 9.09882 3.53656Z" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor"/></svg></span>
@@ -106,7 +106,7 @@
                on the same line as the create-account button (Ahmed, 2026-08-04). -->
           <div class="flex flex-col gap-6 bg-white shadow-custom4 p-8 xl:p-10 rounded-[20px] min-w-0">
             
-            <h1 class="font-bold text-[#062A1C] text-2xl xl:text-3xl text-center">تسجيل الدخول</h1>
+            <h1 class="font-bold text-[#062A1C] text-[28px] xl:text-[40px] leading-tight text-center">تسجيل الدخول</h1>
             <form class="contents" data-login-form>
               <div class="flex flex-1 flex-col justify-center">
 
@@ -136,7 +136,7 @@
                   <p class="text-neutral-secondary text-xs">هنبعتلك كود تأكيد من 6 أرقام على رقمك — من غير كلمة مرور.</p>
                 </div>
               </div>
-              <button type="submit" class="btn-elevate bg-cta hover:bg-cta-hover py-4 rounded-full font-semibold text-white text-base">متابعة</button>
+              <button type="submit" class="btn-main btn-elevate bg-cta hover:bg-cta-hover rounded-full font-semibold text-white">متابعة</button>
               <div class="flex flex-1 flex-col justify-center gap-5">
                 <p class="text-neutral-secondary text-sm text-center">
                   لسه معندكش حساب؟ <a href="register.html" class="font-semibold text-cta underline">أنشئ حساب جديد</a>
@@ -148,10 +148,10 @@
                          so this button does NOT necessarily land on the
                          dashboard: initAuthUI routes an account with no mobile
                          on file to complete-mobile.html first. -->
-                    <button type="button" data-google-signin class="flex justify-center items-center gap-2 hover:bg-interaction-base py-3 border border-neutral-divider rounded-full font-semibold text-[#062A1C] text-sm transition-colors">
+                    <button type="button" data-google-signin class="btn-std flex justify-center items-center gap-2 hover:bg-interaction-base border border-neutral-divider rounded-full font-semibold text-[#062A1C] transition-colors">
                       <svg viewBox="0 0 24 24" class="w-5 h-5"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.6-.2-2.3H12v4.5h6c-.3 1.4-1.1 2.6-2.3 3.4v2.8h3.7c2.2-2 3.4-5 3.4-8.4Z"/><path fill="#34A853" d="M12 23c3.1 0 5.7-1 7.6-2.8l-3.7-2.8c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v2.9C3.7 20.5 7.6 23 12 23Z"/><path fill="#FBBC05" d="M5.6 13.8c-.2-.7-.4-1.4-.4-2.3s.1-1.6.4-2.3V6.3H1.8C1 7.9.5 9.9.5 11.5s.4 3.6 1.3 5.2l3.8-2.9Z"/><path fill="#EA4335" d="M12 4.6c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.7 1.2 15.1 0 12 0 7.6 0 3.7 2.5 1.8 6.3l3.8 2.9c.9-2.7 3.4-4.6 6.4-4.6Z"/></svg><span>سجل بأستخدام جوجل</span>
                     </button>
-                    <button type="button" class="flex justify-center items-center gap-2 hover:bg-interaction-base py-3 border border-neutral-divider rounded-full font-semibold text-[#062A1C] text-sm transition-colors">
+                    <button type="button" class="btn-std flex justify-center items-center gap-2 hover:bg-interaction-base border border-neutral-divider rounded-full font-semibold text-[#062A1C] transition-colors">
                       <svg viewBox="0 0 24 24" fill="#1877F2" class="w-5 h-5"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06C2 17.06 5.66 21.21 10.44 22v-7.03H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.9 3.78-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.9h-2.34V22C18.34 21.21 22 17.06 22 12.06Z"/></svg><span>سجل بأستخدام فيسبوك</span>
                     </button>
                   </div>
